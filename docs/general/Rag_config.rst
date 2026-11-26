@@ -244,6 +244,12 @@
 
         Подробнее — в разделе :ref:`Команды <server_commands>`.
 
+.. note::
+
+   В Citeck Launcher 2.20 и новее с бандлами Enterprise начиная с 2026.4 сервис эмбеддингов можно подключить через LLM-шлюз LiteLLM (beta): ``rag`` обращается к модели ``citeck-embedding`` в шлюзе, а провайдер и ключ задаются в интерфейсе LiteLLM. См. :ref:`LLM-шлюз LiteLLM <litellm-gateway>`.
+
+   Когда шлюз включён, Launcher передаёт ``rag`` адрес, ключ и модель через переменные окружения ``CITECK_RAG_EMBEDDING_BASEURL``, ``CITECK_RAG_EMBEDDING_APIKEY`` и ``CITECK_RAG_EMBEDDING_MODEL``. Переменные окружения имеют приоритет над ``application-launcher.yml``, поэтому ``base-url``, ``api-key`` и ``model`` из этого файла не действуют. Размерность ``dimensions`` по-прежнему задаётся в нём.
+
 **После подключения или смены сервиса**
 
 1. Убедитесь, что приложение ``rag`` перезапущено с новыми параметрами.
