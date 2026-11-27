@@ -482,7 +482,7 @@
               - :octicon:`check-circle;1.2em;sd-text-success`
 
             * - :ref:`RAG Service <rag-config>`
-              - Микросервис семантического поиска и индексации документов на базе RAG для платформы Citeck. Обеспечивает векторное представление данных через OpenAI Embeddings и поиск через Qdrant.
+              - Микросервис семантического поиска и индексации документов на базе RAG для платформы Citeck. Обеспечивает векторное представление данных через сервис эмбеддингов с OpenAI-совместимым API (по умолчанию — OpenAI Embeddings) и поиск через Qdrant.
               - :octicon:`x-circle;1.2em;sd-text-danger`
 
               - :octicon:`check-circle;1.2em;sd-text-success`
