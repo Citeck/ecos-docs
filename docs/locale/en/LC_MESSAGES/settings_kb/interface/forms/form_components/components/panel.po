@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -25,56 +25,160 @@ msgstr "Panel"
 #: ../../settings_kb/interface/forms/form_components/components/panel.rst:6
 msgid ""
 "Контрол **Panel** позволяет группировать несколько элементов формы в "
-"визуально обособленный блок с заголовком. Поддерживает динамическое "
-"отображение значений полей в заголовке и изменение стиля панели через "
-"CSS-классы Bootstrap."
-msgstr ""
-"The **Panel** control allows grouping multiple form elements into a "
-"visually distinct block with a title. It supports dynamic display of "
-"field values in the title and changing the panel style via Bootstrap CSS "
-"classes."
+"визуально обособленный блок с заголовком. Поддерживает подстановку "
+"значений полей в заголовок и настройку его оформления."
+msgstr "**Panel** groups form elements in a visually separate block with a heading. It supports field value substitutions in the heading and heading styling."
 
-#: ../../settings_kb/interface/forms/form_components/components/panel.rst:8
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:13
+msgid "Шаблон заголовка"
+msgstr "Heading template"
+
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:15
 #, python-brace-format
 msgid ""
-"На вкладке **Вид (View)** в поле заголовка панели (``title``) можно "
-"использовать значения из текущего контекста данных формы. Имя свойства "
+"На вкладке **Вид (View)** в поле **Название свойства (Property Name)** "
+"(``title``), задающем заголовок панели, можно использовать значения из "
+"текущего контекста данных формы. **Имя свойства (Property Name)** "
 "(``key``) задаётся отдельно и не используется как шаблон заголовка. "
-"Используются вставки вида ``${…}``."
-msgstr "The panel title (``title``) on **View** can use current form data through ``${…}`` substitutions. The property name (``key``) is separate and is not a title template."
+"Используются вставки вида ``${someField}`` или ``${contact.fullName}``: "
+"внутри скобок указывается путь к значению относительно текущих данных, "
+"без префикса ``data``. Заголовок поддерживает локализованные значения."
+msgstr "On **View**, **Property Name** (``title``), which sets the panel heading, can use values from the current form data context. **Property Name** (``key``) is separate and is not a heading template. Use ``${someField}`` or ``${contact.fullName}``: braces contain a path relative to current data, without the ``data`` prefix. The heading supports localized values."
 
-#: ../../settings_kb/interface/forms/form_components/components/panel.rst:11
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:18
 #, python-brace-format
-msgid "Например: ``${someField}``"
-msgstr "For example: ``${someField}``"
+msgid "Например: ``Контакт: ${contactFio}``."
+msgstr "For example: ``Contact: ${contactFio}``."
 
-#: ../../settings_kb/interface/forms/form_components/components/panel.rst:17
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:20
+msgid ""
+"Вставки не выполняют произвольные JavaScript-выражения. Отсутствующие "
+"значения, а также ``0`` и ``false`` заменяются пустой строкой. Сложное "
+"выражение следует заранее вычислить в отдельном поле формы и подставить "
+"его результат."
+msgstr "Substitutions do not evaluate arbitrary JavaScript. Missing values, ``0``, and ``false`` become empty strings. Calculate complex expressions in a separate form field and substitute the result."
+
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:22
+msgid ""
+"Шаблон вычисляется при построении или перерисовке панели. Обновление "
+"после изменения исходного поля зависит от перерисовки панели в конкретной"
+" форме."
+msgstr "The template is evaluated when the panel is built or redrawn. Refresh after source field changes depends on panel redrawing in the specific form."
+
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:28
 msgid "В данном примере в название панели будет выведено ФИО контактного лица."
 msgstr ""
 "In this example, the full name of the contact person will be displayed in"
 " the panel title."
 
-#: ../../settings_kb/interface/forms/form_components/components/panel.rst:23
-msgid ""
-"Также мы можем изменить цвет самой панели. Для этого необходимо добавить "
-"нужный класс Bootstrap ``instance.element.classList.add(\"panel-"
-"info\");``."
-msgstr ""
-"We can also change the color of the panel itself. To do this, you need to"
-" add the required Bootstrap class ``instance.element.classList.add"
-"(\"panel-info\");``."
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:35
+msgid "Оформление заголовка"
+msgstr "Heading appearance"
 
-#: ../../settings_kb/interface/forms/form_components/components/panel.rst:25
-msgid "Например по какой-то логике добавить действие:"
-msgstr "For example, add an action based on some logic:"
-
-#: ../../settings_kb/interface/forms/form_components/components/panel.rst:31
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:37
 msgid ""
-"В данном примере цвет панели будет меняться на ``panel-info``, если "
-"чекбокс **Завершена** активен:"
-msgstr ""
-"In this example, the panel color will change to ``panel-info`` if the "
-"**Completed** checkbox is active:"
+"Для постоянного оформления на вкладке **Вид (View)** выберите **Тема "
+"(Theme)**: **По умолчанию (Default)**, **Основная (Primary)**, "
+"**Информация (Info)**, **Успех (Success)**, **Опасность (Danger)**, "
+"**Предупреждение (Warning)** или **Прозрачная (Transparent)**. Тема "
+"определяет прежде всего фон и цвет текста заголовка; фон тела панели "
+"остаётся прозрачным."
+msgstr "For fixed styling, select **Theme** on **View**: **Default**, **Primary**, **Info**, **Success**, **Danger**, **Warning**, or **Transparent**. The theme primarily determines heading background and text color; the panel body remains transparent."
+
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:39
+msgid ""
+"Оформление можно менять через вкладку **Логика (Logic)**, добавляя "
+"тематический класс, например ``panel-info``. На изображении показано "
+"действие, которое только добавляет этот класс:"
+msgstr "Appearance can be changed through **Logic** by adding a theme class such as ``panel-info``. The image shows an action that only adds this class:"
+
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:45
+msgid ""
+"Чтобы возвращать исходный цвет при снятии флажка, нужно также снимать "
+"добавленный класс. Например, для панели с темой **По умолчанию "
+"(Default)** и чекбокса **Завершена (Completed)** с ключом ``completed`` "
+"настройте правило **Логика (Logic)** с настройкой **Триггер (Trigger) → "
+"JavaScript** ``result = true;``. В действии типа **Значение (Value)** "
+"используйте:"
+msgstr "To restore the original color when unchecked, also remove the added class. For example, for a **Default** panel and **Completed** checkbox with key ``completed``, configure a **Logic** rule with **Trigger → JavaScript** ``result = true;``. In a **Value** action, use:"
+
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:53
+msgid ""
+"Правило проверяет оба состояния чекбокса. При включении применяется "
+"``panel-info``, при выключении восстанавливается ``panel-default``. Для "
+"другой исходной темы замените соответствующий класс и исключите "
+"одновременное применение конфликтующих тематических классов. Изменение "
+"классов DOM не сохраняет новое значение ``theme`` в схеме формы; после "
+"перерисовки правило должно примениться снова."
+msgstr "The rule checks both checkbox states. When checked, ``panel-info`` applies; when unchecked, ``panel-default`` is restored. For another initial theme, replace the class and avoid simultaneous conflicting theme classes. DOM class changes do not save a new ``theme`` in the form schema; the rule must reapply after redrawing."
+
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:55
+msgid ""
+"Пример оформления заголовка при активном чекбоксе **Завершена "
+"(Completed)**:"
+msgstr "Example heading appearance with **Completed** checked:"
+
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:62
+msgid "Прокрутка содержимого"
+msgstr "Content scrolling"
+
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:64
+msgid ""
+"На вкладке **Вид (View)** настройка **Прокручиваемый контент (Scrollable "
+"content)** (``scrollableContent``), выключенная по умолчанию, включает "
+"прокрутку содержимого панели в модальном окне. Максимальная высота "
+"рассчитывается с учётом высоты окна, вложенности модальных окон и наличия"
+" вкладок; при изменении размера окна она пересчитывается."
+msgstr "On **View**, **Scrollable content** (``scrollableContent``), off by default, enables panel content scrolling in a modal. Maximum height accounts for window height, modal nesting, and tabs; resizing recalculates it."
+
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:66
+msgid ""
+"Автоматическое ограничение высоты и соответствующие стили прокрутки "
+"рассчитаны на контейнер ``.ecos-modal``. Вне модального окна эта "
+"настройка не гарантирует ограничения высоты панели."
+msgstr "Automatic height limiting and scrolling styles target ``.ecos-modal``. Outside a modal, this setting does not guarantee a panel height limit."
+
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:69
+msgid "Скрытие заголовков приложением"
+msgstr "Application-controlled heading hiding"
+
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:71
+msgid ""
+"Приложение может передать внешнюю настройку формы "
+"``options.viewAsHtmlConfig.hidePanels``. При её включении заголовки Panel"
+" скрываются, отступы тела убираются, а обработка шаблона заголовка и "
+"включение прокрутки пропускаются. Например, такой режим используется при "
+"показе форм в карточках Kanban и мобильном варианте виджета Properties."
+msgstr "The application can pass external form setting ``options.viewAsHtmlConfig.hidePanels``. When enabled, Panel headings are hidden, body spacing is removed, and heading template processing and scrolling setup are skipped. This mode is used, for example, for forms in Kanban cards and the mobile Properties widget."
+
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:73
+msgid ""
+"В этом режиме наличие ``title`` не гарантирует видимого заголовка. При "
+"построении панели значение настройки **Скрыть название поля (Hide "
+"Label)** (``hideLabel``) задаётся из внешней настройки ``hidePanels``."
+msgstr "In this mode, ``title`` does not guarantee a visible heading. During panel construction, **Hide Label** (``hideLabel``) is set from external ``hidePanels``."
+
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:76
+msgid "Сворачивание и очистка при скрытии"
+msgstr "Collapsing and clearing when hidden"
+
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:78
+msgid ""
+"Настройка **Сворачиваемая панель (Collapsible)** (``collapsible``) "
+"разрешает сворачивание панели и по умолчанию выключена. Параметр "
+"**Свёрнуто (Collapsed)** (``collapsed``) задаёт начальное свёрнутое "
+"состояние."
+msgstr "**Collapsible** (``collapsible``) allows collapsing and is off by default. **Collapsed** (``collapsed``) sets the initial collapsed state."
+
+#: ../../settings_kb/interface/forms/form_components/components/panel.rst:80
+msgid ""
+"Сворачивание отличается от скрытия по условию. При включённой настройке "
+"**Очистить значение, если оно скрыто (Clear Value When Hidden)** "
+"(``clearOnHide``) скрытие панели в режиме редактирования удаляет значения"
+" дочерних компонентов, включая вложенные контейнеры. В режиме "
+"``options.readOnly`` эта очистка не выполняется. Учитывайте этот флаг при"
+" настройке условий видимости панели с заполненными полями."
+msgstr "Collapsing differs from conditional hiding. With **Clear Value When Hidden** (``clearOnHide``), hiding a panel in edit mode removes child component values, including nested containers. This clearing does not occur in ``options.readOnly``. Consider this flag when configuring visibility for panels with populated fields."
 
 #~ msgid ""
 #~ "Во вкладке **Вид (View)** в поле "
@@ -88,3 +192,27 @@ msgstr ""
 #~ " the value from any component located"
 #~ " inside this panel. Placeholders of "
 #~ "the form ``${…}`` are used."
+
+#~ msgid ""
+#~ "Также мы можем изменить цвет самой "
+#~ "панели. Для этого необходимо добавить "
+#~ "нужный класс Bootstrap "
+#~ "``instance.element.classList.add(\"panel-info\");``."
+#~ msgstr ""
+#~ "We can also change the color of"
+#~ " the panel itself. To do this, "
+#~ "you need to add the required "
+#~ "Bootstrap class ``instance.element.classList.add"
+#~ "(\"panel-info\");``."
+
+#~ msgid "Например по какой-то логике добавить действие:"
+#~ msgstr "For example, add an action based on some logic:"
+
+#~ msgid ""
+#~ "В данном примере цвет панели будет "
+#~ "меняться на ``panel-info``, если чекбокс"
+#~ " **Завершена** активен:"
+#~ msgstr ""
+#~ "In this example, the panel color "
+#~ "will change to ``panel-info`` if "
+#~ "the **Completed** checkbox is active:"

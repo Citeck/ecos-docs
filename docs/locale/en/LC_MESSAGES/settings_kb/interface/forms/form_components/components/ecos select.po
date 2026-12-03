@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -20,8 +20,8 @@ msgstr ""
 
 #: ../../settings_kb/interface/forms/form_components/components/ecos
 #: select.rst:4
-msgid "Ecos Select"
-msgstr "Ecos Select"
+msgid "ECOS Select"
+msgstr "ECOS Select"
 
 #: ../../settings_kb/interface/forms/form_components/components/ecos
 #: select.rst:8
@@ -33,25 +33,31 @@ msgstr "Contents"
 msgid ""
 "Компонент предназначен для выбора значения из списка. Поддерживает "
 "автоматическое получение доступных значений атрибута через Records API."
-msgstr "The component selects a value from a list and can automatically retrieve available attribute values through the Records API."
+msgstr ""
+"The component selects a value from a list and can automatically retrieve "
+"available attribute values through the Records API."
 
 #: ../../settings_kb/interface/forms/form_components/components/ecos
 #: select.rst:12
 msgid ""
 "Для атрибута с набором допустимых значений, например статуса, на вкладке "
-":guilabel:`Данные` выберите **Тип источника данных — URL**. Если URL и "
-"фильтр не заданы, компонент получает варианты текущего атрибута через "
-"Records API (``#имяАтрибута?options``). Адрес "
-"``/citeck/ecos/records/query`` также поддерживается для совместимости: "
-"при отсутствии фильтра он включает тот же способ загрузки."
-msgstr "For an attribute with allowed values, such as status, select **Data source type — URL** on :guilabel:`Data`. If URL and filter are absent, the component retrieves current attribute options through the Records API (``#имяАтрибута?options``). ``/citeck/ecos/records/query`` is also supported for compatibility: without a filter, it enables the same loading method."
+":guilabel:`Данные (Data)` выберите **Тип источника данных (Data Source "
+"Type) — URL**. Если **URL-адрес источника данных (Data Source URL)** и "
+"**Фильтровать запрос (Filter Query)** не заданы, компонент получает "
+"варианты текущего атрибута через Records API (``#имяАтрибута?options``). "
+"Адрес ``/citeck/ecos/records/query`` также поддерживается для "
+"совместимости: при отсутствии фильтра он включает тот же способ загрузки."
+msgstr "For an attribute with allowed values, such as status, select **Data Source Type — URL** on :guilabel:`Data`. If **Data Source URL** and **Filter Query** are unset, the component loads the current attribute's options through Records API (``#attributeName?options``). ``/citeck/ecos/records/query`` is also supported for compatibility: without a filter, it enables the same loading method."
 
 #: ../../settings_kb/interface/forms/form_components/components/ecos
 #: select.rst:18
 msgid ""
-"На вкладке **API** укажите атрибут, для которого нужно получить доступные"
-" значения."
-msgstr "On **API**, specify the attribute whose available values should be retrieved."
+"На вкладке **API** в таблице **Пользовательские свойства (Custom "
+"Properties)** задайте свойство ``attribute`` — имя атрибута, для которого"
+" нужно получить доступные значения (``properties.attribute``). Если "
+"атрибут не задан, используется **Имя свойства (Property Name)** "
+"компонента."
+msgstr "On **API**, in **Custom Properties**, set ``attribute`` to the name of the attribute whose available values should be loaded (``properties.attribute``). If unset, the component **Property Name** is used."
 
 #: ../../settings_kb/interface/forms/form_components/components/ecos
 #: select.rst:21
@@ -61,79 +67,214 @@ msgstr "Value in view mode"
 #: ../../settings_kb/interface/forms/form_components/components/ecos
 #: select.rst:23
 msgid ""
-"В компоненте список представляется как набор объектов со свойствами "
-"``value & label``."
-msgstr ""
-"In the component, the list is represented as a set of objects with "
-"``value & label`` properties."
+"По умолчанию элементы списка — объекты со свойствами ``value`` "
+"(сохраняемое значение) и ``label`` (подпись). В режиме просмотра "
+"выбранный элемент может отображаться текстом или ссылкой."
+msgstr "By default, list items are objects with ``value`` (stored value) and ``label`` (caption). In view mode, the selected item may display as text or a link."
 
 #: ../../settings_kb/interface/forms/form_components/components/ecos
 #: select.rst:25
-msgid "Есть два режима представления значения на карточке:"
-msgstr "There are two modes for displaying the value on the card:"
+msgid ""
+"На вкладке **Вид (Display)** флаг **Отобразить выбранное значение в виде "
+"текста. Значение по умолчанию — ссылка (Display selected value as a text."
+" Default value is link)** (``isSelectedValueAsText``) принудительно "
+"включает текстовый режим. По умолчанию он выключен."
+msgstr "On **Display**, **Display selected value as a text. Default value is link** (``isSelectedValueAsText``) forces text mode. It is off by default."
 
 #: ../../settings_kb/interface/forms/form_components/components/ecos
 #: select.rst:27
-msgid "**текст**;"
-msgstr "**text**;"
-
-#: ../../settings_kb/interface/forms/form_components/components/ecos
-#: select.rst:28
-msgid "**ссылка (по умолчанию)**"
-msgstr "**link (by default)**"
-
-#: ../../settings_kb/interface/forms/form_components/components/ecos
-#: select.rst:30
-msgid "На отображение влияют:"
-msgstr "The display is affected by:"
-
-#: ../../settings_kb/interface/forms/form_components/components/ecos
-#: select.rst:32
 msgid ""
-"флаг **Отобразить выбранное значение в виде текста. Значение по умолчанию"
-" — ссылка/Display selected value as a text. Default value is link**;"
-msgstr "the flag **Display selected value as a text. Default value is link**;"
+"При выключенном флаге ссылка формируется, если у элемента есть "
+"``recordRef`` либо его ``value`` распознаётся как ссылка на запись. Для "
+"адреса используется ``recordRef``, а при его отсутствии — ``value``. "
+"Например:"
+msgstr "When off, a link is created if the item has ``recordRef`` or its ``value`` is recognized as a record reference. The address uses ``recordRef``, falling back to ``value``. For example:"
 
 #: ../../settings_kb/interface/forms/form_components/components/ecos
 #: select.rst:33
-msgid "формирование списка элементов"
-msgstr "formation of the list of elements"
-
-#: ../../settings_kb/interface/forms/form_components/components/ecos
-#: select.rst:35
-msgid "Если флаг установлен - текст."
-msgstr "If the flag is set - text."
-
-#: ../../settings_kb/interface/forms/form_components/components/ecos
-#: select.rst:37
 msgid ""
-"Если задано значение ``recordRef`` (это может быть актуально когда "
-"``value`` отлично от ``recordRef`` для формирования ссылки), то оно "
-"представляется в виде ссылки."
-msgstr ""
-"If a ``recordRef`` value is specified (this may be relevant when "
-"``value`` differs from ``recordRef`` for link formation), then it is "
-"represented as a link."
+"Этот элемент может отображаться ссылкой без отдельного ``recordRef``. "
+"Если сохраняемое значение отличается от ссылки на запись, задайте её "
+"явно:"
+msgstr "This item can display as a link without a separate ``recordRef``. If the stored value differs from the record reference, specify the reference explicitly:"
 
 #: ../../settings_kb/interface/forms/form_components/components/ecos
 #: select.rst:39
-msgid "Если параметры не подходят - текст."
-msgstr "If the parameters are not suitable - text."
+#, python-brace-format
+msgid ""
+"Обычное значение, например ``{ value: 'approved', label: 'Согласовано' "
+"}``, отображается текстом. Если выбранное значение не удалось сопоставить"
+" с элементом списка, при просмотре может выводиться ``-``; отображение "
+"зависит от настройки **Значение свойства (Value Property)** "
+"(``valueProperty``) и структуры данных."
+msgstr "A regular value, such as ``{ value: 'approved', label: 'Approved' }``, displays as text. If the selected value cannot be matched to a list item, view mode may display ``-``; display depends on **Value Property** (``valueProperty``) and data structure."
 
 #: ../../settings_kb/interface/forms/form_components/components/ecos
 #: select.rst:42
-msgid "Примеры заполнения для типа источника Custom"
-msgstr "Filling examples for Custom source type"
+msgid "Примеры заполнения для пользовательского источника (Custom)"
+msgstr "Examples for a Custom data source"
 
 #: ../../settings_kb/interface/forms/form_components/components/ecos
 #: select.rst:44
-msgid "Данные берутся из Async Data с типом **Records Query**:"
-msgstr "Data is taken from Async Data with the **Records Query** type:"
+msgid ""
+"Для типа источника **Пользовательский (Custom)** заполните поле "
+"**Пользовательские значения (Custom Values)**. Результат присваивается "
+"переменной ``values``, изначально равной ``[]``. В примерах ниже данные "
+"заранее загружает :ref:`Async Data<async_data_component>` с ключом "
+"``reasons``."
+msgstr "For **Custom**, fill in **Custom Values**. Assign the result to ``values``, initially ``[]``. In the examples below, :ref:`Async Data <async_data_component>` with key ``reasons`` loads data beforehand."
 
 #: ../../settings_kb/interface/forms/form_components/components/ecos
-#: select.rst:62
-msgid "Данные берутся из Async Data с типом **Records Array**:"
-msgstr "Data is taken from Async Data with the **Records Array** type:"
+#: select.rst:46
+msgid ""
+"Элементы должны содержать ``value`` и ``label``. Эти имена можно задать "
+"как алиасы атрибутов в Async Data. По умолчанию **Значение свойства "
+"(Value Property)** (``valueProperty``) равно ``value``; для другой "
+"структуры настройте это свойство и **Шаблон элемента (Item Template)** "
+"либо преобразуйте данные в **Пользовательские значения (Custom Values)**."
+msgstr "Items must contain ``value`` and ``label``. These names can be attribute aliases in Async Data. **Value Property** (``valueProperty``) defaults to ``value``; for another structure, configure it and **Item Template**, or transform data in **Custom Values**."
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:49
+msgid "Запрос записей (Records Query)"
+msgstr "Records Query"
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:51
+msgid ""
+"Async Data с типом **Запрос записей (Records Query)**, без параметра "
+"**Единственная запись (Single record)**, возвращает объект с массивом "
+"``records``."
+msgstr "Async Data with **Records Query**, without **Single record**, returns an object containing a ``records`` array."
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:69
+msgid "В ECOS Select в **Пользовательские значения (Custom Values)** укажите:"
+msgstr "In ECOS Select, enter in **Custom Values**:"
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:76
+msgid "Массив записей (Records Array)"
+msgstr "Records Array"
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:78
+msgid ""
+"Async Data с типом **Массив записей (Records Array)** возвращает массив "
+"непосредственно. Обращаться к ``.records`` в этом случае не нужно:"
+msgstr "Async Data with **Records Array** returns an array directly. Do not access ``.records`` in this case:"
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:85
+msgid "Преобразование структуры"
+msgstr "Transforming the structure"
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:87
+msgid ""
+"Если элементы результата **Запрос записей (Records Query)** содержат поля"
+" ``id`` и ``name``, их можно преобразовать так:"
+msgstr "If **Records Query** result items contain ``id`` and ``name``, transform them as follows:"
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:97
+msgid ""
+"Замените ``id`` и ``name`` именами полей вашего результата. В этом "
+"примере ``id`` должен содержать полную ссылку на запись, чтобы "
+"использоваться как ``recordRef``. Для **Массив записей (Records Array)** "
+"используйте такое же преобразование непосредственно массива "
+"``data.reasons``."
+msgstr "Replace ``id`` and ``name`` with your result field names. In this example, ``id`` must contain a full record reference for use as ``recordRef``. For **Records Array**, apply the same transformation directly to ``data.reasons``."
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:99
+msgid ""
+"Для форм, используемых также в режиме просмотра, загружайте данные через "
+"Async Data, а в **Пользовательские значения (Custom Values)** выполняйте "
+"синхронное преобразование полученного списка. Загрузка из "
+"**Пользовательские значения (Custom Values)** умеет ожидать ``Promise``, "
+"но поиск подписи выбранного значения при просмотре выполняет этот код "
+"синхронно."
+msgstr "For forms also used in view mode, load data with Async Data and synchronously transform the resulting list in **Custom Values**. Loading from **Custom Values** can await a ``Promise``, but selected value label lookup in view mode executes this code synchronously."
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:102
+msgid "Обновление списка"
+msgstr "Refreshing the list"
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:104
+msgid ""
+"В приведённых примерах на вкладке **Данные (Data)** добавьте компонент "
+"Async Data с ключом ``reasons`` в **Обновлять при (Refresh on)**. Можно "
+"выбрать несколько компонентов, от которых зависит список."
+msgstr "For these examples, add the Async Data component with key ``reasons`` to **Refresh on** on **Data**. Multiple components on which the list depends can be selected."
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:106
+msgid ""
+"При изменении отслеживаемого значения компонент обновляется с учётом "
+"текущего контекста формы и видимости элемента и его родителей. Настройка "
+"**Очистить значение при обновлении (Clear Value on Refresh)** "
+"(``clearOnRefresh``) очищает выбор при таком обновлении. Выбор также "
+"может сброситься, если выбранное значение отсутствует в новом списке "
+"вариантов."
+msgstr "When a watched value changes, the component updates according to the current form context and its own and parent visibility. **Clear Value on Refresh** (``clearOnRefresh``) clears selection on such updates. Selection may also reset if the selected value is absent from the new options."
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:108
+msgid ""
+"Для обновления по событию включите **Обновить событие (Refresh on "
+"event)** и заполните **Имя события обновления (Refresh event name)** "
+"(``refreshEventName``). Компонент подписывается на указанное имя события "
+"и повторно загружает список при его получении."
+msgstr "For event updates, enable **Refresh on event** and enter **Refresh event name** (``refreshEventName``). The component subscribes to that event name and reloads the list when received."
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:111
+msgid "Предварительная обработка данных"
+msgstr "Data pre-processing"
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:113
+msgid ""
+"Для источника **URL** доступна настройка **Предварительная обработка "
+"данных (Data pre-processing)** (``dataPreProcessingCode``). В её "
+"JavaScript-код передаётся ответ в переменной ``queryResult``, а итоговый "
+"список нужно присвоить переменной ``values``. Например, если ответ "
+"содержит массив в поле ``records``:"
+msgstr "A **URL** source supports **Data pre-processing** (``dataPreProcessingCode``). Its JavaScript receives the response in ``queryResult``; assign the final list to ``values``. For example, if the response contains an array in ``records``:"
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:119
+msgid ""
+"Эта обработка применяется и к обычному ответу URL, и к результату "
+"автоматической загрузки вариантов атрибута через "
+"``#имяАтрибута?options``. Структура ``queryResult`` определяется "
+"источником данных."
+msgstr "This processing applies both to regular URL responses and to automatically loaded attribute options through ``#attributeName?options``. The data source determines ``queryResult`` structure."
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:122
+msgid "Недоступные для выбора элементы"
+msgstr "Unavailable items"
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:124
+msgid ""
+"Включите **Недоступные элементы (Unavailable items)** "
+"(``unavailableItems.isActive``) и в появившемся JavaScript-поле задайте "
+"массив сохраняемых значений, которые нужно заблокировать для выбора:"
+msgstr "Enable **Unavailable items** (``unavailableItems.isActive``) and set an array of stored values to block from selection in the JavaScript field that appears:"
+
+#: ../../settings_kb/interface/forms/form_components/components/ecos
+#: select.rst:130
+msgid ""
+"Здесь используется переменная ``value``, в отличие от ``values`` в "
+"**Пользовательские значения (Custom Values)**. Заблокированные варианты "
+"остаются в списке, но недоступны для выбора. Эта настройка управляет "
+"интерфейсом и не заменяет серверную проверку прав."
+msgstr "This uses ``value``, unlike ``values`` in **Custom Values**. Blocked options remain listed but cannot be selected. This controls the interface and does not replace server permission checks."
 
 #~ msgid "Компонент \"выбор из списка\"."
 #~ msgstr "\"Select from list\" component."
@@ -175,3 +316,60 @@ msgstr "Data is taken from Async Data with the **Records Array** type:"
 #~ "It is sufficient to specify the "
 #~ "attribute in the API tab as shown"
 #~ " above."
+
+#~ msgid ""
+#~ "На вкладке **API** укажите атрибут, для"
+#~ " которого нужно получить доступные "
+#~ "значения."
+#~ msgstr ""
+#~ "On **API**, specify the attribute whose"
+#~ " available values should be retrieved."
+
+#~ msgid ""
+#~ "В компоненте список представляется как "
+#~ "набор объектов со свойствами ``value &"
+#~ " label``."
+#~ msgstr ""
+#~ "In the component, the list is "
+#~ "represented as a set of objects "
+#~ "with ``value & label`` properties."
+
+#~ msgid "Есть два режима представления значения на карточке:"
+#~ msgstr "There are two modes for displaying the value on the card:"
+
+#~ msgid "**текст**;"
+#~ msgstr "**text**;"
+
+#~ msgid "**ссылка (по умолчанию)**"
+#~ msgstr "**link (by default)**"
+
+#~ msgid "На отображение влияют:"
+#~ msgstr "The display is affected by:"
+
+#~ msgid "формирование списка элементов"
+#~ msgstr "formation of the list of elements"
+
+#~ msgid "Если флаг установлен - текст."
+#~ msgstr "If the flag is set - text."
+
+#~ msgid ""
+#~ "Если задано значение ``recordRef`` (это "
+#~ "может быть актуально когда ``value`` "
+#~ "отлично от ``recordRef`` для формирования "
+#~ "ссылки), то оно представляется в виде"
+#~ " ссылки."
+#~ msgstr ""
+#~ "If a ``recordRef`` value is specified"
+#~ " (this may be relevant when ``value``"
+#~ " differs from ``recordRef`` for link "
+#~ "formation), then it is represented as"
+#~ " a link."
+
+#~ msgid "Если параметры не подходят - текст."
+#~ msgstr "If the parameters are not suitable - text."
+
+#~ msgid "Данные берутся из Async Data с типом **Records Query**:"
+#~ msgstr "Data is taken from Async Data with the **Records Query** type:"
+
+#~ msgid "Данные берутся из Async Data с типом **Records Array**:"
+#~ msgstr "Data is taken from Async Data with the **Records Array** type:"

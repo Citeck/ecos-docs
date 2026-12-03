@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -23,7 +23,9 @@ msgid ""
 "Общие поля действия задают его название, применимость, подтверждение и "
 "предобработку. Их поведение зависит от режима выполнения и возможностей "
 "выбранного типа."
-msgstr "Common fields define name, applicability, confirmation and preprocessing. Behavior depends on execution mode and selected type capabilities."
+msgstr ""
+"Common fields define name, applicability, confirmation and preprocessing."
+" Behavior depends on execution mode and selected type capabilities."
 
 #: ../../settings_kb/ui_actions/common_settings.rst:9
 msgid "Содержание"
@@ -38,7 +40,10 @@ msgid ""
 "Исполнители действий наследуют ``ActionsExecutor`` из "
 "``src/components/core/Records/actions/handler/ActionsExecutor.js``. В "
 "зависимости от поддерживаемого режима они реализуют:"
-msgstr "Executors extend ``ActionsExecutor`` from ``src/components/core/Records/actions/handler/ActionsExecutor.js``. According to supported modes, they implement:"
+msgstr ""
+"Executors extend ``ActionsExecutor`` from "
+"``src/components/core/Records/actions/handler/ActionsExecutor.js``. "
+"According to supported modes, they implement:"
 
 #: ../../settings_kb/ui_actions/common_settings.rst:16
 msgid "``execForRecord(record, action, context)`` — для одной записи;"
@@ -57,7 +62,9 @@ msgid ""
 "Метод ``getDefaultActionModel()`` задаёт значения модели по умолчанию, а "
 "``isAllowedInContext(context)`` проверяет доступность действия в "
 "контексте интерфейса."
-msgstr "``getDefaultActionModel()`` provides model defaults, and ``isAllowedInContext(context)`` checks UI context availability."
+msgstr ""
+"``getDefaultActionModel()`` provides model defaults, and "
+"``isAllowedInContext(context)`` checks UI context availability."
 
 #: ../../settings_kb/ui_actions/common_settings.rst:22
 msgid ""
@@ -67,7 +74,12 @@ msgid ""
 "``src/components/core/Records/actions/actionsRegistry.js``; встроенные "
 "обработчики регистрируются функцией ``registerAllActions`` в "
 "``actions.js``. Общий порядок выполнения описан в ``recordActions.js``."
-msgstr "Example executor: ``src/components/core/Records/actions/handler/executor/CreateAction.js``. Registry: ``src/components/core/Records/actions/actionsRegistry.js``; built-ins are registered by ``registerAllActions`` in ``actions.js``. ``recordActions.js`` describes common execution order."
+msgstr ""
+"Example executor: "
+"``src/components/core/Records/actions/handler/executor/CreateAction.js``."
+" Registry: ``src/components/core/Records/actions/actionsRegistry.js``; "
+"built-ins are registered by ``registerAllActions`` in ``actions.js``. "
+"``recordActions.js`` describes common execution order."
 
 #: ../../settings_kb/ui_actions/common_settings.rst:26
 msgid "Общие настройки"
@@ -101,150 +113,275 @@ msgstr "Unset — executor capabilities determine availability."
 
 #: ../../settings_kb/ui_actions/common_settings.rst:53
 msgid ""
+"На форме это флажки **Для записи / For Record**, **Для записей / For "
+"Records** и **Для запроса / For Query** на вкладке **Функции / "
+"Features**. Значение ``null`` соответствует незаданному флагу и удаляется"
+" сервером из карты ``features`` при сохранении."
+msgstr "On the form, these are the **For Record**, **For Records**, and **For Query** checkboxes on the **Features** tab. A ``null`` value means an unset flag and is removed from the ``features`` map by the server when saving."
+
+#: ../../settings_kb/ui_actions/common_settings.rst:55
+msgid ""
 "Флажок не добавляет отсутствующий метод. Например, ``open-url`` реализует"
 " только выполнение для одной записи; ``execForRecords: true`` не "
 "превращает его в групповое действие."
-msgstr "A flag does not add a missing method. For example, ``open-url`` supports only single-record execution; ``execForRecords: true`` does not make it a group action."
+msgstr ""
+"A flag does not add a missing method. For example, ``open-url`` supports "
+"only single-record execution; ``execForRecords: true`` does not make it a"
+" group action."
 
-#: ../../settings_kb/ui_actions/common_settings.rst:56
+#: ../../settings_kb/ui_actions/common_settings.rst:58
 msgid "Подтверждение"
 msgstr "Confirmation"
 
-#: ../../settings_kb/ui_actions/common_settings.rst:57
-msgid "Пример поля ``confirm`` в конфигурации действия:"
-msgstr "Example action ``confirm`` field:"
+#: ../../settings_kb/ui_actions/common_settings.rst:59
+msgid ""
+"На вкладке **Подтверждение / Confirmation** задаются **Заголовок "
+"подтверждения / Confirmation Title**, **Сообщение подтверждения / "
+"Confirmation Message**, **Форма подтверждения / Confirmation Form**, "
+"**Атрибуты формы / Form Attributes** и **Сопоставление атрибутов / "
+"Attributes Mapping**."
+msgstr "The **Confirmation** tab contains **Confirmation Title**, **Confirmation Message**, **Confirmation Form**, **Form Attributes**, and **Attributes Mapping**."
 
-#: ../../settings_kb/ui_actions/common_settings.rst:73
+#: ../../settings_kb/ui_actions/common_settings.rst:61
+msgid "Пример поля верхнего уровня ``confirm`` в артефакте действия:"
+msgstr "Example of the top-level ``confirm`` field in an action artifact:"
+
+#: ../../settings_kb/ui_actions/common_settings.rst:77
+msgid ""
+"Форма ``uiserv/form@action-comment`` в примере условная: создайте её или "
+"укажите свою. Она должна содержать поле с ключом ``comment``. Путь "
+"``body.comment`` также нужно согласовать с конфигурацией выбранного "
+"исполнителя."
+msgstr "The ``uiserv/form@action-comment`` form in this example is a placeholder: create it or specify your own. It must contain a field with the ``comment`` key. The ``body.comment`` path must also match the configuration of the selected executor."
+
+#: ../../settings_kb/ui_actions/common_settings.rst:79
 msgid ""
 "Если не заданы ``confirm.title``, ``confirm.message`` и "
 "``confirm.formRef``, общего диалога подтверждения нет. Сам исполнитель "
-"может показывать собственный диалог, например ``delete``."
-msgstr "Without ``confirm.title``, ``confirm.message`` or ``confirm.formRef``, there is no common confirmation dialog. An executor such as ``delete`` may show its own."
+"может показывать собственный диалог, например ``delete``. Отмена "
+"подтверждения прекращает выполнение действия."
+msgstr "If ``confirm.title``, ``confirm.message``, and ``confirm.formRef`` are not set, there is no common confirmation dialog. An executor may display its own dialog, for example ``delete``. Canceling confirmation stops the action."
 
-#: ../../settings_kb/ui_actions/common_settings.rst:75
+#: ../../settings_kb/ui_actions/common_settings.rst:81
 msgid ""
 "``title`` и ``message`` поддерживают локализацию. Если указан "
 "``formRef``, открывается форма подтверждения, а ``message`` не "
 "отображается. ``formAttributes`` задаёт исходные данные формы."
-msgstr "``title`` and ``message`` support localization. ``formRef`` opens a confirmation form and suppresses ``message``. ``formAttributes`` sets initial form data."
+msgstr ""
+"``title`` and ``message`` support localization. ``formRef`` opens a "
+"confirmation form and suppresses ``message``. ``formAttributes`` sets "
+"initial form data."
 
-#: ../../settings_kb/ui_actions/common_settings.rst:77
+#: ../../settings_kb/ui_actions/common_settings.rst:83
 msgid ""
 "``attributesMapping`` переносит данные отправленной формы в ``config`` "
 "действия: ключ — путь назначения внутри ``config``, значение — путь к "
 "полю в данных формы. В примере значение поля ``comment`` попадает в "
 "``config.body.comment``."
-msgstr "``attributesMapping`` copies submitted form data into action ``config``: keys are destination paths within ``config``, values are form data paths. Here ``comment`` becomes ``config.body.comment``."
+msgstr ""
+"``attributesMapping`` copies submitted form data into action ``config``: "
+"keys are destination paths within ``config``, values are form data paths."
+" Here ``comment`` becomes ``config.body.comment``."
 
-#: ../../settings_kb/ui_actions/common_settings.rst:79
+#: ../../settings_kb/ui_actions/common_settings.rst:85
 msgid ""
 "При выполнении для одной записи в options формы передаётся "
-"``actionRecord``, для выбранных записей — ``actionRecords``. "
-"Дополнительные options можно задать через ``confirm.formOptions``; они "
-"объединяются после автоматически сформированных options и могут их "
-"переопределить."
-msgstr "Single-record forms receive ``actionRecord`` in options; selected-record forms receive ``actionRecords``. Additional ``confirm.formOptions`` are merged afterward and may override generated options."
+"``actionRecord``, для выбранных записей — ``actionRecords``. В режиме "
+"запроса эти параметры автоматически не передаются."
+msgstr "For a single record, ``actionRecord`` is passed in the form options; for selected records, ``actionRecords`` is passed. These parameters are not passed automatically in query mode."
 
-#: ../../settings_kb/ui_actions/common_settings.rst:82
+#: ../../settings_kb/ui_actions/common_settings.rst:87
+msgid ""
+"Клиент умеет читать ``confirm.formOptions`` из объекта действия и "
+"объединять их после автоматически сформированных options. Однако текущая "
+"серверная модель ``ActionConfirmDef`` не содержит этого поля: его "
+"сохранение и возврат через обычный артефакт ``ui/action`` не "
+"поддерживаются этой моделью. Использовать такую возможность можно для "
+"объекта, дополненного непосредственно на клиенте."
+msgstr "The client can read ``confirm.formOptions`` from the action object and merge them after the automatically generated options. However, the current server-side ``ActionConfirmDef`` model has no such field: this model does not support saving or returning it through a regular ``ui/action`` artifact. This feature can be used for an object extended directly on the client."
+
+#: ../../settings_kb/ui_actions/common_settings.rst:90
 msgid "Подстановка атрибутов записи"
 msgstr "Record attribute substitution"
 
-#: ../../settings_kb/ui_actions/common_settings.rst:101
+#: ../../settings_kb/ui_actions/common_settings.rst:109
+msgid ""
+"Пример развёртывания предназначен для записи артефакта приложения: "
+"endpoint принимает ссылку на артефакт в параметре ``ref``. Для "
+"произвольного бизнес-документа такое действие не подходит."
+msgstr "The deployment example is intended for an application artifact record: the endpoint accepts an artifact reference in the ``ref`` parameter. This action is not suitable for an arbitrary business document."
+
+#: ../../settings_kb/ui_actions/common_settings.rst:111
 #, python-brace-format
 msgid ""
-"Перед одиночным выполнением в любом месте ``config`` разворачиваются "
-"вставки ``${attribute_name}``. Значения загружаются как атрибуты Records;"
-" специальное выражение ``${recordRef}`` обозначает ссылку на текущую "
-"запись."
-msgstr "Before single execution, ``${attribute_name}`` substitutions anywhere in ``config`` are expanded. Values load as Records attributes; special ``${recordRef}`` means the current record reference."
+"Перед одиночным выполнением в строковых значениях ``config``, в том числе"
+" во вложенных объектах и массивах, разворачиваются вставки "
+"``${attribute_name}``. Имена ключей не подставляются. Значения "
+"загружаются как атрибуты Records; ``${recordRef}`` обозначает ссылку на "
+"текущую запись, ``${$now}`` — текущее время в формате ISO."
+msgstr "Before single-record execution, ``${attribute_name}`` substitutions are expanded in string values in ``config``, including nested objects and arrays. Key names are not substituted. Values are loaded as Records attributes; ``${recordRef}`` denotes the current record reference, and ``${$now}`` denotes the current time in ISO format."
 
-#: ../../settings_kb/ui_actions/common_settings.rst:103
+#: ../../settings_kb/ui_actions/common_settings.rst:113
+msgid ""
+"Если всё значение состоит из одной вставки, сохраняется тип загруженного "
+"значения, например число, массив или объект. Вставка внутри более длинной"
+" строки преобразуется в часть строки. Это подстановка атрибутов Records, "
+"а не выполнение JavaScript или шаблона FreeMarker."
+msgstr "If the entire value consists of a single substitution, the loaded value retains its type, such as a number, array, or object. A substitution within a longer string becomes part of that string. This is Records attribute substitution, rather than JavaScript or FreeMarker template execution."
+
+#: ../../settings_kb/ui_actions/common_settings.rst:115
 msgid ""
 "Для группового выполнения и запроса общей подстановки по одной записи "
 "нет. Она зависит от исполнителя: например, обычный групповой ``mutate`` "
 "разворачивает конфигурацию отдельно для каждой записи. В "
 "``confirm.formAttributes`` подстановка выполняется только при одиночном "
 "подтверждении, когда известен ``actionRecord``."
-msgstr "Groups and queries have no shared single-record substitution. Executor behavior applies: ordinary group ``mutate`` expands configuration separately per record. ``confirm.formAttributes`` substitution runs only for single confirmation with known ``actionRecord``."
+msgstr ""
+"Groups and queries have no shared single-record substitution. Executor "
+"behavior applies: ordinary group ``mutate`` expands configuration "
+"separately per record. ``confirm.formAttributes`` substitution runs only "
+"for single confirmation with known ``actionRecord``."
 
-#: ../../settings_kb/ui_actions/common_settings.rst:106
+#: ../../settings_kb/ui_actions/common_settings.rst:118
 msgid "Окно результата"
 msgstr "Result dialog"
 
-#: ../../settings_kb/ui_actions/common_settings.rst:107
+#: ../../settings_kb/ui_actions/common_settings.rst:119
 msgid ""
 "Для одиночного выполнения окно результата можно отключить через "
 "``config.noResultModal``:"
-msgstr "For single execution, disable the result dialog with ``config.noResultModal``:"
+msgstr ""
+"For single execution, disable the result dialog with "
+"``config.noResultModal``:"
 
-#: ../../settings_kb/ui_actions/common_settings.rst:120
+#: ../../settings_kb/ui_actions/common_settings.rst:133
+msgid ""
+"В примере результат ``msg`` возвращается исполнителем, но общее окно не "
+"открывается. Для его отображения уберите ``noResultModal`` или задайте "
+"``false``. Булев результат сам по себе не показывает подробности и не "
+"подходит для демонстрации этого флага."
+msgstr "In the example, the executor returns the ``msg`` result, but the common dialog does not open. To display it, remove ``noResultModal`` or set it to ``false``. A Boolean result by itself does not display details and is not suitable for demonstrating this flag."
+
+#: ../../settings_kb/ui_actions/common_settings.rst:135
 msgid ""
 "По умолчанию ``noResultModal`` равен ``false``. Общие ветки группового "
 "выполнения и выполнения по запросу этот флаг не проверяют. Он также не "
 "отключает собственные диалоги и уведомления исполнителя."
-msgstr "``noResultModal`` defaults to ``false``. Common group and query branches do not check it. It also does not disable executor-specific dialogs or notifications."
+msgstr ""
+"``noResultModal`` defaults to ``false``. Common group and query branches "
+"do not check it. It also does not disable executor-specific dialogs or "
+"notifications."
 
-#: ../../settings_kb/ui_actions/common_settings.rst:122
+#: ../../settings_kb/ui_actions/common_settings.rst:137
 msgid ""
 "Заголовок общего окна результата формируется из ``config.title`` или "
 "названия действия. Содержимое определяется возвращённым результатом, см. "
 ":ref:`Формат результата <ui_actions_result>`."
-msgstr "The common result dialog title comes from ``config.title`` or action name. Contents depend on the returned result; see :ref:`Result format <ui_actions_result>`."
+msgstr ""
+"The common result dialog title comes from ``config.title`` or action "
+"name. Contents depend on the returned result; see :ref:`Result format "
+"<ui_actions_result>`."
 
-#: ../../settings_kb/ui_actions/common_settings.rst:125
+#: ../../settings_kb/ui_actions/common_settings.rst:139
+msgid ""
+"Поля **Заголовок результата / Result Title** и **Сообщение результата / "
+"Result Message** из блока ``result`` на форме действия текущий общий "
+"механизм не использует."
+msgstr "The current common mechanism does not use the **Result Title** and **Result Message** fields from the ``result`` block on the action form."
+
+#: ../../settings_kb/ui_actions/common_settings.rst:142
 msgid "Предобработка внешним модулем"
 msgstr "External module preprocessing"
 
-#: ../../settings_kb/ui_actions/common_settings.rst:126
+#: ../../settings_kb/ui_actions/common_settings.rst:143
 msgid ""
-"В поле верхнего уровня ``preActionModule`` задаётся URL загружаемого "
-"JS-модуля. Например:"
-msgstr "Top-level ``preActionModule`` specifies the URL of a JS module. For example:"
+"В поле верхнего уровня **Модуль предобработки / Pre Action Module** "
+"(``preActionModule``) задаётся ссылка на загружаемый JS-модуль. Например:"
+msgstr "The top-level **Pre Action Module** field (``preActionModule``) specifies a reference to a loadable JS module. For example:"
 
-#: ../../settings_kb/ui_actions/common_settings.rst:132
+#: ../../settings_kb/ui_actions/common_settings.rst:149
+msgid ""
+"Разместите модуль по указанному адресу: это пример пути, а не встроенный "
+"ресурс. Модуль загружается через ``getModule`` и ``ESMRequire``. Для "
+"обычного ES-модуля загрузчик использует ``default``-экспорт, если он "
+"есть, иначе объект именованных экспортов."
+msgstr "Place the module at the specified address: this is an example path, rather than a built-in resource. The module is loaded through ``getModule`` and ``ESMRequire``. For a regular ES module, the loader uses its ``default`` export if available, otherwise the object of named exports."
+
+#: ../../settings_kb/ui_actions/common_settings.rst:151
 msgid ""
 "Модуль экспортирует объект с функциями для нужных режимов. Каждая функция"
 " вызывается с аргументами ``(records, action, context)``. В одиночном "
 "режиме ``records`` — массив из одной записи; в режиме запроса — "
-"``undefined``."
-msgstr "The module exports functions for required modes. Each receives ``(records, action, context)``. For single execution, ``records`` is a one-item array; for queries, ``undefined``."
+"``undefined``. При пакетном групповом выполнении ``execForRecords`` "
+"вызывается отдельно для каждого пакета."
+msgstr "The module exports an object with functions for the required modes. Each function is called with ``(records, action, context)``. In single-record mode, ``records`` is an array containing one record; in query mode, it is ``undefined``. During batched bulk execution, ``execForRecords`` is called separately for each batch."
 
-#: ../../settings_kb/ui_actions/common_settings.rst:134
+#: ../../settings_kb/ui_actions/common_settings.rst:153
 msgid "Пример ES-модуля для группового выполнения:"
 msgstr "Example group execution ES module:"
 
-#: ../../settings_kb/ui_actions/common_settings.rst:147
+#: ../../settings_kb/ui_actions/common_settings.rst:166
 msgid "Ответ может содержать:"
 msgstr "The response may contain:"
 
-#: ../../settings_kb/ui_actions/common_settings.rst:149
+#: ../../settings_kb/ui_actions/common_settings.rst:168
 msgid ""
 "``config`` — поля, которые неглубоко объединяются поверх "
 "``action.config``. Вложенные объекты заменяются целиком;"
-msgstr "``config`` — fields shallow-merged over ``action.config``. Nested objects are replaced entirely;"
+msgstr ""
+"``config`` — fields shallow-merged over ``action.config``. Nested objects"
+" are replaced entirely;"
 
-#: ../../settings_kb/ui_actions/common_settings.rst:150
+#: ../../settings_kb/ui_actions/common_settings.rst:169
 msgid ""
 "``results`` — результаты для уже обработанных записей в групповом режиме."
 " Каждый элемент содержит ``recordRef``, ``status`` и ``message``. Такие "
 "записи исключаются из основного выполнения, результаты объединяются для "
 "отображения."
-msgstr "``results`` — results for already processed records in group mode. Each has ``recordRef``, ``status`` and ``message``. These records are excluded from main execution, and results are merged for display."
+msgstr ""
+"``results`` — results for already processed records in group mode. Each "
+"has ``recordRef``, ``status`` and ``message``. These records are excluded"
+" from main execution, and results are merged for display."
 
-#: ../../settings_kb/ui_actions/common_settings.rst:154
+#: ../../settings_kb/ui_actions/common_settings.rst:171
+#, python-brace-format
+msgid ""
+"``customFlag`` в примере — условный параметр: он влияет на поведение "
+"только тогда, когда основной исполнитель его читает. Для объединения "
+"результатов предобработки с основным выполнением исполнитель должен "
+"возвращать совместимый объект ``{type: 'results', data: {results: "
+"[...]}}``. Пустой массив ``results`` не исключает ни одной записи."
+msgstr "``customFlag`` in this example is a placeholder parameter: it affects behavior only if the main executor reads it. To combine preprocessing results with the main execution, the executor must return a compatible ``{type: 'results', data: {results: [...]}}`` object. An empty ``results`` array does not exclude any records."
+
+#: ../../settings_kb/ui_actions/common_settings.rst:175
 msgid ""
 "В текущей одиночной ветке возвращённый ``config`` не передаётся основному"
 " исполнителю: он получает ранее подготовленную конфигурацию. ``results`` "
 "также не отменяет выполнение одиночного действия. Не используйте эти поля"
 " предобработки для изменения или пропуска одиночного действия."
-msgstr "The current single-record branch does not pass returned ``config`` to the executor, which receives earlier prepared configuration. ``results`` also does not cancel single execution. Do not use these preprocessing fields to change or skip single actions."
+msgstr ""
+"The current single-record branch does not pass returned ``config`` to the"
+" executor, which receives earlier prepared configuration. ``results`` "
+"also does not cancel single execution. Do not use these preprocessing "
+"fields to change or skip single actions."
 
-#: ../../settings_kb/ui_actions/common_settings.rst:156
+#: ../../settings_kb/ui_actions/common_settings.rst:177
 msgid ""
 "Для режима запроса модуль может определить ``execForQuery``. Исходный "
 "поисковый запрос отдельным аргументом предобработке не передаётся. "
 "Поведение предобработки запроса и выбранных записей различается."
-msgstr "For queries, the module may define ``execForQuery``. The original query is not passed as a separate preprocessing argument. Query preprocessing differs from selected-record preprocessing."
+msgstr ""
+"For queries, the module may define ``execForQuery``. The original query "
+"is not passed as a separate preprocessing argument. Query preprocessing "
+"differs from selected-record preprocessing."
+
+#: ../../settings_kb/ui_actions/common_settings.rst:179
+msgid ""
+"Предобработка выполняется после подтверждения. Ошибка загрузки или "
+"выполнения модуля не является надёжным способом отмены действия: общий "
+"механизм не использует возвращаемый признак ``hasError`` для обязательной"
+" остановки основного исполнителя."
+msgstr "Preprocessing runs after confirmation. A module loading or execution error is not a reliable way to cancel an action: the common mechanism does not use the returned ``hasError`` flag to require the main executor to stop."
 
 #~ msgid ""
 #~ "Как действия устроены на фронтенде и "
