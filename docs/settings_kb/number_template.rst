@@ -91,7 +91,7 @@ Number counter
 1. Перейти в журнал **«Шаблоны нумерации» (Рабочее пространство "Раздел администратора" - Модель)**.
 
    .. image:: _static/number_template/Number_template_2.png
-          :width: 600
+          :width: 700
           :align: center
 
 2. Нажать **+** и выбрать **«Создать новый шаблон»**

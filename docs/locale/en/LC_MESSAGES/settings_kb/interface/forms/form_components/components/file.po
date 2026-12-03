@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -28,49 +28,65 @@ msgstr "Contents"
 
 #: ../../settings_kb/interface/forms/form_components/components/file.rst:9
 msgid ""
-"Компонент для загрузки файлов. Позволяет загружать файлы в контент. Для "
-"дочерних ассоциаций поддерживается задание ``type/kind``."
-msgstr ""
-"A component for uploading files. Allows uploading files to content. For "
-"child associations, setting ``type/kind`` is supported."
+"Компонент для загрузки файлов в контент. При загрузке в дочерние "
+"ассоциации позволяет указать тип создаваемого документа через настройку "
+"**Типы файлов (File Types)**."
+msgstr "Component for uploading files as content. When uploading to child associations, **File Types** specifies the created document type."
 
 #: ../../settings_kb/interface/forms/form_components/components/file.rst:15
 msgid ""
-"При добавлении нового компонента **Файл** на форме  достаточно указать "
-"правильный **Имя свойства/Property Name** (или оставить по умолчанию "
-"``_content``, если подразумевается редактирование основного контента у "
-"документа). Все остальные настройки работают \"из коробки\"."
-msgstr ""
-"When adding a new **File** component to the form, it is sufficient to "
-"specify the correct **Property Name** (or leave the default ``_content`` "
-"if editing the main content of the document is implied). All other "
-"settings work \"out of the box\"."
+"Для стандартной загрузки основного контента документа укажите **Имя "
+"свойства (Property Name)** ``_content``. Для другого атрибута или "
+"ассоциации задайте соответствующее имя из модели данных. Работа загрузки "
+"и сохранения зависит от серверной реализации атрибута и прав "
+"пользователя."
+msgstr "For standard main document content upload, set **Property Name** to ``_content``. For another attribute or association, specify its data model name. Uploading and saving depend on the server attribute implementation and user permissions."
 
 #: ../../settings_kb/interface/forms/form_components/components/file.rst:17
 msgid ""
-"Способ загрузки задаётся на вкладке :guilabel:`Файл` в поле "
-"**Хранилище/Storage**. Доступные значения формируются из "
+"Способ загрузки задаётся на вкладке :guilabel:`Файл (File)` в поле "
+"**Хранилище (Storage)**. Доступные значения формируются из "
 "зарегистрированных провайдеров хранилища, в том числе **URL** и "
 "**Base64**."
-msgstr "The upload method is set in **Storage** on :guilabel:`File`. Options come from registered storage providers, including **URL** and **Base64**."
+msgstr "Configure uploading on :guilabel:`File` in **Storage**. Available values come from registered storage providers, including **URL** and **Base64**."
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:24
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:19
+msgid ""
+"Если **Хранилище (Storage)** не заполнено, при загрузке выбирается "
+"**URL**. При пустом поле URL используется стандартный адрес "
+"``/gateway/emodel/api/ecos/webapp/content`` с параметром "
+"``containerTypeId`` из типа формы. Этот параметр не задаёт тип "
+"создаваемого дочернего документа."
+msgstr "If **Storage** is empty, upload uses **URL**. An empty URL uses the standard ``/gateway/emodel/api/ecos/webapp/content`` address with ``containerTypeId`` from the form type. This parameter does not set the created child document type."
+
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:21
+msgid ""
+"В режиме **URL** размер и серверная конфигурация определяют способ "
+"передачи: одним запросом или частями. Отдельная настройка **Хранилище "
+"(Storage)** для загрузки частями не требуется. Если конфигурацию загрузки"
+" получить не удалось, используется передача одним запросом. "
+"Пользовательский URL должен поддерживать ожидаемый протокол загрузки."
+msgstr "In **URL**, size and server configuration determine whether uploading uses one request or chunks. Chunking does not require separate **Storage** configuration. If upload configuration cannot be obtained, a single request is used. A custom URL must support the expected upload protocol."
+
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:28
 msgid "Настройка отображения названия файла"
 msgstr "Configuring file name display"
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:26
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:30
 msgid ""
-"На вкладке :guilabel:`Файл` добавлена возможность настраивать отображение"
-" названий файлов в списке -  настройка **Отображаемое имя значения**. "
-"Поле принимает javascript-выражение, в котором необходимо присвоить "
-"переменной ``disp`` строку, либо Promise."
-msgstr ""
-"In the :guilabel:`File` tab, the ability to configure the display of file"
-" names in the list has been added - the **Value display name** setting. "
-"The field accepts a javascript expression in which you need to assign a "
-"string or a Promise to the ``disp`` variable."
+"На вкладке :guilabel:`Файл (File)` добавлена возможность настраивать "
+"отображение названий файлов в списке -  настройка **Отображаемое имя "
+"значения (Value display name)**. Поле принимает javascript-выражение, в "
+"котором необходимо присвоить переменной ``disp`` строку, либо Promise."
+msgstr "On :guilabel:`File`, **Value display name** configures filenames in the list. This field accepts a JavaScript expression assigning a string or Promise to ``disp``."
 
 #: ../../settings_kb/interface/forms/form_components/components/file.rst:32
+msgid ""
+"Настройка изменяет подпись в компоненте; имя файла в хранилище остаётся "
+"прежним."
+msgstr "This changes the component label; the stored filename remains unchanged."
+
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:38
 msgid ""
 "Помимо стандартных переменных formio, доступных при написании "
 "javascript-выражений (data, instance, _ и т.д.) добавлены дополнительные:"
@@ -79,112 +95,175 @@ msgstr ""
 "javascript expressions (data, instance, _, etc.), additional ones have "
 "been added:"
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:34
-msgid "**originalFileName** - содержит название файла по умолчанию"
-msgstr "**originalFileName** - contains the default file name"
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:40
+msgid ""
+"**originalFileName** — исходное имя из ``file.originalName``, а при его "
+"отсутствии — ``file.name``."
+msgstr "**originalFileName** — original name from ``file.originalName``, falling back to ``file.name``."
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:36
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:42
 msgid "**file** - объект, содержащий различную информацию о файле"
 msgstr "**file** - an object containing various information about the file"
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:38
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:44
 msgid ""
 "**record** — объект Records API, полученный через "
 "``Records.get(recordRef)``, либо ``null``, если ссылка не передана в "
 "вычисление имени. Метод ``record.load(...)`` может возвращать Promise. "
 "Наличие объекта ``record`` зависит от того, удалось ли извлечь и передать"
 " ссылку на запись в текущем режиме отображения файла."
-msgstr "**record** is the Records API object from ``Records.get(recordRef)``, or ``null`` if no reference is passed to filename calculation. ``record.load(...)`` may return a Promise. Availability of ``record`` depends on whether the reference could be extracted and passed in the current file display mode."
+msgstr ""
+"**record** is the Records API object from ``Records.get(recordRef)``, or "
+"``null`` if no reference is passed to filename calculation. "
+"``record.load(...)`` may return a Promise. Availability of ``record`` "
+"depends on whether the reference could be extracted and passed in the "
+"current file display mode."
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:40
-msgid "Примеры использования  настройки **Value display name**:"
-msgstr "Examples of using the **Value display name** setting:"
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:46
+msgid ""
+"Примеры использования  настройки **Отображаемое имя значения (Value "
+"display name)**:"
+msgstr "Examples of **Value display name**:"
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:62
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:70
+msgid ""
+"Для асинхронного выражения обрабатывайте ошибку внутри возвращаемого "
+"Promise, например через ``catch`` с возвратом ``originalFileName``."
+msgstr "For an asynchronous expression, handle errors within the returned Promise, for example with ``catch`` returning ``originalFileName``."
+
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:73
 msgid "Настройка отображения отдельных элементов компонента"
 msgstr "Configuring the display of individual component elements"
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:64
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:75
 msgid ""
-"На вкладку :guilabel:`Отображение` добавлена дополнительная настройка "
-"**Элементы отображения**, которая позволяет задавать условия отображения "
-"отдельных элементов (например, кнопка удаления файла, upload-зона с "
-"кнопкой для добавления нового файла)."
-msgstr ""
-"An additional setting **Display Elements** has been added to the "
-":guilabel:`Display` tab, which allows setting display conditions for "
-"individual elements (for example, the file delete button, the upload zone"
-" with a button for adding a new file)."
+"На вкладку :guilabel:`Отображение (Conditional)` добавлена дополнительная"
+" настройка **Элементы отображения (DisplayElements)**, которая позволяет "
+"задавать условия отображения отдельных элементов (например, кнопка "
+"удаления файла, upload-зона с кнопкой для добавления нового файла)."
+msgstr "On :guilabel:`Conditional`, **DisplayElements** sets conditions for individual elements, such as the delete button or upload area with an add-file button."
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:66
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:77
 msgid ""
-"Поле принимает javascript-выражение, в котором необходимо присвоить "
-"переменной `value` объект с необязательными свойствами **upload, "
-"delete**. Если какое-то из свойств не указано, то компонент сам будет "
-"решать, отображать элемент или скрывать, в зависимости от ситуации."
-msgstr ""
-"The field accepts a javascript expression in which you need to assign an "
-"object with optional properties **upload, delete** to the `value` "
-"variable. If any of the properties is not specified, the component itself"
-" will decide whether to display or hide the element, depending on the "
-"situation."
+"Поле принимает JavaScript-выражение, в котором необходимо присвоить "
+"переменной ``value`` объект с необязательными логическими свойствами "
+"``upload`` и ``delete``. Значение ``false`` скрывает соответствующий "
+"элемент. Если свойство не указано или равно ``true``, применяются "
+"стандартные ограничения компонента. Например, ``delete: true`` не "
+"показывает кнопку удаления в заблокированном поле. Строка ``'false'`` и "
+"число ``0`` не равнозначны логическому ``false``."
+msgstr "The field accepts JavaScript assigning an object to ``value`` with optional Boolean ``upload`` and ``delete`` properties. ``false`` hides the corresponding element. If absent or ``true``, standard component restrictions apply. For example, ``delete: true`` does not show deletion in a disabled field. String ``'false'`` and number ``0`` are not equivalent to Boolean ``false``."
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:80
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:91
 msgid "Действие при нажатии на файл"
 msgstr "File click action"
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:82
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:93
 msgid ""
-"На вкладке :guilabel:`Файл` настройка **Behaviour on file item click** "
-"(``onFileClick``) определяет действие при нажатии на имя файла:"
-msgstr "On :guilabel:`File`, **Behaviour on file item click** (``onFileClick``) determines the filename click action:"
+"На вкладке :guilabel:`Файл (File)` настройка **Поведение при щелчке "
+"элемента файла (Behaviour on file item click)** (``onFileClick``) "
+"определяет действие при нажатии на имя файла:"
+msgstr "On :guilabel:`File`, **Behaviour on file item click** (``onFileClick``) determines what clicking a filename does:"
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:84
-msgid "открытие карточки записи (``openDashboard``);"
-msgstr "Open the record card (``openDashboard``);"
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:95
+msgid ""
+"**Открыть страницу документа (Open document page)** — открытие карточки "
+"записи (``openDashboard``, по умолчанию);"
+msgstr "**Open document page** — open the record card (``openDashboard``, default);"
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:85
-msgid "скачивание файла (``download``);"
-msgstr "Download the file (``download``);"
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:96
+msgid "**Скачать (Download)** — скачивание файла (``download``);"
+msgstr "**Download** — download the file (``download``);"
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:86
-msgid "отсутствие действия (``noop``)."
-msgstr "No action (``noop``)."
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:97
+msgid "**Ничего не делать (No action)** — отсутствие действия (``noop``)."
+msgstr "**No action** — do nothing (``noop``)."
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:89
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:99
+msgid ""
+"Для ``openDashboard`` и ``download`` компонент должен извлечь ссылку на "
+"запись файла. По порядку проверяются ``file.data.entityRef``, "
+"``file.data.recordRef``, ``file.data.nodeRef``, затем параметры "
+"``recordRef``, ``nodeRef`` или ``ref`` в ``file.url``. Для параметра "
+"``ref`` добавляется префикс ``emodel/``."
+msgstr "For ``openDashboard`` and ``download``, the component must extract a file record reference. It checks ``file.data.entityRef``, ``file.data.recordRef``, ``file.data.nodeRef``, then ``recordRef``, ``nodeRef``, or ``ref`` parameters in ``file.url``, in that order. ``ref`` receives the ``emodel/`` prefix."
+
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:101
+msgid ""
+"Если ссылка не найдена, имя отображается без действия при нажатии, в том "
+"числе при выбранном ``download``. Одного произвольного URL файла для этих"
+" действий недостаточно. В режиме редактирования при открытии карточки "
+"дополнительно запрашивается подтверждение перехода."
+msgstr "If no reference is found, the filename has no click action, even with ``download`` selected. An arbitrary file URL alone is insufficient for these actions. In edit mode, opening a card also asks for navigation confirmation."
+
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:104
 msgid "Бэкенд"
 msgstr "Backend"
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:91
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:106
+#, python-brace-format
 msgid ""
-"Для корректной работы контрола в режиме редактирования у значения "
-"\"контент\" должен быть реализован метод ``getAs`` с аргументом "
-"``content-data``, который вернет структуру следующего содержания:"
-msgstr ""
-"For the correct operation of the control in edit mode, the \"content\" "
-"value must have a ``getAs`` method implemented with the ``content-data`` "
-"argument, which will return a structure of the following content:"
+"При чтении значения File форма запрашивает представление ``as(n"
+":\"content-data\"){json}``. На стороне источника данных значение контента"
+" должно поддерживать ``getAs`` с аргументом ``content-data``. Пример "
+"структуры для отображения файла и действий по ссылке на его запись:"
+msgstr "When reading File values, the form requests ``as(n:\"content-data\"){json}``. The data source content value must support ``getAs`` with argument ``content-data``. Example structure for file display and actions through its record reference:"
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:104
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:121
+msgid ""
+"Замените URL и ``entityRef`` данными реального файла и его записи. Поля "
+"``name`` и ``size`` используются для отображения, а ссылка на запись "
+"нужна для действий ``openDashboard`` и ``download``."
+msgstr "Replace URL and ``entityRef`` with real file and record data. ``name`` and ``size`` are used for display; the record reference is required for ``openDashboard`` and ``download``."
+
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:124
+msgid "Типы файлов и ограничения загрузки"
+msgstr "File types and upload restrictions"
+
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:126
+msgid ""
+"На вкладке :guilabel:`Файл (File)` таблица **Типы файлов (File Types)** "
+"задаёт классификацию загружаемых документов: **Название поля (Label)** — "
+"подпись типа, **Значение (Value)** — его значение, согласованное с "
+"моделью данных. Выбранное значение передаётся в ``fileType``. Для файлов "
+"из начального значения формы селектор типа заблокирован; тип задаётся "
+"новым файлам."
+msgstr "On :guilabel:`File`, **File Types** classifies uploaded documents: **Label** is the type caption; **Value** is its value matching the data model. The selected value is passed in ``fileType``. The type selector is locked for files from the initial form value; types are assigned to new files."
+
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:128
+msgid ""
+"Допустимые расширения настраиваются отдельно в **Шаблон файла (File "
+"Pattern)**, например ``.pdf,.jpg``. Поля **Минимальный размер файла (File"
+" Minimum Size)** и **Максимальный размер файла (File Maximum Size)** "
+"задают ограничения размера. **Типы файлов (File Types)** не заменяет эти "
+"настройки."
+msgstr "Allowed extensions are configured separately in **File Pattern**, such as ``.pdf,.jpg``. **File Minimum Size** and **File Maximum Size** limit size. **File Types** does not replace these settings."
+
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:131
 msgid "Синхронизация с виджетом документов"
 msgstr "Synchronization with the documents widget"
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:108
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:135
 msgid ""
-"Для синхронизации с виджетом документов на форме контрола ``file`` в "
-"**Имени свойства** необходимо указать ``docs:documents``:"
-msgstr ""
-"To synchronize with the documents widget, in the ``file`` control's form,"
-" you need to specify ``docs:documents`` in the **Property Name**:"
+"Для стандартной связи файлов с виджетом документов современных записей "
+"укажите в поле **Имя свойства (Property Name)** компонента ``file`` "
+"ассоциацию ``docs:documents``. Ассоциация должна быть предусмотрена "
+"моделью данных:"
+msgstr "For standard file association with the documents widget of modern records, set the ``file`` component **Property Name** to association ``docs:documents``. The data model must provide this association:"
 
-#: ../../settings_kb/interface/forms/form_components/components/file.rst:114
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:141
 msgid ""
-"На вкладке **Файл** указать тип(ы), с которыми следует загружать новые "
-"файлы (если файл загрузить без типа, то в виджете он не появится):"
-msgstr ""
-"In the **File** tab, specify the type(s) with which new files should be "
-"uploaded (if a file is uploaded without a type, it will not appear in the"
-" widget):"
+"На вкладке **Файл (File)** в таблице **Типы файлов (File Types)** укажите"
+" типы, с которыми должны создаваться новые документы. Согласуйте их с "
+"типами, отображаемыми виджетом: появление файла зависит от модели, "
+"серверного сохранения, настроек виджета и прав доступа."
+msgstr "On **File**, in **File Types**, specify the types for newly created documents. Match the types displayed by the widget: file appearance depends on the model, server saving, widget settings, and permissions."
+
+#: ../../settings_kb/interface/forms/form_components/components/file.rst:143
+msgid ""
+"В вариантах создания ассоциация может быть переопределена. Для Alfresco "
+"по умолчанию используется ``icase:documents``."
+msgstr "Creation variants can override the association. Alfresco defaults to ``icase:documents``."
 
 #~ msgid ""
 #~ "**record** - Promise, полученный путём "
@@ -198,3 +277,91 @@ msgstr ""
 #~ "file is not associated with any "
 #~ "recordRef, the record value will be "
 #~ "null."
+
+#~ msgid ""
+#~ "Компонент для загрузки файлов. Позволяет "
+#~ "загружать файлы в контент. Для дочерних"
+#~ " ассоциаций поддерживается задание ``type/kind``."
+#~ msgstr ""
+#~ "A component for uploading files. Allows"
+#~ " uploading files to content. For "
+#~ "child associations, setting ``type/kind`` is"
+#~ " supported."
+
+#~ msgid ""
+#~ "При добавлении нового компонента **Файл** "
+#~ "на форме  достаточно указать правильный "
+#~ "**Имя свойства/Property Name** (или оставить"
+#~ " по умолчанию ``_content``, если "
+#~ "подразумевается редактирование основного контента"
+#~ " у документа). Все остальные настройки "
+#~ "работают \"из коробки\"."
+#~ msgstr ""
+#~ "When adding a new **File** component "
+#~ "to the form, it is sufficient to"
+#~ " specify the correct **Property Name** "
+#~ "(or leave the default ``_content`` if"
+#~ " editing the main content of the "
+#~ "document is implied). All other settings"
+#~ " work \"out of the box\"."
+
+#~ msgid "**originalFileName** - содержит название файла по умолчанию"
+#~ msgstr "**originalFileName** - contains the default file name"
+
+#~ msgid ""
+#~ "Поле принимает javascript-выражение, в котором"
+#~ " необходимо присвоить переменной `value` "
+#~ "объект с необязательными свойствами **upload,"
+#~ " delete**. Если какое-то из свойств "
+#~ "не указано, то компонент сам будет "
+#~ "решать, отображать элемент или скрывать, "
+#~ "в зависимости от ситуации."
+#~ msgstr ""
+#~ "The field accepts a javascript "
+#~ "expression in which you need to "
+#~ "assign an object with optional "
+#~ "properties **upload, delete** to the "
+#~ "`value` variable. If any of the "
+#~ "properties is not specified, the "
+#~ "component itself will decide whether to"
+#~ " display or hide the element, "
+#~ "depending on the situation."
+
+#~ msgid "открытие карточки записи (``openDashboard``);"
+#~ msgstr "Open the record card (``openDashboard``);"
+
+#~ msgid ""
+#~ "Для корректной работы контрола в режиме"
+#~ " редактирования у значения \"контент\" "
+#~ "должен быть реализован метод ``getAs`` с"
+#~ " аргументом ``content-data``, который "
+#~ "вернет структуру следующего содержания:"
+#~ msgstr ""
+#~ "For the correct operation of the "
+#~ "control in edit mode, the \"content\""
+#~ " value must have a ``getAs`` method"
+#~ " implemented with the ``content-data`` "
+#~ "argument, which will return a structure"
+#~ " of the following content:"
+
+#~ msgid ""
+#~ "Для синхронизации с виджетом документов "
+#~ "на форме контрола ``file`` в **Имени "
+#~ "свойства** необходимо указать ``docs:documents``:"
+#~ msgstr ""
+#~ "To synchronize with the documents "
+#~ "widget, in the ``file`` control's form,"
+#~ " you need to specify ``docs:documents`` "
+#~ "in the **Property Name**:"
+
+#~ msgid ""
+#~ "На вкладке **Файл** указать тип(ы), с"
+#~ " которыми следует загружать новые файлы "
+#~ "(если файл загрузить без типа, то "
+#~ "в виджете он не появится):"
+#~ msgstr ""
+#~ "In the **File** tab, specify the "
+#~ "type(s) with which new files should "
+#~ "be uploaded (if a file is uploaded"
+#~ " without a type, it will not "
+#~ "appear in the widget):"

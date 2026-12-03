@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -28,11 +28,10 @@ msgstr "Contents"
 
 #: ../../settings_kb/interface/journals/features/attribute_synchro.rst:9
 msgid ""
-"В журналах :ref:`задач <tasks>` добавлена возможность фильтровать bpmn "
-"задачи по атрибутам документа, атрибутам задач."
-msgstr ""
-"In :ref:`task <tasks>` journals, the ability to filter BPMN tasks by "
-"document attributes and task attributes has been added."
+"В журналах :ref:`задач <tasks>` можно отображать и фильтровать задачи "
+"BPMN по значениям, скопированным из документа или его типа данных в "
+"локальные переменные задачи."
+msgstr "In :ref:`task <tasks>` journals, BPMN tasks can be displayed and filtered by values copied from the document or its data type into task-local variables."
 
 #: ../../settings_kb/interface/journals/features/attribute_synchro.rst:11
 msgid ""
@@ -40,17 +39,20 @@ msgid ""
 "Журнал предоставляет интерфейс настройки и фильтрации; доступные "
 "параметры, события обновления и ограничения зависят от версии сервиса и "
 "источника задач."
-msgstr "The ``ecos-process`` server service performs synchronization. The journal provides configuration and filtering; parameters, update events and limits depend on service version and task source."
+msgstr ""
+"The ``ecos-process`` server service performs synchronization. The journal"
+" provides configuration and filtering; parameters, update events and "
+"limits depend on service version and task source."
 
 #: ../../settings_kb/interface/journals/features/attribute_synchro.rst:13
 msgid ""
-"Для настройки синхронизации атрибутов задач в **Рабочее пространство "
-"\"Раздел администратора\" - Управление процессами** добавлен журнал "
-"настроек **Синхронизация атрибутов задач BPMN**."
-msgstr ""
-"To configure task attribute synchronization, the **BPMN Task Attribute "
-"Synchronization** settings journal has been added to the **Administrator "
-"Section workspace — Process Management**."
+"Откройте административное рабочее пространство → **Управление процессами "
+"(Process management)** → **Синхронизация атрибутов задач BPMN (BPMN Task "
+"Attributes Sync)**. Расположение пункта зависит от конфигурации меню. "
+"Идентификатор журнала — ``bpmn-task-atts-sync``, источник настроек — "
+"``eproc/bpmn-task-atts-sync``. Изменение настроек доступно "
+"администраторам."
+msgstr "Open the administrative workspace → **Process management** → **BPMN Task Attributes Sync**. The menu location depends on configuration. The journal identifier is ``bpmn-task-atts-sync``; the settings source is ``eproc/bpmn-task-atts-sync``. Settings can be modified by administrators."
 
 #: ../../settings_kb/interface/journals/features/attribute_synchro.rst:20
 msgid "Объект настройки"
@@ -61,179 +63,407 @@ msgid "Настройка включает в себя:"
 msgstr "The configuration includes:"
 
 #: ../../settings_kb/interface/journals/features/attribute_synchro.rst:28
-msgid "**Включено** - флаг, включена или выключена текущая настройка"
-msgstr ""
-"**Enabled** — flag indicating whether the current configuration is on or "
-"off."
+msgid ""
+"**Включено (Enabled)** — участвует ли настройка в синхронизации. При "
+"создании проверьте этот флаг: на снимке пустой формы он выключен."
+msgstr "**Enabled** — whether the setting participates in synchronization. Check this flag on creation: it is off in the empty form screenshot."
 
 #: ../../settings_kb/interface/journals/features/attribute_synchro.rst:29
-msgid "**Имя** - имя настройки"
-msgstr "**Name** — the configuration name."
+msgid "**Название (Name)** — обязательное название настройки."
+msgstr "**Name** — required setting name."
 
 #: ../../settings_kb/interface/journals/features/attribute_synchro.rst:30
-msgid "**Источник** - источник атрибута, доступны значения:"
-msgstr "**Source** — the attribute source; available values:"
+msgid "**Источник (Source)** — откуда читать значения:"
+msgstr "**Source** — where values are read from:"
 
 #: ../../settings_kb/interface/journals/features/attribute_synchro.rst:32
 msgid ""
-"**Record** — источником атрибута является **record**, по которому запущен"
-" БП"
-msgstr ""
-"**Record** — the attribute source is the **record** for which the "
-"business process was started."
+"**Запись (Record)**, значение конфигурации ``RECORD`` — документ, по "
+"которому запущен процесс;"
+msgstr "**Record**, configuration value ``RECORD`` — the document for which the process was started;"
 
 #: ../../settings_kb/interface/journals/features/attribute_synchro.rst:33
-msgid ""
-"**Тип** - источником атрибута является **Тип данных рекорда**, по "
-"которому запущен БП"
-msgstr ""
-"**Type** — the attribute source is the **data type of the record** for "
-"which the business process was started."
+msgid "**Тип (Type)**, значение ``TYPE`` — запись типа данных этого документа."
+msgstr "**Type**, value ``TYPE`` — the data type record of that document."
 
 #: ../../settings_kb/interface/journals/features/attribute_synchro.rst:35
-msgid "Список атрибутов. Настройка атрибута включает в себя:"
-msgstr "Attribute list. Attribute configuration includes:"
+msgid ""
+"**Атрибуты (Attributes)** — список правил. Кнопка **Добавить атрибут (Add"
+" attribute)** добавляет правило со следующими полями:"
+msgstr "**Attributes** — rule list. **Add attribute** adds a rule with the following fields:"
 
 #: ../../settings_kb/interface/journals/features/attribute_synchro.rst:37
-msgid "**id** - идентификатор атрибута задачи. Этот **id** должен быть уникальным"
-msgstr "**id** — the task attribute identifier. This **id** must be unique."
+msgid ""
+"**Id** — обязательный идентификатор без префикса ``_doc_`` или "
+"``_doc_t_``. Он должен быть уникальным среди правил синхронизации, в том "
+"числе с разными источниками."
+msgstr "**Id** — required identifier without the ``_doc_`` or ``_doc_t_`` prefix. It must be unique across synchronization rules, including different sources."
 
 #: ../../settings_kb/interface/journals/features/attribute_synchro.rst:38
-msgid "**Тип атрибута**"
-msgstr "**Attribute type**"
+msgid ""
+"**Тип атрибута (Attribute Type)** — тип сохраняемого значения, например "
+"``TEXT``, ``NUMBER``, ``DATE`` или ``ASSOC``. Для источника ``RECORD`` "
+"выбирайте тип, соответствующий атрибуту модели документа."
+msgstr "**Attribute Type** — stored value type, such as ``TEXT``, ``NUMBER``, ``DATE``, or ``ASSOC``. For ``RECORD``, choose a type matching the document model attribute."
 
 #: ../../settings_kb/interface/journals/features/attribute_synchro.rst:39
-msgid "**Типы (список)**"
-msgstr "**Types (list)**"
-
-#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:41
 msgid ""
-"Список типов данных, которые подлежат синхронизации. У одного атрибута "
-"может быть несколько связанных типов данных, таким образом, можно "
-"синхронизировать общие поля (даже если они в разных атрибутах) из разных "
-"типов в один атрибут. Например, \"Контрагент\" может быть у договоров, "
-"счетов и тд"
-msgstr ""
-"The list of data types subject to synchronization. A single attribute can"
-" have multiple associated data types, making it possible to synchronize "
-"common fields (even if they are in different attributes) from different "
-"types into one attribute. For example, \"Counterparty\" can exist in "
-"contracts, invoices, etc."
+"**Множественный (Multiple)** — сохранять список значений. Для источника "
+"``RECORD`` список сохраняется, только если множественными являются и "
+"атрибут модели, и правило синхронизации. На приведённых снимках формы это"
+" поле ещё отсутствует."
+msgstr "**Multiple** — save a list of values. For ``RECORD``, a list is saved only if both the model attribute and synchronization rule are multivalued. This field is still absent from the form screenshots."
 
-#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:43
-msgid "**Тип** - тип данных"
-msgstr "**Type** — data type."
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:40
+msgid ""
+"**Типы (Types)** — сопоставления типов документов и исходных атрибутов. "
+"Используйте **Добавить тип (Add type)**, чтобы добавить ещё одно "
+"сопоставление."
+msgstr "**Types** — mappings between document types and source attributes. Use **Add type** to add another mapping."
+
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:42
+msgid ""
+"Одно правило может объединять однотипные поля нескольких типов "
+"документов. Например, контрагент договора и контрагент счёта могут "
+"записываться в один атрибут задачи."
+msgstr "One rule can combine fields of the same kind from different document types. For example, a contract counterparty and an invoice counterparty can be written to one task attribute."
 
 #: ../../settings_kb/interface/journals/features/attribute_synchro.rst:44
 msgid ""
-"**Атрибут** - выбор атрибута. Для источника **\"Record\"** выбор "
-"осуществляется из списка атрибутов, для источника **\"Тип\"** нужно "
-"вписать **record выражение** (необходимо для доступа к кастомной "
-"конфигурации - например, **config.urgency?num**)"
-msgstr ""
-"**Attribute** — attribute selection. For the **\"Record\"** source, "
-"selection is made from the attribute list; for the **\"Type\"** source, a"
-" **record expression** must be entered (required to access custom "
-"configuration — for example, **config.urgency?num**)."
+"Для каждого сопоставления задайте обязательные поля **Тип (Type)** и "
+"**Атрибут (Attribute)**. При источнике **Record** выберите атрибут модели"
+" из списка; также доступны системные ``_status`` и ``_created``. При "
+"источнике **Тип (Type)** введите выражение RecordsAPI относительно записи"
+" типа, например ``parentRef?id`` или ``config.urgency?num``. Последнее "
+"работает, если в конфигурации типа задано ``config.urgency``."
+msgstr "For each mapping, set the required **Type** and **Attribute** fields. With **Record**, select a model attribute; system attributes ``_status`` and ``_created`` are also available. With **Type**, enter a RecordsAPI expression relative to the type record, such as ``parentRef?id`` or ``config.urgency?num``. The latter works if ``config.urgency`` is configured in the type."
 
-#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:47
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:46
+msgid ""
+"Если для типа нет собственного сопоставления, сервис ищет его в иерархии "
+"родителей. При наличии сопоставления самого типа используется оно; наборы"
+" атрибутов всех родителей автоматически не объединяются."
+msgstr "If a type has no own mapping, the service searches its parent hierarchy. If the type itself has a mapping, it is used; attribute sets from all parents are not automatically merged."
+
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:49
 msgid "Механизм работы"
 msgstr "How It Works"
 
-#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:49
-msgid ""
-"Синхронизация поддерживает актуальное состояние атрибутов для всех "
-"активных задач. Ранее созданные задачи тоже синхронизируются."
-msgstr ""
-"Synchronization keeps attribute values up to date for all active tasks. "
-"Previously created tasks are also synchronized."
-
 #: ../../settings_kb/interface/journals/features/attribute_synchro.rst:51
+msgid ""
+"Синхронизация работает с активными задачами BPMN, у которых в процессе "
+"заданы ссылка на документ и его тип. Создание или изменение включённой "
+"настройки запускает фоновое обновление уже существующих задач "
+"соответствующих типов и их подтипов. Завершённые задачи в эту массовую "
+"обработку не входят."
+msgstr "Synchronization works with active BPMN tasks whose process specifies a document reference and type. Creating or modifying an enabled setting starts a background update of existing tasks of the relevant types and subtypes. Completed tasks are excluded from this bulk processing."
+
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:53
 msgid "Заполнение атрибутов задач происходит при:"
 msgstr "Task attributes are populated when:"
 
-#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:53
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:55
 msgid "Создании задачи"
 msgstr "a task is created;"
 
-#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:54
-msgid "Обновлении документа"
-msgstr "a document is updated;"
-
-#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:55
-msgid "Обновлении типа данных (массовое обновление всех заинтересованных задач)"
-msgstr "a data type is updated (bulk update of all affected tasks);"
-
 #: ../../settings_kb/interface/journals/features/attribute_synchro.rst:56
 msgid ""
-"Обновлении настроек синхронизации (массовое обновление всех "
-"заинтересованных задач)"
-msgstr "synchronization settings are updated (bulk update of all affected tasks)."
+"Получении события изменения настроенного атрибута документа — для "
+"источника ``RECORD``."
+msgstr "Receiving an event for a configured document attribute change — for ``RECORD``."
 
-#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:60
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:57
+msgid ""
+"Обновлении типа данных — фоновое обновление значений с источником "
+"``TYPE``."
+msgstr "Updating a data type — background refresh of ``TYPE`` values."
+
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:58
+msgid ""
+"Создании включённой настройки или изменении её ``attributesSync``, "
+"``source`` либо ``enabled`` — фоновая пересинхронизация. Изменение только"
+" названия не запускает её; выключенная настройка не запускает массовое "
+"обновление."
+msgstr "Creating an enabled setting or changing its ``attributesSync``, ``source``, or ``enabled`` — background resynchronization. Changing only the name does not trigger it; a disabled setting does not trigger bulk updates."
+
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:62
 msgid ""
 "Массовое обновление задач происходит не моментально. Продолжительность "
 "зависит от количества активных задач, нагрузки и конфигурации сервера; "
 "фиксированное время обработки не гарантируется."
-msgstr "Bulk task updates are not immediate. Duration depends on active task count, load and server configuration; no fixed processing time is guaranteed."
-
-#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:62
-msgid ""
-"Сортировка по синхронизируемым атрибутам не поддерживается. Фильтрация "
-"поддерживается в полном объеме."
 msgstr ""
-"Sorting by synchronized attributes is not supported. Filtering is fully "
-"supported."
+"Bulk task updates are not immediate. Duration depends on active task "
+"count, load and server configuration; no fixed processing time is "
+"guaranteed."
 
 #: ../../settings_kb/interface/journals/features/attribute_synchro.rst:64
 msgid ""
-"Если необходимо синхронизировать атрибут **статус документа**, то его "
-"**id** должен быть **\"documentStatus\"**, тип **\"Text\"**."
-msgstr ""
-"If you need to synchronize the **document status** attribute, its **id** "
-"must be **\"documentStatus\"** and the type must be **\"Text\"**."
+"Текущая реализация сохраняет задания обновления и обрабатывает задачи "
+"порциями. При временной ошибке обработка может продолжиться с сохранённой"
+" позиции."
+msgstr "The current implementation saves update jobs and processes tasks in batches. After a temporary failure, processing can resume from the saved position."
 
-#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:67
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:66
 msgid ""
-"Фильтрация по статусу сейчас работает только по тексту с **id статуса**. "
-"Если известны все возможные статусы, то можно настроить выбор через "
-"перечисление статусов в конфигурации журнала."
-msgstr ""
-"Status filtering currently works only by text with the **status id**. If "
-"all possible statuses are known, selection can be configured by "
-"enumerating statuses in the journal configuration."
+"Сортировка по синхронизируемым атрибутам не поддерживается: задавайте "
+"``sortable: false`` в колонках журнала. Доступные операции фильтрации "
+"зависят от типа значения; для множественных атрибутов неподдерживаемая "
+"операция не найдёт задач."
+msgstr "Sorting by synchronized attributes is unsupported: set ``sortable: false`` on journal columns. Available filter operations depend on value type; an unsupported operation on a multivalued attribute finds no tasks."
 
-#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:70
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:68
+msgid ""
+"Для статуса документа выберите исходный атрибут ``_status`` и тип **Текст"
+" (Text)**, значение ``TEXT``. В примерах используется Id "
+"``documentStatus``, однако это соглашение об имени, а не обязательное "
+"условие сервиса."
+msgstr "For document status, select source attribute ``_status`` and **Text**, value ``TEXT``. Examples use Id ``documentStatus``, but this is a naming convention rather than a service requirement."
+
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:71
+msgid ""
+"Синхронизируется код статуса, а не его отображаемое имя. Если в фильтре "
+"нужен выбор названия из списка, настройте редактор с вариантами, у "
+"которых значениями являются коды статусов."
+msgstr "The status code is synchronized, rather than its display name. If the filter needs a list of names, configure an editor whose option values are status codes."
+
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:74
 msgid "Примеры настроек"
 msgstr "Configuration Examples"
 
-#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:73
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:77
 msgid "Настройка атрибутов с источником Record"
 msgstr "Attribute Configuration with Record Source"
 
-#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:80
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:83
+msgid ""
+"На снимке правило ``documentStatus`` читает ``_status`` документов "
+"выбранных типов и создаёт атрибут задачи ``_doc_documentStatus``. Правило"
+" ``currency`` читает ассоциацию ``currency`` договора и создаёт "
+"``_doc_currency``. Для дополнительных колонок ниже, например "
+"``contractDate`` или ``legalEntity``, нужно отдельно добавить "
+"соответствующие правила синхронизации; одних колонок журнала "
+"недостаточно."
+msgstr "In the screenshot, ``documentStatus`` reads ``_status`` from documents of the selected types and creates task attribute ``_doc_documentStatus``. ``currency`` reads the contract's ``currency`` association and creates ``_doc_currency``. For additional columns below, such as ``contractDate`` or ``legalEntity``, add corresponding synchronization rules separately; journal columns alone are insufficient."
+
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:86
 msgid "Настройка атрибутов с источником Тип"
 msgstr "Attribute Configuration with Type Source"
 
-#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:87
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:92
+msgid ""
+"Здесь правило ``parentType`` читает ``parentRef?id`` у записи типа "
+"«Договор». В задаче результат доступен как ``_doc_t_parentType``: это "
+"родительский тип, а не сам тип документа. Для источника ``TYPE`` "
+"выражения с окончанием ``?num`` преобразуются в число; остальные — в "
+"строку. Для ассоциации используйте строковую ссылку, например "
+"``parentRef?id``."
+msgstr "Here, ``parentType`` reads ``parentRef?id`` from the Contract type record. The result is available in the task as ``_doc_t_parentType``: it is the parent type, rather than the document type itself. For ``TYPE``, expressions ending in ``?num`` become numbers; others become strings. Use a string reference for an association, such as ``parentRef?id``."
+
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:95
 msgid "Настройка журнала"
 msgstr "Journal Configuration"
 
-#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:89
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:97
 msgid ""
-"Для отображения синхронизируемых атрибутов в журнале активных задач "
-"необходимо в **id атрибута** добавлять префиксы. Для атрибутов с source "
-"**\"Record\"** - **\"doc\"**, для source **\"Тип\"** - **\"doc_t\"**."
-msgstr ""
-"To display synchronized attributes in the active tasks journal, prefixes "
-"must be added to the **attribute id**. For attributes with source "
-"**\"Record\"** use prefix **\"doc\"**, for source **\"Type\"** use "
-"**\"doc_t\"**."
+"В конфигурации журнала **Активные задачи (Active tasks)** добавьте "
+"колонки на вкладке **Основные (Main)**. Системное имя колонки "
+"составляется из префикса и Id правила:"
+msgstr "In **Active tasks** journal configuration, add columns on **Main**. A column system name consists of the prefix and rule Id:"
 
-#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:152
-msgid "Активные задачи по умолчанию:"
-msgstr "Active tasks by default:"
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:99
+msgid "источник **Record** — ``_doc_`` + Id, например ``_doc_currency``;"
+msgstr "**Record** source — ``_doc_`` + Id, for example ``_doc_currency``;"
 
-#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:158
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:100
+msgid ""
+"источник **Тип (Type)** — ``_doc_t_`` + Id, например "
+"``_doc_t_parentType``."
+msgstr "**Type** source — ``_doc_t_`` + Id, for example ``_doc_t_parentType``."
+
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:102
+msgid ""
+"Тип колонки должен соответствовать типу синхронизируемого атрибута. Для "
+"множественного значения задайте ``multiple: true`` также в колонке. "
+"Сохраните журнал кнопкой **Сохранить (Save)**."
+msgstr "The column type must match the synchronized attribute type. For multivalued data, also set ``multiple: true`` on the column. Click **Save** to save the journal."
+
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:176
+msgid "Пример журнала активных задач до добавления колонок:"
+msgstr "Example active tasks journal before adding columns:"
+
+#: ../../settings_kb/interface/journals/features/attribute_synchro.rst:182
 msgid "И с добавленными полями:"
 msgstr "And with added fields:"
+
+#~ msgid ""
+#~ "Для настройки синхронизации атрибутов задач"
+#~ " в **Рабочее пространство \"Раздел "
+#~ "администратора\" - Управление процессами** "
+#~ "добавлен журнал настроек **Синхронизация "
+#~ "атрибутов задач BPMN**."
+#~ msgstr ""
+#~ "To configure task attribute synchronization,"
+#~ " the **BPMN Task Attribute "
+#~ "Synchronization** settings journal has been"
+#~ " added to the **Administrator Section "
+#~ "workspace — Process Management**."
+
+#~ msgid "**Включено** - флаг, включена или выключена текущая настройка"
+#~ msgstr ""
+#~ "**Enabled** — flag indicating whether "
+#~ "the current configuration is on or "
+#~ "off."
+
+#~ msgid "**Имя** - имя настройки"
+#~ msgstr "**Name** — the configuration name."
+
+#~ msgid "**Источник** - источник атрибута, доступны значения:"
+#~ msgstr "**Source** — the attribute source; available values:"
+
+#~ msgid ""
+#~ "**Record** — источником атрибута является "
+#~ "**record**, по которому запущен БП"
+#~ msgstr ""
+#~ "**Record** — the attribute source is "
+#~ "the **record** for which the business"
+#~ " process was started."
+
+#~ msgid ""
+#~ "**Тип** - источником атрибута является "
+#~ "**Тип данных рекорда**, по которому "
+#~ "запущен БП"
+#~ msgstr ""
+#~ "**Type** — the attribute source is "
+#~ "the **data type of the record** "
+#~ "for which the business process was "
+#~ "started."
+
+#~ msgid "Список атрибутов. Настройка атрибута включает в себя:"
+#~ msgstr "Attribute list. Attribute configuration includes:"
+
+#~ msgid ""
+#~ "**id** - идентификатор атрибута задачи. "
+#~ "Этот **id** должен быть уникальным"
+#~ msgstr "**id** — the task attribute identifier. This **id** must be unique."
+
+#~ msgid "**Тип атрибута**"
+#~ msgstr "**Attribute type**"
+
+#~ msgid "**Типы (список)**"
+#~ msgstr "**Types (list)**"
+
+#~ msgid ""
+#~ "Список типов данных, которые подлежат "
+#~ "синхронизации. У одного атрибута может "
+#~ "быть несколько связанных типов данных, "
+#~ "таким образом, можно синхронизировать общие"
+#~ " поля (даже если они в разных "
+#~ "атрибутах) из разных типов в один "
+#~ "атрибут. Например, \"Контрагент\" может быть"
+#~ " у договоров, счетов и тд"
+#~ msgstr ""
+#~ "The list of data types subject to"
+#~ " synchronization. A single attribute can"
+#~ " have multiple associated data types, "
+#~ "making it possible to synchronize common"
+#~ " fields (even if they are in "
+#~ "different attributes) from different types "
+#~ "into one attribute. For example, "
+#~ "\"Counterparty\" can exist in contracts, "
+#~ "invoices, etc."
+
+#~ msgid "**Тип** - тип данных"
+#~ msgstr "**Type** — data type."
+
+#~ msgid ""
+#~ "**Атрибут** - выбор атрибута. Для "
+#~ "источника **\"Record\"** выбор осуществляется "
+#~ "из списка атрибутов, для источника "
+#~ "**\"Тип\"** нужно вписать **record выражение**"
+#~ " (необходимо для доступа к кастомной "
+#~ "конфигурации - например, **config.urgency?num**)"
+#~ msgstr ""
+#~ "**Attribute** — attribute selection. For "
+#~ "the **\"Record\"** source, selection is "
+#~ "made from the attribute list; for "
+#~ "the **\"Type\"** source, a **record "
+#~ "expression** must be entered (required "
+#~ "to access custom configuration — for "
+#~ "example, **config.urgency?num**)."
+
+#~ msgid ""
+#~ "Синхронизация поддерживает актуальное состояние "
+#~ "атрибутов для всех активных задач. Ранее"
+#~ " созданные задачи тоже синхронизируются."
+#~ msgstr ""
+#~ "Synchronization keeps attribute values up "
+#~ "to date for all active tasks. "
+#~ "Previously created tasks are also "
+#~ "synchronized."
+
+#~ msgid "Обновлении документа"
+#~ msgstr "a document is updated;"
+
+#~ msgid ""
+#~ "Обновлении типа данных (массовое обновление"
+#~ " всех заинтересованных задач)"
+#~ msgstr "a data type is updated (bulk update of all affected tasks);"
+
+#~ msgid ""
+#~ "Обновлении настроек синхронизации (массовое "
+#~ "обновление всех заинтересованных задач)"
+#~ msgstr ""
+#~ "synchronization settings are updated (bulk "
+#~ "update of all affected tasks)."
+
+#~ msgid ""
+#~ "Сортировка по синхронизируемым атрибутам не"
+#~ " поддерживается. Фильтрация поддерживается в "
+#~ "полном объеме."
+#~ msgstr ""
+#~ "Sorting by synchronized attributes is "
+#~ "not supported. Filtering is fully "
+#~ "supported."
+
+#~ msgid ""
+#~ "Если необходимо синхронизировать атрибут "
+#~ "**статус документа**, то его **id** "
+#~ "должен быть **\"documentStatus\"**, тип "
+#~ "**\"Text\"**."
+#~ msgstr ""
+#~ "If you need to synchronize the "
+#~ "**document status** attribute, its **id** "
+#~ "must be **\"documentStatus\"** and the "
+#~ "type must be **\"Text\"**."
+
+#~ msgid ""
+#~ "Фильтрация по статусу сейчас работает "
+#~ "только по тексту с **id статуса**. "
+#~ "Если известны все возможные статусы, то"
+#~ " можно настроить выбор через перечисление"
+#~ " статусов в конфигурации журнала."
+#~ msgstr ""
+#~ "Status filtering currently works only by"
+#~ " text with the **status id**. If "
+#~ "all possible statuses are known, "
+#~ "selection can be configured by "
+#~ "enumerating statuses in the journal "
+#~ "configuration."
+
+#~ msgid ""
+#~ "Для отображения синхронизируемых атрибутов в"
+#~ " журнале активных задач необходимо в "
+#~ "**id атрибута** добавлять префиксы. Для "
+#~ "атрибутов с source **\"Record\"** - "
+#~ "**\"doc\"**, для source **\"Тип\"** - "
+#~ "**\"doc_t\"**."
+#~ msgstr ""
+#~ "To display synchronized attributes in "
+#~ "the active tasks journal, prefixes must"
+#~ " be added to the **attribute id**."
+#~ " For attributes with source **\"Record\"**"
+#~ " use prefix **\"doc\"**, for source "
+#~ "**\"Type\"** use **\"doc_t\"**."
+
+#~ msgid "Активные задачи по умолчанию:"
+#~ msgstr "Active tasks by default:"

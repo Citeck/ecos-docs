@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -70,13 +70,10 @@ msgstr ""
 
 #: ../../settings_kb/notifications/notifications.rst:21
 msgid ""
-"Уведомления отправляются на основе :ref:`шаблонов "
-"уведомлений<notification_templates>`. Маршрутизация и блокировка отправки"
-" настраивается через :ref:`отправителей<senders>`."
-msgstr ""
-"Notifications are sent based on :ref:`notification "
-"templates<notification_templates>`. Routing and blocking of delivery are "
-"configured via :ref:`senders<senders>`."
+"Уведомления могут отправляться по :ref:`шаблону<notification_templates>` "
+"либо с явно заданными заголовком и телом. Маршрутизация и блокировка "
+"отправки настраиваются через :ref:`отправителей<senders>`."
+msgstr "Notifications can be sent using a :ref:`template <notification_templates>` or with an explicitly specified subject and body. Routing and blocking are configured through :ref:`senders <senders>`."
 
 #: ../../settings_kb/notifications/notifications.rst:25
 msgid ""
@@ -84,7 +81,10 @@ msgid ""
 "попытки выполняются в пределах настроенного бюджета. Доставка после "
 "восстановления соединения зависит от статуса, оставшихся попыток и окна "
 "повторов. Подробнее — в разделе `4. Повторные попытки отправки`_."
-msgstr "During temporary SMTP unavailability, notifications are saved and retried within the configured budget. Delivery after recovery depends on status, remaining attempts and retry window. See `4. Retry Attempts`_."
+msgstr ""
+"During temporary SMTP unavailability, notifications are saved and retried"
+" within the configured budget. Delivery after recovery depends on status,"
+" remaining attempts and retry window. See `4. Retry Attempts`_."
 
 #: ../../settings_kb/notifications/notifications.rst:28
 msgid "1. Сущность \"Уведомление\""
@@ -99,30 +99,30 @@ msgid "Поле"
 msgstr "Field"
 
 #: ../../settings_kb/notifications/notifications.rst:42
-#: ../../settings_kb/notifications/notifications.rst:91
-#: ../../settings_kb/notifications/notifications.rst:225
+#: ../../settings_kb/notifications/notifications.rst:93
+#: ../../settings_kb/notifications/notifications.rst:229
 msgid "Описание"
 msgstr "Description"
 
 #: ../../settings_kb/notifications/notifications.rst:43
-msgid "Идентификатор"
-msgstr "Identifier"
+msgid "Идентификатор (Id)"
+msgstr "Identifier (Id)"
 
 #: ../../settings_kb/notifications/notifications.rst:44
 msgid "Уникальный id уведомления."
 msgstr "Unique notification id."
 
 #: ../../settings_kb/notifications/notifications.rst:45
-#: ../../settings_kb/notifications/notifications.rst:90
-msgid "Статус"
-msgstr "Status"
+#: ../../settings_kb/notifications/notifications.rst:92
+msgid "Статус (State)"
+msgstr "Status (State)"
 
 #: ../../settings_kb/notifications/notifications.rst:46
 msgid "Текущий статус уведомления. См. `1.2 Статусы`_."
 msgstr "Current notification status. See `1.2 Statuses`_."
 
 #: ../../settings_kb/notifications/notifications.rst:47
-msgid "Рекорд"
+msgid "Рекорд (Record)"
 msgstr "Record"
 
 #: ../../settings_kb/notifications/notifications.rst:48
@@ -134,7 +134,7 @@ msgstr ""
 "used to calculate the template model."
 
 #: ../../settings_kb/notifications/notifications.rst:49
-msgid "Шаблон"
+msgid "Шаблон (Template)"
 msgstr "Template"
 
 #: ../../settings_kb/notifications/notifications.rst:50
@@ -142,19 +142,21 @@ msgid "Шаблон уведомления, использованный при 
 msgstr "The notification template used when sending."
 
 #: ../../settings_kb/notifications/notifications.rst:51
-msgid "Тип уведомления"
-msgstr "Notification Type"
+msgid "Тип уведомления (Notification type)"
+msgstr "Notification type"
 
 #: ../../settings_kb/notifications/notifications.rst:52
 msgid ""
 "Тип отправки: ``EMAIL_NOTIFICATION`` или ``FIREBASE_NOTIFICATION``. Для "
 "Firebase требуется настройка соответствующего канала. BPMN Send Task "
 "поддерживает только email."
-msgstr "Send type: ``EMAIL_NOTIFICATION`` or ``FIREBASE_NOTIFICATION``. Firebase requires its channel configuration. BPMN Send Task supports email only."
+msgstr ""
+"Send type: ``EMAIL_NOTIFICATION`` or ``FIREBASE_NOTIFICATION``. Firebase "
+"requires its channel configuration. BPMN Send Task supports email only."
 
 #: ../../settings_kb/notifications/notifications.rst:53
-msgid "Отложенная отправка"
-msgstr "Delayed Sending"
+msgid "Отложенная отправка (Delayed send)"
+msgstr "Delayed send"
 
 #: ../../settings_kb/notifications/notifications.rst:54
 msgid ""
@@ -163,7 +165,7 @@ msgid ""
 msgstr "The scheduled send time. If set, the notification is not sent immediately."
 
 #: ../../settings_kb/notifications/notifications.rst:55
-msgid "Изменено"
+msgid "Изменено (Modified)"
 msgstr "Modified"
 
 #: ../../settings_kb/notifications/notifications.rst:56
@@ -171,40 +173,39 @@ msgid "Время последнего изменения записи увед�
 msgstr "The time of the last modification of the notification record."
 
 #: ../../settings_kb/notifications/notifications.rst:57
-msgid "Создано из"
-msgstr "Created From"
+msgid "Создано из (Created from)"
+msgstr "Created from"
 
 #: ../../settings_kb/notifications/notifications.rst:58
 msgid ""
-"Источник уведомления — ссылка на объект (например, массовую рассылку), из"
-" которого было создано уведомление. Для уведомлений из BPMN-процессов "
-"поле пустое."
-msgstr ""
-"The notification source — a reference to the object (e.g. a bulk mailing)"
-" from which the notification was created. Empty for notifications from "
-"BPMN processes."
+"Ссылка на исходное уведомление при создании новой записи действием RESEND"
+" или при разделении уведомления на части. Связь с массовой рассылкой "
+"хранится отдельно в ``bulkMailRef`` (колонка «Рассылка»)."
+msgstr "Reference to the original notification when creating a new record using RESEND or splitting a notification into parts. The bulk mailing association is stored separately in ``bulkMailRef`` (the Mailing column)."
 
 #: ../../settings_kb/notifications/notifications.rst:59
-msgid "Количество попыток отправки"
-msgstr "Number of sending attempts"
+msgid "Количество попыток отправки (Number of attempts to send)"
+msgstr "Number of attempts to send"
 
 #: ../../settings_kb/notifications/notifications.rst:60
 msgid ""
 "Счётчик обработанных попыток, включая успешную. При ручном RETRY "
 "обнуляется."
-msgstr "Processed attempt count, including successful attempts. Manual RETRY resets it."
+msgstr ""
+"Processed attempt count, including successful attempts. Manual RETRY "
+"resets it."
 
 #: ../../settings_kb/notifications/notifications.rst:61
-msgid "Время последней попытки"
-msgstr "Time of last attempt"
+msgid "Время последней попытки (Last try time)"
+msgstr "Last try time"
 
 #: ../../settings_kb/notifications/notifications.rst:62
 msgid "Временная метка последней попытки отправки."
 msgstr "Timestamp of the last send attempt."
 
 #: ../../settings_kb/notifications/notifications.rst:63
-msgid "Время следующей попытки"
-msgstr "Time of next attempt"
+msgid "Время следующей попытки (Next retry time)"
+msgstr "Next retry time"
 
 #: ../../settings_kb/notifications/notifications.rst:64
 msgid ""
@@ -217,8 +218,8 @@ msgstr ""
 "notifications journal column. See `4. Retry Attempts`_."
 
 #: ../../settings_kb/notifications/notifications.rst:65
-msgid "Время первой ошибки"
-msgstr "Time of first error"
+msgid "Время первой ошибки (First error time)"
+msgstr "First error time"
 
 #: ../../settings_kb/notifications/notifications.rst:66
 msgid ""
@@ -229,8 +230,8 @@ msgstr ""
 " is counted from this point."
 
 #: ../../settings_kb/notifications/notifications.rst:67
-msgid "Тип ошибки"
-msgstr "Error Type"
+msgid "Тип ошибки (Failure kind)"
+msgstr "Failure kind"
 
 #: ../../settings_kb/notifications/notifications.rst:68
 msgid ""
@@ -241,48 +242,58 @@ msgstr ""
 "performed), ``PERMANENT`` — permanent (retries are useless)."
 
 #: ../../settings_kb/notifications/notifications.rst:69
-msgid "Сообщение ошибки"
-msgstr "Error Message"
+msgid "Сообщение ошибки (Error message)"
+msgstr "Error message"
 
 #: ../../settings_kb/notifications/notifications.rst:70
 msgid "Сообщение об ошибке, возникшей при последней попытке отправки."
 msgstr "Error message that occurred during the last send attempt."
 
 #: ../../settings_kb/notifications/notifications.rst:71
-msgid "Трассировка стека ошибки"
-msgstr "Error Stack Trace"
+msgid "Трассировка стека ошибки (Error stack trace)"
+msgstr "Error stack trace"
 
 #: ../../settings_kb/notifications/notifications.rst:72
 msgid "Полный стек ошибки — используется для диагностики технических проблем."
 msgstr "Full error stack trace — used for diagnosing technical issues."
 
 #: ../../settings_kb/notifications/notifications.rst:73
-msgid "Данные уведомления"
-msgstr "Notification Data"
+msgid "Данные уведомления (Notification data)"
+msgstr "Notification data"
 
 #: ../../settings_kb/notifications/notifications.rst:74
 msgid ""
-"Полное JSON-представление уведомления — вся полезная нагрузка "
-"(получатели, заголовок, тело, вложения и т.д.). Удобно для отладки: "
-"позволяет убедиться, что модель шаблона вычислилась корректно."
-msgstr ""
-"Full JSON representation of the notification — all payload data "
-"(recipients, subject, body, attachments, etc.). Useful for debugging: "
-"allows you to verify that the template model was calculated correctly."
+"Сохранённая полезная нагрузка: получатели, ссылка на шаблон, заголовок и "
+"тело для прямой отправки, вычисленные данные модели и другие параметры. "
+"При отправке по шаблону здесь не обязательно содержится готовый HTML "
+"письма."
+msgstr "Saved payload: recipients, template reference, subject and body for direct sending, calculated model data, and other parameters. When sending from a template, this does not necessarily contain the finished email HTML."
 
 #: ../../settings_kb/notifications/notifications.rst:75
-msgid "Отправленное сообщение"
-msgstr "Sent Message"
+msgid "Отправленное сообщение (Sent message)"
+msgstr "Sent message"
 
 #: ../../settings_kb/notifications/notifications.rst:76
 msgid ""
-"Итоговое сообщение в том виде, в котором оно было отправлено получателю "
-"(после подстановки шаблона и вычисления модели)."
-msgstr ""
-"The final message exactly as it was sent to the recipient (after template"
-" substitution and model evaluation)."
+"Представление тела письма для записи в статусе SENT: заново строится по "
+"текущему шаблону и сохранённым данным модели. Это не архивная копия "
+"отправленного MIME-сообщения. После изменения шаблона вид может "
+"отличаться от отправленного; без доступного шаблона или при ошибке "
+"построения поле пустое."
+msgstr "A representation of the email body for a record in SENT state: rebuilt from the current template and saved model data. This is not an archived copy of the sent MIME message. After a template change, it may differ from the sent version; the field is empty if the template is unavailable or rendering fails."
+
+#: ../../settings_kb/notifications/notifications.rst:77
+msgid "Модель (Model)"
+msgstr "Model"
 
 #: ../../settings_kb/notifications/notifications.rst:78
+msgid ""
+"Данные из сохранённой команды, сопоставленные с Model текущего базового "
+"шаблона. Помогают проверить переменные; не заменяют проверку исходной "
+"полезной нагрузки."
+msgstr "Data from the saved command mapped to the current base template's Model. Helps verify variables; does not replace checking the original payload."
+
+#: ../../settings_kb/notifications/notifications.rst:80
 msgid ""
 "Поля **Время следующей попытки**, **Время первой ошибки** и **Тип "
 "ошибки** заполняются микросервисом и доступны только на чтение; в Records"
@@ -294,37 +305,42 @@ msgstr ""
 "Records API they correspond to the ``nextRetryAt``, ``firstErrorAt``, and"
 " ``failureKind`` attributes."
 
-#: ../../settings_kb/notifications/notifications.rst:84
+#: ../../settings_kb/notifications/notifications.rst:86
 msgid "1.2 Статусы"
 msgstr "1.2 Statuses"
 
-#: ../../settings_kb/notifications/notifications.rst:92
+#: ../../settings_kb/notifications/notifications.rst:94
 msgid "``WAIT_FOR_DISPATCH``"
 msgstr "``WAIT_FOR_DISPATCH``"
 
-#: ../../settings_kb/notifications/notifications.rst:93
+#: ../../settings_kb/notifications/notifications.rst:95
 msgid ""
 "Уведомление поставлено в очередь, например для отложенной отправки или "
 "массовой рассылки. Синхронная отправка может сразу сохранить итоговый "
 "статус."
-msgstr "The notification is queued, for example for delayed sending or bulk mail. Synchronous sending may save the final status immediately."
+msgstr ""
+"The notification is queued, for example for delayed sending or bulk mail."
+" Synchronous sending may save the final status immediately."
 
-#: ../../settings_kb/notifications/notifications.rst:94
+#: ../../settings_kb/notifications/notifications.rst:96
 msgid "``SENT``"
 msgstr "``SENT``"
 
-#: ../../settings_kb/notifications/notifications.rst:95
+#: ../../settings_kb/notifications/notifications.rst:97
 msgid ""
 "Канал принял сообщение. Для email возможна частичная доставка; статус не "
 "гарантирует прочтение или доставку каждому адресату. См. `4.2 Частичная "
 "доставка`_."
-msgstr "The channel accepted the message. Email may be partially delivered; status does not guarantee reading or delivery to every recipient. See `4.2 Partial Delivery`_."
+msgstr ""
+"The channel accepted the message. Email may be partially delivered; "
+"status does not guarantee reading or delivery to every recipient. See "
+"`4.2 Partial Delivery`_."
 
-#: ../../settings_kb/notifications/notifications.rst:96
+#: ../../settings_kb/notifications/notifications.rst:98
 msgid "``ERROR``"
 msgstr "``ERROR``"
 
-#: ../../settings_kb/notifications/notifications.rst:97
+#: ../../settings_kb/notifications/notifications.rst:99
 msgid ""
 "При отправке возникла ошибка, которая может пройти сама (недоступность "
 "SMTP, таймаут). Уведомление остаётся в очереди — см. поле **Время "
@@ -335,37 +351,37 @@ msgstr ""
 " **Time of next attempt** field. This is the only non-terminal status "
 "after an error."
 
-#: ../../settings_kb/notifications/notifications.rst:98
+#: ../../settings_kb/notifications/notifications.rst:100
 msgid "``FAILED``"
 msgstr "``FAILED``"
 
-#: ../../settings_kb/notifications/notifications.rst:99
+#: ../../settings_kb/notifications/notifications.rst:101
 msgid ""
 "Выявлена постоянная ошибка: например, некорректный адрес, ошибка шаблона "
 "или конфигурации отправителя. После её выявления автоматические повторы "
 "не назначаются. Постоянная ошибка может возникнуть и после нескольких "
 "временных ошибок."
-msgstr "A permanent error was identified, such as an invalid address, template error or sender configuration error. No automatic retries are scheduled afterward. Permanent errors may follow several temporary failures."
+msgstr ""
+"A permanent error was identified, such as an invalid address, template "
+"error or sender configuration error. No automatic retries are scheduled "
+"afterward. Permanent errors may follow several temporary failures."
 
-#: ../../settings_kb/notifications/notifications.rst:100
+#: ../../settings_kb/notifications/notifications.rst:102
 msgid "``EXPIRED``"
 msgstr "``EXPIRED``"
 
-#: ../../settings_kb/notifications/notifications.rst:101
+#: ../../settings_kb/notifications/notifications.rst:103
 msgid ""
-"Бюджет повторов исчерпан — превышено максимальное количество попыток "
-"(``max-attempts``) или окно повторов (``retry-window``). Автоматических "
-"повторов больше не будет."
-msgstr ""
-"The retry budget is exhausted — the maximum number of attempts (``max-"
-"attempts``) or the retry window (``retry-window``) has been exceeded. "
-"There will be no more automatic retries."
+"Достигнут максимум попыток (``max-attempts``), превышено окно повторов "
+"(``retry-window``) либо повторы отключены через ``retry.enabled=false``. "
+"Автоматических повторов больше не будет."
+msgstr "The maximum number of attempts (``max-attempts``) has been reached, the retry window (``retry-window``) exceeded, or retries disabled with ``retry.enabled=false``. There will be no further automatic retries."
 
-#: ../../settings_kb/notifications/notifications.rst:102
+#: ../../settings_kb/notifications/notifications.rst:104
 msgid "``BLOCKED``"
 msgstr "``BLOCKED``"
 
-#: ../../settings_kb/notifications/notifications.rst:103
+#: ../../settings_kb/notifications/notifications.rst:105
 msgid ""
 "Отправка заблокирована одним из :ref:`отправителей<senders>`. Повторных "
 "попыток не будет."
@@ -373,11 +389,11 @@ msgstr ""
 "Delivery was blocked by one of the :ref:`senders<senders>`. No further "
 "attempts will be made."
 
-#: ../../settings_kb/notifications/notifications.rst:104
+#: ../../settings_kb/notifications/notifications.rst:106
 msgid "``CANCELLED``"
 msgstr "``CANCELLED``"
 
-#: ../../settings_kb/notifications/notifications.rst:105
+#: ../../settings_kb/notifications/notifications.rst:107
 msgid ""
 "Отправка отменена — например, была удалена массовая рассылка, из которой "
 "создано уведомление. Запланированные повторы при этом останавливаются."
@@ -386,35 +402,34 @@ msgstr ""
 "notification was created was deleted. Scheduled retries are stopped in "
 "this case."
 
-#: ../../settings_kb/notifications/notifications.rst:106
+#: ../../settings_kb/notifications/notifications.rst:108
 msgid "``RECIPIENTS_NOT_FOUND``"
 msgstr "``RECIPIENTS_NOT_FOUND``"
 
-#: ../../settings_kb/notifications/notifications.rst:107
+#: ../../settings_kb/notifications/notifications.rst:109
 msgid ""
 "Не найдены получатели. Сообщение не отправлено; проверьте To, CC, BCC и "
 "разрешение ролей/выражений."
-msgstr "No recipients found. Nothing was sent; check To, CC, BCC and role/expression resolution."
+msgstr ""
+"No recipients found. Nothing was sent; check To, CC, BCC and "
+"role/expression resolution."
 
-#: ../../settings_kb/notifications/notifications.rst:111
+#: ../../settings_kb/notifications/notifications.rst:113
 msgid ""
 "Из статусов ``ERROR``, ``FAILED`` и ``EXPIRED`` уведомление можно вернуть"
-" в очередь вручную — действием **Повторить отправку сейчас** (см. `4.4 "
-"Ручная повторная отправка`_)."
-msgstr ""
-"From the ``ERROR``, ``FAILED``, and ``EXPIRED`` statuses, a notification "
-"can be returned to the queue manually — via the **Retry Sending Now** "
-"action (see `4.4 Manual Resending`_)."
+" в очередь вручную — действием **Повторить отправку сейчас (Retry now)** "
+"(см. `4.4 Ручная повторная отправка`_)."
+msgstr "Notifications in ``ERROR``, ``FAILED``, and ``EXPIRED`` states can be manually returned to the queue using **Retry now** (see `4.4 Manual Resending`_)."
 
-#: ../../settings_kb/notifications/notifications.rst:114
+#: ../../settings_kb/notifications/notifications.rst:116
 msgid "**Типичный жизненный цикл уведомления:**"
 msgstr "**Typical notification lifecycle:**"
 
-#: ../../settings_kb/notifications/notifications.rst:126
+#: ../../settings_kb/notifications/notifications.rst:128
 msgid "2. Журнал уведомлений"
 msgstr "2. Notifications Journal"
 
-#: ../../settings_kb/notifications/notifications.rst:128
+#: ../../settings_kb/notifications/notifications.rst:130
 msgid ""
 "Журнал **Уведомления** расположен в **Разделе администратора → "
 "Конфигурация уведомлений**:"
@@ -422,25 +437,29 @@ msgstr ""
 "The **Notifications** journal is located in **Admin Section → "
 "Notification Configuration**:"
 
-#: ../../settings_kb/notifications/notifications.rst:130
+#: ../../settings_kb/notifications/notifications.rst:132
 msgid ""
 "В журнале отображаются зарегистрированные уведомления с учётом прав, "
 "фильтров и контекста рабочего пространства. Тестовое письмо при старте "
 "сервиса отправляется отдельным путём и не обязано появляться в этом "
 "журнале."
-msgstr "The journal shows registered notifications subject to permissions, filters and workspace context. Startup test email uses a separate path and need not appear here."
+msgstr ""
+"The journal shows registered notifications subject to permissions, "
+"filters and workspace context. Startup test email uses a separate path "
+"and need not appear here."
 
-#: ../../settings_kb/notifications/notifications.rst:132
+#: ../../settings_kb/notifications/notifications.rst:134
 msgid ""
-"На текущий момент поддерживается только простая текстовая фильтрация "
-"полей через ``ИЛИ``."
-msgstr "Currently, only simple text field filtering using ``OR`` is supported."
+"Для поиска используйте доступные фильтры колонок и текстовый поиск "
+"журнала. Набор колонок определяется настройками журнала; отдельной "
+"колонки получателей в стандартной конфигурации нет."
+msgstr "Use available column filters and the journal text search to find notifications. Journal settings determine the columns; the standard configuration has no separate recipients column."
 
-#: ../../settings_kb/notifications/notifications.rst:139
+#: ../../settings_kb/notifications/notifications.rst:141
 msgid "3. Диагностика проблем с доставкой"
 msgstr "3. Diagnosing delivery issues"
 
-#: ../../settings_kb/notifications/notifications.rst:141
+#: ../../settings_kb/notifications/notifications.rst:143
 msgid ""
 "Если уведомление не доходит до получателя, используйте журнал уведомлений"
 " для диагностики."
@@ -452,19 +471,18 @@ msgstr ""
 msgid "Алгоритм"
 msgstr "Algorithm"
 
-#: ../../settings_kb/notifications/notifications.rst:146
+#: ../../settings_kb/notifications/notifications.rst:148
 msgid ""
-"Найдите нужное уведомление в журнале — по получателю, шаблону или времени"
-" отправки."
-msgstr ""
-"Find the notification in the journal — by recipient, template, or send "
-"time."
+"Найдите нужное уведомление в журнале — по идентификатору, шаблону или "
+"времени отправки. Получателей проверяйте в сохранённых данных "
+"уведомления."
+msgstr "Find the notification in the journal by identifier, template, or sending time. Check recipients in the saved notification data."
 
-#: ../../settings_kb/notifications/notifications.rst:147
+#: ../../settings_kb/notifications/notifications.rst:149
 msgid "Проверьте **Статус** уведомления:"
 msgstr "Check the notification **Status**:"
 
-#: ../../settings_kb/notifications/notifications.rst:149
+#: ../../settings_kb/notifications/notifications.rst:151
 msgid ""
 "``ERROR`` — временная ошибка, повторы продолжаются. Смотрите поля "
 "**Сообщение ошибки** и **Время следующей попытки**. Типичная причина — "
@@ -474,7 +492,7 @@ msgstr ""
 "Message** and **Time of next attempt** fields. A common cause is SMTP "
 "server unavailability."
 
-#: ../../settings_kb/notifications/notifications.rst:151
+#: ../../settings_kb/notifications/notifications.rst:153
 msgid ""
 "``FAILED`` — постоянная ошибка. Смотрите поля **Сообщение ошибки** и "
 "**Трассировка стека ошибки**. Типичные причины: неверный адрес "
@@ -486,7 +504,7 @@ msgstr ""
 "template rendering error, an incorrect sender configuration. Retrying "
 "without fixing the cause will not help."
 
-#: ../../settings_kb/notifications/notifications.rst:154
+#: ../../settings_kb/notifications/notifications.rst:156
 msgid ""
 "``EXPIRED`` — бюджет повторов исчерпан. Смотрите **Сообщение ошибки**: "
 "как правило, SMTP-сервер был недоступен дольше, чем настроенное окно "
@@ -496,7 +514,7 @@ msgstr ""
 " typically, the SMTP server was unavailable longer than the configured "
 "retry window."
 
-#: ../../settings_kb/notifications/notifications.rst:156
+#: ../../settings_kb/notifications/notifications.rst:158
 msgid ""
 "``BLOCKED`` — уведомление заблокировано настройками "
 ":ref:`отправителя<senders>`. Проверьте конфигурацию активных отправителей"
@@ -506,15 +524,13 @@ msgstr ""
 "settings. Check the configuration of active senders and the blocking "
 "conditions."
 
-#: ../../settings_kb/notifications/notifications.rst:158
+#: ../../settings_kb/notifications/notifications.rst:160
 msgid ""
-"``WAIT_FOR_DISPATCH`` — уведомление ещё не обработано. Возможна проблема "
-"с доступностью SMTP или большой очередью."
-msgstr ""
-"``WAIT_FOR_DISPATCH`` — the notification has not been processed yet. "
-"There may be an SMTP availability issue or a large queue."
+"``WAIT_FOR_DISPATCH`` — уведомление ещё не обработано. Проверьте "
+"отложенную дату отправки, работу обработчика очереди и её размер."
+msgstr "``WAIT_FOR_DISPATCH`` — the notification has not been processed yet. Check the delayed sending date, queue handler operation, and queue size."
 
-#: ../../settings_kb/notifications/notifications.rst:161
+#: ../../settings_kb/notifications/notifications.rst:163
 msgid ""
 "Откройте поле **Данные уведомления** — убедитесь, что получатели, тема и "
 "тело письма вычислены корректно."
@@ -522,27 +538,25 @@ msgstr ""
 "Open the **Notification Data** field — verify that the recipients, "
 "subject, and body were calculated correctly."
 
-#: ../../settings_kb/notifications/notifications.rst:162
-msgid "Откройте поле **Отправленное сообщение** — проверьте финальный вид письма."
-msgstr ""
-"Open the **Sent Message** field — review the final appearance of the "
-"email."
-
-#: ../../settings_kb/notifications/notifications.rst:163
+#: ../../settings_kb/notifications/notifications.rst:164
 msgid ""
-"Устранив причину (например, восстановив SMTP-сервер или исправив адрес "
-"получателя), вернитесь в журнал и выполните действие **Повторить отправку"
-" сейчас** (см. `4.4 Ручная повторная отправка`_)."
-msgstr ""
-"Once the cause is resolved (e.g., the SMTP server is restored or the "
-"recipient address is fixed), return to the journal and perform the "
-"**Retry Sending Now** action (see `4.4 Manual Resending`_)."
+"Для SENT откройте **Отправленное сообщение** как вспомогательное "
+"представление. Пустое поле у ошибочного уведомления ожидаемо; оно не "
+"доказывает отсутствие сформированного письма."
+msgstr "For SENT, open **Sent message** as a supplementary view. An empty field for a failed notification is expected; it does not prove that no email was generated."
 
-#: ../../settings_kb/notifications/notifications.rst:168
+#: ../../settings_kb/notifications/notifications.rst:166
+msgid ""
+"Устранив причину (например, восстановив SMTP-сервер или исправив шаблон),"
+" вернитесь в журнал и выполните действие **Повторить отправку сейчас "
+"(Retry now)** (см. `4.4 Ручная повторная отправка`_)."
+msgstr "After fixing the cause (for example, restoring the SMTP server or correcting the template), return to the journal and run **Retry now** (see `4.4 Manual Resending`_)."
+
+#: ../../settings_kb/notifications/notifications.rst:171
 msgid "4. Повторные попытки отправки"
 msgstr "4. Retry Attempts"
 
-#: ../../settings_kb/notifications/notifications.rst:172
+#: ../../settings_kb/notifications/notifications.rst:175
 msgid ""
 "Механизм повторных отправок переработан в релизе платформы 2026.3 (см. "
 ":ref:`изменения обратной совместимости <breaking_changes_2026.3>`)."
@@ -550,11 +564,11 @@ msgstr ""
 "The retry mechanism was reworked in platform release 2026.3 (see "
 ":ref:`backward compatibility changes <breaking_changes_2026.3>`)."
 
-#: ../../settings_kb/notifications/notifications.rst:176
+#: ../../settings_kb/notifications/notifications.rst:179
 msgid "4.1 Как это работает"
 msgstr "4.1 How It Works"
 
-#: ../../settings_kb/notifications/notifications.rst:178
+#: ../../settings_kb/notifications/notifications.rst:181
 msgid ""
 "Если отправка уведомления не удалась, микросервис классифицирует ошибку и"
 " решает, имеет ли смысл повтор."
@@ -562,16 +576,20 @@ msgstr ""
 "If sending a notification fails, the microservice classifies the error "
 "and decides whether a retry makes sense."
 
-#: ../../settings_kb/notifications/notifications.rst:180
+#: ../../settings_kb/notifications/notifications.rst:183
 msgid ""
 "**Постоянные ошибки** — те, которые повтор не исправит: некорректный "
 "адрес получателя, ошибка шаблона, нечитаемая конфигурация отправителя, "
 "большинство отказов SMTP с кодом 5xx. После выявления такой ошибки "
 "уведомление переходит в ``FAILED``, дальнейшие автоматические повторы не "
 "назначаются."
-msgstr "**Permanent errors** are not fixed by retrying: invalid recipient addresses, template errors, unreadable sender configurations and most SMTP 5xx rejections. Detection sets ``FAILED`` with no further automatic retries."
+msgstr ""
+"**Permanent errors** are not fixed by retrying: invalid recipient "
+"addresses, template errors, unreadable sender configurations and most "
+"SMTP 5xx rejections. Detection sets ``FAILED`` with no further automatic "
+"retries."
 
-#: ../../settings_kb/notifications/notifications.rst:184
+#: ../../settings_kb/notifications/notifications.rst:187
 msgid ""
 "**Временные ошибки** — недоступность SMTP-сервера, таймаут, отказ с кодом"
 " 4xx, переполненный почтовый ящик получателя. Уведомление остаётся в "
@@ -581,16 +599,20 @@ msgstr ""
 " with a 4xx code, a full recipient mailbox. The notification remains in "
 "the ``ERROR`` status, and retries are performed within the budget."
 
-#: ../../settings_kb/notifications/notifications.rst:187
+#: ../../settings_kb/notifications/notifications.rst:190
 msgid ""
 "К временным относятся также SMTP 552 и ответы 5xx с указанием ``quota``. "
 "Если в цепочке почтовых ошибок есть временная причина или остались "
 "допустимые, но не обслуженные адресаты, классификатор сохраняет "
 "возможность повтора. Явная постоянная ошибка конфигурации или шаблона "
 "имеет приоритет."
-msgstr "SMTP 552 and 5xx responses mentioning ``quota`` are also temporary. A temporary cause in the mail error chain or valid unserved recipients preserves retry eligibility. Explicit permanent configuration or template errors take precedence."
+msgstr ""
+"SMTP 552 and 5xx responses mentioning ``quota`` are also temporary. A "
+"temporary cause in the mail error chain or valid unserved recipients "
+"preserves retry eligibility. Explicit permanent configuration or template"
+" errors take precedence."
 
-#: ../../settings_kb/notifications/notifications.rst:189
+#: ../../settings_kb/notifications/notifications.rst:192
 msgid ""
 "Неизвестные ошибки считаются временными: ложный вердикт \"постоянная "
 "ошибка\" безвозвратно теряет письмо, а лишние повторы стоят лишь "
@@ -600,7 +622,7 @@ msgstr ""
 "verdict loses the email irrecoverably, while extra retries only cost a "
 "few cheap attempts."
 
-#: ../../settings_kb/notifications/notifications.rst:192
+#: ../../settings_kb/notifications/notifications.rst:195
 msgid ""
 "Интервал между повторами растёт по экспоненте: первый повтор через "
 "``initial-interval``, каждый следующий в ``multiplier`` раз дольше "
@@ -611,34 +633,41 @@ msgid ""
 "умолчанию последовательность пауз — примерно 1 мин, 3 мин, 9 мин, 27 мин,"
 " 81 мин, далее по 2 часа. Из-за разброса фактическая пауза может "
 "превышать ``max-interval`` до 20%."
-msgstr "Retry intervals grow exponentially: first ``initial-interval``, then each ``multiplier`` times the previous, capped at base ``max-interval``. Random ±20% jitter prevents queued notifications hitting SMTP simultaneously. Default pauses are about 1, 3, 9, 27 and 81 minutes, then 2 hours. Jitter can exceed ``max-interval`` by up to 20%."
-
-#: ../../settings_kb/notifications/notifications.rst:198
-msgid ""
-"Бюджет повторов ограничен с двух сторон: количеством попыток (``max-"
-"attempts``) и окном повторов (``retry-window``, отсчитывается от первой "
-"ошибки). Что закончится первым, то и переводит уведомление в статус "
-"``EXPIRED``."
 msgstr ""
-"The retry budget is limited on two sides: by the number of attempts "
-"(``max-attempts``) and by the retry window (``retry-window``, counted "
-"from the first error). Whichever runs out first moves the notification to"
-" the ``EXPIRED`` status."
+"Retry intervals grow exponentially: first ``initial-interval``, then each"
+" ``multiplier`` times the previous, capped at base ``max-interval``. "
+"Random ±20% jitter prevents queued notifications hitting SMTP "
+"simultaneously. Default pauses are about 1, 3, 9, 27 and 81 minutes, then"
+" 2 hours. Jitter can exceed ``max-interval`` by up to 20%."
 
-#: ../../settings_kb/notifications/notifications.rst:204
+#: ../../settings_kb/notifications/notifications.rst:201
+msgid ""
+"Бюджет повторов ограничен количеством попыток (``max-attempts``) и окном "
+"повторов (``retry-window``, отсчитывается от первой ошибки). При "
+"обработке очередной временной ошибки достижение любого из ограничений "
+"переводит уведомление в ``EXPIRED``. Окно не является гарантированным "
+"сроком доставки или отдельным таймером отмены: оно проверяется после "
+"неудачной попытки."
+msgstr "The retry budget is limited by the attempt count (``max-attempts``) and retry window (``retry-window``, measured from the first error). When processing another temporary error, reaching either limit moves the notification to ``EXPIRED``. The window is neither a guaranteed delivery deadline nor a separate cancellation timer: it is checked after a failed attempt."
+
+#: ../../settings_kb/notifications/notifications.rst:208
 msgid ""
 "Захват записи и аренда защищают от одновременной обработки несколькими "
 "репликами. После сбоя записи снова становятся доступны по истечении "
 "``lease-time``. Это не гарантирует единственную доставку: если SMTP уже "
 "принял письмо, а результат не успел сохраниться, повтор может создать "
 "дубль."
-msgstr "Record claiming and leases prevent concurrent processing by replicas. After failure, records become available again after ``lease-time``. This does not guarantee single delivery: if SMTP accepted mail but the result was not saved, a retry may duplicate it."
+msgstr ""
+"Record claiming and leases prevent concurrent processing by replicas. "
+"After failure, records become available again after ``lease-time``. This "
+"does not guarantee single delivery: if SMTP accepted mail but the result "
+"was not saved, a retry may duplicate it."
 
-#: ../../settings_kb/notifications/notifications.rst:207
+#: ../../settings_kb/notifications/notifications.rst:211
 msgid "4.2 Частичная доставка"
 msgstr "4.2 Partial Delivery"
 
-#: ../../settings_kb/notifications/notifications.rst:209
+#: ../../settings_kb/notifications/notifications.rst:213
 msgid ""
 "Если письмо адресовано нескольким получателям и почтовый сервер принял "
 "его только для части из них, уведомление считается отправленным (статус "
@@ -652,11 +681,11 @@ msgstr ""
 "**Error Message** field. Resending is not performed in this case: it "
 "would mean a duplicate email for everyone who already received it."
 
-#: ../../settings_kb/notifications/notifications.rst:215
+#: ../../settings_kb/notifications/notifications.rst:219
 msgid "4.3 Настройка"
 msgstr "4.3 Configuration"
 
-#: ../../settings_kb/notifications/notifications.rst:217
+#: ../../settings_kb/notifications/notifications.rst:221
 msgid ""
 "Параметры задаются в конфигурации микросервиса (см. :ref:`настройка "
 "подключения <ecos-notifications-settings>`) в блоке ``ecos-"
@@ -666,125 +695,128 @@ msgstr ""
 ":ref:`connection settings <ecos-notifications-settings>`) in the ``ecos-"
 "notifications.retry`` block:"
 
-#: ../../settings_kb/notifications/notifications.rst:223
+#: ../../settings_kb/notifications/notifications.rst:227
 msgid "Параметр"
 msgstr "Parameter"
 
-#: ../../settings_kb/notifications/notifications.rst:224
+#: ../../settings_kb/notifications/notifications.rst:228
 msgid "По умолчанию"
 msgstr "Default"
 
-#: ../../settings_kb/notifications/notifications.rst:226
+#: ../../settings_kb/notifications/notifications.rst:230
 msgid "``enabled``"
 msgstr "``enabled``"
 
-#: ../../settings_kb/notifications/notifications.rst:227
+#: ../../settings_kb/notifications/notifications.rst:231
 msgid "``true``"
 msgstr "``true``"
 
-#: ../../settings_kb/notifications/notifications.rst:228
-msgid "``false`` — первая же ошибка переводит уведомление в терминальный статус."
-msgstr ""
-"``false`` — the very first error moves the notification to a terminal "
-"status."
+#: ../../settings_kb/notifications/notifications.rst:232
+msgid ""
+"``false`` отключает автоматические повторы: постоянная ошибка даёт "
+"FAILED, временная — EXPIRED. Уже запланированные повторы также "
+"прекращаются; ручной RETRY остаётся доступен."
+msgstr "``false`` disables automatic retries: a permanent error results in FAILED, a temporary error in EXPIRED. Already scheduled retries also stop; manual RETRY remains available."
 
-#: ../../settings_kb/notifications/notifications.rst:229
+#: ../../settings_kb/notifications/notifications.rst:233
 msgid "``poll-interval``"
 msgstr "``poll-interval``"
 
-#: ../../settings_kb/notifications/notifications.rst:230
+#: ../../settings_kb/notifications/notifications.rst:234
 msgid "``30s``"
 msgstr "``30s``"
 
-#: ../../settings_kb/notifications/notifications.rst:231
+#: ../../settings_kb/notifications/notifications.rst:235
 msgid "Как часто проверяется очередь повторов."
 msgstr "How often the retry queue is checked."
 
-#: ../../settings_kb/notifications/notifications.rst:232
+#: ../../settings_kb/notifications/notifications.rst:236
 msgid "``batch-size``"
 msgstr "``batch-size``"
 
-#: ../../settings_kb/notifications/notifications.rst:233
+#: ../../settings_kb/notifications/notifications.rst:237
 msgid "``50``"
 msgstr "``50``"
 
-#: ../../settings_kb/notifications/notifications.rst:234
+#: ../../settings_kb/notifications/notifications.rst:238
 msgid "Сколько уведомлений берётся в обработку за один проход."
 msgstr "How many notifications are taken for processing in a single pass."
 
-#: ../../settings_kb/notifications/notifications.rst:235
+#: ../../settings_kb/notifications/notifications.rst:239
 msgid "``max-attempts``"
 msgstr "``max-attempts``"
 
-#: ../../settings_kb/notifications/notifications.rst:236
+#: ../../settings_kb/notifications/notifications.rst:240
 msgid "``20``"
 msgstr "``20``"
 
-#: ../../settings_kb/notifications/notifications.rst:237
-msgid "Максимум попыток отправки."
-msgstr "Maximum number of send attempts."
+#: ../../settings_kb/notifications/notifications.rst:241
+msgid ""
+"Максимум попыток отправки, включая первоначальную попытку, а не только "
+"повторы."
+msgstr "Maximum sending attempts, including the initial attempt, rather than retries alone."
 
-#: ../../settings_kb/notifications/notifications.rst:238
+#: ../../settings_kb/notifications/notifications.rst:242
 msgid "``initial-interval``"
 msgstr "``initial-interval``"
 
-#: ../../settings_kb/notifications/notifications.rst:239
+#: ../../settings_kb/notifications/notifications.rst:243
 msgid "``1m``"
 msgstr "``1m``"
 
-#: ../../settings_kb/notifications/notifications.rst:240
+#: ../../settings_kb/notifications/notifications.rst:244
 msgid "Пауза перед первым повтором."
 msgstr "The pause before the first retry."
 
-#: ../../settings_kb/notifications/notifications.rst:241
+#: ../../settings_kb/notifications/notifications.rst:245
 msgid "``multiplier``"
 msgstr "``multiplier``"
 
-#: ../../settings_kb/notifications/notifications.rst:242
+#: ../../settings_kb/notifications/notifications.rst:246
 msgid "``3.0``"
 msgstr "``3.0``"
 
-#: ../../settings_kb/notifications/notifications.rst:243
+#: ../../settings_kb/notifications/notifications.rst:247
 msgid "Во сколько раз растёт пауза."
 msgstr "How many times the pause grows."
 
-#: ../../settings_kb/notifications/notifications.rst:244
+#: ../../settings_kb/notifications/notifications.rst:248
 msgid "``max-interval``"
 msgstr "``max-interval``"
 
-#: ../../settings_kb/notifications/notifications.rst:245
+#: ../../settings_kb/notifications/notifications.rst:249
 msgid "``2h``"
 msgstr "``2h``"
 
-#: ../../settings_kb/notifications/notifications.rst:246
-msgid "Максимальная пауза между повторами."
-msgstr "The maximum pause between retries."
+#: ../../settings_kb/notifications/notifications.rst:250
+msgid "Максимальная базовая пауза до добавления случайного разброса ±20%."
+msgstr "Maximum base delay before adding ±20% random jitter."
 
-#: ../../settings_kb/notifications/notifications.rst:247
+#: ../../settings_kb/notifications/notifications.rst:251
 msgid "``retry-window``"
 msgstr "``retry-window``"
 
-#: ../../settings_kb/notifications/notifications.rst:248
+#: ../../settings_kb/notifications/notifications.rst:252
 msgid "``24h``"
 msgstr "``24h``"
 
-#: ../../settings_kb/notifications/notifications.rst:249
+#: ../../settings_kb/notifications/notifications.rst:253
 msgid "Окно повторов от первой ошибки."
 msgstr "The retry window counted from the first error."
 
-#: ../../settings_kb/notifications/notifications.rst:250
+#: ../../settings_kb/notifications/notifications.rst:254
 msgid "``lease-time``"
 msgstr "``lease-time``"
 
-#: ../../settings_kb/notifications/notifications.rst:251
+#: ../../settings_kb/notifications/notifications.rst:255
 msgid "``15m``"
 msgstr "``15m``"
 
-#: ../../settings_kb/notifications/notifications.rst:252
+#: ../../settings_kb/notifications/notifications.rst:256
 msgid "Аренда уведомления, взятого репликой в обработку."
 msgstr "The lease on a notification taken for processing by a replica."
 
-#: ../../settings_kb/notifications/notifications.rst:254
+#: ../../settings_kb/notifications/notifications.rst:258
 msgid ""
 "Показаны значения по умолчанию — задавать блок целиком не требуется, "
 "достаточно переопределить нужные параметры:"
@@ -792,7 +824,7 @@ msgstr ""
 "Default values are shown — it is not necessary to set the entire block, "
 "it is enough to override the parameters you need:"
 
-#: ../../settings_kb/notifications/notifications.rst:265
+#: ../../settings_kb/notifications/notifications.rst:269
 msgid ""
 "Некорректные значения (нулевой ``batch-size``, ``multiplier`` меньше 1, "
 "неположительные интервалы) не дают микросервису запуститься — ошибка "
@@ -802,7 +834,7 @@ msgstr ""
 "positive intervals) prevent the microservice from starting — the error "
 "will be visible in the log at startup."
 
-#: ../../settings_kb/notifications/notifications.rst:268
+#: ../../settings_kb/notifications/notifications.rst:272
 msgid ""
 "Параметр ``lease-time`` должен превышать ``batch-size`` × максимальное "
 "время отправки одного письма, иначе другая реплика может взять в работу "
@@ -816,7 +848,7 @@ msgstr ""
 "``spring.mail.properties.mail.smtp.*timeout`` timeouts must always be "
 "finite."
 
-#: ../../settings_kb/notifications/notifications.rst:272
+#: ../../settings_kb/notifications/notifications.rst:276
 msgid ""
 "Даже при ``enabled: false`` ручная повторная отправка продолжает "
 "работать: уведомление получит ровно одну попытку."
@@ -824,69 +856,75 @@ msgstr ""
 "Even with ``enabled: false``, manual resending continues to work: the "
 "notification will get exactly one attempt."
 
-#: ../../settings_kb/notifications/notifications.rst:277
+#: ../../settings_kb/notifications/notifications.rst:281
 msgid ""
 "Устаревший блок настроек ``ecos-notifications.error-notification`` "
 "(параметры ``ttl``, ``delay``, ``min-try-count``) больше не влияет на "
-"поведение. Стенды с ним запускаются без ошибок, но в лог пишется "
-"предупреждение — такие настройки следует перенести в блок ``retry``."
-msgstr ""
-"The deprecated ``ecos-notifications.error-notification`` settings block "
-"(parameters ``ttl``, ``delay``, ``min-try-count``) no longer affects "
-"behavior. Stands with it still start without errors, but a warning is "
-"written to the log — such settings should be moved to the ``retry`` "
-"block."
+"поведение. Эти параметры принимаются для совместимости; при значениях, "
+"отличающихся от старых значений по умолчанию, в лог пишется "
+"предупреждение. Рабочие настройки повторов следует задавать в блоке "
+"``retry``."
+msgstr "The obsolete ``ecos-notifications.error-notification`` settings block (``ttl``, ``delay``, ``min-try-count``) no longer affects behavior. These parameters are accepted for compatibility; values differing from the old defaults produce a log warning. Configure active retry settings in the ``retry`` block."
 
-#: ../../settings_kb/notifications/notifications.rst:282
+#: ../../settings_kb/notifications/notifications.rst:287
 msgid "4.4 Ручная повторная отправка"
 msgstr "4.4 Manual Resending"
 
-#: ../../settings_kb/notifications/notifications.rst:284
+#: ../../settings_kb/notifications/notifications.rst:289
 msgid ""
-"Действие **Повторить отправку сейчас** доступно в журнале уведомлений и "
-"на карточке уведомления — для уведомлений в статусах ``ERROR``, "
-"``FAILED`` и ``EXPIRED``. Действие возвращает уведомление в очередь "
-"повторов со сброшенным бюджетом: счётчик попыток обнуляется, а "
+"Действие **Повторить отправку сейчас (Retry now)** доступно в журнале "
+"уведомлений и на карточке уведомления — для уведомлений в статусах "
+"``ERROR``, ``FAILED`` и ``EXPIRED``. Действие возвращает уведомление в "
+"очередь повторов со сброшенным бюджетом: счётчик попыток обнуляется, а "
 "запланированное **Время следующей попытки** сбрасывается на текущий "
 "момент. Запись становится доступной для одного из ближайших проходов "
 "планировщика. Интервал между проходами по умолчанию 30 секунд; "
 "фактическое ожидание зависит от очереди и длительности предыдущей "
 "обработки."
-msgstr "**Retry sending now** is available in the notification journal and card for ``ERROR``, ``FAILED`` and ``EXPIRED``. It requeues with a reset budget: attempt count becomes zero and **Next attempt time** becomes now. The record is available to an upcoming scheduler pass. The default interval is 30 seconds; actual wait depends on queue and previous processing duration."
+msgstr "**Retry now** is available in the notifications journal and on the notification card for ``ERROR``, ``FAILED``, and ``EXPIRED`` notifications. It returns the notification to the retry queue with a reset budget: the attempt counter is reset to zero, and the scheduled **Next retry time** is set to the current time. The record becomes available for an upcoming scheduler pass. The default interval between passes is 30 seconds; actual waiting time depends on the queue and the duration of previous processing."
 
-#: ../../settings_kb/notifications/notifications.rst:289
+#: ../../settings_kb/notifications/notifications.rst:294
 msgid "Действие доступно администраторам и системным пользователям."
 msgstr "The action is available to administrators and system users."
 
-#: ../../settings_kb/notifications/notifications.rst:293
+#: ../../settings_kb/notifications/notifications.rst:296
 msgid ""
-"Похожее по названию действие **Отправить повторно** (``RESEND``) "
-"предлагается для уведомлений в остальных статусах, если не заполнены "
-"``bulkMailRef`` и ``delayedSend``. В штатном интерфейсе оно не "
-"предлагается для уведомлений рассылки и записей с отложенной отправкой:"
-msgstr "The similarly named **Resend** (``RESEND``) is offered for other statuses if ``bulkMailRef`` and ``delayedSend`` are empty. The standard UI does not offer it for bulk or delayed notifications:"
+"RETRY использует сохранённую команду: получатели и загруженные значения "
+"модели не вычисляются заново по документу. Если нужно изменить адресатов "
+"или обновить данные документа, сформируйте новое уведомление с нужными "
+"параметрами. Исправление email в карточке пользователя само по себе не "
+"меняет адрес в уже сохранённой команде."
+msgstr "RETRY uses the saved command: recipients and loaded model values are not recalculated from the document. To change recipients or refresh document data, create a new notification with the required parameters. Correcting an email address on a user card does not itself change the address in a saved command."
 
 #: ../../settings_kb/notifications/notifications.rst:300
+msgid ""
+"Похожее по названию действие **Отправить повторно (Resend)** (``RESEND``)"
+" предлагается для уведомлений в остальных статусах, если не заполнены "
+"``bulkMailRef`` и ``delayedSend``. В штатном интерфейсе оно не "
+"предлагается для уведомлений рассылки и записей с отложенной отправкой:"
+msgstr "The similarly named **Resend** action (``RESEND``) is offered for notifications in other states when ``bulkMailRef`` and ``delayedSend`` are empty. The standard interface does not offer it for bulk mailing notifications or delayed records:"
+
+#: ../../settings_kb/notifications/notifications.rst:307
 msgid "Действие"
 msgstr "Action"
 
-#: ../../settings_kb/notifications/notifications.rst:301
+#: ../../settings_kb/notifications/notifications.rst:308
 msgid "Для каких статусов"
 msgstr "For Which Statuses"
 
-#: ../../settings_kb/notifications/notifications.rst:302
+#: ../../settings_kb/notifications/notifications.rst:309
 msgid "Что происходит"
 msgstr "What Happens"
 
-#: ../../settings_kb/notifications/notifications.rst:303
-msgid "**Повторить отправку сейчас**"
-msgstr "**Retry Sending Now**"
+#: ../../settings_kb/notifications/notifications.rst:310
+msgid "**Повторить отправку сейчас (Retry now)**"
+msgstr "**Retry now**"
 
-#: ../../settings_kb/notifications/notifications.rst:304
+#: ../../settings_kb/notifications/notifications.rst:311
 msgid "``ERROR``, ``FAILED``, ``EXPIRED``"
 msgstr "``ERROR``, ``FAILED``, ``EXPIRED``"
 
-#: ../../settings_kb/notifications/notifications.rst:305
+#: ../../settings_kb/notifications/notifications.rst:312
 msgid ""
 "Работает с той же записью уведомления: сбрасывает бюджет повторов и "
 "возвращает её в очередь."
@@ -894,15 +932,15 @@ msgstr ""
 "Works with the same notification record: resets the retry budget and "
 "returns it to the queue."
 
-#: ../../settings_kb/notifications/notifications.rst:306
-msgid "**Отправить повторно** (``RESEND``)"
+#: ../../settings_kb/notifications/notifications.rst:313
+msgid "**Отправить повторно (Resend)** (``RESEND``)"
 msgstr "**Resend** (``RESEND``)"
 
-#: ../../settings_kb/notifications/notifications.rst:307
+#: ../../settings_kb/notifications/notifications.rst:314
 msgid "Остальные статусы; ``bulkMailRef`` и ``delayedSend`` пусты."
 msgstr "Other statuses; ``bulkMailRef`` and ``delayedSend`` empty."
 
-#: ../../settings_kb/notifications/notifications.rst:308
+#: ../../settings_kb/notifications/notifications.rst:315
 msgid ""
 "Формирует и отправляет новое уведомление, оставляя исходную запись без "
 "изменений."
@@ -1060,3 +1098,82 @@ msgstr "Forms and sends a new notification, leaving the original record unchange
 
 #~ msgid "остальные статусы"
 #~ msgstr "other statuses"
+
+#~ msgid "Рекорд"
+#~ msgstr "Record"
+
+#~ msgid "Шаблон"
+#~ msgstr "Template"
+
+#~ msgid "Изменено"
+#~ msgstr "Modified"
+
+#~ msgid "Создано из"
+#~ msgstr "Created From"
+
+#~ msgid ""
+#~ "Источник уведомления — ссылка на объект"
+#~ " (например, массовую рассылку), из которого"
+#~ " было создано уведомление. Для уведомлений"
+#~ " из BPMN-процессов поле пустое."
+#~ msgstr ""
+#~ "The notification source — a reference"
+#~ " to the object (e.g. a bulk "
+#~ "mailing) from which the notification was"
+#~ " created. Empty for notifications from "
+#~ "BPMN processes."
+
+#~ msgid "Тип ошибки"
+#~ msgstr "Error Type"
+
+#~ msgid ""
+#~ "Полное JSON-представление уведомления — вся"
+#~ " полезная нагрузка (получатели, заголовок, "
+#~ "тело, вложения и т.д.). Удобно для "
+#~ "отладки: позволяет убедиться, что модель "
+#~ "шаблона вычислилась корректно."
+#~ msgstr ""
+#~ "Full JSON representation of the "
+#~ "notification — all payload data "
+#~ "(recipients, subject, body, attachments, "
+#~ "etc.). Useful for debugging: allows you"
+#~ " to verify that the template model"
+#~ " was calculated correctly."
+
+#~ msgid ""
+#~ "Итоговое сообщение в том виде, в "
+#~ "котором оно было отправлено получателю "
+#~ "(после подстановки шаблона и вычисления "
+#~ "модели)."
+#~ msgstr ""
+#~ "The final message exactly as it "
+#~ "was sent to the recipient (after "
+#~ "template substitution and model evaluation)."
+
+#~ msgid ""
+#~ "На текущий момент поддерживается только "
+#~ "простая текстовая фильтрация полей через "
+#~ "``ИЛИ``."
+#~ msgstr "Currently, only simple text field filtering using ``OR`` is supported."
+
+#~ msgid ""
+#~ "Откройте поле **Отправленное сообщение** — "
+#~ "проверьте финальный вид письма."
+#~ msgstr ""
+#~ "Open the **Sent Message** field — "
+#~ "review the final appearance of the "
+#~ "email."
+
+#~ msgid ""
+#~ "``false`` — первая же ошибка переводит"
+#~ " уведомление в терминальный статус."
+#~ msgstr ""
+#~ "``false`` — the very first error "
+#~ "moves the notification to a terminal "
+#~ "status."
+
+#~ msgid "Максимум попыток отправки."
+#~ msgstr "Maximum number of send attempts."
+
+#~ msgid "Максимальная пауза между повторами."
+#~ msgstr "The maximum pause between retries."

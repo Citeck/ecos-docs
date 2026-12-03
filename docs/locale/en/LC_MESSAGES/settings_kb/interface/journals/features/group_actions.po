@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -28,16 +28,11 @@ msgstr "Contents"
 
 #: ../../settings_kb/interface/journals/features/group_actions.rst:9
 msgid ""
-"Групповые действия позволяют применять действие одновременно к нескольким"
-" записям журнала: к выбранным, к результатам фильтрации или к конкретным "
-"записям. Они задаются в конфигурации журнала в поле **actions** и "
-"управляются через реализацию ``ActionsExecutor`` на стороне UI."
-msgstr ""
-"Group actions allow applying an action simultaneously to multiple journal"
-" records: to selected records, to filtered results, or to specific "
-"records. They are defined in the journal configuration in the **actions**"
-" field and are managed through the ``ActionsExecutor`` implementation on "
-"the UI side."
+"Групповые действия позволяют применять действие к выбранным записям "
+"журнала или к результатам текущего запроса. Конкретный исполнитель "
+"определяет, обрабатываются ли записи одним запросом, по очереди или "
+"партиями. Тот же UI-механизм поддерживает действия для одной записи."
+msgstr "Bulk actions apply an action to selected journal records or current query results. The specific executor determines whether records are processed in one request, sequentially, or in batches. The same UI mechanism supports single-record actions."
 
 #: ../../settings_kb/interface/journals/features/group_actions.rst:11
 msgid ""
@@ -48,14 +43,36 @@ msgstr ""
 "<https://www.youtube.com/watch?v=k6Qd9I4B4cs>`_"
 
 #: ../../settings_kb/interface/journals/features/group_actions.rst:13
-msgid ""
-"Для добавления групповых действий в новом конфиге журналов следует "
-"использовать поле **actions (List<RecordRef>)**."
-msgstr ""
-"To add group actions in the new journal configuration, use the **actions "
-"(List<RecordRef>)** field."
+msgid "В конфигурации журнала используются:"
+msgstr "Journal configuration uses:"
 
 #: ../../settings_kb/interface/journals/features/group_actions.rst:15
+msgid ""
+"``actions`` — ссылки на отдельные UI-действия, например ``uiserv/action"
+"@download-zip``;"
+msgstr "``actions`` — references to individual UI actions, such as ``uiserv/action@download-zip``;"
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:16
+msgid "``actionsDef`` — определения действий, используемых только в этом журнале;"
+msgstr "``actionsDef`` — action definitions used only in this journal;"
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:17
+msgid ""
+"``actionsFromType`` — наследование действий связанного типа. При ``true``"
+" действия типа добавляются, при ``false`` — не добавляются. При "
+"незаданном значении они наследуются, если ``actions`` и ``actionsDef`` не"
+" задали собственных действий."
+msgstr "``actionsFromType`` — inheriting associated type actions. ``true`` adds type actions; ``false`` does not. When unset, they are inherited if ``actions`` and ``actionsDef`` define no custom actions."
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:19
+msgid "Например, подключение готового действия скачивания архива:"
+msgstr "For example, attaching the existing archive download action:"
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:26
+msgid "Настройка действий в форме журнала описана в :ref:`new_journal`."
+msgstr "Configuring actions in the journal form is described in :ref:`new_journal`."
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:28
 msgid ""
 "Действия из данного списка могут быть групповыми, для отфильтрованных "
 "элементов, для конкретных записей или любая комбинация данных "
@@ -64,11 +81,11 @@ msgstr ""
 "Actions from this list can be group actions, actions for filtered items, "
 "actions for specific records, or any combination of these capabilities."
 
-#: ../../settings_kb/interface/journals/features/group_actions.rst:18
+#: ../../settings_kb/interface/journals/features/group_actions.rst:31
 msgid "Реализация ActionsExecutor"
 msgstr "ActionsExecutor Implementation"
 
-#: ../../settings_kb/interface/journals/features/group_actions.rst:20
+#: ../../settings_kb/interface/journals/features/group_actions.rst:33
 msgid ""
 "Возможность выполнения действия определяется реализацией "
 "``ActionsExecutor`` на UI и флагами в конфиге действия. Пример действия "
@@ -78,24 +95,36 @@ msgstr ""
 "``ActionsExecutor`` implementation on the UI and flags in the action "
 "configuration. Example action on UI:"
 
-#: ../../settings_kb/interface/journals/features/group_actions.rst:22
+#: ../../settings_kb/interface/journals/features/group_actions.rst:35
 msgid ""
 "``execForRecord`` выполняет действие для одной записи, ``execForRecords``"
 " — для набора записей, ``execForQuery`` — для запроса. Флаг применимости "
 "может отключить возможность, но не добавляет отсутствующий метод "
 "исполнителя. Например, ``server-group-action`` поддерживает "
 "``execForRecords`` и ``execForQuery``."
-msgstr "``execForRecord`` handles one record, ``execForRecords`` a set, and ``execForQuery`` a query. Applicability flags can disable capabilities but cannot add missing executor methods. For example, ``server-group-action`` supports ``execForRecords`` and ``execForQuery``."
+msgstr ""
+"``execForRecord`` handles one record, ``execForRecords`` a set, and "
+"``execForQuery`` a query. Applicability flags can disable capabilities "
+"but cannot add missing executor methods. For example, ``server-group-"
+"action`` supports ``execForRecords`` and ``execForQuery``."
 
-#: ../../settings_kb/interface/journals/features/group_actions.rst:24
+#: ../../settings_kb/interface/journals/features/group_actions.rst:37
 msgid ""
-"При ``execForQuery`` исполнитель определяет, как обработать запрос. При "
-"выполнении запроса как набора записей UI перебирает страницы и вызывает "
-"поддерживаемые методы для записей. Обработка на сервере зависит от "
-"конкретного действия."
-msgstr "With ``execForQuery``, the executor determines query handling. When executing a query as records, the UI traverses pages and invokes supported record methods. Server processing depends on the action."
+"По умолчанию возможности определяются переопределёнными методами "
+"исполнителя. ``features.execForRecord``, ``features.execForRecords`` и "
+"``features.execForQuery`` со значением ``false`` отключают "
+"соответствующую возможность; ``true`` не реализует отсутствующий метод. "
+"Это настройки интерфейса, а не предоставление серверных прав на операцию."
+msgstr "By default, overridden executor methods determine capabilities. Setting ``features.execForRecord``, ``features.execForRecords``, or ``features.execForQuery`` to ``false`` disables that capability; ``true`` does not implement a missing method. These are interface settings, rather than server operation permissions."
 
-#: ../../settings_kb/interface/journals/features/group_actions.rst:82
+#: ../../settings_kb/interface/journals/features/group_actions.rst:39
+msgid ""
+"Ниже сокращённый пример на основе текущего ``DeleteAction``. Импорты и "
+"обработка диалога ошибок опущены; для подключения готового удаления "
+"используйте ``uiserv/action@delete``."
+msgstr "Below is an abbreviated example based on the current ``DeleteAction``. Imports and error dialog handling are omitted; to attach existing deletion, use ``uiserv/action@delete``."
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:83
 msgid ""
 "Executor реализует два метода: ``execForRecords`` и ``execForRecord``. "
 "Это означает, что в конфиге действия мы можем управлять данными фичами, "
@@ -105,69 +134,276 @@ msgstr ""
 "``execForRecord``. This means that in the action configuration we can "
 "control these features by enabling and disabling them."
 
-#: ../../settings_kb/interface/journals/features/group_actions.rst:84
+#: ../../settings_kb/interface/journals/features/group_actions.rst:85
 msgid ""
-"Фича ``execForQuery`` будет всегда неактивна до реализации "
-"соответствующего метода."
-msgstr ""
-"The ``execForQuery`` feature will always be inactive until the "
-"corresponding method is implemented."
+"В показанном исполнителе ``execForQuery`` не реализован, поэтому прямое "
+"выполнение по запросу недоступно."
+msgstr "The shown executor does not implement ``execForQuery``, so direct query execution is unavailable."
 
-#: ../../settings_kb/interface/journals/features/group_actions.rst:86
+#: ../../settings_kb/interface/journals/features/group_actions.rst:88
+msgid "Выполнение по запросу и партиями"
+msgstr "Query and batch execution"
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:90
 msgid ""
-"По умолчанию все фичи по максимуму включены, если соответствующий "
-"Executor переопределяет нужные методы."
-msgstr ""
-"By default, all features are enabled to the maximum extent if the "
-"corresponding Executor overrides the required methods."
+"При обычном ``execForQuery`` запрос передаётся методу исполнителя. Он сам"
+" определяет способ обработки и взаимодействие с сервером."
+msgstr "With regular ``execForQuery``, the query is passed to the executor method. It determines processing and server interaction."
 
-#: ../../settings_kb/interface/journals/features/group_actions.rst:89
+#: ../../settings_kb/interface/journals/features/group_actions.rst:92
+msgid ""
+"При включённом ``execForQueryConfig.execAsForRecords`` клиент вместо "
+"прямого вызова ``execForQuery`` постранично загружает записи и вызывает "
+"``execForRecords``. Этот путь поддерживает язык ``predicate``; форму "
+"общего подтверждения не открывают повторно для каждой порции. Флаг не "
+"добавляет отсутствующие методы исполнителя."
+msgstr "With ``execForQueryConfig.execAsForRecords`` enabled, the client loads records page by page and calls ``execForRecords`` instead of directly calling ``execForQuery``. This path supports ``predicate``; common confirmation is not reopened for each batch. The flag does not add missing executor methods."
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:94
+msgid ""
+"Для выбранных записей параметр ``execForRecordsBatchSize`` задаёт число "
+"записей в партии: ``0`` — без разбиения, положительное число — разбиение "
+"на партии. ``execForRecordsParallelBatchesCount`` задаёт число "
+"одновременно обрабатываемых партий; по умолчанию ``1``. При выполнении "
+"запроса как набора записей размер порции также берётся из "
+"``execForRecordsBatchSize``."
+msgstr "For selected records, ``execForRecordsBatchSize`` sets records per batch: ``0`` means no batching; a positive number enables it. ``execForRecordsParallelBatchesCount`` sets concurrent batch count, default ``1``. Executing a query as records also takes its batch size from ``execForRecordsBatchSize``."
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:96
+msgid ""
+"Для действия с формой подтверждения используйте ``confirm.formRef``. В "
+"``confirm.attributesMapping`` ключ — путь внутри ``action.config``, "
+"значение — путь в данных отправленной формы. См. :ref:`ui_actions`."
+msgstr "For a confirmation form, use ``confirm.formRef``. In ``confirm.attributesMapping``, the key is a path inside ``action.config`` and the value a path in submitted form data. See :ref:`ui_actions`."
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:99
 msgid "Конфигурация действия"
 msgstr "Action Configuration"
 
-#: ../../settings_kb/interface/journals/features/group_actions.rst:91
-msgid "Пример конфига действия:"
-msgstr "Example action configuration:"
-
-#: ../../settings_kb/interface/journals/features/group_actions.rst:112
-msgid "Миграция со старого формата groupActions"
-msgstr "Migration from the old groupActions format"
-
-#: ../../settings_kb/interface/journals/features/group_actions.rst:114
+#: ../../settings_kb/interface/journals/features/group_actions.rst:101
 msgid ""
-"В DTO нового конфига журнала есть поле **groupActions**, но оно "
-"deprecated и будет удалено в дальнейшем."
-msgstr ""
-"The new journal configuration DTO has a **groupActions** field, but it is"
-" deprecated and will be removed in the future."
+"Ниже актуальная конфигурация действия ``download-zip`` из ``ecos-"
+"uiserv``. Она разрешает скачивание для выбранных записей с контентом или "
+"вложенными документами; одиночная и запросная возможности выключены."
+msgstr "Below is the current ``download-zip`` configuration from ``ecos-uiserv``. It allows downloading selected records with content or nested documents; single-record and query capabilities are disabled."
 
-#: ../../settings_kb/interface/journals/features/group_actions.rst:116
+#: ../../settings_kb/interface/journals/features/group_actions.rst:125
 msgid ""
-"Для воспроизведения такого же функционала как в groupActions следует "
-"настроить примерно следующий конфиг:"
-msgstr ""
-"To replicate the same functionality as in groupActions, configure "
-"approximately the following:"
+"Для записей ECOS Model скачивание архива делегируется серверному "
+"групповому действию в сервисе ``transformations`` с исполнителем "
+"``export-zip``. Доступность сервиса и обработчика обязательна; одних "
+"флагов применимости недостаточно."
+msgstr "For ECOS Model records, archive download is delegated to a server-side bulk action in ``transformations`` with executor ``export-zip``. The service and handler must be available; applicability flags alone are insufficient."
 
-#: ../../settings_kb/interface/journals/features/group_actions.rst:118
-msgid "Было:"
-msgstr "Before:"
+#: ../../settings_kb/interface/journals/features/group_actions.rst:128
+msgid "Серверные групповые действия"
+msgstr "Server-side bulk actions"
 
-#: ../../settings_kb/interface/journals/features/group_actions.rst:132
-msgid "Стало:"
-msgstr "After:"
+#: ../../settings_kb/interface/journals/features/group_actions.rst:130
+msgid "В текущем UI есть два разных исполнителя:"
+msgstr "The current UI has two different executors:"
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:137
+msgid "Тип"
+msgstr "Type"
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:138
+msgid "Возможности"
+msgstr "Features"
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:139
+msgid "Назначение"
+msgstr "Purpose"
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:140
+msgid "``server-group-action``"
+msgstr "``server-group-action``"
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:141
+msgid "``execForRecords``, ``execForQuery``"
+msgstr "``execForRecords``, ``execForQuery``"
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:142
+msgid ""
+"Совместимость с прежним API групповых действий через ``api/journals"
+"/group-action``. Для одной записи отдельный метод не реализован."
+msgstr "Compatibility with the former bulk action API through ``api/journals/group-action``. No separate single-record method is implemented."
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:143
+msgid "``server-group-action-v2``"
+msgstr "``server-group-action-v2``"
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:144
+msgid "``execForRecord``, ``execForRecords``, ``execForQuery``"
+msgstr "``execForRecord``, ``execForRecords``, ``execForQuery``"
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:145
+#, python-brace-format
+msgid ""
+"Создание серверного задания через RecordsAPI ``{targetApp}/group-"
+"action@`` с параметрами ``values``, ``execution`` и при необходимости "
+"``output``."
+msgstr "Creates a server job through RecordsAPI ``{targetApp}/group-action@`` with ``values``, ``execution``, and optional ``output`` parameters."
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:147
+msgid "Для ``server-group-action-v2`` в ``config`` задаются:"
+msgstr "For ``server-group-action-v2``, ``config`` specifies:"
 
 #: ../../settings_kb/interface/journals/features/group_actions.rst:149
 msgid ""
-"Внешний ``id`` идентифицирует UI-действие; ``config.id`` сохраняет "
-"идентификатор прежнего группового действия. В примере ``tasks`` остаётся "
-"строкой JSON, как в исходной конфигурации; формат параметров определяет "
-"серверный обработчик."
-msgstr "The outer ``id`` identifies the UI action; ``config.id`` retains the legacy group action identifier. ``tasks`` remains a JSON string as in the original configuration; the server handler defines its format."
+"``targetApp`` — приложение, в котором зарегистрирован источник ``group-"
+"action`` и требуемые обработчики;"
+msgstr "``targetApp`` — application registering the ``group-action`` source and required handlers;"
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:150
+msgid ""
+"``valuesParams`` — дополнительные параметры источника значений. По "
+"умолчанию выбранные записи передаются как ``records-list``, запрос — как "
+"``records-query``;"
+msgstr "``valuesParams`` — additional value source parameters. Selected records default to ``records-list``; a query defaults to ``records-query``;"
 
 #: ../../settings_kb/interface/journals/features/group_actions.rst:151
+msgid "``executionParams`` — тип и конфигурация серверной обработки;"
+msgstr "``executionParams`` — server processing type and configuration;"
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:152
+msgid "``outputParams`` — необязательный тип и конфигурация вывода результата."
+msgstr "``outputParams`` — optional result output type and configuration."
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:154
+msgid ""
+"Клиент отслеживает статус задания и прогресс. Для вывода ``email`` он "
+"возвращает сообщение об отправке, не ожидая завершения в диалоге "
+"прогресса. Это другой формат API: переименование ``server-group-action`` "
+"в ``server-group-action-v2`` без изменения конфигурации не является "
+"миграцией."
+msgstr "The client tracks job status and progress. For ``email`` output, it returns a sending message without waiting for completion in the progress dialog. This is a different API format: renaming ``server-group-action`` to ``server-group-action-v2`` without changing configuration is not a migration."
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:157
+msgid "Миграция со старого формата groupActions"
+msgstr "Migration from the old groupActions format"
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:159
+msgid ""
+"В текущем ``JournalDef`` поля ``groupActions`` нет. Для новых "
+"конфигураций используйте ``actions`` или ``actionsDef``. Пример ниже "
+"относится к переносу старой XML-конфигурации при сохранении прежнего "
+"серверного обработчика."
+msgstr "The current ``JournalDef`` has no ``groupActions`` field. Use ``actions`` or ``actionsDef`` for new configurations. The example below concerns migrating old XML configuration while retaining the former server handler."
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:161
+msgid ""
+"Перенос в ``server-group-action`` возможен, если в вашей системе "
+"по-прежнему доступен соответствующий API и обработчик ``complete-"
+"document-task``:"
+msgstr "Migration to ``server-group-action`` is possible if your system still provides the corresponding API and ``complete-document-task`` handler:"
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:163
+msgid "Было:"
+msgstr "Before:"
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:177
+msgid "Стало:"
+msgstr "After:"
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:199
+msgid ""
+"Внешний ``id`` идентифицирует UI-действие, ``config.id`` сохраняет "
+"идентификатор прежнего группового действия, а ``config.params.actionId`` "
+"передаётся в API как ``actionId``. В примере ``tasks`` остаётся строкой "
+"JSON, как в исходной конфигурации; задачи, переходы и формат параметров "
+"определяет установленный серверный обработчик."
+msgstr "The outer ``id`` identifies the UI action, ``config.id`` retains the former bulk action identifier, and ``config.params.actionId`` is passed to the API as ``actionId``. In the example, ``tasks`` remains a JSON string as in the original configuration; the installed server handler defines tasks, transitions, and parameter format."
+
+#: ../../settings_kb/interface/journals/features/group_actions.rst:201
 msgid ""
 "Если старому действию нужна форма, её ключ можно перенести в "
 "``config.formKey``. Для новых действий используйте общую :ref:`настройку "
 "форм и подтверждения <ui_actions>`."
-msgstr "If the legacy action needs a form, move its key to ``config.formKey``. For new actions, use the general :ref:`form and confirmation settings <ui_actions>`."
+msgstr ""
+"If the legacy action needs a form, move its key to ``config.formKey``. "
+"For new actions, use the general :ref:`form and confirmation settings "
+"<ui_actions>`."
+
+#~ msgid ""
+#~ "Групповые действия позволяют применять "
+#~ "действие одновременно к нескольким записям "
+#~ "журнала: к выбранным, к результатам "
+#~ "фильтрации или к конкретным записям. Они"
+#~ " задаются в конфигурации журнала в "
+#~ "поле **actions** и управляются через "
+#~ "реализацию ``ActionsExecutor`` на стороне UI."
+#~ msgstr ""
+#~ "Group actions allow applying an action"
+#~ " simultaneously to multiple journal "
+#~ "records: to selected records, to "
+#~ "filtered results, or to specific "
+#~ "records. They are defined in the "
+#~ "journal configuration in the **actions** "
+#~ "field and are managed through the "
+#~ "``ActionsExecutor`` implementation on the UI"
+#~ " side."
+
+#~ msgid ""
+#~ "Для добавления групповых действий в "
+#~ "новом конфиге журналов следует использовать"
+#~ " поле **actions (List<RecordRef>)**."
+#~ msgstr ""
+#~ "To add group actions in the new"
+#~ " journal configuration, use the **actions"
+#~ " (List<RecordRef>)** field."
+
+#~ msgid ""
+#~ "При ``execForQuery`` исполнитель определяет, "
+#~ "как обработать запрос. При выполнении "
+#~ "запроса как набора записей UI перебирает"
+#~ " страницы и вызывает поддерживаемые методы"
+#~ " для записей. Обработка на сервере "
+#~ "зависит от конкретного действия."
+#~ msgstr ""
+#~ "With ``execForQuery``, the executor determines"
+#~ " query handling. When executing a "
+#~ "query as records, the UI traverses "
+#~ "pages and invokes supported record "
+#~ "methods. Server processing depends on "
+#~ "the action."
+
+#~ msgid ""
+#~ "Фича ``execForQuery`` будет всегда неактивна"
+#~ " до реализации соответствующего метода."
+#~ msgstr ""
+#~ "The ``execForQuery`` feature will always "
+#~ "be inactive until the corresponding "
+#~ "method is implemented."
+
+#~ msgid ""
+#~ "По умолчанию все фичи по максимуму "
+#~ "включены, если соответствующий Executor "
+#~ "переопределяет нужные методы."
+#~ msgstr ""
+#~ "By default, all features are enabled "
+#~ "to the maximum extent if the "
+#~ "corresponding Executor overrides the required"
+#~ " methods."
+
+#~ msgid "Пример конфига действия:"
+#~ msgstr "Example action configuration:"
+
+#~ msgid ""
+#~ "В DTO нового конфига журнала есть "
+#~ "поле **groupActions**, но оно deprecated "
+#~ "и будет удалено в дальнейшем."
+#~ msgstr ""
+#~ "The new journal configuration DTO has"
+#~ " a **groupActions** field, but it is"
+#~ " deprecated and will be removed in"
+#~ " the future."
+
+#~ msgid ""
+#~ "Для воспроизведения такого же функционала "
+#~ "как в groupActions следует настроить "
+#~ "примерно следующий конфиг:"
+#~ msgstr ""
+#~ "To replicate the same functionality as"
+#~ " in groupActions, configure approximately "
+#~ "the following:"

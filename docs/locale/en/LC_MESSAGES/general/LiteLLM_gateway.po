@@ -1,0 +1,396 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Citeck
+# This file is distributed under the same license as the Citeck package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Citeck \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: ../../general/LiteLLM_gateway.rst:4
+msgid "LLM-шлюз LiteLLM (beta)"
+msgstr "LiteLLM gateway (beta)"
+
+#: ../../general/LiteLLM_gateway.rst:8
+msgid ""
+"Функция находится в статусе **beta**. Состав контейнеров, формат "
+"конфигурации и хранимых данных могут измениться в следующих релизах. "
+"Сначала проверяйте её на тестовых стендах."
+msgstr "This feature is in **beta**. Containers, configuration formats, and stored data may change in future releases. Test it in test environments first."
+
+#: ../../general/LiteLLM_gateway.rst:11
+msgid "Содержание"
+msgstr "Contents"
+
+#: ../../general/LiteLLM_gateway.rst:13
+msgid ""
+"`LiteLLM <https://docs.litellm.ai/>`_ — шлюз к языковым моделям с "
+"OpenAI-совместимым API. Когда функция включена, микросервисы ``ai`` "
+"(:ref:`AI Ассистент <AI_assistant_config>`) и ``rag`` "
+"(:ref:`семантический поиск <rag-config>`) обращаются к моделям не "
+"напрямую к провайдеру, а через шлюз. Провайдеры, ключи и модели "
+"настраиваются в веб-интерфейсе LiteLLM — без правки конфигурации "
+"микросервисов и без их перезапуска."
+msgstr "`LiteLLM <https://docs.litellm.ai/>`_ is an LLM gateway with an OpenAI-compatible API. When enabled, ``ai`` (:ref:`AI Assistant <AI_assistant_config>`) and ``rag`` (:ref:`semantic search <rag-config>`) access models through the gateway instead of directly through providers. Configure providers, keys, and models in the LiteLLM web interface without editing microservice configuration or restarting services."
+
+#: ../../general/LiteLLM_gateway.rst:15
+msgid "Что даёт шлюз:"
+msgstr "Gateway benefits:"
+
+#: ../../general/LiteLLM_gateway.rst:17
+msgid ""
+"провайдеры, ключи и модели настраиваются в одном интерфейсе, а не в "
+"``application-launcher.yml`` каждого микросервиса;"
+msgstr "configure providers, keys, and models in one interface instead of each microservice's ``application-launcher.yml``;"
+
+#: ../../general/LiteLLM_gateway.rst:18
+msgid "журнал запросов к моделям, расход токенов и денег;"
+msgstr "model request logs, token usage, and costs;"
+
+#: ../../general/LiteLLM_gateway.rst:19
+msgid "лимиты запросов и бюджеты по ключам, командам и пользователям;"
+msgstr "request limits and budgets by key, team, and user;"
+
+#: ../../general/LiteLLM_gateway.rst:20
+msgid "смена провайдера или модели без изменения настроек ``ai`` и ``rag``."
+msgstr "switch providers or models without changing ``ai`` or ``rag`` settings."
+
+#: ../../general/LiteLLM_gateway.rst:23
+msgid "Требования"
+msgstr "Requirements"
+
+#: ../../general/LiteLLM_gateway.rst:25
+msgid "Citeck Launcher 2.20 и новее."
+msgstr "Citeck Launcher 2.20 or later."
+
+#: ../../general/LiteLLM_gateway.rst:26
+msgid "Бандл Enterprise, который предлагает функцию: начиная с 2026.4."
+msgstr "An Enterprise bundle offering this feature: from 2026.4."
+
+#: ../../general/LiteLLM_gateway.rst:27
+msgid ""
+"Ключи провайдеров: для модели чата (например, DeepSeek) и для модели "
+"эмбеддингов с OpenAI-совместимым API (например, OpenAI). У DeepSeek нет "
+"API эмбеддингов, поэтому для ``rag`` нужен второй провайдер."
+msgstr "Provider keys: for a chat model (such as DeepSeek) and an OpenAI-compatible embeddings model (such as OpenAI). DeepSeek has no embeddings API, so ``rag`` requires a second provider."
+
+#: ../../general/LiteLLM_gateway.rst:28
+msgid "Около 1 ГБ памяти для контейнера ``litellm``."
+msgstr "Approximately 1 GB of memory for ``litellm``."
+
+#: ../../general/LiteLLM_gateway.rst:31
+msgid "Включение"
+msgstr "Enabling"
+
+#: ../../general/LiteLLM_gateway.rst
+msgid "Desktop"
+msgstr "Desktop"
+
+#: ../../general/LiteLLM_gateway.rst:37
+msgid ""
+"В диалоге создания или редактирования namespace на вкладке "
+"**Экспериментальные** отметьте **LLM-шлюз LiteLLM** и сохраните. Затем "
+"нажмите **Обновить и запустить**. Подробнее о создании namespace — в "
+"разделе :ref:`Создание нового пространства имён <launcher_new_space>`."
+msgstr "In the namespace creation or editing dialog, on **Experimental**, select **LiteLLM gateway** and save. Then click **Update and start**. See :ref:`Creating a namespace <launcher_new_space>` for namespace creation details."
+
+#: ../../general/LiteLLM_gateway.rst
+msgid "Server"
+msgstr "Server"
+
+#: ../../general/LiteLLM_gateway.rst:46
+msgid ""
+"На запущенном стенде контейнеры создаются сразу, на остановленном — при "
+"следующем ``citeck start``. Подробнее — в разделе :ref:`Команды "
+"<server_commands>`."
+msgstr "In a running environment, containers are created immediately; in a stopped one, at the next ``citeck start``. See :ref:`Commands <server_commands>`."
+
+#: ../../general/LiteLLM_gateway.rst:49
+msgid "Что меняется на стенде"
+msgstr "Environment changes"
+
+#: ../../general/LiteLLM_gateway.rst:51
+msgid ""
+"Добавляется контейнер ``litellm``. В таблице приложений он помечен "
+"**BETA**."
+msgstr "A ``litellm`` container is added, marked **BETA** in the application table."
+
+#: ../../general/LiteLLM_gateway.rst:52
+msgid ""
+"Данные шлюза — модели, ключи провайдеров, журнал запросов и расходы — "
+"хранятся в базе ``litellm`` в PostgreSQL стенда (приложение "
+"``postgres``). База создаётся заранее на каждом стенде, пустой, чтобы "
+"включение и выключение функции не перезапускали PostgreSQL."
+msgstr "Gateway data — models, provider keys, request logs, and costs — is stored in the environment's PostgreSQL ``litellm`` database (``postgres`` application). This empty database is pre-created in every environment so toggling the feature does not restart PostgreSQL."
+
+#: ../../general/LiteLLM_gateway.rst:53
+msgid ""
+"Для стенда генерируются два секрета: мастер-ключ шлюза, с которым к нему "
+"обращаются ``ai`` и ``rag``, и ключ шифрования сохранённых ключей "
+"провайдеров. Оба создаются один раз и не меняются: если сменить ключ "
+"шифрования, сохранённые ключи провайдеров станут нечитаемыми."
+msgstr "Two secrets are generated per environment: a gateway master key used by ``ai`` and ``rag``, and an encryption key for stored provider keys. Both are created once and remain unchanged: changing the encryption key makes stored provider keys unreadable."
+
+#: ../../general/LiteLLM_gateway.rst:54
+msgid ""
+"``ai`` и ``rag`` получают адрес шлюза ``http://litellm:4000``, "
+"мастер-ключ и имена моделей и запускаются после ``litellm``:"
+msgstr "``ai`` and ``rag`` receive gateway address ``http://litellm:4000``, the master key, and model names, and start after ``litellm``:"
+
+#: ../../general/LiteLLM_gateway.rst:61
+msgid "Микросервис"
+msgstr "Microservice"
+
+#: ../../general/LiteLLM_gateway.rst:62
+msgid "Имя модели в LiteLLM"
+msgstr "Model name in LiteLLM"
+
+#: ../../general/LiteLLM_gateway.rst:63
+msgid "Назначение"
+msgstr "Purpose"
+
+#: ../../general/LiteLLM_gateway.rst:64
+msgid "``ai``"
+msgstr "``ai``"
+
+#: ../../general/LiteLLM_gateway.rst:65
+msgid "``citeck-chat``"
+msgstr "``citeck-chat``"
+
+#: ../../general/LiteLLM_gateway.rst:66
+msgid ""
+"Базовая модель всех ассистентов и агентов (``citeck.ai.base.model``, "
+"включён ``citeck.ai.agents.pin-to-base-model``)"
+msgstr "Base model for all assistants and agents (``citeck.ai.base.model``, with ``citeck.ai.agents.pin-to-base-model`` enabled)"
+
+#: ../../general/LiteLLM_gateway.rst:67
+msgid "``rag``"
+msgstr "``rag``"
+
+#: ../../general/LiteLLM_gateway.rst:68
+msgid "``citeck-embedding``"
+msgstr "``citeck-embedding``"
+
+#: ../../general/LiteLLM_gateway.rst:69
+msgid ""
+"Модель эмбеддингов для индексации и поиска "
+"(``citeck.rag.embedding.model``)"
+msgstr "Embeddings model for indexing and search (``citeck.rag.embedding.model``)"
+
+#: ../../general/LiteLLM_gateway.rst:71
+msgid ""
+"Это имена моделей в шлюзе, а не у провайдера: за ними можно поставить "
+"любую модель, которую поддерживает LiteLLM."
+msgstr "These are gateway model names, rather than provider names: they can map to any model supported by LiteLLM."
+
+#: ../../general/LiteLLM_gateway.rst:73
+msgid ""
+"Адрес шлюза, ключ и имена моделей Launcher передаёт приложениям ``ai`` и "
+"``rag`` через переменные окружения. Если какая-то из этих переменных уже "
+"задана вручную в настройках приложения, Launcher её не перезаписывает и "
+"действует ручное значение. Например, если для ``rag`` вручную указан "
+"другой адрес сервиса эмбеддингов, ``rag`` продолжит обращаться к нему, а "
+"не к шлюзу."
+msgstr "Launcher passes the gateway address, key, and model names to ``ai`` and ``rag`` through environment variables. If any variable is already set manually in application settings, Launcher retains the manual value. For example, if ``rag`` has a manually specified embeddings service address, it continues using that address rather than the gateway."
+
+#: ../../general/LiteLLM_gateway.rst:76
+msgid "Доступ к интерфейсу LiteLLM"
+msgstr "Accessing the LiteLLM interface"
+
+#: ../../general/LiteLLM_gateway.rst:82
+msgid ""
+"Ссылка **LiteLLM** на боковой панели открывает "
+"``http://127.0.0.1:14000/ui``. Ссылки нет, если функция выключена, и она "
+"серая, пока шлюз не запущен."
+msgstr "The **LiteLLM** sidebar link opens ``http://127.0.0.1:14000/ui``. It is absent when the feature is disabled and greyed out until the gateway starts."
+
+#: ../../general/LiteLLM_gateway.rst:86
+msgid ""
+"Порт шлюза не публикуется. Интерфейс доступен через SSH-туннель к "
+"контейнеру:"
+msgstr "The gateway port is not published. Access the interface through an SSH tunnel to the container:"
+
+#: ../../general/LiteLLM_gateway.rst:95
+msgid ""
+"Затем откройте ``http://127.0.0.1:14000/ui``. Адрес контейнера меняется "
+"при каждом его пересоздании."
+msgstr "Then open ``http://127.0.0.1:14000/ui``. The container address changes each time it is recreated."
+
+#: ../../general/LiteLLM_gateway.rst:97
+msgid ""
+"Логин — ``admin``, пароль — пароль администратора стенда (по умолчанию "
+"``admin``). Если сменить пароль администратора стенда, пароль интерфейса "
+"LiteLLM изменится вместе с ним. Предупреждение интерфейса **Environment-"
+"credential login is enabled** ожидаемо: учётные данные администратора "
+"задаются переменными окружения контейнера."
+msgstr "Username: ``admin``; password: the environment administrator password (default ``admin``). Changing the environment administrator password also changes the LiteLLM interface password. The **Environment-credential login is enabled** warning is expected: administrator credentials are set through container environment variables."
+
+#: ../../general/LiteLLM_gateway.rst:100
+msgid "Настройка моделей"
+msgstr "Configuring models"
+
+#: ../../general/LiteLLM_gateway.rst:102
+msgid ""
+"Пока в шлюзе нет моделей ``citeck-chat`` и ``citeck-embedding``, запросы "
+"``ai`` и ``rag`` завершаются ошибкой. Обе модели добавляются в интерфейсе"
+" LiteLLM: **Models + Endpoints** → вкладка **Add Model**."
+msgstr "Until the gateway contains ``citeck-chat`` and ``citeck-embedding``, ``ai`` and ``rag`` requests fail. Add both in LiteLLM: **Models + Endpoints** → **Add Model**."
+
+#: ../../general/LiteLLM_gateway.rst:105
+msgid "Модель чата: ``citeck-chat``"
+msgstr "Chat model: ``citeck-chat``"
+
+#: ../../general/LiteLLM_gateway.rst:107
+msgid "Пример для собственного API DeepSeek:"
+msgstr "Example for the native DeepSeek API:"
+
+#: ../../general/LiteLLM_gateway.rst:109
+msgid "**Provider** — ``Deepseek``."
+msgstr "**Provider** — ``Deepseek``."
+
+#: ../../general/LiteLLM_gateway.rst:110
+msgid ""
+"**LiteLLM Model Name(s)** — ``deepseek-flash`` (имя модели у провайдера; "
+"при необходимости введите его вручную)."
+msgstr "**LiteLLM Model Name(s)** — ``deepseek-flash`` (provider model name; enter it manually if needed)."
+
+#: ../../general/LiteLLM_gateway.rst:111
+msgid ""
+"**Model Mappings** → **Public Model Name** — ``citeck-chat``. Имя должно "
+"совпадать точно: его запрашивает ``ai``."
+msgstr "**Model Mappings** → **Public Model Name** — ``citeck-chat``. It must match exactly: ``ai`` requests this name."
+
+#: ../../general/LiteLLM_gateway.rst:112
+msgid "**Mode** — ``Chat``."
+msgstr "**Mode** — ``Chat``."
+
+#: ../../general/LiteLLM_gateway.rst:113
+msgid "**API Key** — ключ DeepSeek."
+msgstr "**API Key** — DeepSeek key."
+
+#: ../../general/LiteLLM_gateway.rst:114
+msgid ""
+"Поле адреса для DeepSeek в форме не показывается: по умолчанию LiteLLM "
+"отправляет запросы на ``https://api.deepseek.com/beta``. Чтобы "
+"использовать основной адрес, раскройте **Advanced Settings** и в поле "
+"**LiteLLM Params** укажите:"
+msgstr "The form hides the DeepSeek address: LiteLLM defaults to ``https://api.deepseek.com/beta``. To use the main address, expand **Advanced Settings** and enter in **LiteLLM Params**:"
+
+#: ../../general/LiteLLM_gateway.rst:120 ../../general/LiteLLM_gateway.rst:132
+msgid "Нажмите **Test Connect**, затем **Add Model**."
+msgstr "Click **Test Connect**, then **Add Model**."
+
+#: ../../general/LiteLLM_gateway.rst:123
+msgid "Модель эмбеддингов: ``citeck-embedding``"
+msgstr "Embeddings model: ``citeck-embedding``"
+
+#: ../../general/LiteLLM_gateway.rst:125
+msgid "Пример для OpenAI:"
+msgstr "Example for OpenAI:"
+
+#: ../../general/LiteLLM_gateway.rst:127
+msgid "**Provider** — ``OpenAI``."
+msgstr "**Provider** — ``OpenAI``."
+
+#: ../../general/LiteLLM_gateway.rst:128
+msgid "**LiteLLM Model Name(s)** — ``text-embedding-3-large``."
+msgstr "**LiteLLM Model Name(s)** — ``text-embedding-3-large``."
+
+#: ../../general/LiteLLM_gateway.rst:129
+msgid "**Model Mappings** → **Public Model Name** — ``citeck-embedding``."
+msgstr "**Model Mappings** → **Public Model Name** — ``citeck-embedding``."
+
+#: ../../general/LiteLLM_gateway.rst:130
+msgid ""
+"**Mode** — ``Embedding``. С режимом ``Chat`` проверка подключения и "
+"проверка состояния модели выполняются как запросы к чату и завершаются "
+"ошибкой."
+msgstr "**Mode** — ``Embedding``. With ``Chat``, connection and model health checks run as chat requests and fail."
+
+#: ../../general/LiteLLM_gateway.rst:131
+msgid "**API Key** — ключ OpenAI. Адрес оставьте по умолчанию."
+msgstr "**API Key** — OpenAI key. Leave the address at its default."
+
+#: ../../general/LiteLLM_gateway.rst:134
+msgid ""
+"``rag`` запрашивает векторы размерности "
+"``citeck.rag.embedding.dimensions`` (по умолчанию 1536). Модель должна её"
+" поддерживать: модели OpenAI ``text-embedding-3-*`` поддерживают. Для "
+"модели с фиксированной размерностью задайте это значение в ``application-"
+"launcher.yml`` приложения ``rag``: см. :ref:`Подключение сервиса "
+"эмбеддингов <rag-embedding-service>`. Адрес, ключ и модель из этого файла"
+" при включённом шлюзе не действуют: их передаёт Launcher. Векторы разных "
+"моделей и размерностей несовместимы: после смены модели за ``citeck-"
+"embedding`` выполните полную переиндексацию источников, см. "
+":ref:`Обновление эмбеддингов <rag-embedding-freshness>`."
+msgstr "``rag`` requests vectors with ``citeck.rag.embedding.dimensions`` dimensions (default 1536). The model must support this; OpenAI ``text-embedding-3-*`` models do. For a fixed-dimensional model, set this value in ``rag``'s ``application-launcher.yml``: see :ref:`Connecting an embeddings service <rag-embedding-service>`. With the gateway enabled, the address, key, and model in this file do not apply: Launcher supplies them. Vectors from different models and dimensions are incompatible: after changing the model behind ``citeck-embedding``, fully reindex sources; see :ref:`Updating embeddings <rag-embedding-freshness>`."
+
+#: ../../general/LiteLLM_gateway.rst:136
+msgid ""
+"Ключи провайдеров можно сохранить один раз на вкладке **LLM Credentials**"
+" и затем выбирать в поле **Existing Credentials** формы добавления "
+"модели."
+msgstr "Save provider keys once on **LLM Credentials**, then select them under **Existing Credentials** when adding a model."
+
+#: ../../general/LiteLLM_gateway.rst:139
+msgid "Проверка"
+msgstr "Verification"
+
+#: ../../general/LiteLLM_gateway.rst:141
+msgid ""
+"На вкладке **Deployed Models** есть обе модели, на вкладке **Health "
+"Status** они в рабочем состоянии."
+msgstr "Both models appear on **Deployed Models** and are healthy on **Health Status**."
+
+#: ../../general/LiteLLM_gateway.rst:142
+msgid ""
+"AI-ассистент отвечает на вопрос; в разделе **Logs** LiteLLM появился "
+"запрос к ``citeck-chat``."
+msgstr "The AI Assistant answers a question; a request to ``citeck-chat`` appears in LiteLLM **Logs**."
+
+#: ../../general/LiteLLM_gateway.rst:143
+msgid ""
+"Для проверки RAG создайте или переиндексируйте настройку рабочего "
+"пространства (см. :ref:`Настройка семантического поиска <rag-config>`). В"
+" разделе **Logs** появятся запросы к ``citeck-embedding``, а статус "
+"переиндексации станет ``COMPLETED``."
+msgstr "To test RAG, create or reindex a workspace configuration (see :ref:`Configuring semantic search <rag-config>`). Requests to ``citeck-embedding`` appear in **Logs**, and the reindexing status becomes ``COMPLETED``."
+
+#: ../../general/LiteLLM_gateway.rst:146
+msgid "Ограничения beta-версии"
+msgstr "Beta limitations"
+
+#: ../../general/LiteLLM_gateway.rst:148
+msgid ""
+"``ai`` работает со шлюзом через OpenAI-совместимый клиент. Настройки, "
+"рассчитанные на собственный клиент DeepSeek, через шлюз не действуют: "
+"например, ``citeck.ai.deepseek.thinking`` не выключает рассуждения "
+"модели, и DeepSeek рассуждает на каждом вызове. Это увеличивает расход "
+"токенов и время ответа на простых генерациях."
+msgstr "``ai`` uses the gateway through an OpenAI-compatible client. Settings intended for the native DeepSeek client do not apply through the gateway: for example, ``citeck.ai.deepseek.thinking`` does not disable reasoning, and DeepSeek reasons on every call. This increases token usage and response time for simple generation tasks."
+
+#: ../../general/LiteLLM_gateway.rst:149
+msgid ""
+"Запросы к провайдерам отправляет контейнер ``litellm``. Если провайдер "
+"недоступен из сети стенда напрямую (например, OpenAI из России), учтите "
+"это при выборе провайдера."
+msgstr "The ``litellm`` container sends provider requests. Consider direct provider availability from the environment network when choosing a provider (for example, OpenAI from Russia)."
+
+#: ../../general/LiteLLM_gateway.rst:150
+msgid ""
+"При выключении функции контейнер ``litellm`` удаляется, а ``ai`` и "
+"``rag`` возвращаются к собственным настройкам провайдеров. База "
+"``litellm`` и сохранённые в ней модели остаются: после повторного "
+"включения шлюз продолжит работу с прежними настройками."
+msgstr "Disabling the feature removes ``litellm``; ``ai`` and ``rag`` return to their own provider settings. The ``litellm`` database and saved models remain: re-enabling resumes the gateway with its previous settings."

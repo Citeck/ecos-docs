@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -32,244 +32,342 @@ msgstr "Contents"
 msgid "Описание формата"
 msgstr "Format description"
 
-#: ../../settings_kb/ui_actions/format.rst:19
+#: ../../settings_kb/ui_actions/format.rst:14
+msgid ""
+"Экземпляр действия — артефакт ``ui/action`` в формате JSON или YAML. Ниже"
+" перечислены поля текущей серверной модели ``ActionDto``. Клиент "
+"дополняет загруженное действие значениями по умолчанию и вычисленными "
+"возможностями исполнителя."
+msgstr "An action instance is a ``ui/action`` artifact in JSON or YAML format. The fields of the current server-side ``ActionDto`` model are listed below. The client supplements the loaded action with default values and calculated executor capabilities."
+
+#: ../../settings_kb/ui_actions/format.rst:21
 msgid "Поле"
 msgstr "Field"
 
-#: ../../settings_kb/ui_actions/format.rst:20
+#: ../../settings_kb/ui_actions/format.rst:22
 msgid "Тип"
 msgstr "Type"
 
-#: ../../settings_kb/ui_actions/format.rst:21
+#: ../../settings_kb/ui_actions/format.rst:23
 msgid "Описание"
 msgstr "Description"
 
-#: ../../settings_kb/ui_actions/format.rst:22
+#: ../../settings_kb/ui_actions/format.rst:24
 msgid "``id``"
 msgstr "``id``"
 
-#: ../../settings_kb/ui_actions/format.rst:23
-#: ../../settings_kb/ui_actions/format.rst:32
-#: ../../settings_kb/ui_actions/format.rst:35
-#: ../../settings_kb/ui_actions/format.rst:38
-#: ../../settings_kb/ui_actions/format.rst:50
-#: ../../settings_kb/ui_actions/format.rst:65
+#: ../../settings_kb/ui_actions/format.rst:25
+#: ../../settings_kb/ui_actions/format.rst:28
+#: ../../settings_kb/ui_actions/format.rst:37
+#: ../../settings_kb/ui_actions/format.rst:40
+#: ../../settings_kb/ui_actions/format.rst:58
 msgid "String"
 msgstr "String"
 
-#: ../../settings_kb/ui_actions/format.rst:24
+#: ../../settings_kb/ui_actions/format.rst:26
 msgid ""
-"Идентификатор действия. Для обращения через Records используется полная "
-"ссылка ``uiserv/action@<id>``, учитывающая пространство имён действия."
-msgstr "Action identifier. Records access uses full ``uiserv/action@<id>``, accounting for the action namespace."
+"Локальный идентификатор действия. Для глобального действия используется "
+"ссылка ``uiserv/action@<id>``, для действия рабочего пространства — "
+"``uiserv/action@<wsSysId>:<id>``."
+msgstr "Local action identifier. A global action uses the ``uiserv/action@<id>`` reference; a workspace action uses ``uiserv/action@<wsSysId>:<id>``."
 
-#: ../../settings_kb/ui_actions/format.rst:25
+#: ../../settings_kb/ui_actions/format.rst:27
+msgid "``workspace``"
+msgstr "``workspace``"
+
+#: ../../settings_kb/ui_actions/format.rst:29
+msgid ""
+"Рабочее пространство серверной записи; пустая строка означает глобальное "
+"действие. При экспорте удаляется из артефакта, при развёртывании "
+"определяется контекстом установки артефакта."
+msgstr "The server record workspace; an empty string denotes a global action. Removed from the artifact during export; during deployment, determined by the artifact installation context."
+
+#: ../../settings_kb/ui_actions/format.rst:30
 msgid "``name``"
 msgstr "``name``"
 
-#: ../../settings_kb/ui_actions/format.rst:26
-#: ../../settings_kb/ui_actions/format.rst:29
+#: ../../settings_kb/ui_actions/format.rst:31
+#: ../../settings_kb/ui_actions/format.rst:34
+#: ../../settings_kb/ui_actions/format.rst:67
 msgid "String / MLText"
 msgstr "String / MLText"
 
-#: ../../settings_kb/ui_actions/format.rst:27
+#: ../../settings_kb/ui_actions/format.rst:32
 #, python-brace-format
 msgid ""
 "Название действия: строка или объект локализаций, например ``{\"ru\": "
 "\"Открыть\", \"en\": \"Open\"}``."
-msgstr "Action name: string or localization object, such as ``{\"ru\": \"Открыть\", \"en\": \"Open\"}``."
+msgstr ""
+"Action name: string or localization object, such as ``{\"ru\": "
+"\"Открыть\", \"en\": \"Open\"}``."
 
-#: ../../settings_kb/ui_actions/format.rst:28
+#: ../../settings_kb/ui_actions/format.rst:33
 msgid "``pluralName``"
 msgstr "``pluralName``"
 
-#: ../../settings_kb/ui_actions/format.rst:30
+#: ../../settings_kb/ui_actions/format.rst:35
 msgid "Название для нескольких записей. Если не задано, используется ``name``."
 msgstr "Name for multiple records. Defaults to ``name``."
 
-#: ../../settings_kb/ui_actions/format.rst:31
+#: ../../settings_kb/ui_actions/format.rst:36
 msgid "``type``"
 msgstr "``type``"
 
-#: ../../settings_kb/ui_actions/format.rst:33
+#: ../../settings_kb/ui_actions/format.rst:38
 msgid ""
 "Идентификатор зарегистрированного обработчика, например ``download`` или "
 "``mutate``."
 msgstr "Registered handler identifier, such as ``download`` or ``mutate``."
 
-#: ../../settings_kb/ui_actions/format.rst:34
+#: ../../settings_kb/ui_actions/format.rst:39
 msgid "``icon``"
 msgstr "``icon``"
 
-#: ../../settings_kb/ui_actions/format.rst:36
+#: ../../settings_kb/ui_actions/format.rst:41
 msgid ""
 "Код иконки, например ``icon-delete``. Каталог иконок в ecos-ui: "
 "``src/fonts/citeck/demo.html``."
-msgstr "Icon code, such as ``icon-delete``. ecos-ui icon catalog: ``src/fonts/citeck/demo.html``."
+msgstr ""
+"Icon code, such as ``icon-delete``. ecos-ui icon catalog: "
+"``src/fonts/citeck/demo.html``."
 
-#: ../../settings_kb/ui_actions/format.rst:37
-msgid "``theme``"
-msgstr "``theme``"
+#: ../../settings_kb/ui_actions/format.rst:42
+msgid "``typeRef``"
+msgstr "``typeRef``"
 
-#: ../../settings_kb/ui_actions/format.rst:39
-msgid "Тема оформления действия."
-msgstr "Action visual theme."
+#: ../../settings_kb/ui_actions/format.rst:43
+msgid "EntityRef (String)"
+msgstr "EntityRef (String)"
 
-#: ../../settings_kb/ui_actions/format.rst:40
+#: ../../settings_kb/ui_actions/format.rst:44
+msgid ""
+"Ссылка на тип данных. Поле присутствует в модели и форме действия, но "
+"общий механизм определения доступности не использует его как фильтр по "
+"типу записи. Для ограничения доступности задайте ``predicate`` или "
+"``evaluator``."
+msgstr "Data type reference. The field exists in the action model and form, but the common availability mechanism does not use it as a record type filter. To restrict availability, set ``predicate`` or ``evaluator``."
+
+#: ../../settings_kb/ui_actions/format.rst:45
 msgid "``config``"
 msgstr "``config``"
 
-#: ../../settings_kb/ui_actions/format.rst:41
-#: ../../settings_kb/ui_actions/format.rst:44
-#: ../../settings_kb/ui_actions/format.rst:47
-#: ../../settings_kb/ui_actions/format.rst:59
-#: ../../settings_kb/ui_actions/format.rst:62
+#: ../../settings_kb/ui_actions/format.rst:46
+#: ../../settings_kb/ui_actions/format.rst:49
+#: ../../settings_kb/ui_actions/format.rst:52
+#: ../../settings_kb/ui_actions/format.rst:55
+#: ../../settings_kb/ui_actions/format.rst:70
+#: ../../settings_kb/ui_actions/format.rst:73
 msgid "Object"
 msgstr "Object"
 
-#: ../../settings_kb/ui_actions/format.rst:42
+#: ../../settings_kb/ui_actions/format.rst:47
 msgid ""
 "Параметры выбранного типа. Например, ``config.url`` для ``download`` "
 "задаёт URL скачивания."
-msgstr "Selected type parameters. For example, ``config.url`` specifies the ``download`` URL."
+msgstr ""
+"Selected type parameters. For example, ``config.url`` specifies the "
+"``download`` URL."
 
-#: ../../settings_kb/ui_actions/format.rst:43
+#: ../../settings_kb/ui_actions/format.rst:48
 msgid "``features``"
 msgstr "``features``"
 
-#: ../../settings_kb/ui_actions/format.rst:45
+#: ../../settings_kb/ui_actions/format.rst:50
 msgid ""
 "Применимость: ``execForRecord``, ``execForRecords``, ``execForQuery``. "
-"Возможности ограничены методами исполнителя."
-msgstr "Applicability: ``execForRecord``, ``execForRecords``, ``execForQuery``. Limited by executor methods."
+"``false`` запрещает режим; ``true`` разрешает его только при наличии "
+"метода исполнителя. Если флаг не задан, используются возможности "
+"исполнителя. Значения ``null`` сервер удаляет из карты флагов."
+msgstr "Applicability: ``execForRecord``, ``execForRecords``, ``execForQuery``. ``false`` prohibits a mode; ``true`` allows it only if the executor has the method. If the flag is unset, executor capabilities are used. The server removes ``null`` values from the flag map."
 
-#: ../../settings_kb/ui_actions/format.rst:46
+#: ../../settings_kb/ui_actions/format.rst:51
 msgid "``confirm``"
 msgstr "``confirm``"
 
-#: ../../settings_kb/ui_actions/format.rst:48
+#: ../../settings_kb/ui_actions/format.rst:53
 msgid ""
-"Заголовок, сообщение или форма подтверждения; исходные данные формы и "
-"перенос введённых значений в конфигурацию."
-msgstr "Confirmation title, message or form; initial data and mapping entered values to configuration."
+"Поля ``title`` и ``message`` (MLText), ``formRef`` (ссылка на форму), "
+"``formAttributes`` (исходные данные формы) и ``attributesMapping`` "
+"(сопоставление путей конфигурации действия с полями формы)."
+msgstr "The ``title`` and ``message`` fields (MLText), ``formRef`` (form reference), ``formAttributes`` (initial form data), and ``attributesMapping`` (mapping action configuration paths to form fields)."
 
-#: ../../settings_kb/ui_actions/format.rst:49
+#: ../../settings_kb/ui_actions/format.rst:54
+msgid "``result``"
+msgstr "``result``"
+
+#: ../../settings_kb/ui_actions/format.rst:56
+#, python-brace-format
+msgid ""
+"Содержит ``title`` и ``message`` (MLText). Текущий клиент не запрашивает "
+"это поле при загрузке доступных действий и не использует его в общем окне"
+" результата. Возвращаемый исполнителем результат ``{type, data}`` — "
+"отдельная структура, см. :ref:`Формат результата <ui_actions_result>`."
+msgstr "Contains ``title`` and ``message`` (MLText). The current client does not request this field when loading available actions and does not use it in the common result dialog. The ``{type, data}`` result returned by an executor is a separate structure; see :ref:`Result format <ui_actions_result>`."
+
+#: ../../settings_kb/ui_actions/format.rst:57
 msgid "``preActionModule``"
 msgstr "``preActionModule``"
 
-#: ../../settings_kb/ui_actions/format.rst:51
-msgid "URL модуля предобработки."
-msgstr "Preprocessing module URL."
+#: ../../settings_kb/ui_actions/format.rst:59
+msgid ""
+"Ссылка на JS-модуль предобработки, загружаемый через ``getModule``. Из "
+"модуля вызывается метод текущего режима: ``execForRecord``, "
+"``execForRecords`` или ``execForQuery``."
+msgstr "Reference to a preprocessing JS module loaded through ``getModule``. The method for the current mode is called from the module: ``execForRecord``, ``execForRecords``, or ``execForQuery``."
 
-#: ../../settings_kb/ui_actions/format.rst:52
+#: ../../settings_kb/ui_actions/format.rst:60
 msgid "``execForRecordsBatchSize``"
 msgstr "``execForRecordsBatchSize``"
 
-#: ../../settings_kb/ui_actions/format.rst:53
-#: ../../settings_kb/ui_actions/format.rst:56
+#: ../../settings_kb/ui_actions/format.rst:61
+#: ../../settings_kb/ui_actions/format.rst:64
 msgid "Number"
 msgstr "Number"
 
-#: ../../settings_kb/ui_actions/format.rst:54
+#: ../../settings_kb/ui_actions/format.rst:62
 msgid ""
 "Размер пакета при групповом выполнении; значение ``0`` не включает "
 "разбиение на пакеты."
 msgstr "Group execution batch size; ``0`` does not enable batching."
 
-#: ../../settings_kb/ui_actions/format.rst:55
+#: ../../settings_kb/ui_actions/format.rst:63
 msgid "``execForRecordsParallelBatchesCount``"
 msgstr "``execForRecordsParallelBatchesCount``"
 
-#: ../../settings_kb/ui_actions/format.rst:57
+#: ../../settings_kb/ui_actions/format.rst:65
 msgid ""
-"Настройка обработки пакетов. Значение ``1`` используется для "
-"последовательной обработки."
-msgstr "Batch processing setting. ``1`` selects sequential processing."
+"Число параллельно обрабатываемых пакетов. Значения ``0`` и ``1`` означают"
+" последовательную обработку, больше ``1`` — параллельную. Форма создания "
+"задаёт по умолчанию ``1``; серверное поле без явно заданного значения "
+"равно ``0``."
+msgstr "Number of concurrently processed batches. ``0`` and ``1`` mean sequential processing; values greater than ``1`` mean parallel processing. The creation form defaults to ``1``; the server field defaults to ``0`` if no value is explicitly specified."
 
-#: ../../settings_kb/ui_actions/format.rst:58
+#: ../../settings_kb/ui_actions/format.rst:66
+msgid "``timeoutErrorMessage``"
+msgstr "``timeoutErrorMessage``"
+
+#: ../../settings_kb/ui_actions/format.rst:68
+msgid ""
+"Текст ошибки таймаута. Текущий клиент не запрашивает его при обычной "
+"загрузке действий и не передаёт из модели действия общему диалогу "
+"таймаута; изменение поля не гарантирует изменение сообщения."
+msgstr "Timeout error text. The current client does not request it when loading actions normally and does not pass it from the action model to the common timeout dialog; changing the field does not guarantee a change in the message."
+
+#: ../../settings_kb/ui_actions/format.rst:69
 msgid "``execForQueryConfig``"
 msgstr "``execForQueryConfig``"
 
-#: ../../settings_kb/ui_actions/format.rst:60
+#: ../../settings_kb/ui_actions/format.rst:71
 msgid ""
 "Настройки выполнения запроса. ``execAsForRecords`` включает обработку "
 "найденных записей через групповой режим, если режим запроса доступен у "
 "исполнителя."
-msgstr "Query execution settings. ``execAsForRecords`` processes found records through group mode if the executor supports queries."
+msgstr ""
+"Query execution settings. ``execAsForRecords`` processes found records "
+"through group mode if the executor supports queries."
 
-#: ../../settings_kb/ui_actions/format.rst:61
+#: ../../settings_kb/ui_actions/format.rst:72
 msgid "``predicate`` / ``evaluator``"
 msgstr "``predicate`` / ``evaluator``"
 
-#: ../../settings_kb/ui_actions/format.rst:63
+#: ../../settings_kb/ui_actions/format.rst:74
 msgid ""
-"Серверные условия доступности действия. Фронтенд получает результат их "
-"проверки; правила зависят от серверной конфигурации. См. :ref:`Предикаты "
-"<ecos-predicate_main>`."
-msgstr "Server availability conditions. The frontend receives evaluation results; rules depend on server configuration. See :ref:`Predicates <ecos-predicate_main>`."
+"Серверные условия доступности действия. Если задан ``evaluator``, "
+"используется он; иначе ``predicate`` преобразуется в вычислитель типа "
+"``predicate``. Если оба не заданы, проверка допускает действие. Эти "
+"условия управляют доступностью в интерфейсе; права на операции с записью "
+"проверяются сервером отдельно. См. :ref:`Предикаты <ecos-"
+"predicate_main>`."
+msgstr "Server-side action availability conditions. If ``evaluator`` is set, it is used; otherwise, ``predicate`` is converted to a ``predicate`` evaluator. If neither is set, the check allows the action. These conditions control interface availability; the server checks record operation permissions separately. See :ref:`Predicates <ecos-predicate_main>`."
 
-#: ../../settings_kb/ui_actions/format.rst:64
-msgid "``key``"
-msgstr "``key``"
-
-#: ../../settings_kb/ui_actions/format.rst:66
+#: ../../settings_kb/ui_actions/format.rst:76
 msgid ""
-"Ключ для серверной фильтрации действий. Общий механизм выполнения "
-"фронтенда не использует его для выбора исполнителя — для этого служит "
-"``type``."
-msgstr "Server action filtering key. Frontend common execution does not use it to select an executor; ``type`` does that."
+"Поля ``key`` и ``theme`` не входят в текущий формат артефакта "
+"``ActionDto``. ``theme`` встречается в клиентской модели по умолчанию; "
+"это не означает, что оно сохраняется сервером. Поле ``key`` во "
+"вспомогательной структуре старого API также не является полем артефакта."
+msgstr "The ``key`` and ``theme`` fields are not part of the current ``ActionDto`` artifact format. ``theme`` appears in the default client model; this does not mean the server saves it. The ``key`` field in a helper structure of the old API is also not an artifact field."
 
-#: ../../settings_kb/ui_actions/format.rst:68
+#: ../../settings_kb/ui_actions/format.rst:78
 msgid ""
 "Подробности подтверждения, подстановок и предобработки см. в разделе "
 ":ref:`Общие настройки <ui_actions_frontend_settings>`."
-msgstr "For confirmation, substitutions and preprocessing, see :ref:`Common settings <ui_actions_frontend_settings>`."
+msgstr ""
+"For confirmation, substitutions and preprocessing, see :ref:`Common "
+"settings <ui_actions_frontend_settings>`."
 
-#: ../../settings_kb/ui_actions/format.rst:71
+#: ../../settings_kb/ui_actions/format.rst:81
 msgid "Получение действий по записи"
 msgstr "Retrieving actions for a record"
 
-#: ../../settings_kb/ui_actions/format.rst:73
+#: ../../settings_kb/ui_actions/format.rst:83
 msgid ""
 "Текущий клиент ecos-ui запрашивает источник ``uiserv/record-actions``. "
 "Ниже приведён вызов JavaScript Records API с сокращённой схемой "
 "атрибутов:"
-msgstr "The current ecos-ui client queries ``uiserv/record-actions``. The following JavaScript Records API call uses an abbreviated attribute schema:"
+msgstr ""
+"The current ecos-ui client queries ``uiserv/record-actions``. The "
+"following JavaScript Records API call uses an abbreviated attribute "
+"schema:"
 
-#: ../../settings_kb/ui_actions/format.rst:94
-msgid "Пример результата этого вызова:"
-msgstr "Example call result:"
+#: ../../settings_kb/ui_actions/format.rst:104
+msgid ""
+"Замените ссылки на записи в примере на существующие в вашей системе. "
+"Условный результат для пользователя, которому разрешены оба действия над "
+"первой записью и запрещены над второй:"
+msgstr "Replace the example record references with records that exist in your system. Example result for a user allowed to perform both actions on the first record and neither on the second:"
 
-#: ../../settings_kb/ui_actions/format.rst:120
+#: ../../settings_kb/ui_actions/format.rst:130
 msgid ""
 "Массив ``records`` содержит числовые маски доступности в порядке "
 "запрошенных записей. Бит ``1 << actionIndex`` соответствует позиции "
-"действия в массиве ``actions``. В примере маска ``3`` разрешает оба "
-"действия для первой записи, а ``2`` — только второе для второй."
-msgstr "``records`` contains numeric availability masks in requested record order. Bit ``1 << actionIndex`` corresponds to the position in ``actions``. Here ``3`` allows both actions for the first record; ``2`` only the second for the second record."
+"действия в возвращённом массиве ``actions``. В примере маска ``3`` "
+"разрешает оба действия для первой записи, а ``0`` запрещает оба для "
+"второй. Маска ``2`` означала бы доступность только второго действия."
+msgstr "The ``records`` array contains numeric availability masks in the order of the requested records. The ``1 << actionIndex`` bit corresponds to the action position in the returned ``actions`` array. In the example, mask ``3`` allows both actions for the first record, while ``0`` prohibits both for the second. Mask ``2`` would allow only the second action."
 
-#: ../../settings_kb/ui_actions/format.rst:122
+#: ../../settings_kb/ui_actions/format.rst:132
+msgid ""
+"В ответе ``id`` действия обычно локальный (``edit``), а для действия "
+"рабочего пространства содержит префикс ``<wsSysId>:<id>``. Не следует "
+"ожидать, что он совпадёт с полной ссылкой из запроса. ``features`` "
+"содержит сохранённые флаги артефакта: пустой объект не означает запрета "
+"всех режимов. Значения иконки и возможностей по умолчанию добавляет "
+"клиент по зарегистрированному исполнителю."
+msgstr "In the response, the action ``id`` is usually local (``edit``); for a workspace action, it includes the ``<wsSysId>:<id>`` prefix. Do not expect it to match the full reference from the request. ``features`` contains the saved artifact flags: an empty object does not prohibit all modes. The client adds default icon values and capabilities based on the registered executor."
+
+#: ../../settings_kb/ui_actions/format.rst:134
 msgid ""
 "Рабочий клиент дополнительно запрашивает ``pluralName``, "
 "``preActionModule``, ``confirm`` и настройки пакетного выполнения и "
 "запроса. Полный список находится в ``ACTION_INNER_ATTRIBUTES`` файла "
 "``src/components/core/Records/actions/recordActionsApi.js``."
-msgstr "The production client also requests ``pluralName``, ``preActionModule``, ``confirm`` and batch/query settings. See ``ACTION_INNER_ATTRIBUTES`` in ``src/components/core/Records/actions/recordActionsApi.js``."
+msgstr ""
+"The production client also requests ``pluralName``, ``preActionModule``, "
+"``confirm`` and batch/query settings. See ``ACTION_INNER_ATTRIBUTES`` in "
+"``src/components/core/Records/actions/recordActionsApi.js``."
 
-#: ../../settings_kb/ui_actions/format.rst:124
+#: ../../settings_kb/ui_actions/format.rst:136
 msgid ""
 "Сервис ``recordActions.getActionsForRecords(records, actions, context)`` "
 "преобразует этот ответ в группы ``forRecord``, ``forRecords`` и "
 "``forQuery``, проверяет возможности исполнителей и контекст. Это уже "
 "клиентская модель, отличающаяся от результата ``Records.queryOne``."
-msgstr "``recordActions.getActionsForRecords(records, actions, context)`` converts the response into ``forRecord``, ``forRecords`` and ``forQuery`` groups and checks executor capabilities and context. This client model differs from ``Records.queryOne`` output."
+msgstr ""
+"``recordActions.getActionsForRecords(records, actions, context)`` "
+"converts the response into ``forRecord``, ``forRecords`` and ``forQuery``"
+" groups and checks executor capabilities and context. This client model "
+"differs from ``Records.queryOne`` output."
 
-#: ../../settings_kb/ui_actions/format.rst:126
+#: ../../settings_kb/ui_actions/format.rst:138
 msgid ""
 "При вызове ``recordActions.getActionsForRecord(record)`` без явного "
 "списка действий клиент сначала загружает ``_type?id`` записи, затем "
 "``_actions[]?id`` её типа и запрашивает доступность найденных действий."
-msgstr "Calling ``recordActions.getActionsForRecord(record)`` without an explicit list first loads record ``_type?id``, then type ``_actions[]?id``, and requests availability."
+msgstr ""
+"Calling ``recordActions.getActionsForRecord(record)`` without an explicit"
+" list first loads record ``_type?id``, then type ``_actions[]?id``, and "
+"requests availability."
 
 #~ msgid "Имя"
 #~ msgstr "Name"
@@ -384,3 +482,59 @@ msgstr "Calling ``recordActions.getActionsForRecord(record)`` without an explici
 
 #~ msgid "Также доступен вариант раздельного указания действий по записям:"
 #~ msgstr "There is also an option to specify actions separately per record:"
+
+#~ msgid "``theme``"
+#~ msgstr "``theme``"
+
+#~ msgid "Тема оформления действия."
+#~ msgstr "Action visual theme."
+
+#~ msgid ""
+#~ "Применимость: ``execForRecord``, ``execForRecords``, "
+#~ "``execForQuery``. Возможности ограничены методами"
+#~ " исполнителя."
+#~ msgstr ""
+#~ "Applicability: ``execForRecord``, ``execForRecords``, "
+#~ "``execForQuery``. Limited by executor methods."
+
+#~ msgid ""
+#~ "Заголовок, сообщение или форма подтверждения;"
+#~ " исходные данные формы и перенос "
+#~ "введённых значений в конфигурацию."
+#~ msgstr ""
+#~ "Confirmation title, message or form; "
+#~ "initial data and mapping entered values"
+#~ " to configuration."
+
+#~ msgid "URL модуля предобработки."
+#~ msgstr "Preprocessing module URL."
+
+#~ msgid ""
+#~ "Настройка обработки пакетов. Значение ``1``"
+#~ " используется для последовательной обработки."
+#~ msgstr "Batch processing setting. ``1`` selects sequential processing."
+
+#~ msgid ""
+#~ "Серверные условия доступности действия. "
+#~ "Фронтенд получает результат их проверки; "
+#~ "правила зависят от серверной конфигурации. "
+#~ "См. :ref:`Предикаты <ecos-predicate_main>`."
+#~ msgstr ""
+#~ "Server availability conditions. The frontend"
+#~ " receives evaluation results; rules depend"
+#~ " on server configuration. See "
+#~ ":ref:`Predicates <ecos-predicate_main>`."
+
+#~ msgid ""
+#~ "Ключ для серверной фильтрации действий. "
+#~ "Общий механизм выполнения фронтенда не "
+#~ "использует его для выбора исполнителя —"
+#~ " для этого служит ``type``."
+#~ msgstr ""
+#~ "Server action filtering key. Frontend "
+#~ "common execution does not use it "
+#~ "to select an executor; ``type`` does "
+#~ "that."
+
+#~ msgid "Пример результата этого вызова:"
+#~ msgstr "Example call result:"

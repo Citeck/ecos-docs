@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -32,19 +32,18 @@ msgstr "1. Certificate Storage"
 
 #: ../../settings_kb/notifications/mail_eds.rst:11
 msgid ""
-"В **Разделе Администратора → Модель → Секреты** добавлен новый тип "
-"**\"Сертификаты\"**, куда можно загрузить приватный ключ и сертификат:"
-msgstr ""
-"A new type **\"Certificates\"** has been added to **Admin Section → Model"
-" → Secrets**, where you can upload a private key and certificate:"
+"В **Разделе администратора → Модель → Секреты / Secrets** создайте секрет"
+" с **Тип / Type** = **Сертификат / Certificate**. Укажите **Идентификатор"
+" / ID**, **Имя / Name**, **Приватный ключ / Private key** и **Сертификат "
+"/ Certificate**. В форме предусмотрен ввод PEM: ``-----BEGIN PRIVATE "
+"KEY-----`` и ``-----BEGIN CERTIFICATE-----`` соответственно:"
+msgstr "In **Admin section → Model → Secrets**, create a secret with **Type** = **Certificate**. Specify **ID**, **Name**, **Private key**, and **Certificate**. The form supports PEM input: ``-----BEGIN PRIVATE KEY-----`` and ``-----BEGIN CERTIFICATE-----``, respectively:"
 
 #: ../../settings_kb/notifications/mail_eds.rst:17
 msgid ""
-"Для информативности у загруженного сертификата добавлена информация о "
-"статусе и сроках действия."
-msgstr ""
-"For informational purposes, status and validity period information has "
-"been added to the uploaded certificate."
+"У сохранённого сертификата отображается информация о статусе и сроках "
+"действия."
+msgstr "The saved certificate displays its status and validity period."
 
 #: ../../settings_kb/notifications/mail_eds.rst:20
 msgid "2. Включение подписания"
@@ -52,21 +51,20 @@ msgstr "2. Enabling Signing"
 
 #: ../../settings_kb/notifications/mail_eds.rst:24
 msgid ""
-"При сохранении отправителя требуется лицензия разработчика либо лицензия "
-"с функцией ``email-certificate-sign``. Для включённого подписания "
-"необходимо указать сертификат."
-msgstr "Saving a sender requires a developer license or ``email-certificate-sign`` feature license. Enabled signing requires a certificate."
+"При сохранении отправителя с включённым подписанием требуется лицензия "
+"разработчика либо лицензия с функцией ``email-certificate-sign``. Для "
+"включённого подписания необходимо указать сертификат. Если "
+"``certSignConfig.enabled = false``, эта проверка лицензии не выполняется."
+msgstr "Saving a sender with signing enabled requires a developer license or a license with the ``email-certificate-sign`` feature. A certificate must be specified when signing is enabled. If ``certSignConfig.enabled = false``, this license check is not performed."
 
 #: ../../settings_kb/notifications/mail_eds.rst:30
 msgid ""
-"Подпись писем конфигурируется в настройках **Отправителя** (Раздел "
-"Администратора → Конфигурация уведомлений). Данная конфигурация доступна "
-"у отправителей с типом уведомления **email_notification** и типом "
-"**default**:"
-msgstr ""
-"Email signing is configured in the **Sender** settings (Admin Section → "
-"Notification Configuration). This configuration is available for senders "
-"with the notification type **email_notification** and type **default**:"
+"Подпись писем конфигурируется в настройках **Отправителя / Sender** "
+"(Раздел администратора → Конфигурация уведомлений). Настройки применяются"
+" к отправителю с типом уведомления ``email_notification`` (в интерфейсе "
+"**Email**) и типом отправителя ``default``. В поле **Конфигурация / "
+"Configuration** (``senderConfig``) задайте:"
+msgstr "Email signing is configured in the **Sender** settings (Admin section → Notification configuration). These settings apply to a sender with notification type ``email_notification`` (**Email** in the interface) and sender type ``default``. In **Configuration** (``senderConfig``), set:"
 
 #: ../../settings_kb/notifications/mail_eds.rst:42
 msgid "**enabled** - включено подписание письма или нет."
@@ -74,94 +72,114 @@ msgstr "**enabled** - whether email signing is enabled or not."
 
 #: ../../settings_kb/notifications/mail_eds.rst:43
 msgid ""
-"**certificate** - id секрета, в котором находится сертификат для "
-"подписания."
-msgstr ""
-"**certificate** - the id of the secret containing the certificate for "
-"signing."
+"**certificate** — идентификатор секрета с сертификатом для подписания, "
+"без префикса ``emodel/secret@``. Замените ``test-cert`` идентификатором "
+"созданного секрета."
+msgstr "**certificate** — identifier of the secret containing the signing certificate, without the ``emodel/secret@`` prefix. Replace ``test-cert`` with the identifier of your secret."
 
 #: ../../settings_kb/notifications/mail_eds.rst:44
 msgid ""
-"**skipSignIfCertificateNotValid** - если значение **true** и сертификат "
-"не валиден по сроку действия, подписание письма будет пропущено. Если "
-"значение **false**, письмо будет подписано в любом случае, даже "
-"просроченным сертификатом."
-msgstr ""
-"**skipSignIfCertificateNotValid** - if the value is **true** and the "
-"certificate is not valid by its expiration date, email signing will be "
-"skipped. If the value is **false**, the email will be signed in any case,"
-" even with an expired certificate."
+"**skipSignIfCertificateNotValid** — если значение **true** и сертификат "
+"недействителен по сроку действия, письмо отправляется без подписи. "
+"Значение **false** допускает подписание просроченным сертификатом; оно не"
+" гарантирует успех при других ошибках сертификата или приватного ключа. "
+"Поведение с просроченным сертификатом при отсутствии этого параметра "
+"также проверено в поставляемом интеграционном тесте: подпись выполняется."
+msgstr "**skipSignIfCertificateNotValid** — if **true** and the certificate is outside its validity period, the email is sent unsigned. **false** allows signing with an expired certificate; it does not guarantee success for other certificate or private key errors. Signing with an expired certificate when this parameter is absent is also covered by the supplied integration test: signing takes place."
 
 #: ../../settings_kb/notifications/mail_eds.rst:46
 msgid ""
-"В dto ecos-events уведомления **NotificationEventDto** добавлен объект "
-"**sendingMeta** с информацией о результате подписания в переменной "
-"**signResult**:"
-msgstr ""
-"In the ecos-events dto notification **NotificationEventDto**, an object "
-"**sendingMeta** has been added with information about the signing result "
-"in the variable **signResult**:"
+"Убедитесь, что отправитель **Активен / Is active** и подходит для "
+"уведомления по условию использования и списку шаблонов. Настройка подписи"
+" действует только при выборе этого отправителя. Значение ``certificate`` "
+"должно точно совпадать с идентификатором секрета: на иллюстрации "
+"``01.png`` это ``ttest-cert``, а в JSON и на ``02.png`` использован "
+"отдельный пример ``test-cert``."
+msgstr "Ensure the sender **Is active** and matches the notification according to its usage condition and template list. Signing settings apply only when this sender is selected. The ``certificate`` value must exactly match the secret identifier: ``01.png`` shows ``ttest-cert``, while the JSON and ``02.png`` use a separate ``test-cert`` example."
 
-#: ../../settings_kb/notifications/mail_eds.rst:59
+#: ../../settings_kb/notifications/mail_eds.rst:48
+msgid ""
+"Отправитель возвращает результат подписания в ``sendingMeta.signResult`` "
+"события уведомления. DTO ``NotificationEventDto`` находится в модуле "
+"``ecos-notifications`` (пакет "
+"``ru.citeck.ecos.notifications.domain.event.dto``). Используются "
+"следующие значения результата:"
+msgstr "The sender returns the signing result in ``sendingMeta.signResult`` of the notification event. The ``NotificationEventDto`` DTO is in the ``ecos-notifications`` module (``ru.citeck.ecos.notifications.domain.event.dto`` package). The following result values are used:"
+
+#: ../../settings_kb/notifications/mail_eds.rst:60
+msgid ""
+"``signResult`` описывает результат подписания, а не доставку адресатам. "
+"Отправитель добавляет его в метаданные после SMTP-отправки; при частичном"
+" принятии письма сервером событие также может содержать результат "
+"подписи. Состояние уведомления и сведения о доставке проверяйте отдельно "
+"в журнале уведомлений."
+msgstr "``signResult`` describes signing, rather than recipient delivery. The sender adds it to metadata after SMTP sending; when the server partially accepts an email, the event may also contain a signing result. Check notification state and delivery details separately in the notifications journal."
+
+#: ../../settings_kb/notifications/mail_eds.rst:63
 msgid "3. Подписанные письма в клиентах"
 msgstr "3. Signed Emails in Clients"
 
-#: ../../settings_kb/notifications/mail_eds.rst:61
+#: ../../settings_kb/notifications/mail_eds.rst:65
 msgid ""
-"Отображение подписанных писем работает в Microsoft Outlook, выглядит "
-"следующим образом:"
-msgstr ""
-"The display of signed emails works in Microsoft Outlook and looks as "
-"follows:"
+"Ниже приведены примеры отображения подписи в почтовом клиенте. Вид значка"
+" и предупреждений зависит от клиента и доверия к сертификату. Сам факт "
+"наличия подписи не означает, что клиент считает сертификат действительным"
+" и доверенным."
+msgstr "Examples of signature display in an email client are shown below. The icon and warnings depend on the client and certificate trust. A signature being present does not mean the client considers its certificate valid and trusted."
 
-#: ../../settings_kb/notifications/mail_eds.rst:63
-msgid "Письмо, подписанное валидным сертификатом:"
-msgstr "Email signed with a valid certificate:"
+#: ../../settings_kb/notifications/mail_eds.rst:67
+msgid "Подписанное письмо без показанного предупреждения о сертификате:"
+msgstr "Signed email without a displayed certificate warning:"
 
-#: ../../settings_kb/notifications/mail_eds.rst:69
-msgid "Письмо, подписанное истекшим сертификатом:"
-msgstr "Email signed with an expired certificate:"
+#: ../../settings_kb/notifications/mail_eds.rst:73
+msgid ""
+"Подписанное письмо с предупреждением о недействительном или недоверенном "
+"сертификате. Истечение срока — одна из возможных причин:"
+msgstr "Signed email with a warning about an invalid or untrusted certificate. Expiration is one possible reason:"
 
-#: ../../settings_kb/notifications/mail_eds.rst:77
+#: ../../settings_kb/notifications/mail_eds.rst:81
 msgid "4. Напоминания о сроке действия сертификатов"
 msgstr "4. Certificate Expiration Reminders"
 
-#: ../../settings_kb/notifications/mail_eds.rst:79
+#: ../../settings_kb/notifications/mail_eds.rst:83
 msgid ""
-"В **Разделе Администратора → Конфигурация уведомлений** добавлен журнал "
-"**Напоминания**."
-msgstr ""
-"A **Reminders** journal has been added to **Admin Section → Notification "
-"Configuration**."
+"В **Разделе администратора → Конфигурация уведомлений** откройте журнал "
+"**Напоминания / Reminders**."
+msgstr "In **Admin section → Notification configuration**, open the **Reminders** journal."
 
-#: ../../settings_kb/notifications/mail_eds.rst:81
+#: ../../settings_kb/notifications/mail_eds.rst:85
 msgid ""
-"Доступен тип напоминания **«Истечение срока действия сертификата»**. Для "
-"формирования рассылок напоминание должно быть включено; сертификаты, "
-"шаблон, получатели и пороговые интервалы обязательны."
-msgstr "**\"Certificate expiration\"** reminders are available. Enable the reminder to generate mailings; certificates, template, recipients and threshold intervals are required."
-
-#: ../../settings_kb/notifications/mail_eds.rst:87
-msgid ""
-"**Шаблон уведомления** - какой шаблон уведомления будет использоваться "
-"при отправке уведомления."
-msgstr ""
-"**Notification template** - which notification template will be used when"
-" sending the notification."
-
-#: ../../settings_kb/notifications/mail_eds.rst:88
-msgid "**Получатели** - получатели уведомления."
-msgstr "**Recipients** - notification recipients."
-
-#: ../../settings_kb/notifications/mail_eds.rst:89
-msgid "**Сертификаты** - сертификаты, по которым нужно отправлять напоминания."
-msgstr "**Certificates** - certificates for which reminders should be sent."
+"Заполните обязательное поле **Имя / Name**, выберите **Тип напоминания / "
+"Reminder type** = **Истечение срока действия сертификата** "
+"(``CERTIFICATE_EXPIRATION``) и включите **Включено / Enabled**. "
+"Сертификаты, шаблон, получатели и пороговые интервалы обязательны. После "
+"создания поле типа напоминания недоступно для изменения."
+msgstr "Fill in the required **Name** field, select **Reminder type** = **Certificate expiration** (``CERTIFICATE_EXPIRATION``), and turn on **Enabled**. Certificates, template, recipients, and threshold durations are required. The reminder type cannot be changed after creation."
 
 #: ../../settings_kb/notifications/mail_eds.rst:91
-msgid "**Пороговые значения напоминания:**"
-msgstr "**Reminder thresholds:**"
+msgid ""
+"**Шаблон уведомления / Notifications template** "
+"(``notificationTemplate``) — шаблон для отправки напоминания, например "
+"``notifications/template@default-certificate-expiration-template``."
+msgstr "**Notifications template** (``notificationTemplate``) — template used to send the reminder, for example ``notifications/template@default-certificate-expiration-template``."
+
+#: ../../settings_kb/notifications/mail_eds.rst:92
+msgid "**Получатели / Recipients** (``recipients``) — получатели уведомления."
+msgstr "**Recipients** (``recipients``) — notification recipients."
 
 #: ../../settings_kb/notifications/mail_eds.rst:93
+msgid ""
+"**Сертификаты / Certificates** (``certificates``) — секреты с "
+"сертификатами, по которым нужно отправлять напоминания."
+msgstr "**Certificates** (``certificates``) — secrets containing certificates for which reminders should be sent."
+
+#: ../../settings_kb/notifications/mail_eds.rst:95
+msgid ""
+"**Пороговые значения напоминания / Reminder threshold durations** "
+"(``reminderThresholdDurations``):"
+msgstr "**Reminder threshold durations** (``reminderThresholdDurations``):"
+
+#: ../../settings_kb/notifications/mail_eds.rst:97
 msgid ""
 "Время для отправки уведомлений о приближении срока действия сертификата в"
 " формате **Duration**. Этот формат позволяет указать интервал времени, за"
@@ -171,25 +189,25 @@ msgstr ""
 "expiration in **Duration** format. This format allows specifying the time"
 " interval before expiration when the notification should be sent."
 
-#: ../../settings_kb/notifications/mail_eds.rst:95
+#: ../../settings_kb/notifications/mail_eds.rst:99
 msgid "Примеры формата:"
 msgstr "Format examples:"
 
-#: ../../settings_kb/notifications/mail_eds.rst:97
+#: ../../settings_kb/notifications/mail_eds.rst:101
 msgid "**15d** - уведомление будет отправлено за 15 дней до истечения."
 msgstr "**15d** - notification will be sent 15 days before expiration."
 
-#: ../../settings_kb/notifications/mail_eds.rst:98
+#: ../../settings_kb/notifications/mail_eds.rst:102
 msgid "**6h** - уведомление будет отправлено за 6 часов до истечения."
 msgstr "**6h** - notification will be sent 6 hours before expiration."
 
-#: ../../settings_kb/notifications/mail_eds.rst:99
+#: ../../settings_kb/notifications/mail_eds.rst:103
 msgid "**1h 30m** - уведомление будет отправлено за 1 час 30 минут до истечения."
 msgstr ""
 "**1h 30m** - notification will be sent 1 hour 30 minutes before "
 "expiration."
 
-#: ../../settings_kb/notifications/mail_eds.rst:103
+#: ../../settings_kb/notifications/mail_eds.rst:107
 msgid ""
 "Используйте сокращения: **d** для дней, **h** для часов, **m** для минут."
 " Интервалы можно комбинировать, например, **2d 4h** означает 2 дня и 4 "
@@ -199,27 +217,25 @@ msgstr ""
 "minutes. Intervals can be combined, for example, **2d 4h** means 2 days "
 "and 4 hours."
 
-#: ../../settings_kb/notifications/mail_eds.rst:106
+#: ../../settings_kb/notifications/mail_eds.rst:110
 msgid ""
-"При создании напоминания будут сформированы объекты массовой рассылки с "
-"отложенной отправкой. Посмотреть их можно в журнале **Конфигурация "
-"уведомлений → Массовая рассылка** или на карточке напоминания, в "
-"соответствующем журнале."
-msgstr ""
-"When creating a reminder, bulk mailing objects with delayed sending will "
-"be generated. They can be viewed in the **Notification Configuration → "
-"Bulk Mailing** journal or on the reminder card, in the corresponding "
-"journal."
+"При создании включённого напоминания формируется отложенная "
+"email-рассылка для каждой пары «сертификат — пороговый интервал», время "
+"отправки которой ещё не наступило. Посмотреть рассылки можно в журнале "
+"**Конфигурация уведомлений → Массовая рассылка / Bulk mail** или на "
+"карточке напоминания, в соответствующем журнале."
+msgstr "Creating an enabled reminder creates a delayed email mailing for each certificate/threshold pair whose sending time has not yet arrived. View these mailings in **Notification configuration → Bulk mail** or in the corresponding journal on the reminder card."
 
-#: ../../settings_kb/notifications/mail_eds.rst:112
+#: ../../settings_kb/notifications/mail_eds.rst:116
 msgid ""
-"При выключении, удалении или изменении конфигурации напоминания, "
-"происходит пересчет/отмена отложенной отправки."
-msgstr ""
-"When disabling, deleting, or changing the reminder configuration, the "
-"delayed sending is recalculated/canceled."
+"При выключении, удалении или изменении сертификатов, шаблона, получателей"
+" либо порогов напоминания происходит пересчёт отложенных рассылок. Отмена"
+" удаляет только рассылки в состоянии ``WAIT_FOR_DISPATCH``; уже "
+"отправленные или перешедшие в другое состояние этим механизмом не "
+"отзываются."
+msgstr "Disabling or deleting a reminder, or changing its certificates, template, recipients, or thresholds, recalculates delayed mailings. Cancellation deletes only mailings in ``WAIT_FOR_DISPATCH``; mailings already sent or moved to another state are not recalled by this mechanism."
 
-#: ../../settings_kb/notifications/mail_eds.rst:114
+#: ../../settings_kb/notifications/mail_eds.rst:118
 msgid ""
 "При изменении сертификата, если по нему есть настроенное напоминание, оно"
 " будет пересчитано."
@@ -227,21 +243,31 @@ msgstr ""
 "When a certificate is changed, if there is a configured reminder for it, "
 "it will be recalculated."
 
-#: ../../settings_kb/notifications/mail_eds.rst:116
+#: ../../settings_kb/notifications/mail_eds.rst:120
 msgid ""
 "Истёкшие сертификаты и пороги, для которых время отправки уже прошло, "
 "пропускаются. Они не создают гарантированную немедленную рассылку. "
 "Фактическая доставка запланированных сообщений зависит от состояния "
 "очереди и почтового канала."
-msgstr "Expired certificates and thresholds whose send time has passed are skipped. They do not guarantee immediate mailing. Scheduled delivery depends on queue and mail channel status."
-
-#: ../../settings_kb/notifications/mail_eds.rst:118
-msgid ""
-"В систему добавлен стандартный шаблон уведомления **default-certificate-"
-"expiration-template** с текстом:"
 msgstr ""
-"A standard notification template **default-certificate-expiration-"
-"template** has been added to the system with the text:"
+"Expired certificates and thresholds whose send time has passed are "
+"skipped. They do not guarantee immediate mailing. Scheduled delivery "
+"depends on queue and mail channel status."
+
+#: ../../settings_kb/notifications/mail_eds.rst:122
+msgid ""
+"В поставке есть стандартный шаблон **default-certificate-expiration-"
+"template**. Он использует ``certValidityTo``, ``certName`` и ``doc_ref``,"
+" форматирует дату в часовом поясе GMT+3 и локали ``ru_RU``. Основной "
+"текст:"
+msgstr "The distribution includes the standard **default-certificate-expiration-template**. It uses ``certValidityTo``, ``certName``, and ``doc_ref``, formatting dates in the GMT+3 time zone and ``ru_RU`` locale. Main text:"
+
+#: ../../settings_kb/notifications/mail_eds.rst:128
+msgid ""
+"Переменная ``expDate`` вычисляется в шаблоне из ``certValidityTo``. Если "
+"срок действия отсутствует или сертификат удалён, шаблон выводит отдельное"
+" сообщение о невозможности определить срок действия."
+msgstr "The ``expDate`` variable is calculated in the template from ``certValidityTo``. If the validity period is missing or the certificate is deleted, the template displays a separate message saying the expiration date cannot be determined."
 
 #~ msgid ""
 #~ "**skipSignIfCertificateNotValid** - если значение"
@@ -288,3 +314,107 @@ msgstr ""
 #~ "available - **\"Certificate expiration\"**. In"
 #~ " the future, various reminders can be"
 #~ " implemented."
+
+#~ msgid ""
+#~ "В **Разделе Администратора → Модель →"
+#~ " Секреты** добавлен новый тип "
+#~ "**\"Сертификаты\"**, куда можно загрузить "
+#~ "приватный ключ и сертификат:"
+#~ msgstr ""
+#~ "A new type **\"Certificates\"** has been"
+#~ " added to **Admin Section → Model "
+#~ "→ Secrets**, where you can upload "
+#~ "a private key and certificate:"
+
+#~ msgid ""
+#~ "**certificate** - id секрета, в котором"
+#~ " находится сертификат для подписания."
+#~ msgstr ""
+#~ "**certificate** - the id of the "
+#~ "secret containing the certificate for "
+#~ "signing."
+
+#~ msgid ""
+#~ "**skipSignIfCertificateNotValid** - если значение"
+#~ " **true** и сертификат не валиден по"
+#~ " сроку действия, подписание письма будет"
+#~ " пропущено. Если значение **false**, письмо"
+#~ " будет подписано в любом случае, даже"
+#~ " просроченным сертификатом."
+#~ msgstr ""
+#~ "**skipSignIfCertificateNotValid** - if the "
+#~ "value is **true** and the certificate"
+#~ " is not valid by its expiration "
+#~ "date, email signing will be skipped. "
+#~ "If the value is **false**, the "
+#~ "email will be signed in any case,"
+#~ " even with an expired certificate."
+
+#~ msgid ""
+#~ "В dto ecos-events уведомления "
+#~ "**NotificationEventDto** добавлен объект "
+#~ "**sendingMeta** с информацией о результате "
+#~ "подписания в переменной **signResult**:"
+#~ msgstr ""
+#~ "In the ecos-events dto notification "
+#~ "**NotificationEventDto**, an object **sendingMeta**"
+#~ " has been added with information "
+#~ "about the signing result in the "
+#~ "variable **signResult**:"
+
+#~ msgid ""
+#~ "Отображение подписанных писем работает в "
+#~ "Microsoft Outlook, выглядит следующим образом:"
+#~ msgstr ""
+#~ "The display of signed emails works "
+#~ "in Microsoft Outlook and looks as "
+#~ "follows:"
+
+#~ msgid "Письмо, подписанное валидным сертификатом:"
+#~ msgstr "Email signed with a valid certificate:"
+
+#~ msgid "Письмо, подписанное истекшим сертификатом:"
+#~ msgstr "Email signed with an expired certificate:"
+
+#~ msgid ""
+#~ "Доступен тип напоминания **«Истечение срока"
+#~ " действия сертификата»**. Для формирования "
+#~ "рассылок напоминание должно быть включено; "
+#~ "сертификаты, шаблон, получатели и пороговые"
+#~ " интервалы обязательны."
+#~ msgstr ""
+#~ "**\"Certificate expiration\"** reminders are "
+#~ "available. Enable the reminder to "
+#~ "generate mailings; certificates, template, "
+#~ "recipients and threshold intervals are "
+#~ "required."
+
+#~ msgid ""
+#~ "**Шаблон уведомления** - какой шаблон "
+#~ "уведомления будет использоваться при отправке"
+#~ " уведомления."
+#~ msgstr ""
+#~ "**Notification template** - which notification"
+#~ " template will be used when sending"
+#~ " the notification."
+
+#~ msgid "**Пороговые значения напоминания:**"
+#~ msgstr "**Reminder thresholds:**"
+
+#~ msgid ""
+#~ "При выключении, удалении или изменении "
+#~ "конфигурации напоминания, происходит пересчет/отмена"
+#~ " отложенной отправки."
+#~ msgstr ""
+#~ "When disabling, deleting, or changing "
+#~ "the reminder configuration, the delayed "
+#~ "sending is recalculated/canceled."
+
+#~ msgid ""
+#~ "В систему добавлен стандартный шаблон "
+#~ "уведомления **default-certificate-expiration-"
+#~ "template** с текстом:"
+#~ msgstr ""
+#~ "A standard notification template **default-"
+#~ "certificate-expiration-template** has been "
+#~ "added to the system with the text:"

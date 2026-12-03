@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -24,67 +24,107 @@ msgstr "Sending a test message when starting the microservice"
 
 #: ../../settings_kb/notifications/test_mail.rst:6
 msgid ""
-"Микросервис **ecos-notifications** может отправлять тестовое сообщение "
-"при старте — это задаётся конфигурацией в **application property**:"
-msgstr ""
-"The **ecos-notifications** microservice can send a test message on "
-"startup — this is set via configuration in **application property**:"
+"Микросервис **ecos-notifications** может отправлять тестовое письмо после"
+" запуска. Настройки задаются в конфигурации приложения, например в "
+"``application.yml``:"
+msgstr "The **ecos-notifications** microservice can send a test email after startup. Configure this in the application configuration, for example ``application.yml``:"
 
-#: ../../settings_kb/notifications/test_mail.rst:21
+#: ../../settings_kb/notifications/test_mail.rst:17
+msgid ""
+"Замените ``admin@example.org`` адресом своего получателя. Перед "
+"включением тестового письма настройте :ref:`SMTP-подключение и исходящий "
+"адрес<ecos-notifications-settings>`."
+msgstr "Replace ``admin@example.org`` with your recipient address. Before enabling the test email, configure :ref:`SMTP connectivity and the outgoing address <ecos-notifications-settings>`."
+
+#: ../../settings_kb/notifications/test_mail.rst:23
 msgid "Параметр"
 msgstr "Parameter"
 
-#: ../../settings_kb/notifications/test_mail.rst:22
+#: ../../settings_kb/notifications/test_mail.rst:24
 msgid "Описание"
 msgstr "Description"
 
-#: ../../settings_kb/notifications/test_mail.rst:23
+#: ../../settings_kb/notifications/test_mail.rst:25
 msgid "``enabled``"
 msgstr "``enabled``"
 
-#: ../../settings_kb/notifications/test_mail.rst:24
+#: ../../settings_kb/notifications/test_mail.rst:26
 msgid "``true``/``false`` — включена или выключена отправка сообщения"
 msgstr "``true``/``false`` — whether message sending is enabled or disabled"
 
-#: ../../settings_kb/notifications/test_mail.rst:25
+#: ../../settings_kb/notifications/test_mail.rst:27
 msgid "``body``"
 msgstr "``body``"
 
-#: ../../settings_kb/notifications/test_mail.rst:26
-msgid "Тело тестового сообщения"
-msgstr "Body of the test message"
+#: ../../settings_kb/notifications/test_mail.rst:28
+msgid ""
+"Тело тестового сообщения. Передаётся как HTML напрямую, без обработки "
+"Freemarker."
+msgstr "Test message body. Passed directly as HTML, without Freemarker processing."
 
-#: ../../settings_kb/notifications/test_mail.rst:27
+#: ../../settings_kb/notifications/test_mail.rst:29
 msgid "``title``"
 msgstr "``title``"
 
-#: ../../settings_kb/notifications/test_mail.rst:28
+#: ../../settings_kb/notifications/test_mail.rst:30
 msgid "Тема тестового сообщения"
 msgstr "Subject of the test message"
 
-#: ../../settings_kb/notifications/test_mail.rst:29
+#: ../../settings_kb/notifications/test_mail.rst:31
 msgid "``recipient``"
 msgstr "``recipient``"
 
-#: ../../settings_kb/notifications/test_mail.rst:30
-msgid "Получатель тестового сообщения"
-msgstr "Recipient of the test message"
-
 #: ../../settings_kb/notifications/test_mail.rst:32
+msgid ""
+"Один email-адрес получателя. Это строковое поле, а не список "
+"пользователей или ролей."
+msgstr "One recipient email address. This is a string field, rather than a list of users or roles."
+
+#: ../../settings_kb/notifications/test_mail.rst:34
 msgid ""
 "В поставляемом ``application.yml`` отправка включена. Обработчик "
 "вызывается после готовности приложения (``ApplicationReadyEvent``), кроме"
 " профиля ``test``."
-msgstr "The bundled ``application.yml`` enables sending. The handler runs after ``ApplicationReadyEvent`` except under ``test``."
+msgstr ""
+"The bundled ``application.yml`` enables sending. The handler runs after "
+"``ApplicationReadyEvent`` except under ``test``."
 
-#: ../../settings_kb/notifications/test_mail.rst:34
+#: ../../settings_kb/notifications/test_mail.rst:36
+msgid ""
+"Письмо формируется при каждом таком запуске экземпляра сервиса, а не "
+"только после первой установки. Чтобы отключить его, переопределите:"
+msgstr "An email is generated at each such service instance startup, rather than only after initial installation. To disable it, override:"
+
+#: ../../settings_kb/notifications/test_mail.rst:44
 msgid ""
 "Тестовое письмо отправляется напрямую встроенным email-отправителем: "
-"выбор command-отправителей, обычная регистрация уведомления и очередь "
-"повторов не используются. Поэтому письмо не обязано появляться в журнале "
-"уведомлений. Его успешная доставка проверяет почтовое соединение, но не "
-"всю цепочку шаблонов, маршрутизации и повторов."
-msgstr "Test email uses the built-in email sender directly, bypassing command sender selection, ordinary notification registration and retry queues. It need not appear in the journal. Successful delivery checks the mail connection, not the full template, routing and retry chain."
+"выбор записей журнала «Отправители», их условия и конфигурации, обычная "
+"регистрация уведомления и очередь повторов не используются. Отключение "
+"``default-email-sender`` в журнале само по себе не отключает это письмо —"
+" используйте ``startup-notification.enabled``."
+msgstr "The test email is sent directly by the built-in email sender: Senders journal record selection, its conditions and configurations, regular notification registration, and the retry queue are bypassed. Disabling ``default-email-sender`` in the journal does not disable this email — use ``startup-notification.enabled``."
+
+#: ../../settings_kb/notifications/test_mail.rst:46
+msgid ""
+"При выборе From применяются общие настройки ``ecos-"
+"notifications.email.from.fixed``, ``from.default`` и ``from.mapping``, "
+"описанные в :ref:`настройке SMTP<ecos-notifications-settings>`."
+msgstr "From selection applies the common ``ecos-notifications.email.from.fixed``, ``from.default``, and ``from.mapping`` settings described in :ref:`SMTP configuration <ecos-notifications-settings>`."
+
+#: ../../settings_kb/notifications/test_mail.rst:48
+msgid ""
+"Обработчик запуска не создаёт запись в журнале уведомлений и не ставит "
+"неудачную отправку в очередь автоматических повторов. Исключение отправки"
+" не перехватывается внутри этого обработчика: диагностируйте его по логам"
+" запуска сервиса."
+msgstr "The startup handler does not create a notifications journal record or enqueue failed sends for automatic retry. Sending exceptions are not caught inside this handler: diagnose them using service startup logs."
+
+#: ../../settings_kb/notifications/test_mail.rst:50
+msgid ""
+"Получение тестового письма подтверждает работу этого SMTP-сценария, но не"
+" проверяет всю цепочку шаблонов, маршрутизации и повторов обычных "
+"уведомлений."
+msgstr "Receiving the test email confirms this SMTP scenario works, but does not check the entire template, routing, and retry chain for regular notifications."
 
 #~ msgid ""
 #~ "В **application property** добавлена "
@@ -96,3 +136,29 @@ msgstr "Test email uses the built-in email sender directly, bypassing command se
 #~ " when starting the **ecos-notifications**"
 #~ " microservice has been added to "
 #~ "**application property**:"
+
+#~ msgid "Тело тестового сообщения"
+#~ msgstr "Body of the test message"
+
+#~ msgid "Получатель тестового сообщения"
+#~ msgstr "Recipient of the test message"
+
+#~ msgid ""
+#~ "Тестовое письмо отправляется напрямую "
+#~ "встроенным email-отправителем: выбор "
+#~ "command-отправителей, обычная регистрация "
+#~ "уведомления и очередь повторов не "
+#~ "используются. Поэтому письмо не обязано "
+#~ "появляться в журнале уведомлений. Его "
+#~ "успешная доставка проверяет почтовое "
+#~ "соединение, но не всю цепочку шаблонов,"
+#~ " маршрутизации и повторов."
+#~ msgstr ""
+#~ "Test email uses the built-in email"
+#~ " sender directly, bypassing command sender"
+#~ " selection, ordinary notification registration"
+#~ " and retry queues. It need not "
+#~ "appear in the journal. Successful "
+#~ "delivery checks the mail connection, not"
+#~ " the full template, routing and retry"
+#~ " chain."

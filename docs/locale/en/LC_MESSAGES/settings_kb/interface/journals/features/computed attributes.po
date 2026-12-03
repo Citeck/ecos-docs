@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -28,15 +28,13 @@ msgstr "Contents"
 
 #: ../../settings_kb/interface/journals/features/computed attributes.rst:9
 msgid ""
-"Вычисляемые атрибуты — это дополнительные поля, значения которых не "
-"хранятся в базе данных, а формируются динамически на основе других "
-"атрибутов записи или произвольной логики. Они позволяют расширить "
-"отображаемые в журнале данные без изменения модели данных."
-msgstr ""
-"Computed attributes are additional fields whose values are not stored in "
-"the database but are generated dynamically based on other record "
-"attributes or arbitrary logic. They allow extending the data displayed in"
-" the journal without modifying the data model."
+"Вычисляемые атрибуты журнала (``computed``) — это значения, которые "
+"клиент вычисляет при подготовке конфигурации или загрузке строк журнала. "
+"Они не сохраняются как атрибуты записей и позволяют передавать "
+"дополнительные данные в форматтеры и редакторы без изменения модели. Это "
+"механизм интерфейса журнала; он отличается от вычисляемых атрибутов в "
+"серверной модели типа."
+msgstr "Journal computed attributes (``computed``) are values calculated by the client when preparing configuration or loading journal rows. They are not saved as record attributes and pass additional data to formatters and editors without changing the model. This journal interface mechanism differs from computed attributes in the server-side type model."
 
 #: ../../settings_kb/interface/journals/features/computed attributes.rst:11
 msgid ""
@@ -63,12 +61,19 @@ msgstr ""
 #: ../../settings_kb/interface/journals/features/computed attributes.rst:17
 msgid ""
 "**Config Computed Attributes (C атрибуты)** — атрибуты, которые "
-"вычисляются глобально для конфига."
-msgstr ""
-"**Config Computed Attributes (C attributes)** — attributes computed "
-"globally for the configuration."
+"вычисляются при подготовке конфигурации журнала, независимо от отдельных "
+"строк. Повторная загрузка конфигурации может вызвать повторное "
+"вычисление."
+msgstr "**Config Computed Attributes (C attributes)** — attributes calculated when preparing journal configuration, independently of individual rows. Reloading configuration can recalculate them."
 
 #: ../../settings_kb/interface/journals/features/computed attributes.rst:19
+msgid ""
+"У каждого определения должны быть непустой ``id``, зарегистрированный "
+"``type`` и соответствующий ему ``config``. Используйте уникальные "
+"идентификаторы внутри одного списка ``computed``."
+msgstr "Each definition must have a nonempty ``id``, a registered ``type``, and a matching ``config``. Use unique identifiers within one ``computed`` list."
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:21
 msgid ""
 "Вычисляемые атрибуты могут быть описаны в области журнала или конкретной "
 "колонки:"
@@ -76,7 +81,7 @@ msgstr ""
 "Computed attributes can be defined at the journal level or for a specific"
 " column:"
 
-#: ../../settings_kb/interface/journals/features/computed attributes.rst:35
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:37
 #, python-brace-format
 msgid ""
 "Для обращения к атрибутам из записи в конфиге можно использовать "
@@ -85,16 +90,29 @@ msgstr ""
 "To reference record attributes in the configuration, placeholders "
 "``${…}`` can be used. For example:"
 
-#: ../../settings_kb/interface/journals/features/computed attributes.rst:54
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:56
 #, python-brace-format
 msgid ""
-"При наличии в конфиге плейсхолдеров ``${…}`` атрибут автоматически "
-"становится R атрибутом."
-msgstr ""
-"When placeholders ``${…}`` are present in the configuration, the "
-"attribute automatically becomes an R attribute."
+"Зависимость от атрибута записи, например ``${?disp}``, предназначена для "
+"вычисления значения отдельно для каждой строки. Вставка, занимающая всё "
+"значение поля, сохраняет тип подставляемых данных: это может быть строка,"
+" число, объект или массив. Вставка внутри текста преобразуется в часть "
+"строки."
+msgstr "A record attribute dependency, such as ``${?disp}``, is intended to calculate a value separately for each row. A substitution occupying the entire field value retains the inserted data type: string, number, object, or array. A substitution inside text becomes part of a string."
 
-#: ../../settings_kb/interface/journals/features/computed attributes.rst:56
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:60
+#, python-brace-format
+msgid ""
+"В текущем клиенте уровень определяется по добавлению новых атрибутов в "
+"общий набор загрузки. Если несколько определений ``computed`` используют "
+"один и тот же атрибут, последующее определение может ошибочно попасть на "
+"уровень конфигурации. Вставки ``${recordRef}`` и ``${$computed.…}`` сами "
+"по себе также не переводят вычисление на уровень записи. По возможности "
+"объединяйте вычисления с общей зависимостью в одно определение и "
+"проверяйте результат для нескольких строк."
+msgstr "The current client determines the level by adding new attributes to the common loading set. If several ``computed`` definitions use the same attribute, a later definition may incorrectly fall at configuration level. ``${recordRef}`` and ``${$computed.…}`` substitutions alone also do not move a computation to record level. Where possible, combine computations sharing a dependency in one definition and check results across several rows."
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:62
 msgid ""
 "Использование computed атрибутов доступно в полях :ref:`Форматтер для "
 "колонки <formatters>` и :ref:`Редактор для колонки <editors>`. Доступ "
@@ -106,23 +124,49 @@ msgstr ""
 "similar to record attribute access, but with the ``$computed`` prefix. "
 "For example:"
 
-#: ../../settings_kb/interface/journals/features/computed attributes.rst:82
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:90
+msgid ""
+"В примере выше ``computed`` и ``formatter`` заданы в одной колонке. "
+"Значение берётся через ``vars.computedValue`` и выводится скриптовым "
+"форматтером. Тип ``value`` существует среди вычисляемых атрибутов, но не "
+"зарегистрирован как стандартный форматтер текущего журнала."
+msgstr "In the example above, ``computed`` and ``formatter`` belong to one column. The value comes through ``vars.computedValue`` and is displayed by a script formatter. ``value`` exists as a computed attribute type, but is not registered as a standard formatter in the current journal."
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:92
+#, python-brace-format
+msgid ""
+"Атрибуты уровня журнала доступны колонкам по тому же префиксу "
+"``${$computed.id}``. Идентификаторы атрибутов конкретной колонки клиент "
+"переводит в её локальную область. Не задавайте одинаковые имена "
+"глобального и локального вычисления, если хотите избежать неоднозначности"
+" при настройке колонки."
+msgstr "Journal-level attributes are available to columns through the same ``${$computed.id}`` prefix. The client moves column-specific attribute identifiers into that column's local scope. Avoid identical global and local computation names to prevent ambiguity when configuring a column."
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:94
+msgid ""
+"Наличие ``computed`` не делает результат самостоятельным серверным "
+"атрибутом: поиск и сортировка должны использовать атрибуты, которые "
+"поддерживает источник записей. Для подмены атрибута фильтра используйте "
+":ref:`searchAttribute`."
+msgstr "``computed`` does not make the result an independent server attribute: searching and sorting must use attributes supported by the record source. To replace a filter attribute, use :ref:`searchAttribute`."
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:97
 msgid "Типы вычисляемых атрибутов"
 msgstr "Computed Attribute Types"
 
-#: ../../settings_kb/interface/journals/features/computed attributes.rst:89
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:104
 msgid "Тип"
 msgstr "Type"
 
-#: ../../settings_kb/interface/journals/features/computed attributes.rst:90
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:105
 msgid "Конфиг"
 msgstr "Config"
 
-#: ../../settings_kb/interface/journals/features/computed attributes.rst:91
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:106
 msgid "Примечание"
 msgstr "Note"
 
-#: ../../settings_kb/interface/journals/features/computed attributes.rst:92
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:107
 msgid "**script**"
 msgstr "**script**"
 
@@ -158,7 +202,7 @@ msgstr "**vars** — variables from the configuration"
 msgid "**t** — функция для получения локализованного сообщения по ключу"
 msgstr "**t** — function for retrieving a localized message by key"
 
-#: ../../settings_kb/interface/journals/features/computed attributes.rst:100
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:115
 msgid "**value**"
 msgstr "**value**"
 
@@ -170,14 +214,17 @@ msgstr "``value: Any`` — value"
 msgid "Поддерживаются также массивы и объекты."
 msgstr "Arrays and objects are also supported."
 
-#: ../../settings_kb/interface/journals/features/computed attributes.rst:103
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:118
 msgid ""
 "В текущей реализации буквальные ``0``, ``false`` и пустая строка "
 "возвращают ``null``. Строки ``\"0\"`` и ``\"false\"`` преобразуются в "
 "число и логическое значение соответственно."
-msgstr "The current implementation returns ``null`` for literal ``0``, ``false`` and empty strings. Strings ``\"0\"`` and ``\"false\"`` convert to numeric and boolean values respectively."
+msgstr ""
+"The current implementation returns ``null`` for literal ``0``, ``false`` "
+"and empty strings. Strings ``\"0\"`` and ``\"false\"`` convert to numeric"
+" and boolean values respectively."
 
-#: ../../settings_kb/interface/journals/features/computed attributes.rst:104
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:119
 msgid "**attributes**"
 msgstr "**attributes**"
 
@@ -189,13 +236,24 @@ msgstr "``record: String`` — record reference"
 msgid ""
 "``attributes: String|List<String>|Map<String, String>`` — загружаемые "
 "атрибуты"
-msgstr "``attributes: String|List<String>|Map<String, String>`` — attributes to load"
+msgstr ""
+"``attributes: String|List<String>|Map<String, String>`` — attributes to "
+"load"
 
-#: ../../settings_kb/interface/journals/features/computed attributes.rst:107
-msgid "Загрузка атрибутов через Records API."
-msgstr "Loading attributes through the Records API."
+#: ../../settings_kb/interface/journals/features/computed attributes.rst
+msgid ""
+"Оба параметра обязательны. Строка ``attributes`` возвращает значение, "
+"список или словарь — объект атрибутов."
+msgstr "Both parameters are required. A string ``attributes`` returns a value; a list or dictionary returns an attribute object."
 
-#: ../../settings_kb/interface/journals/features/computed attributes.rst:108
+#: ../../settings_kb/interface/journals/features/computed attributes.rst
+#, python-brace-format
+msgid ""
+"При ошибке загрузки возвращается ``null``, ``[]`` или ``{}`` в "
+"зависимости от формы запроса."
+msgstr "Loading errors return ``null``, ``[]``, or ``{}`` depending on the request shape."
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:124
 msgid "**query**"
 msgstr "**query**"
 
@@ -203,11 +261,20 @@ msgstr "**query**"
 msgid "``query: Object`` — объект RecordsQuery"
 msgstr "``query: Object`` — RecordsQuery object"
 
-#: ../../settings_kb/interface/journals/features/computed attributes.rst:111
-msgid "Выполнение запроса к источнику Records."
-msgstr "Executing a query against a Records source."
+#: ../../settings_kb/interface/journals/features/computed attributes.rst
+msgid ""
+"Возвращает массив ``records`` из ответа, а не полный результат с "
+"``totalCount`` и ``hasMore``."
+msgstr "Returns the response ``records`` array, rather than the full result with ``totalCount`` and ``hasMore``."
 
-#: ../../settings_kb/interface/journals/features/computed attributes.rst:112
+#: ../../settings_kb/interface/journals/features/computed attributes.rst
+#, python-brace-format
+msgid ""
+"По умолчанию ``language: predicate``; если ``page`` отсутствует, задаётся"
+" ``page: {maxItems: 100}``."
+msgstr "Defaults to ``language: predicate``; if ``page`` is absent, ``page: {maxItems: 100}`` is set."
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:129
 msgid "**type-records**"
 msgstr "**type-records**"
 
@@ -223,9 +290,132 @@ msgstr "``attributes`` — attributes to load (optional)"
 msgid "``maxItems: Number`` — максимальное число записей, по умолчанию 100"
 msgstr "``maxItems: Number`` — maximum record count, default 100"
 
-#: ../../settings_kb/interface/journals/features/computed attributes.rst:116
-msgid "Поиск записей типа в связанном с ним источнике данных."
-msgstr "Searching type records in its associated data source."
+#: ../../settings_kb/interface/journals/features/computed attributes.rst
+msgid ""
+"Загружает ``sourceId`` разрешённого типа и ищет записи по равенству "
+"``_type`` заданному типу."
+msgstr "Loads the resolved type's ``sourceId`` and searches for records with ``_type`` equal to the specified type."
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst
+msgid ""
+"Возвращает массив ``records``. Допустим локальный Id типа или ссылка вида"
+" ``emodel/type@ecos-counterparty``."
+msgstr "Returns a ``records`` array. A local type Id or a reference such as ``emodel/type@ecos-counterparty`` is accepted."
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:137
+msgid "Обработка результатов и ошибок"
+msgstr "Handling results and errors"
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:139
+msgid ""
+"Вычисления одного списка запускаются параллельно. Порядок элементов "
+"``computed`` не задаёт последовательность зависимостей: не рассчитывайте,"
+" что один атрибут успеет вычислиться для другого. Последовательные "
+"действия объединяйте в один скрипт и при необходимости возвращайте "
+"Promise."
+msgstr "Computations within one list run concurrently. ``computed`` item order does not define dependency order: do not assume one attribute finishes in time for another. Combine sequential operations in one script and return a Promise if needed."
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:141
+msgid ""
+"В контексте ``script`` нет автоматически переданных ``cell``, ``row`` и "
+"``column``. Данные записи нужно передавать через ``config.vars`` с "
+"плейсхолдерами. Контекст скриптового форматтера отличается от контекста "
+"вычисляемого атрибута."
+msgstr "The ``script`` context does not automatically receive ``cell``, ``row``, or ``column``. Pass record data through ``config.vars`` using placeholders. A script formatter context differs from a computed attribute context."
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:143
+msgid ""
+"Неизвестный тип вычисления или определение без ``id`` пропускаются с "
+"сообщением в консоли браузера. Ошибка вычисления обычно даёт ``null``; "
+"запросы ``query`` и ``type-records`` при ошибке запроса возвращают пустой"
+" массив. Диагностика выводится в консоль, поэтому пустое значение само по"
+" себе не доказывает отсутствие данных."
+msgstr "Unknown computation types and definitions without ``id`` are skipped with a browser console message. Calculation errors usually return ``null``; ``query`` and ``type-records`` return an empty array on query failure. Diagnostics go to the console, so an empty value alone does not prove that no data exists."
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:145
+msgid ""
+"Запросы вычисляемых атрибутов выполняются с правами текущего "
+"пользователя. При включённых рабочих пространствах клиент добавляет "
+"текущую область в запрос, если ``workspaces`` явно не заданы."
+msgstr "Computed attribute queries run with the current user's permissions. When workspaces are enabled, the client adds the current scope unless ``workspaces`` is explicitly set."
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst
+msgid "Пример: вычисление суммы с коэффициентом для строки договора"
+msgstr "Example: calculating an amount with a factor for a contract row"
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:150
+msgid "Фрагмент колонки журнала договоров с числовым атрибутом ``amount``:"
+msgstr "Contract journal column fragment with numeric ``amount``:"
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:171
+msgid ""
+"Модель и значение ``amount`` не изменяются: форматтер показывает "
+"вычисленный результат. Фильтр и сортировка этой колонки по-прежнему "
+"используют исходный ``amount``."
+msgstr "The model and ``amount`` value remain unchanged: the formatter shows the calculated result. Filtering and sorting still use the original ``amount``."
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst
+msgid "Пример: загрузка контрагентов на уровне конфигурации"
+msgstr "Example: loading counterparties at configuration level"
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:176
+msgid ""
+"Вычисляемый атрибут уровня журнала загружает первые 20 контрагентов из "
+"источника ECOS Model:"
+msgstr "A journal-level computed attribute loads the first 20 counterparties from an ECOS Model source:"
+
+#: ../../settings_kb/interface/journals/features/computed attributes.rst:194
+#, python-brace-format
+msgid ""
+"Результат ``${$computed.counterparties}`` — массив записей с запрошенными"
+" атрибутами. Это одна страница, а не загрузка всего справочника. "
+"Источник, атрибуты и доступ к записям должны существовать в вашей "
+"системе."
+msgstr "``${$computed.counterparties}`` is an array of records with requested attributes. This is one page, rather than the whole data list. The source, attributes, and record access must exist in your system."
 
 #~ msgid "Может быть выбрано несколько значений."
 #~ msgstr "Multiple values can be selected."
+
+#~ msgid ""
+#~ "Вычисляемые атрибуты — это дополнительные "
+#~ "поля, значения которых не хранятся в "
+#~ "базе данных, а формируются динамически "
+#~ "на основе других атрибутов записи или"
+#~ " произвольной логики. Они позволяют "
+#~ "расширить отображаемые в журнале данные "
+#~ "без изменения модели данных."
+#~ msgstr ""
+#~ "Computed attributes are additional fields "
+#~ "whose values are not stored in the"
+#~ " database but are generated dynamically "
+#~ "based on other record attributes or "
+#~ "arbitrary logic. They allow extending "
+#~ "the data displayed in the journal "
+#~ "without modifying the data model."
+
+#~ msgid ""
+#~ "**Config Computed Attributes (C атрибуты)**"
+#~ " — атрибуты, которые вычисляются глобально"
+#~ " для конфига."
+#~ msgstr ""
+#~ "**Config Computed Attributes (C attributes)**"
+#~ " — attributes computed globally for "
+#~ "the configuration."
+
+#~ msgid ""
+#~ "При наличии в конфиге плейсхолдеров "
+#~ "``${…}`` атрибут автоматически становится R"
+#~ " атрибутом."
+#~ msgstr ""
+#~ "When placeholders ``${…}`` are present "
+#~ "in the configuration, the attribute "
+#~ "automatically becomes an R attribute."
+
+#~ msgid "Загрузка атрибутов через Records API."
+#~ msgstr "Loading attributes through the Records API."
+
+#~ msgid "Выполнение запроса к источнику Records."
+#~ msgstr "Executing a query against a Records source."
+
+#~ msgid "Поиск записей типа в связанном с ним источнике данных."
+#~ msgstr "Searching type records in its associated data source."

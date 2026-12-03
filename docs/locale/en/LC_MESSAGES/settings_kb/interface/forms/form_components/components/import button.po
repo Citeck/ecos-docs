@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -45,115 +45,174 @@ msgstr ""
 #: ../../settings_kb/interface/forms/form_components/components/import
 #: button.rst:14
 msgid ""
-"Для отображаемой кнопки применяются стандартные настройки компонента "
-"**Button**."
-msgstr ""
-"Standard settings of the **Button** component are applied to the "
-"displayed button."
+"Для оформления кнопки используются настройки компонента **Button**: "
+"подпись, тема, размер, ширина, CSS-классы и иконки. Нажатие запускает "
+"собственный сценарий импорта. Настройки действий **Действия (Action)** и "
+"**Сохранить состояние (State)** стандартного Button в редакторе Import "
+"Button исключены."
+msgstr "Button appearance uses **Button** settings: label, theme, size, width, CSS classes, and icons. Clicking starts its own import scenario. Standard Button **Action** and **State** settings are excluded from the Import Button editor."
 
 #: ../../settings_kb/interface/forms/form_components/components/import
 #: button.rst:16
-msgid "Компонент располагается в разделе :guilabel:`Расширенные`"
-msgstr "The component is located in the :guilabel:`Advanced` section"
+msgid "Компонент располагается в разделе :guilabel:`Расширенные (Advanced)`"
+msgstr "The component is under :guilabel:`Advanced`."
 
 #: ../../settings_kb/interface/forms/form_components/components/import
 #: button.rst:23
-msgid "Настройка Display"
-msgstr "Display Settings"
+msgid "Настройка вкладки «Вид (Display)»"
+msgstr "Configuring the Display tab"
 
 #: ../../settings_kb/interface/forms/form_components/components/import
 #: button.rst:25
 msgid ""
-"Помимо основных настроек компонента **Button**, добавилась настройка "
-"отображения информации о загруженных файлах."
-msgstr ""
-"In addition to the basic settings of the **Button** component, a setting "
-"for displaying information about uploaded files has been added."
+"На вкладке **Вид (Display)** помимо основных настроек компонента **Кнопка"
+" (Button)** доступна настройка отображения информации о загруженных "
+"файлах."
+msgstr "Besides standard **Button** settings, **Display** configures uploaded file information."
 
 #: ../../settings_kb/interface/forms/form_components/components/import
 #: button.rst:31
 msgid ""
-"При активации данного чекбокса, после загрузки файла(ов), под кнопкой "
-"отобразится список названий файлов. При повторной загрузке файлов, список"
-" заменится на информацию о новых файлах."
-msgstr ""
-"When this checkbox is activated, after uploading file(s), a list of file "
-"names will be displayed below the button. When files are uploaded again, "
-"the list will be replaced with information about the new files."
+"Настройка **Показать информацию о загруженном файле (Display uploaded "
+"file information)** (``isShowUploadedFile``) по умолчанию выключена. При "
+"её включении после завершения обработки всей группы под кнопкой "
+"отображаются исходные имена успешно обработанных файлов. Файлы с ошибкой "
+"запроса или обработчика ответа в этот список не включаются."
+msgstr "**Display uploaded file information** (``isShowUploadedFile``) is off by default. When enabled, after processing the entire group, the original names of successfully processed files appear below the button. Files with request or response handler errors are excluded."
 
 #: ../../settings_kb/interface/forms/form_components/components/import
-#: button.rst:38
-msgid "Настройка Данные"
-msgstr "Data Settings"
+#: button.rst:33
+msgid ""
+"При следующей завершившейся загрузке список заменяется новым, в том числе"
+" пустым. Он формируется отдельно от значения компонента и не является "
+"списком возвращённых ``recordRef``."
+msgstr "The next completed upload replaces the list, even with an empty one. It is built separately from the component value and is not a list of returned ``recordRef`` values."
+
+#: ../../settings_kb/interface/forms/form_components/components/import
+#: button.rst:36
+msgid "Настройка вкладки «Данные (Data)»"
+msgstr "Configuring the Data tab"
+
+#: ../../settings_kb/interface/forms/form_components/components/import
+#: button.rst:37
+msgid ""
+"На вкладке **Данные (Data)** для настройки импорта используются следующие"
+" поля:"
+msgstr "The **Data** tab provides these import fields:"
 
 #: ../../settings_kb/interface/forms/form_components/components/import
 #: button.rst:39
-msgid "Помимо стандартных настроек Button, добавлены следующие:"
-msgstr ""
-"In addition to the standard Button settings, the following have been "
-"added:"
+msgid ""
+"**Загрузить URL (Upload URL)** — адрес для обработки файлов. Для каждого "
+"файла отправляется отдельный POST-запрос с одним файлом в FormData. "
+"Обязательно к заполнению."
+msgstr "**Upload URL** — file processing address. Each file is sent in a separate POST request with one file in FormData. Required."
 
 #: ../../settings_kb/interface/forms/form_components/components/import
-#: button.rst:41
+#: button.rst:45
 msgid ""
-"**Загрузить URL** — адрес для обработки файлов. Для каждого файла "
-"отправляется отдельный POST-запрос с одним файлом в FormData. Обязательно"
-" к заполнению."
-msgstr "**Upload URL** is the file processing address. Each file is sent in a separate POST with one file in FormData. Required."
+"Имя поля FormData совпадает с именем файла: ``formData.append(file.name, "
+"file)``. Сервер должен учитывать этот формат, а не ожидать фиксированное "
+"имя поля ``file``. Успешным считается ответ **HTTP 200** с "
+"JSON-результатом; ответы 201, 202 и 204 обрабатываются как ошибка."
+msgstr "The FormData field name matches the filename: ``formData.append(file.name, file)``. The server must support this format rather than expect a fixed ``file`` field. Success requires **HTTP 200** with JSON; 201, 202, and 204 are treated as errors."
 
 #: ../../settings_kb/interface/forms/form_components/components/import
 #: button.rst:47
 msgid ""
-"**Обработчик ответа** - обработки результата ответа сервера после "
-"загрузки файла. Обязательно к заполнению. Принимает javascript-выражение,"
-" в котором необходимо присвоить переменной ``result`` строку (recordRef),"
-" массив строк (массив recordRef) или ошибку (result = new Error('текст "
-"ошибки')). В javascript-выражении помимо стандартных объектов formio "
-"(data, instance, _, moment, и т.д.) доступна переменная ``response`` (или"
-" ``resp``), которая содержит результат ответа сервера после загрузки "
-"файла."
-msgstr ""
-"**Response Handler** - processes the result of the server response after "
-"file upload. Mandatory to fill. Accepts a javascript expression in which "
-"you need to assign a string (recordRef), an array of strings (array of "
-"recordRefs), or an error (result = new Error('error text')) to the "
-"``result`` variable. In the javascript expression, in addition to "
-"standard formio objects (data, instance, _, moment, etc.), the variable "
-"``response`` (or ``resp``) is available, which contains the result of the"
-" server response after file upload."
+"**Обработчик ответа (Response handler)** (``responseHandler``) — "
+"обязательное JavaScript-выражение для обработки результата загрузки. "
+"Помимо стандартных объектов Form.io (``data``, ``instance``, ``_``, "
+"``moment`` и т. д.) доступны ``response`` и ``resp`` с одним и тем же "
+"ответом сервера. По умолчанию JSON уже разобран."
+msgstr "**Response handler** (``responseHandler``) — required JavaScript expression processing the upload result. Besides standard Form.io objects (``data``, ``instance``, ``_``, ``moment``, etc.), ``response`` and ``resp`` expose the same server response. JSON is already parsed by default."
 
 #: ../../settings_kb/interface/forms/form_components/components/import
-#: button.rst:49
+#: button.rst:53
 msgid ""
-"**Несколько файлов** — возможность выбрать несколько файлов для загрузки."
-" Каждый ответ обрабатывается отдельно и обновляет значение компонента. "
-"Результаты не объединяются автоматически в общий массив; итоговое "
-"значение зависит от порядка завершения обработчиков. Список названий "
-"загруженных файлов под кнопкой формируется отдельно от значения "
-"компонента."
-msgstr "**Multiple files** allows selecting multiple uploads. Each response is processed separately and updates the component value. Results are not automatically combined into an array; the final value depends on handler completion order. The filename list below the button is built separately from the component value."
+"Присвойте переменной ``result`` строку ``recordRef``, массив таких строк "
+"или экземпляр ``Error``, например ``result = new Error('Текст "
+"ошибки');``. Обработчик выполняется синхронно: компонент не ожидает "
+"``Promise``, присвоенный в ``result``."
+msgstr "Assign a ``recordRef`` string, an array of such strings, or an ``Error`` instance to ``result``, for example ``result = new Error('Error text');``. The handler is synchronous: the component does not await a ``Promise`` assigned to ``result``."
 
 #: ../../settings_kb/interface/forms/form_components/components/import
 #: button.rst:55
 msgid ""
-"**Подтверждение перед загрузкой** - настройка, позволяющая отобразить "
-"модальное окно подтверждения действия перед загрузкой новых файлов. "
-"Появляется после нажатия на кнопку, до отображения модального окна "
-"загрузки файла(ов). При активации чекбокса, появляются настройки полей "
-"модального окна - заголовка и описания. Эти поля не обязательны к "
-"заполнению, имеются базовые значения с учётом локализации."
-msgstr ""
-"**Confirmation before upload** - a setting that allows displaying a "
-"confirmation modal window before uploading new files. Appears after "
-"clicking the button, before displaying the file upload modal window. When"
-" the checkbox is activated, settings for the modal window fields appear -"
-" title and description. These fields are not mandatory to fill, there are"
-" default values considering localization."
+"Успешный результат становится значением компонента. Возврат ``recordRef``"
+" сам по себе не загружает запись и не проверяет её существование. "
+"Создание или изменение записей должно выполняться серверным обработчиком "
+"либо отдельной логикой формы."
+msgstr "A successful result becomes the component value. Returning ``recordRef`` does not itself load the record or verify its existence. The server handler or separate form logic must create or modify records."
 
 #: ../../settings_kb/interface/forms/form_components/components/import
 #: button.rst:57
+msgid ""
+"**Несколько файлов (Multiple files)** (``multipleFiles``) — возможность "
+"выбрать несколько файлов для загрузки; по умолчанию выключена. Запросы "
+"запускаются параллельно. Каждый ответ обрабатывается отдельно и обновляет"
+" значение компонента. Результаты не объединяются автоматически в общий "
+"массив; итоговое значение зависит от порядка завершения обработчиков. "
+"Список названий загруженных файлов под кнопкой формируется отдельно от "
+"значения компонента."
+msgstr "**Multiple files** (``multipleFiles``) — allow selecting several files; off by default. Requests run concurrently. Each response is processed separately and updates the component value. Results are not automatically merged into one array; the final value depends on handler completion order. The filename list below the button is built separately."
+
+#: ../../settings_kb/interface/forms/form_components/components/import
+#: button.rst:59
+msgid ""
+"**Подтверждение перед загрузкой (Confirmation before uploading)** "
+"(``confirmBeforeUpload``) — по умолчанию выключена. При включении после "
+"нажатия на кнопку появляется подтверждение, а затем — окно выбора файлов."
+" В разделе **Окно подтверждения (Confirm modal)** можно заполнить поля "
+"**Заголовок (Title)** и **Описание (Description)**. Поля необязательны, "
+"имеются значения по умолчанию с учётом локализации."
+msgstr "**Confirmation before uploading** (``confirmBeforeUpload``) — off by default. When enabled, clicking the button shows confirmation, then the file picker. In **Confirm modal**, fill in optional **Title** and **Description**; localized defaults are available."
+
+#: ../../settings_kb/interface/forms/form_components/components/import
+#: button.rst:61
+msgid ""
+"Подтверждение разрешает открыть окно выбора файлов. Оно само по себе не "
+"очищает значение компонента и не удаляет прежние записи. Текущие русские "
+"тексты по умолчанию предупреждают об удалении строк: настройте их под "
+"фактический сценарий. Удаление или замену данных должен выполнять "
+"серверный импорт либо отдельная логика формы."
+msgstr "Confirmation permits opening the file picker. It does not clear the component value or delete previous records. Current Russian defaults warn about row deletion: adjust them to the actual scenario. Server import or separate form logic must delete or replace data."
+
+#: ../../settings_kb/interface/forms/form_components/components/import
+#: button.rst:67
 msgid "Внешний вид модального окна:"
 msgstr "Appearance of the modal window:"
+
+#: ../../settings_kb/interface/forms/form_components/components/import
+#: button.rst:74
+msgid "Пример обработчика ответа"
+msgstr "Response handler example"
+
+#: ../../settings_kb/interface/forms/form_components/components/import
+#: button.rst:76
+msgid "Пусть сервер возвращает HTTP 200 с результатом:"
+msgstr "Suppose the server returns HTTP 200 with:"
+
+#: ../../settings_kb/interface/forms/form_components/components/import
+#: button.rst:85
+msgid "При ошибке обработки сервер может вернуть HTTP 200 с описанием:"
+msgstr "On processing failure, the server may return HTTP 200 with a description:"
+
+#: ../../settings_kb/interface/forms/form_components/components/import
+#: button.rst:94
+msgid ""
+"Для такого контракта в поле **Обработчик ответа (Response handler)** "
+"укажите:"
+msgstr "For this contract, enter in **Response handler**:"
+
+#: ../../settings_kb/interface/forms/form_components/components/import
+#: button.rst:100
+msgid ""
+"Это учебная структура ответа: согласуйте поля и ссылки на записи с вашим "
+"серверным обработчиком. Если запрос завершится HTTP-ошибкой, обработчик "
+"ответа не вызывается, а компонент показывает сообщение о неудачной "
+"загрузке."
+msgstr "This is an illustrative response structure: align fields and record references with your server handler. If the request fails with an HTTP error, the response handler is not called, and the component shows an upload failure message."
 
 #~ msgid ""
 #~ "**Загрузить URL**  - url, куда будет "
@@ -172,3 +231,85 @@ msgstr "Appearance of the modal window:"
 #~ msgstr ""
 #~ "**Multiple files** - the ability to "
 #~ "upload multiple files simultaneously"
+
+#~ msgid ""
+#~ "Для отображаемой кнопки применяются "
+#~ "стандартные настройки компонента **Button**."
+#~ msgstr ""
+#~ "Standard settings of the **Button** "
+#~ "component are applied to the displayed"
+#~ " button."
+
+#~ msgid ""
+#~ "При активации данного чекбокса, после "
+#~ "загрузки файла(ов), под кнопкой отобразится"
+#~ " список названий файлов. При повторной "
+#~ "загрузке файлов, список заменится на "
+#~ "информацию о новых файлах."
+#~ msgstr ""
+#~ "When this checkbox is activated, after"
+#~ " uploading file(s), a list of file"
+#~ " names will be displayed below the"
+#~ " button. When files are uploaded "
+#~ "again, the list will be replaced "
+#~ "with information about the new files."
+
+#~ msgid "Помимо стандартных настроек Button, добавлены следующие:"
+#~ msgstr ""
+#~ "In addition to the standard Button "
+#~ "settings, the following have been added:"
+
+#~ msgid ""
+#~ "**Обработчик ответа** - обработки результата"
+#~ " ответа сервера после загрузки файла. "
+#~ "Обязательно к заполнению. Принимает "
+#~ "javascript-выражение, в котором необходимо "
+#~ "присвоить переменной ``result`` строку "
+#~ "(recordRef), массив строк (массив recordRef)"
+#~ " или ошибку (result = new "
+#~ "Error('текст ошибки')). В javascript-выражении "
+#~ "помимо стандартных объектов formio (data, "
+#~ "instance, _, moment, и т.д.) доступна"
+#~ " переменная ``response`` (или ``resp``), "
+#~ "которая содержит результат ответа сервера "
+#~ "после загрузки файла."
+#~ msgstr ""
+#~ "**Response Handler** - processes the "
+#~ "result of the server response after "
+#~ "file upload. Mandatory to fill. Accepts"
+#~ " a javascript expression in which you"
+#~ " need to assign a string (recordRef),"
+#~ " an array of strings (array of "
+#~ "recordRefs), or an error (result = "
+#~ "new Error('error text')) to the "
+#~ "``result`` variable. In the javascript "
+#~ "expression, in addition to standard "
+#~ "formio objects (data, instance, _, "
+#~ "moment, etc.), the variable ``response`` "
+#~ "(or ``resp``) is available, which "
+#~ "contains the result of the server "
+#~ "response after file upload."
+
+#~ msgid ""
+#~ "**Подтверждение перед загрузкой** - настройка,"
+#~ " позволяющая отобразить модальное окно "
+#~ "подтверждения действия перед загрузкой новых"
+#~ " файлов. Появляется после нажатия на "
+#~ "кнопку, до отображения модального окна "
+#~ "загрузки файла(ов). При активации чекбокса,"
+#~ " появляются настройки полей модального окна"
+#~ " - заголовка и описания. Эти поля "
+#~ "не обязательны к заполнению, имеются "
+#~ "базовые значения с учётом локализации."
+#~ msgstr ""
+#~ "**Confirmation before upload** - a "
+#~ "setting that allows displaying a "
+#~ "confirmation modal window before uploading "
+#~ "new files. Appears after clicking the"
+#~ " button, before displaying the file "
+#~ "upload modal window. When the checkbox"
+#~ " is activated, settings for the modal"
+#~ " window fields appear - title and "
+#~ "description. These fields are not "
+#~ "mandatory to fill, there are default "
+#~ "values considering localization."

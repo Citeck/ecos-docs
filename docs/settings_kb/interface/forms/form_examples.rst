@@ -13,62 +13,72 @@ Columns
 
 .. _sample_columns_component:
 
-Компонент **Columns** позволяет удобно расположить компоненты формы.
+.. dropdown:: Columns
+   :color: secondary
 
-.. image:: _static/form_examples/columns_1.png
-       :width: 200
-       :align: center
 
-**Свойства столбца** - основной параметр настройки, позволяет определить как по колонкам будет разбиваться компонент. Компонент основан на использовании Bootstrap Grid.
 
-.. image:: _static/form_examples/columns_2.png
-       :width: 600
-       :align: center
+   Компонент **Columns** позволяет удобно расположить компоненты формы.
 
-На вкладке **«Вид»** в разделе **Свойства столбца** указать количество столбцов и их размер. 
+   .. image:: _static/form_examples/columns_1.png
+          :width: 200
+          :align: center
 
-.. image:: _static/form_examples/columns_3.png
-       :width: 400
-       :align: center
+   **Свойства столбца** - основной параметр настройки, позволяет определить как по колонкам будет разбиваться компонент. Компонент основан на использовании Bootstrap Grid.
 
-Далее нажать **"Сохранить"**. Результат:
+   .. image:: _static/form_examples/columns_2.png
+          :width: 600
+          :align: center
 
-.. image:: _static/form_examples/columns_4.png
-       :width: 600
-       :align: center
+   На вкладке **«Вид»** в разделе **Свойства столбца** указать количество столбцов и их размер.
+
+   .. image:: _static/form_examples/columns_3.png
+          :width: 400
+          :align: center
+
+   Далее нажать **"Сохранить"**. Результат:
+
+   .. image:: _static/form_examples/columns_4.png
+          :width: 600
+          :align: center
 
 Text field
 ------------
 
 .. _sample_text_field_component:
 
-**Text field** - текстовый компонент.
+.. dropdown:: Text field
+   :color: secondary
 
-На вкладке **«Базовые»** заполняется:
 
-.. list-table::
-   :header-rows: 1
-   :widths: 20 80
-   :class: tight-table
 
-   * - Поле
-     - Описание
-   * - **Название поля** (1)
-     - Имя компонента, как оно будет отражаться на форме.
-   * - **Имя свойства** (2)
-     - Имя свойства в типе данных.
+   **Text field** - текстовый компонент.
 
-Обязательность поля выставляется отдельным чекбоксом. **(3)**
+   На вкладке **«Базовые»** заполняется:
 
-.. image:: _static/form_examples/Text_field_1.png
-       :width: 600
-       :align: center
+   .. list-table::
+      :header-rows: 1
+      :widths: 20 80
+      :class: tight-table
 
-Автофокус - автоматическая устанавка курсора ввода, без необходимости кликать на него мышью:
+      * - Поле
+        - Описание
+      * - **Название поля** (1)
+        - Имя компонента, как оно будет отражаться на форме.
+      * - **Имя свойства** (2)
+        - Имя свойства в типе данных.
 
-.. image:: _static/form_examples/Text_field_2.png
-       :width: 600
-       :align: center
+   Обязательность поля выставляется отдельным чекбоксом. **(3)**
+
+   .. image:: _static/form_examples/Text_field_1.png
+          :width: 600
+          :align: center
+
+   Автофокус - автоматическая устанавка курсора ввода, без необходимости кликать на него мышью:
+
+   .. image:: _static/form_examples/Text_field_2.png
+          :width: 600
+          :align: center
 
 
 ECOS Select Component
@@ -76,47 +86,52 @@ ECOS Select Component
 
 .. _sample_ecos_select_component:
 
-**ECOS Select Component** - компонент формы для выбора значения из списка.
+.. dropdown:: ECOS Select Component
+   :color: secondary
 
-На вкладке **«Базовые»** заполняется:
 
-.. list-table::
-   :header-rows: 1
-   :widths: 20 80
-   :class: tight-table
 
-   * - Поле
-     - Описание
-   * - **Название поля** (1)
-     - Имя компонента, как оно будет отражаться на форме.
-   * - **Имя свойства** (2)
-     - Имя свойства в типе данных.
+   **ECOS Select Component** - компонент формы для выбора значения из списка.
 
-Обязательность поля выставляется отдельным чекбоксом. **(3)**
+   На вкладке **«Базовые»** заполняется:
 
-.. image:: _static/form_examples/ECOS_Select_1.png
-       :width: 600
-       :align: center
+   .. list-table::
+      :header-rows: 1
+      :widths: 20 80
+      :class: tight-table
 
-На вкладке **«Данные»** в **"Типе источника данных"** выбрать **Values** **(1)**.
+      * - Поле
+        - Описание
+      * - **Название поля** (1)
+        - Имя компонента, как оно будет отражаться на форме.
+      * - **Имя свойства** (2)
+        - Имя свойства в типе данных.
 
-**Data Source Values** заполняется значениями, которые должны быть для выбора в списке **(2)**:
+   Обязательность поля выставляется отдельным чекбоксом. **(3)**
 
-.. list-table::
-   :header-rows: 1
-   :widths: 20 80
-   :class: tight-table
+   .. image:: _static/form_examples/ECOS_Select_1.png
+          :width: 600
+          :align: center
 
-   * - Поле
-     - Описание
-   * - **Название поле**
-     - Отображаемое имя.
-   * - **Значение**
-     - Значение, которое содержится.
+   На вкладке **«Данные»** в **"Типе источника данных"** выбрать **Values** **(1)**.
 
-.. image:: _static/form_examples/ECOS_Select_2.png
-       :width: 400
-       :align: center
+   **Data Source Values** заполняется значениями, которые должны быть для выбора в списке **(2)**:
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 20 80
+      :class: tight-table
+
+      * - Поле
+        - Описание
+      * - **Название поле**
+        - Отображаемое имя.
+      * - **Значение**
+        - Значение, которое содержится.
+
+   .. image:: _static/form_examples/ECOS_Select_2.png
+          :width: 400
+          :align: center
 
 
 Date / Time Component
@@ -124,70 +139,79 @@ Date / Time Component
 
 .. _sample_date_time_component:
 
-**Date / Time Component** - компонент даты / времени.
+.. dropdown:: Date / Time Component
+   :color: secondary
 
-На вкладке **«Базовые»** заполняется:
 
-.. list-table::
-   :header-rows: 1
-   :widths: 20 80
-   :class: tight-table
 
-   * - Поле
-     - Описание
-   * - **Название поля** (1)
-     - Имя компонента, как оно будет отражаться на форме.
-   * - **Имя свойства** (2)
-     - Имя свойства в типе данных.
+   **Date / Time Component** - компонент даты / времени.
 
-Обязательность поля выставляется отдельным чекбоксом. **(3)**
+   На вкладке **«Базовые»** заполняется:
 
-.. image:: _static/form_examples/Date_Time_1.png
-       :width: 600
-       :align: center
+   .. list-table::
+      :header-rows: 1
+      :widths: 20 80
+      :class: tight-table
 
-На вкладке **«Вид»** указать формат даты **(5)** и возможность ручного ввода **(4)**. 
+      * - Поле
+        - Описание
+      * - **Название поля** (1)
+        - Имя компонента, как оно будет отражаться на форме.
+      * - **Имя свойства** (2)
+        - Имя свойства в типе данных.
 
-.. image:: _static/form_examples/Date_Time_2.png
-       :width: 400
-       :align: center
+   Обязательность поля выставляется отдельным чекбоксом. **(3)**
 
-Для изменения формата даты/времени перейдите во вкладку - **вкладка «Вид» - Формат**:
+   .. image:: _static/form_examples/Date_Time_1.png
+          :width: 600
+          :align: center
 
-.. image:: _static/form_examples/Date_Time_3.png
-       :width: 600
-       :align: center
+   На вкладке **«Вид»** указать формат даты **(5)** и возможность ручного ввода **(4)**.
+
+   .. image:: _static/form_examples/Date_Time_2.png
+          :width: 400
+          :align: center
+
+   Для изменения формата даты/времени перейдите во вкладку - **вкладка «Вид» - Формат**:
+
+   .. image:: _static/form_examples/Date_Time_3.png
+          :width: 600
+          :align: center
 
 Значение по умолчанию — текущая дата
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Для установки текущей даты в качестве значения по умолчанию используйте свойство **customDefaultValue** на вкладке **«Данные»**. Свойство принимает JavaScript-выражение, результат которого присваивается переменной ``value``.
+.. dropdown:: Значение по умолчанию — текущая дата
+   :color: secondary
 
-.. note::
 
-   Статическое свойство ``defaultValue`` не поддерживает динамические значения (например, ``"now"`` не работает). Для динамических значений всегда используйте ``customDefaultValue``.
+   Для установки текущей даты в качестве значения по умолчанию используйте свойство **customDefaultValue** на вкладке **«Данные»**. Свойство принимает JavaScript-выражение, результат которого присваивается переменной ``value``.
 
-Пример JSON-конфигурации компонента:
+   .. note::
 
-.. code-block:: json
+      Статическое свойство ``defaultValue`` не поддерживает динамические значения (например, ``"now"`` не работает). Для динамических значений всегда используйте ``customDefaultValue``.
 
-   {
-     "key": "startDate",
-     "type": "datetime",
-     "input": true,
-     "format": "yyyy-MM-dd",
-     "enableTime": false,
-     "customDefaultValue": "value = new Date();",
-     "defaultValue": ""
-   }
+   Пример JSON-конфигурации компонента:
 
-В поле **Custom Default Value** в билдере форм введите:
+   .. code-block:: json
 
-.. code-block:: javascript
+      {
+        "key": "startDate",
+        "type": "datetime",
+        "input": true,
+        "format": "yyyy-MM-dd",
+        "enableTime": false,
+        "customDefaultValue": "value = new Date();",
+        "defaultValue": ""
+      }
 
-   value = new Date();
+   В поле **Custom Default Value** в билдере форм введите:
 
-Пустое поле при создании записи может быть заполнено текущей датой. Применение значения по умолчанию зависит от компонента и начальных данных; оно не предназначено для безусловной перезаписи уже заполненного поля. Подробнее см. :ref:`customDefaultValue<custom_default_value>`.
+   .. code-block:: javascript
+
+      value = new Date();
+
+   Пустое поле при создании записи может быть заполнено текущей датой. Применение значения по умолчанию зависит от компонента и начальных данных; оно не предназначено для безусловной перезаписи уже заполненного поля. Подробнее см. :ref:`customDefaultValue<custom_default_value>`.
 
 
 Select Journal Component
@@ -195,225 +219,255 @@ Select Journal Component
 
 .. _sample_select_journal_component:
 
-**Select Journal Component** - компонент для выбора значения из журнала.
+.. dropdown:: Select Journal Component
+   :color: secondary
 
-На вкладке **«Базовые»** заполняется:
 
-.. list-table::
-   :header-rows: 1
-   :widths: 20 80
-   :class: tight-table
 
-   * - Поле
-     - Описание
-   * - **Название поля** (1)
-     - Имя компонента, как оно будет отражаться на форме.
-   * - **Имя свойства** (2)
-     - Имя свойства в типе данных.
+   **Select Journal Component** - компонент для выбора значения из журнала.
 
-Обязательность поля выставляется отдельным чекбоксом. **(3)**
+   На вкладке **«Базовые»** заполняется:
 
-.. image:: _static/form_examples/Select_Journal_1.png
-       :width: 600
-       :align: center
+   .. list-table::
+      :header-rows: 1
+      :widths: 20 80
+      :class: tight-table
 
-На вкладке **«Данные»** заполняется **ID журнала** - идентификатор журнала, который будет использовать в компоненте. (4)
+      * - Поле
+        - Описание
+      * - **Название поля** (1)
+        - Имя компонента, как оно будет отражаться на форме.
+      * - **Имя свойства** (2)
+        - Имя свойства в типе данных.
 
-.. image:: _static/form_examples/Select_Journal_2.png
-       :width: 400
-       :align: center
+   Обязательность поля выставляется отдельным чекбоксом. **(3)**
+
+   .. image:: _static/form_examples/Select_Journal_1.png
+          :width: 600
+          :align: center
+
+   На вкладке **«Данные»** заполняется **ID журнала** - идентификатор журнала, который будет использовать в компоненте. (4)
+
+   .. image:: _static/form_examples/Select_Journal_2.png
+          :width: 400
+          :align: center
 
 Select Orgstruct Component
 ----------------------------
 
 .. _sample_select_orgstruct_component:
 
-**Select Orgstruct Component** - компонент для выбора из оргструктуры.
+.. dropdown:: Select Orgstruct Component
+   :color: secondary
 
-На вкладке **«Базовые»** заполняется:
 
-.. list-table::
-   :header-rows: 1
-   :widths: 20 80
-   :class: tight-table
 
-   * - Поле
-     - Описание
-   * - **Название поля** (1)
-     - Имя компонента, как оно будет отражаться на форме.
-   * - **Имя свойства** (2)
-     - Имя свойства в типе данных.
+   **Select Orgstruct Component** - компонент для выбора из оргструктуры.
 
-.. image:: _static/form_examples/form_4.png
-       :width: 600
-       :align: center
+   На вкладке **«Базовые»** заполняется:
 
-На вкладке **«Кастомные»** - можно указать:
+   .. list-table::
+      :header-rows: 1
+      :widths: 20 80
+      :class: tight-table
 
-- допустимый **«Разрешенный тип полномочий»** **(3)**
-- **Текущий пользователь по умолчанию** - настройка, позволяющая подставить в компонент пользователя, который открыл форму на создание **(4)**.
+      * - Поле
+        - Описание
+      * - **Название поля** (1)
+        - Имя компонента, как оно будет отражаться на форме.
+      * - **Имя свойства** (2)
+        - Имя свойства в типе данных.
+
+   .. image:: _static/form_examples/form_4.png
+          :width: 600
+          :align: center
+
+   На вкладке **«Кастомные»** - можно указать:
+
+   - допустимый **«Разрешенный тип полномочий»** **(3)**
+   - **Текущий пользователь по умолчанию** - настройка, позволяющая подставить в компонент пользователя, который открыл форму на создание **(4)**.
 
 Текущий пользователь по умолчанию
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Для автоматической подстановки текущего пользователя используйте **currentUserByDefault**. Подстановка выполняется для пустого поля, ещё не изменённого пользователем, при ``options.formMode = 'CREATE'`` и вне режима чтения. Режим задаётся в options формы; JSON компонента его не устанавливает. Подробные условия см. в :ref:`настройке текущего пользователя по умолчанию<current_user_by_default>`.
+.. dropdown:: Текущий пользователь по умолчанию
+   :color: secondary
 
-Пример JSON-конфигурации:
 
-.. code-block:: json
+   Для автоматической подстановки текущего пользователя используйте **currentUserByDefault**. Подстановка выполняется для пустого поля, ещё не изменённого пользователем, при ``options.formMode = 'CREATE'`` и вне режима чтения. Режим задаётся в options формы; JSON компонента его не устанавливает. Подробные условия см. в :ref:`настройке текущего пользователя по умолчанию<current_user_by_default>`.
 
-   {
-     "key": "responsible",
-     "type": "selectOrgstruct",
-     "input": true,
-     "allowedAuthorityType": "USER",
-     "currentUserByDefault": true,
-     "defaultValue": ""
-   }
+   Пример JSON-конфигурации:
 
-.. note::
+   .. code-block:: json
 
-   Свойство ``currentUserByDefault`` — встроенная настройка компонента ``selectOrgstruct``. Для других типов компонентов используйте ``customDefaultValue`` (см. :ref:`Custom Default Value <custom_default_value>`).
+      {
+        "key": "responsible",
+        "type": "selectOrgstruct",
+        "input": true,
+        "allowedAuthorityType": "USER",
+        "currentUserByDefault": true,
+        "defaultValue": ""
+      }
 
-.. image:: _static/form_examples/form_5.png
-       :width: 600
-       :align: center
+   .. note::
 
-Для выбора подразделения:
+      Свойство ``currentUserByDefault`` — встроенная настройка компонента ``selectOrgstruct``. Для других типов компонентов используйте ``customDefaultValue`` (см. :ref:`Custom Default Value <custom_default_value>`).
 
-.. image:: _static/form_examples/form_5_1.png
-       :width: 600
-       :align: center
+   .. image:: _static/form_examples/form_5.png
+          :width: 600
+          :align: center
+
+   Для выбора подразделения:
+
+   .. image:: _static/form_examples/form_5_1.png
+          :width: 600
+          :align: center
 
 Button Component
 ---------------------
 
 .. _sample_button_component:
 
-**Button Component** - компонент для добавления кнопок для выполнения различных действий в форме.
+.. dropdown:: Button Component
+   :color: secondary
 
-На вкладке **«Базовые»** заполняются:
 
-.. list-table::
-   :header-rows: 1
-   :widths: 20 80
-   :class: tight-table
 
-   * - Поле
-     - Описание
-   * - **Название поля** (1)
-     - Наименование кнопки, как оно будет отражаться на форме.
-   * - **Имя свойства** (2)
-     - Имя свойства кнопки.
-   * - **Действия** (3)
-     - Указать действие кнопки.
+   **Button Component** - компонент для добавления кнопок для выполнения различных действий в форме.
 
-.. image:: _static/form_examples/button.png
-       :width: 600
-       :align: center
+   На вкладке **«Базовые»** заполняются:
 
-Для отображения кнопки на всю ширину ячейки на вкладке **«Вид»** включите настройку ``block``. Она задаёт ширину кнопки; запрет нажатия настраивается отдельно через ``disabled`` (**«Заблокирован ввод»**).
+   .. list-table::
+      :header-rows: 1
+      :widths: 20 80
+      :class: tight-table
 
-.. image:: _static/form_examples/button_1.png
-       :width: 600
-       :align: center
+      * - Поле
+        - Описание
+      * - **Название поля** (1)
+        - Наименование кнопки, как оно будет отражаться на форме.
+      * - **Имя свойства** (2)
+        - Имя свойства кнопки.
+      * - **Действия** (3)
+        - Указать действие кнопки.
+
+   .. image:: _static/form_examples/button.png
+          :width: 600
+          :align: center
+
+   Для отображения кнопки на всю ширину ячейки на вкладке **«Вид»** включите настройку ``block``. Она задаёт ширину кнопки; запрет нажатия настраивается отдельно через ``disabled`` (**«Заблокирован ввод»**).
+
+   .. image:: _static/form_examples/button_1.png
+          :width: 600
+          :align: center
 
 Panel
 -------
 
 .. _sample_panel_component:
 
-**Panel**  - компонент - заголовок, в который помещаются близкие по смыслу компоненты.
+.. dropdown:: Panel
+   :color: secondary
 
-.. image:: _static/form_examples/form_2.png
-       :width: 200
-       :align: center
 
-Заполняется **«Имя свойства»** - имя компонента.
 
-.. image:: _static/form_examples/form_3.png
-       :width: 600
-       :align: center
+   **Panel**  - компонент - заголовок, в который помещаются близкие по смыслу компоненты.
 
-На вкладке **«Вид»** заполните заголовок панели (``title``) **(2)**. Ключ компонента (``key``) и отображаемый заголовок задаются отдельно:
+   .. image:: _static/form_examples/form_2.png
+          :width: 200
+          :align: center
 
-.. image:: _static/form_examples/form_14.png
-       :width: 600
-       :align: center
+   Заполняется **«Имя свойства»** - имя компонента.
+
+   .. image:: _static/form_examples/form_3.png
+          :width: 600
+          :align: center
+
+   На вкладке **«Вид»** заполните заголовок панели (``title``) **(2)**. Ключ компонента (``key``) и отображаемый заголовок задаются отдельно:
+
+   .. image:: _static/form_examples/form_14.png
+          :width: 600
+          :align: center
 
 Async Data Component
 ----------------------
 
 .. _sample_async_data_component:
 
-**Async Data Component** - асинхронный компонент.
+.. dropdown:: Async Data Component
+   :color: secondary
 
-.. image:: _static/form_examples/form_12_1.png
-       :width: 500
-       :align: center
 
-Справочник **Грейд** (тип данных hr-grades-type) содержит в себе информацию о должности (offerposition), вилке оклада (gradesSalary) и премии (gradesPrize).
 
-При выборе **Должности** автоматически заполнятся соответствующие ей поля **Грейд** и **Зарплатная вилка и премия**:
+   **Async Data Component** - асинхронный компонент.
 
-.. image:: _static/form_examples/form_6.png
-       :width: 200
-       :align: center
+   .. image:: _static/form_examples/form_12_1.png
+          :width: 500
+          :align: center
 
-На вкладке **«Асинхронные данные»** заполняется: 
+   Справочник **Грейд** (тип данных hr-grades-type) содержит в себе информацию о должности (offerposition), вилке оклада (gradesSalary) и премии (gradesPrize).
 
-- **Название поля** - имя компонента, как оно будет отражаться на форме **(1)**.
-- **Тип данных** - тип данных **(2)**.
+   При выборе **Должности** автоматически заполнятся соответствующие ей поля **Грейд** и **Зарплатная вилка и премия**:
 
-.. image:: _static/form_examples/form_7.png
-       :width: 600
-       :align: center
+   .. image:: _static/form_examples/form_6.png
+          :width: 200
+          :align: center
 
-Пояснения к скрипту **(3)**:
+   На вкладке **«Асинхронные данные»** заполняется:
 
-.. image:: _static/form_examples/form_8.png
-       :width: 500
-       :align: center
+   - **Название поля** - имя компонента, как оно будет отражаться на форме **(1)**.
+   - **Тип данных** - тип данных **(2)**.
 
-- **emodel/type@hr-grades-type** - тип, из которого необходимо получить данные.
-- **gradesSimpleRoleTypeAssoc** - сравниваемое свойство типа, из которого получаем данные.
-- **offerPosition** - свойство, которое используем для сравнения со свойством типа, из которого получаем данные.
+   .. image:: _static/form_examples/form_7.png
+          :width: 600
+          :align: center
 
-В **«Атрибуты»** указываются атрибуты, который необходимо получить **(4)**.
+   Пояснения к скрипту **(3)**:
 
-На вкладке **«Расширенные настройки»** заполняется:
+   .. image:: _static/form_examples/form_8.png
+          :width: 500
+          :align: center
 
-- **Обновлять при** -параметр, в котором указывается элемент формы, которые следует отслеживать **(5)**.
+   - **emodel/type@hr-grades-type** - тип, из которого необходимо получить данные.
+   - **gradesSimpleRoleTypeAssoc** - сравниваемое свойство типа, из которого получаем данные.
+   - **offerPosition** - свойство, которое используем для сравнения со свойством типа, из которого получаем данные.
 
-.. image:: _static/form_examples/form_9.png
-       :width: 400
-       :align: center
+   В **«Атрибуты»** указываются атрибуты, который необходимо получить **(4)**.
 
-На вкладке **«API»** заполняется:
+   На вкладке **«Расширенные настройки»** заполняется:
 
-- **Имя свойства** - имя свойства компонента **(6)**.
+   - **Обновлять при** -параметр, в котором указывается элемент формы, которые следует отслеживать **(5)**.
 
-.. image:: _static/form_examples/form_10.png
-       :width: 400
-       :align: center
+   .. image:: _static/form_examples/form_9.png
+          :width: 400
+          :align: center
 
-Чтобы компонент формы реагировал на асинхронный компонент, необходимо сделать следующие настройки во вкладке **«Данные»** в компоненте **Грейд**:
+   На вкладке **«API»** заполняется:
 
-.. image:: _static/form_examples/form_11.png
-       :width: 400
-       :align: center
+   - **Имя свойства** - имя свойства компонента **(6)**.
 
-В **Обновлять при** указать компонент, при изменении которого будет реагировать компонент, для которого необходимо получить данные из асинхронного компонента.
+   .. image:: _static/form_examples/form_10.png
+          :width: 400
+          :align: center
 
-В **Вычисляемые значения**:
+   Чтобы компонент формы реагировал на асинхронный компонент, необходимо сделать следующие настройки во вкладке **«Данные»** в компоненте **Грейд**:
 
-.. image:: _static/form_examples/form_12.png
-       :width: 400
-       :align: center
+   .. image:: _static/form_examples/form_11.png
+          :width: 400
+          :align: center
 
-Теперь при выборе **Должности** в компонент формы **«Грейд»** в зависимости от значения компонента **«Должность»**, будет автоматически выставлено значение.
+   В **Обновлять при** указать компонент, при изменении которого будет реагировать компонент, для которого необходимо получить данные из асинхронного компонента.
 
-:ref:`Подробнее об Async Data<async_data_component>`
+   В **Вычисляемые значения**:
+
+   .. image:: _static/form_examples/form_12.png
+          :width: 400
+          :align: center
+
+   Теперь при выборе **Должности** в компонент формы **«Грейд»** в зависимости от значения компонента **«Должность»**, будет автоматически выставлено значение.
+
+   :ref:`Подробнее об Async Data<async_data_component>`
+
 
 
 .. _sample_select_hierarchical_component:
@@ -421,73 +475,77 @@ Async Data Component
 Select Hierarchical Component
 ------------------------------
 
-Компонент **Select Hierarchical** позволяет выбирать элементы из иерархически организованного справочника. Для его настройки необходимо предварительно подготовить тип данных с самореферентной ассоциацией.
+.. dropdown:: Select Hierarchical Component
+   :color: secondary
 
-**Шаг 1. Подготовить тип данных**
 
-В типе данных добавить атрибут — ассоциацию, ссылающуюся на саму себя. При необходимости выставить множественность.
+   Компонент **Select Hierarchical** позволяет выбирать элементы из иерархически организованного справочника. Для его настройки необходимо предварительно подготовить тип данных с самореферентной ассоциацией.
 
-.. image:: _static/form_examples/Hierarchical_01.png
-       :width: 700
-       :align: center
+   **Шаг 1. Подготовить тип данных**
 
-**Шаг 2. Добавить компонент на форму**
+   В типе данных добавить атрибут — ассоциацию, ссылающуюся на саму себя. При необходимости выставить множественность.
 
-Добавить на форму компонент **Select Hierarchical**, указав в поле **Имя свойства** название атрибута из типа данных:
+   .. image:: _static/form_examples/Hierarchical_01.png
+          :width: 700
+          :align: center
 
-.. grid:: 2
-   :gutter: 2
+   **Шаг 2. Добавить компонент на форму**
 
-   .. grid-item::
+   Добавить на форму компонент **Select Hierarchical**, указав в поле **Имя свойства** название атрибута из типа данных:
 
-      .. image:: _static/form_examples/Hierarchical_02.png
-         :width: 500
-         :align: left
+   .. grid:: 2
+      :gutter: 2
 
-   .. grid-item::
+      .. grid-item::
 
-      .. image:: _static/form_examples/Hierarchical_03.png
-         :width: 500
-         :align: left
+         .. image:: _static/form_examples/Hierarchical_02.png
+            :width: 500
+            :align: left
 
-**Результат:**
+      .. grid-item::
 
-.. image:: _static/form_examples/Hierarchical_04.png
-       :width: 700
-       :align: center
+         .. image:: _static/form_examples/Hierarchical_03.png
+            :width: 500
+            :align: left
 
-Подробно :ref:`см.<hierarchical-view>`
+   **Результат:**
 
-Тип данных через ассоциацию может быть использован в другом типе данных.
+   .. image:: _static/form_examples/Hierarchical_04.png
+          :width: 700
+          :align: center
 
-Для этого необходимо добавить в другом типе данных атрибут-ассоциацию на тип данных с иерархией 
+   Подробно :ref:`см.<hierarchical-view>`
 
-.. image:: _static/form_examples/Hierarchical_08.png
-       :width: 700
-       :align: center
+   Тип данных через ассоциацию может быть использован в другом типе данных.
 
-На форме использовать компонент **Select Hierarchical**, указав в поле **Имя свойства** название атрибута-ассоциации. На вкладке **Кастомные** указать иерархический тип данных, который был подготовлен на **шаге 1**.
+   Для этого необходимо добавить в другом типе данных атрибут-ассоциацию на тип данных с иерархией
 
-.. grid:: 2
-   :gutter: 2
+   .. image:: _static/form_examples/Hierarchical_08.png
+          :width: 700
+          :align: center
 
-   .. grid-item::
+   На форме использовать компонент **Select Hierarchical**, указав в поле **Имя свойства** название атрибута-ассоциации. На вкладке **Кастомные** указать иерархический тип данных, который был подготовлен на **шаге 1**.
 
-      .. image:: _static/form_examples/Hierarchical_06.png
-         :width: 500
-         :align: left
+   .. grid:: 2
+      :gutter: 2
 
-   .. grid-item::
+      .. grid-item::
 
-      .. image:: _static/form_examples/Hierarchical_07.png
-         :width: 500
-         :align: left
+         .. image:: _static/form_examples/Hierarchical_06.png
+            :width: 500
+            :align: left
 
-**Результат:**
+      .. grid-item::
 
-.. image:: _static/form_examples/Hierarchical_05.png
-       :width: 600
-       :align: center
+         .. image:: _static/form_examples/Hierarchical_07.png
+            :width: 500
+            :align: left
+
+   **Результат:**
+
+   .. image:: _static/form_examples/Hierarchical_05.png
+          :width: 600
+          :align: center
 
 How to
 ------------
@@ -495,94 +553,114 @@ How to
 Сделать компонент нередактируемым
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-На вкладке **«Базовые»** включите **«Заблокирован ввод»** (``disabled``). Компонент останется видимым, но ввод будет запрещён. Настройка **«Скрыть поле»** (``hidden``) скрывает компонент и задаётся отдельно.
-
-.. image:: _static/form_examples/form_13.png
-       :width: 600
-       :align: center
+.. dropdown:: Сделать компонент нередактируемым
+   :color: secondary
 
 
-Скрыть поле на форме, если оно пустое 
+   На вкладке **«Базовые»** включите **«Заблокирован ввод»** (``disabled``). Компонент останется видимым, но ввод будет запрещён. Настройка **«Скрыть поле»** (``hidden``) скрывает компонент и задаётся отдельно.
+
+   .. image:: _static/form_examples/form_13.png
+          :width: 600
+          :align: center
+
+
+Скрыть поле на форме, если оно пустое
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Полезно, например, на :ref:`канбан-доске<kanban_board>`:
+.. dropdown:: Скрыть поле на форме, если оно пустое
+   :color: secondary
 
-.. image:: _static/form_examples/form_15.png
-       :width: 450
-       :align: center
 
-Для текстового поля можно использовать следующий скрипт:
+   Полезно, например, на :ref:`канбан-доске<kanban_board>`:
 
-.. code-block::
+   .. image:: _static/form_examples/form_15.png
+          :width: 450
+          :align: center
 
-      show = !_.isEmpty(value)
+   Для текстового поля можно использовать следующий скрипт:
 
-Для числовых и логических полей используйте проверку, соответствующую типу данных: ``_.isEmpty`` считает пустыми также числа и логические значения. Например, чтобы скрывать поле только при ``null`` или ``undefined``:
+   .. code-block::
 
-.. code-block:: javascript
+         show = !_.isEmpty(value)
 
-      show = value !== null && value !== undefined;
+   Для числовых и логических полей используйте проверку, соответствующую типу данных: ``_.isEmpty`` считает пустыми также числа и логические значения. Например, чтобы скрывать поле только при ``null`` или ``undefined``:
+
+   .. code-block:: javascript
+
+         show = value !== null && value !== undefined;
 
 
 Статус
 ~~~~~~~~~~~~~~~~~~
 
-На форме документа :ref:`статус<associations>` может быть отражен следующим образом:
+.. dropdown:: Статус
+   :color: secondary
 
-.. image:: _static/form_examples/form_status.png
-       :width: 700
-       :align: center
 
-В компоненте  :ref:`Text field <Text_Field>`:
+   На форме документа :ref:`статус<associations>` может быть отражен следующим образом:
 
-- название поля может быть любым, 
-- имя свойства -  **_status**, 
-- скрыть и заблокировать на ввод, если необходимо не отображать на форме.
+   .. image:: _static/form_examples/form_status.png
+          :width: 700
+          :align: center
+
+   В компоненте  :ref:`Text field <Text_Field>`:
+
+   - название поля может быть любым,
+   - имя свойства -  **_status**,
+   - скрыть и заблокировать на ввод, если необходимо не отображать на форме.
 
 
 Показывать поле  через "логику"
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-На вкладке **«Отображение»** перейдите в **Расширенные условия отображения**:
+.. dropdown:: Показывать поле  через "логику"
+   :color: secondary
 
-.. image:: _static/form_examples/form_mode_1.png
-       :width: 600
-       :align: center
 
-.. code-block::
+   На вкладке **«Отображение»** перейдите в **Расширенные условия отображения**:
 
-      show = _.get(data, 'asyncDataField.boolAttribute', false);
+   .. image:: _static/form_examples/form_mode_1.png
+          :width: 600
+          :align: center
 
-Вместо **asyncDataField** и **boolAttribute** ваши данные. Если нужно, то логику в скрипте можно расширить.
+   .. code-block::
 
-Если необходима логика на несколько атрибутов, то можно использовать компонент **Панель**. И внутри нее уже разместить нужные атрибуты. Визуально панель можно настроить, чтобы её присустствие никак не отображалось.
+         show = _.get(data, 'asyncDataField.boolAttribute', false);
+
+   Вместо **asyncDataField** и **boolAttribute** ваши данные. Если нужно, то логику в скрипте можно расширить.
+
+   Если необходима логика на несколько атрибутов, то можно использовать компонент **Панель**. И внутри нее уже разместить нужные атрибуты. Визуально панель можно настроить, чтобы её присустствие никак не отображалось.
 
 
 Показывать поле только в определенном режиме формы
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-На вкладке **«Отображение»** перейдите в **Расширенные условия отображения**:
+.. dropdown:: Показывать поле только в определенном режиме формы
+   :color: secondary
 
-.. image:: _static/form_examples/form_mode.png
-       :width: 600
-       :align: center
 
-.. code-block::
+   На вкладке **«Отображение»** перейдите в **Расширенные условия отображения**:
 
-      const {options} = instance || {};
-      const {formMode} = options || {};
-      var isCreateMode = formMode === 'CREATE';
+   .. image:: _static/form_examples/form_mode.png
+          :width: 600
+          :align: center
 
-      show = !isCreateMode;
+   .. code-block::
 
-где **formMode** может быть:
+         const {options} = instance || {};
+         const {formMode} = options || {};
+         var isCreateMode = formMode === 'CREATE';
 
-  - **CREATE** -  форма создания;
-  - **VIEW** - форма просмотра;
-  - **EDIT** - форма редактирования;
-  - **CLONE** - форма клонирования.
+         show = !isCreateMode;
 
-Условие выше скрывает поле только в ``CREATE`` и оставляет видимым в ``CLONE``. Если поле нужно скрывать и при клонировании, учитывайте оба режима.
+   где **formMode** может быть:
+
+     - **CREATE** -  форма создания;
+     - **VIEW** - форма просмотра;
+     - **EDIT** - форма редактирования;
+     - **CLONE** - форма клонирования.
+
+   Условие выше скрывает поле только в ``CREATE`` и оставляет видимым в ``CLONE``. Если поле нужно скрывать и при клонировании, учитывайте оба режима.
 
 
 Автосабмит формы при выборе в списке или чекбоксе

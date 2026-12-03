@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -42,139 +42,216 @@ msgstr ""
 "not affect user rights over the objects of that type."
 
 #: ../../settings_kb/data_types/data_types_type_rights.rst:10
-msgid "В журнале типов для редактирования прав на конкретный тип доступна кнопка:"
-msgstr ""
-"In the types journal, the following button is available for editing "
-"rights on a specific type:"
+msgid ""
+"В журнале **Типы данных / Data types** (``ecos-types-def``) для "
+"редактирования прав на конкретное описание типа доступно действие "
+"**Редактировать права / Edit permissions**. В поставляемой конфигурации "
+"действие показывается пользователям с системной ролью ``ROLE_ADMIN``:"
+msgstr "In **Data types** (``ecos-types-def``), **Edit permissions** edits permissions for a specific type definition. The supplied configuration shows it to users with system role ``ROLE_ADMIN``:"
 
 #: ../../settings_kb/data_types/data_types_type_rights.rst:16
-msgid "При нажатии на эту кнопку можно настроить права на конкретный тип:"
-msgstr "Clicking this button opens the rights configuration for the specific type:"
+msgid ""
+"Действие создаёт или открывает существующую запись **Настройка прав / "
+"Permission settings**, связанную с описанием типа (``emodel/types-"
+"repo@<id>``). Для типа рабочего пространства ссылка включает его префикс."
+msgstr "The action creates or opens a **Permission settings** record associated with the type definition (``emodel/types-repo@<id>``). For workspace types, the reference includes the workspace prefix."
 
-#: ../../settings_kb/data_types/data_types_type_rights.rst:22
+#: ../../settings_kb/data_types/data_types_type_rights.rst:18
+msgid ""
+"В поле **Запись / Record** уже выбран тип. В каждой строке выберите "
+"**Люди или группы / People or groups** и назначьте **Права / "
+"Permissions**. Для сохранения используйте **Сохранить / Save**:"
+msgstr "**Record** already contains the type. In each row, choose **People or groups** and assign **Permissions**. Click **Save**:"
+
+#: ../../settings_kb/data_types/data_types_type_rights.rst:24
 msgid "Доступные права для редактирования:"
 msgstr "Available rights for editing:"
 
-#: ../../settings_kb/data_types/data_types_type_rights.rst:29
+#: ../../settings_kb/data_types/data_types_type_rights.rst:31
 msgid "Идентификатор"
 msgstr "Identifier"
 
-#: ../../settings_kb/data_types/data_types_type_rights.rst:30
+#: ../../settings_kb/data_types/data_types_type_rights.rst:32
 msgid "Описание"
 msgstr "Description"
 
-#: ../../settings_kb/data_types/data_types_type_rights.rst:31
+#: ../../settings_kb/data_types/data_types_type_rights.rst:33
 msgid "read"
 msgstr "read"
 
-#: ../../settings_kb/data_types/data_types_type_rights.rst:32
+#: ../../settings_kb/data_types/data_types_type_rights.rst:34
 msgid ""
-"Право на чтение. На данный момент не проверяется, так как конфигурации "
-"типов доступны всем."
-msgstr ""
-"Read permission. Currently not enforced, as type configurations are "
-"accessible to everyone."
+"Право на чтение. Проверка прав самого описания типа возвращает read=true "
+"независимо от этой настройки. При этом журнал типов учитывает доступные "
+"пользователю рабочие пространства: наличие read не означает, что все "
+"локальные типы будут видны во всех пространствах."
+msgstr "Read permission. The type definition's own permission check returns read=true regardless of this setting. However, the types journal respects available workspaces: read does not mean all local types are visible everywhere."
 
-#: ../../settings_kb/data_types/data_types_type_rights.rst:33
+#: ../../settings_kb/data_types/data_types_type_rights.rst:35
 msgid "write"
 msgstr "write"
 
-#: ../../settings_kb/data_types/data_types_type_rights.rst:34
-msgid "Право на изменение типа."
-msgstr "Permission to modify the type."
+#: ../../settings_kb/data_types/data_types_type_rights.rst:36
+msgid ""
+"Право на изменение типа. Также учитывается при проверке удаления описания"
+" типа; отдельного назначаемого права delete в этой форме нет."
+msgstr "Type modification permission. Also considered for type definition deletion; this form has no separate assignable delete permission."
 
-#: ../../settings_kb/data_types/data_types_type_rights.rst:35
+#: ../../settings_kb/data_types/data_types_type_rights.rst:37
 msgid "create-children"
 msgstr "create-children"
 
-#: ../../settings_kb/data_types/data_types_type_rights.rst:36
-msgid "Право на создание дочерних типов."
-msgstr "Permission to create child types."
-
 #: ../../settings_kb/data_types/data_types_type_rights.rst:38
+msgid ""
+"Право на создание глобального дочернего типа и на выбор этого типа новым "
+"родителем при изменении parentRef глобального типа. Само по себе не "
+"разрешает изменять родительский тип."
+msgstr "Permission to create a global child type and select this type as a new parent when changing a global type's parentRef. It does not itself allow modifying the parent type."
+
+#: ../../settings_kb/data_types/data_types_type_rights.rst:40
 msgid ""
 "Для **глобального типа** право изменения проверяется с учётом системных "
 "полномочий, назначенных прав **write** и авторства типа:"
-msgstr "For a **global type**, modification permission considers system privileges, assigned **write** permissions and type authorship:"
-
-#: ../../settings_kb/data_types/data_types_type_rights.rst:40
-msgid "Системные администраторы"
-msgstr "System administrators"
-
-#: ../../settings_kb/data_types/data_types_type_rights.rst:41
-msgid "Пользователи, которым выданы права **write** системным администратором"
-msgstr "Users who have been granted **write** permission by a system administrator"
+msgstr ""
+"For a **global type**, modification permission considers system "
+"privileges, assigned **write** permissions and type authorship:"
 
 #: ../../settings_kb/data_types/data_types_type_rights.rst:42
-msgid "Создатель типа"
-msgstr "The creator of the type"
+msgid "Системный администратор или системный контекст."
+msgstr "System administrator or system context."
+
+#: ../../settings_kb/data_types/data_types_type_rights.rst:43
+msgid "Пользователь с назначенным правом **write**."
+msgstr "User assigned **write**."
 
 #: ../../settings_kb/data_types/data_types_type_rights.rst:44
+msgid "Создатель типа."
+msgstr "Type creator."
+
+#: ../../settings_kb/data_types/data_types_type_rights.rst:46
 msgid ""
 "При создании глобального типа, а также при изменении его родителя "
 "дополнительно проверяется право **create-children** на выбранного "
 "родителя."
-msgstr "Creating a global type or changing its parent also requires **create-children** on the selected parent."
+msgstr ""
+"Creating a global type or changing its parent also requires **create-"
+"children** on the selected parent."
 
-#: ../../settings_kb/data_types/data_types_type_rights.rst:47
+#: ../../settings_kb/data_types/data_types_type_rights.rst:48
+msgid ""
+"Эта проверка применяется к обычному пользователю; системный администратор"
+" и системный контекст проходят её без проверки назначений. Наличие "
+"**write** на существующем типе не заменяет **create-children** на новом "
+"родителе."
+msgstr "This check applies to regular users; system administrators and system context bypass assignment checks. **write** on an existing type does not replace **create-children** on a new parent."
+
+#: ../../settings_kb/data_types/data_types_type_rights.rst:50
+msgid ""
+"Для удаления используется отдельная серверная проверка: системный "
+"администратор/системный контекст, вычисленное **write** на типе либо "
+"авторство. Выдача **write** не ограничивается одним редактированием."
+msgstr "Deletion uses a separate server check: system administrator/system context, calculated **write** on the type, or authorship. Granting **write** permits more than editing alone."
+
+#: ../../settings_kb/data_types/data_types_type_rights.rst:53
 msgid "Типы рабочего пространства"
 msgstr "Workspace types"
 
-#: ../../settings_kb/data_types/data_types_type_rights.rst:49
+#: ../../settings_kb/data_types/data_types_type_rights.rst:55
 msgid ""
 "Для создания и изменения типа с заданным рабочим пространством действует "
 "отдельная проверка: операция доступна системному администратору, "
 "системному контексту или менеджеру этого пространства. Наличие обычного "
 "права **write** или авторство типа само по себе не заменяет эту проверку."
-msgstr "Creating or modifying a type with a workspace uses a separate check: system administrator, system context or workspace manager. Ordinary **write** permission or authorship alone does not replace this check."
+msgstr ""
+"Creating or modifying a type with a workspace uses a separate check: "
+"system administrator, system context or workspace manager. Ordinary "
+"**write** permission or authorship alone does not replace this check."
 
-#: ../../settings_kb/data_types/data_types_type_rights.rst:51
+#: ../../settings_kb/data_types/data_types_type_rights.rst:57
 msgid ""
 "Менеджер рабочего пространства также учитывается при вычислении прав на "
 "описание типа. Права, показанные в интерфейсе, и разрешение конкретной "
 "операции сохранения следует различать."
-msgstr "The workspace manager is also considered when calculating type description permissions. Distinguish permissions shown in the UI from authorization for a specific save operation."
+msgstr ""
+"The workspace manager is also considered when calculating type "
+"description permissions. Distinguish permissions shown in the UI from "
+"authorization for a specific save operation."
 
-#: ../../settings_kb/data_types/data_types_type_rights.rst:54
+#: ../../settings_kb/data_types/data_types_type_rights.rst:59
+msgid ""
+"Право **create-children** на родителя не заменяет право управления типами"
+" рабочего пространства. Менеджер может сохранять типы своего "
+"пространства, но не получает автоматически доступ к действию "
+"**Редактировать права / Edit permissions**: в поставляемой конфигурации "
+"оно ограничено администратором, а сервер сохраняет настройки прав только "
+"в системном или административном контексте."
+msgstr "**create-children** on a parent does not replace workspace type management rights. A manager can save types in their workspace but does not automatically gain **Edit permissions**: the supplied configuration limits it to administrators, and the server saves permission settings only in system or administrative context."
+
+#: ../../settings_kb/data_types/data_types_type_rights.rst:62
 msgid "Наследование прав"
 msgstr "Rights inheritance"
 
-#: ../../settings_kb/data_types/data_types_type_rights.rst:56
+#: ../../settings_kb/data_types/data_types_type_rights.rst:64
 msgid ""
-"Все права по умолчанию наследуются от родительского типа к дочерним, но "
-"это поведение можно отключить если убрать флаг **\"Наследовать права\"** "
-"при настройке прав на тип."
-msgstr ""
-"All rights are inherited from the parent type to child types by default, "
-"but this behavior can be disabled by unchecking the **\"Inherit "
-"rights\"** flag when configuring type rights."
+"Флаг **Наследовать права / Inherit permissions** включён по умолчанию. "
+"Пользовательские назначения текущей записи объединяются с назначениями её"
+" родителей по системной ссылке ``_parent``. Обход прекращается на записи,"
+" у которой наследование отключено, либо при отсутствии родителя. Права "
+"подходящих пользователю строк объединяются; это механизм добавления "
+"разрешений."
+msgstr "**Inherit permissions** is enabled by default. Custom assignments on the current record merge with parent assignments through system ``_parent``. Traversal stops when inheritance is disabled or no parent exists. Matching row permissions are combined; this mechanism adds permissions."
 
-#: ../../settings_kb/data_types/data_types_type_rights.rst:59
+#: ../../settings_kb/data_types/data_types_type_rights.rst:66
+msgid ""
+"Отключение флага прекращает наследование пользовательских назначений, но "
+"не отменяет системные права администратора, авторство типа и права "
+"менеджера пространства."
+msgstr "Disabling inheritance stops inherited custom assignments but does not remove administrator system rights, type authorship rights, or workspace manager rights."
+
+#: ../../settings_kb/data_types/data_types_type_rights.rst:70
+msgid ""
+"В реализации наследования настроек прав используется ``_parent?id``, а не"
+" непосредственно ``parentRef`` типа. Для конкретной версии проверьте, что"
+" описание типа возвращает ожидаемую родительскую ссылку. Одного значения "
+"``parentRef`` недостаточно, чтобы по этой реализации гарантировать "
+"наследование назначений; отображение этой связи для ``types-repo`` "
+"требует проверки на стенде."
+msgstr "Permission setting inheritance uses ``_parent?id``, rather than the type's ``parentRef`` directly. For your version, verify that the type definition returns the expected parent reference. ``parentRef`` alone cannot guarantee assignment inheritance in this implementation; this relationship's exposure by ``types-repo`` needs environment testing."
+
+#: ../../settings_kb/data_types/data_types_type_rights.rst:73
 msgid "Право на создание типа без родителя"
 msgstr "Permission to create a type without a parent"
 
-#: ../../settings_kb/data_types/data_types_type_rights.rst:61
+#: ../../settings_kb/data_types/data_types_type_rights.rst:75
 msgid ""
 "Если в определении типа родитель не указан, при разрешении типа "
 "используется **base** (кроме самого корневого типа base). При проверке "
 "создания глобального типа без родителя право **create-children** также "
 "проверяется на **base**."
-msgstr "If a type definition omits its parent, **base** is used during resolution, except for the root base itself. Creating a global type without a parent also checks **create-children** on **base**."
+msgstr ""
+"If a type definition omits its parent, **base** is used during "
+"resolution, except for the root base itself. Creating a global type "
+"without a parent also checks **create-children** on **base**."
 
-#: ../../settings_kb/data_types/data_types_type_rights.rst:63
+#: ../../settings_kb/data_types/data_types_type_rights.rst:77
 msgid ""
-"Выданные на base права могут наследоваться дочерними типами с учётом "
-"настройки **«Наследовать права»**. Это не отменяет проверку прав на "
-"выбранного родителя и отдельный порядок для типов рабочего пространства."
-msgstr "Permissions granted on base may be inherited by child types according to **\"Inherit permissions\"**. This does not remove the selected parent permission check or the separate rules for workspace types."
+"Выдача **create-children** на ``base`` позволяет обычному пользователю "
+"создавать глобальные типы с этим родителем. Само по себе это право не "
+"разрешает менять ``base``. Распространение назначений дальше по иерархии "
+"зависит от системной родительской ссылки и флага **Наследовать права / "
+"Inherit permissions**, как описано выше."
+msgstr "Granting **create-children** on ``base`` lets regular users create global types with that parent. It does not itself allow changing ``base``. Further inheritance depends on the system parent reference and **Inherit permissions**, as above."
 
-#: ../../settings_kb/data_types/data_types_type_rights.rst:65
+#: ../../settings_kb/data_types/data_types_type_rights.rst:79
 msgid ""
 "Родителем может быть глобальный тип или тип из того же рабочего "
 "пространства. Наследование глобального типа от типа рабочего "
 "пространства, наследование из другого пространства и циклическое "
 "наследование не допускаются."
-msgstr "The parent may be global or in the same workspace. Global types cannot inherit workspace types; cross-workspace and cyclic inheritance are prohibited."
+msgstr ""
+"The parent may be global or in the same workspace. Global types cannot "
+"inherit workspace types; cross-workspace and cyclic inheritance are "
+"prohibited."
 
 #~ msgid "Право на изменение типа имеют три категории пользователей:"
 #~ msgstr "Three categories of users have permission to modify a type:"
@@ -197,3 +274,65 @@ msgstr "The parent may be global or in the same workspace. Global types cannot i
 #~ "types with any parent, grant them "
 #~ "**\"create-children\"** rights on the "
 #~ "**\"base\"** type."
+
+#~ msgid ""
+#~ "В журнале типов для редактирования прав"
+#~ " на конкретный тип доступна кнопка:"
+#~ msgstr ""
+#~ "In the types journal, the following "
+#~ "button is available for editing rights"
+#~ " on a specific type:"
+
+#~ msgid "При нажатии на эту кнопку можно настроить права на конкретный тип:"
+#~ msgstr ""
+#~ "Clicking this button opens the rights"
+#~ " configuration for the specific type:"
+
+#~ msgid ""
+#~ "Право на чтение. На данный момент "
+#~ "не проверяется, так как конфигурации "
+#~ "типов доступны всем."
+#~ msgstr ""
+#~ "Read permission. Currently not enforced, "
+#~ "as type configurations are accessible to"
+#~ " everyone."
+
+#~ msgid "Право на изменение типа."
+#~ msgstr "Permission to modify the type."
+
+#~ msgid "Право на создание дочерних типов."
+#~ msgstr "Permission to create child types."
+
+#~ msgid "Пользователи, которым выданы права **write** системным администратором"
+#~ msgstr ""
+#~ "Users who have been granted **write**"
+#~ " permission by a system administrator"
+
+#~ msgid ""
+#~ "Все права по умолчанию наследуются от"
+#~ " родительского типа к дочерним, но "
+#~ "это поведение можно отключить если "
+#~ "убрать флаг **\"Наследовать права\"** при "
+#~ "настройке прав на тип."
+#~ msgstr ""
+#~ "All rights are inherited from the "
+#~ "parent type to child types by "
+#~ "default, but this behavior can be "
+#~ "disabled by unchecking the **\"Inherit "
+#~ "rights\"** flag when configuring type "
+#~ "rights."
+
+#~ msgid ""
+#~ "Выданные на base права могут "
+#~ "наследоваться дочерними типами с учётом "
+#~ "настройки **«Наследовать права»**. Это не "
+#~ "отменяет проверку прав на выбранного "
+#~ "родителя и отдельный порядок для типов"
+#~ " рабочего пространства."
+#~ msgstr ""
+#~ "Permissions granted on base may be "
+#~ "inherited by child types according to"
+#~ " **\"Inherit permissions\"**. This does not"
+#~ " remove the selected parent permission "
+#~ "check or the separate rules for "
+#~ "workspace types."
