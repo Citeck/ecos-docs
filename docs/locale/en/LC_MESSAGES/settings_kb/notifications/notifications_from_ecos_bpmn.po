@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -40,13 +40,12 @@ msgstr ""
 
 #: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:13
 msgid ""
-"Несмотря на название, Send Task в Citeck не является стандартным BPMN "
-"Send Task: его поведение полностью определяется Citeck-расширениями и "
-"реализует отправку уведомлений через микросервис ecos-notifications."
-msgstr ""
-"Despite the name, Send Task in Citeck is not a standard BPMN Send Task: "
-"its behavior is entirely defined by Citeck extensions and implements "
-"sending notifications via the ecos-notifications microservice."
+"В модели используется стандартный BPMN-элемент ``sendTask``. Его "
+"настройки уведомлений задаются расширениями Citeck; при публикации для "
+"Camunda он преобразуется в задачу с обработчиком "
+"``SendNotificationDelegate``, который передаёт уведомления в ecos-"
+"notifications."
+msgstr "The model uses the standard BPMN ``sendTask`` element. Citeck extensions provide notification settings; when published for Camunda, it becomes a task with the ``SendNotificationDelegate`` handler, which forwards notifications to ecos-notifications."
 
 #: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:15
 msgid "Уведомления отправляются через :ref:`ecos-notifications<notifications>`."
@@ -91,63 +90,84 @@ msgstr ""
 "(``xmlns:ecos=\"http://www.citeck.ru/ecos/bpmn/1.0\"``)."
 
 #: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:32
+msgid ""
+"Ниже приведены фрагменты элементов, которые нужно включить в схему "
+"процесса и связать потоками управления. В корневом элементе также должно "
+"быть объявлено "
+"``xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\"``. "
+"Идентификаторы ролей должны существовать у типа документа процесса, а "
+"переменные — быть заполнены до выполнения задачи."
+msgstr "Below are element fragments to include in a process diagram and connect with sequence flows. The root element must also declare ``xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\"``. Role identifiers must exist in the process document type, and variables must be populated before the task executes."
+
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:34
 msgid "Пример — уведомление с получателями по ролям:"
 msgstr "Example — notification with role-based recipients:"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:52
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:55
 msgid "Пример — уведомление с динамическим получателем из переменной процесса:"
 msgstr "Example — notification with a dynamic recipient from a process variable:"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:72
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:76
 msgid "Пример — уведомление с явным указанием отправителя из ecos-config:"
 msgstr "Example — notification with an explicit sender specified from ecos-config:"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:94
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:78
+msgid ""
+"Этот пример использует артефакты приложения Service Desk: шаблон ``sd-"
+"request-create``, роль ``initiator-role`` и конфигурацию ``app/service-"
+"desk$send-sd-email-from``. Для другого приложения замените их "
+"собственными значениями; указанные артефакты не являются общими "
+"настройками платформы."
+msgstr "This example uses Service Desk application artifacts: the ``sd-request-create`` template, ``initiator-role`` role, and ``app/service-desk$send-sd-email-from`` configuration. Replace them with your own values for another application; these artifacts are not platform-wide settings."
+
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:100
 msgid "3. Атрибуты Send Task"
 msgstr "3. Send Task Attributes"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:97
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:103
 msgid "3.1 Основные атрибуты"
 msgstr "3.1 Main Attributes"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:104
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:148
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:216
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:110
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:154
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:229
 msgid "Атрибут"
 msgstr "Attribute"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:105
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:149
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:217
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:272
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:111
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:155
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:230
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:289
 msgid "Описание"
 msgstr "Description"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:106
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:112
 msgid "``ecos:notificationType``"
 msgstr "``ecos:notificationType``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:107
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:113
 msgid "Тип уведомления. Поддерживается только ``EMAIL_NOTIFICATION``."
 msgstr "Notification type. Only ``EMAIL_NOTIFICATION`` is supported."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:108
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:114
 msgid "``ecos:notificationTemplate``"
 msgstr "``ecos:notificationTemplate``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:109
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:115
+#, python-brace-format
 msgid ""
 "Ссылка на шаблон уведомления в формате ``notifications/template@<id>``. "
-"Используется для шаблонизации сообщения. Для прямого содержимого задаются"
-" ``notificationTitle`` и ``notificationBody``; не рассчитывайте на ошибку"
-" валидации при их одновременном заполнении с шаблоном."
-msgstr "Notification template reference in ``notifications/template@<id>`` form. For direct content, set ``notificationTitle`` and ``notificationBody``; do not rely on validation failing when both content and template are set."
+"Используется для шаблонизации сообщения; ссылка статическая, "
+"``${variable}`` в этом атрибуте не вычисляется. Для прямого содержимого "
+"задаются ``notificationTitle`` и ``notificationBody``; не рассчитывайте "
+"на ошибку валидации при их одновременном заполнении с шаблоном."
+msgstr "Notification template reference in ``notifications/template@<id>`` format. Used to render the message; the reference is static, and ``${variable}`` is not evaluated in this attribute. For direct content, specify ``notificationTitle`` and ``notificationBody``; do not rely on a validation error if they are supplied together with a template."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:111
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:117
 msgid "``ecos:notificationTitle``"
 msgstr "``ecos:notificationTitle``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:112
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:118
 msgid ""
 "Заголовок письма напрямую (без шаблона). Только статический текст, без "
 "динамических переменных."
@@ -155,51 +175,54 @@ msgstr ""
 "Email subject directly (without a template). Static text only, no dynamic"
 " variables."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:113
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:119
 msgid "``ecos:notificationBody``"
 msgstr "``ecos:notificationBody``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:114
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:120
 msgid "Тело письма напрямую (без шаблона). Только статический текст."
 msgstr "Email body directly (without a template). Static text only."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:115
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:121
 msgid "``ecos:notificationLang``"
 msgstr "``ecos:notificationLang``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:116
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:122
+#, python-brace-format
 msgid ""
-"Язык шаблона: ``ru``, ``en`` и т.д. Если не указан — берётся язык по "
-"умолчанию."
-msgstr ""
-"Template language: ``ru``, ``en``, etc. If not specified, the default "
-"language is used."
+"Статический код языка шаблона: ``ru``, ``en`` и т.д. Если не указан — "
+"берётся язык по умолчанию. Выражение ``${variable}`` здесь не "
+"вычисляется."
+msgstr "Static template language code: ``ru``, ``en``, etc. If absent, the default language is used. ``${variable}`` is not evaluated here."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:117
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:123
 msgid "``ecos:notificationRecord``"
 msgstr "``ecos:notificationRecord``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:118
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:124
 msgid ""
-"Базовый документ для модели шаблона; поддерживает выражение. При пустом "
-"результате используется документ процесса."
-msgstr "Base document for the template model; supports expressions. An empty result uses the process document."
+"Базовый документ для модели шаблона и вычисления ролей получателей и "
+"организатора; поддерживает выражение. При пустом результате используется "
+"документ процесса."
+msgstr "Base document for the template model and for resolving recipient and organizer roles; supports an expression. If the result is empty, the process document is used."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:119
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:125
 msgid "``ecos:notificationRecipientsStrategy``"
 msgstr "``ecos:notificationRecipientsStrategy``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:120
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:126
 msgid ""
 "``COMBINED`` (по умолчанию), ``PER_ROLE`` или ``PER_RECIPIENT``. Для "
 "раздельной отправки CC/BCC должны быть пустыми."
-msgstr "``COMBINED`` (default), ``PER_ROLE`` or ``PER_RECIPIENT``. Separate sending requires empty CC/BCC."
+msgstr ""
+"``COMBINED`` (default), ``PER_ROLE`` or ``PER_RECIPIENT``. Separate "
+"sending requires empty CC/BCC."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:121
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:127
 msgid "``ecos:notificationFrom``"
 msgstr "``ecos:notificationFrom``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:122
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:128
 msgid ""
 "Исходящий адрес отправителя. Можно указать напрямую или через expression."
 " Если не указан — используется значение по умолчанию из настроек ecos-"
@@ -209,53 +232,52 @@ msgstr ""
 "If not specified, the default value from ecos-notifications settings is "
 "used. Supported formats:"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:126
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:132
 msgid "``someAddress@mail.com``"
 msgstr "``someAddress@mail.com``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:127
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:133
 msgid "``\"Some Name\" <someAddress@mail.com>``"
 msgstr "``\"Some Name\" <someAddress@mail.com>``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:128
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:134
 #, python-brace-format
 msgid "``${someExpressionToGetAddress}``"
 msgstr "``${someExpressionToGetAddress}``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:129
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:135
 #, python-brace-format
 msgid "``${Config.getNotNull(\"app/your-app$your-key\").asText()}``"
 msgstr "``${Config.getNotNull(\"app/your-app$your-key\").asText()}``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:131
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:137
 msgid "``ecos:notificationAdditionalMeta``"
 msgstr "``ecos:notificationAdditionalMeta``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:132
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:138
 #, python-brace-format
 msgid ""
-"JSON-объект с дополнительными переменными, доступными в шаблоне. "
+"JSON-объект с дополнительными контекстными данными для модели шаблона. "
 "Значение, начинающееся с ``!str_``, передаётся как строка-константа. "
-"Пример: ``{\"myKey\": \"!str_someConstant\"}`` — в шаблоне доступно как "
-"``${myKey}`` со значением ``someConstant``."
-msgstr ""
-"A JSON object with additional variables available in the template. A "
-"value starting with ``!str_`` is passed as a string constant. Example: "
-"``{\"myKey\": \"!str_someConstant\"}`` — available in the template as "
-"``${myKey}`` with the value ``someConstant``."
+"Пример: ``{\"myKey\": \"!str_someConstant\"}``. Добавьте в ``Model`` "
+"шаблона ``\"myKey\": \"$myKey\"``, затем используйте ``${myKey}`` со "
+"значением ``someConstant``."
+msgstr "JSON object with additional context data for the template model. A value starting with ``!str_`` is passed as a string constant. Example: ``{\"myKey\": \"!str_someConstant\"}``. Add ``\"myKey\": \"$myKey\"`` to the template ``Model``, then use ``${myKey}`` with value ``someConstant``."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:136
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:142
 msgid ""
 "Итоговый From может быть заменён настройкой ``ecos-"
 "notifications.email.from.fixed``. См. :ref:`настройку SMTP и исходящего "
 "адреса <ecos-notifications-settings>`."
-msgstr "``ecos-notifications.email.from.fixed`` may replace the final From. See :ref:`SMTP and sender address settings <ecos-notifications-settings>`."
+msgstr ""
+"``ecos-notifications.email.from.fixed`` may replace the final From. See "
+":ref:`SMTP and sender address settings <ecos-notifications-settings>`."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:139
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:145
 msgid "3.2 Получатели"
 msgstr "3.2 Recipients"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:141
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:147
 #, python-brace-format
 msgid ""
 "Получатели задаются JSON-массивами строк. Атрибуты ``*To``, ``*Cc``, "
@@ -268,11 +290,11 @@ msgstr ""
 "``*ToExpression``, ``*CcExpression``, ``*BccExpression`` attributes "
 "accept **expressions** (username, email, recordRef, or ``${variable}``)."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:150
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:156
 msgid "``ecos:notificationTo``"
 msgstr "``ecos:notificationTo``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:151
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:157
 msgid ""
 "JSON-массив ролей получателей. Платформа резолвит email всех "
 "пользователей роли. Пример: ``[\"initiator\", \"lead-tech-role\"]``"
@@ -280,11 +302,11 @@ msgstr ""
 "JSON array of recipient roles. The platform resolves the email of all "
 "users in the role. Example: ``[\"initiator\", \"lead-tech-role\"]``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:153
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:159
 msgid "``ecos:notificationToExpression``"
 msgstr "``ecos:notificationToExpression``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:154
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:160
 #, python-brace-format
 msgid ""
 "JSON-массив выражений для получателей. Пример: ``[\"${confirmer}\", "
@@ -293,73 +315,75 @@ msgstr ""
 "JSON array of expressions for recipients. Example: ``[\"${confirmer}\", "
 "\"${assigneesOfCurrentLine}\"]``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:156
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:162
 msgid "``ecos:notificationCc``"
 msgstr "``ecos:notificationCc``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:157
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:163
 msgid "JSON-массив ролей для копии (CC)."
 msgstr "JSON array of roles for carbon copy (CC)."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:158
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:164
 msgid "``ecos:notificationCcExpression``"
 msgstr "``ecos:notificationCcExpression``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:159
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:165
 msgid "JSON-массив выражений для копии."
 msgstr "JSON array of expressions for carbon copy."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:160
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:166
 msgid "``ecos:notificationBcc``"
 msgstr "``ecos:notificationBcc``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:161
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:167
 msgid "JSON-массив ролей для скрытой копии (BCC)."
 msgstr "JSON array of roles for blind carbon copy (BCC)."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:162
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:168
 msgid "``ecos:notificationBccExpression``"
 msgstr "``ecos:notificationBccExpression``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:163
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:169
 msgid "JSON-массив выражений для скрытой копии."
 msgstr "JSON array of expressions for blind carbon copy."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:165
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:171
 msgid ""
-"Роли и выражения можно комбинировать: статические роли — в ``*To``, "
-"динамические — в ``*ToExpression``."
-msgstr ""
-"Roles and expressions can be combined: static roles in ``*To``, dynamic "
-"ones in ``*ToExpression``."
+"Роли и выражения можно комбинировать: идентификаторы ролей — в ``*To``, "
+"имена пользователей, ссылки, email и выражения — в ``*ToExpression``. "
+"Значение выражения разрешается как получатель, а не как идентификатор "
+"роли документа."
+msgstr "Roles and expressions can be combined: role identifiers go in ``*To``; usernames, references, emails, and expressions go in ``*ToExpression``. An expression value is resolved as a recipient, rather than a document role identifier."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:167
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:173
 msgid "Форматы получателей в ``*Expression``-атрибутах:"
 msgstr "Recipient formats in ``*Expression`` attributes:"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:169
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:175
 msgid "``ivan.petrov`` — имя пользователя"
 msgstr "``ivan.petrov`` — username"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:170
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:176
 msgid "``ivan.petrov@company.com`` — email напрямую"
 msgstr "``ivan.petrov@company.com`` — email address directly"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:171
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:177
 msgid ""
 "``GROUP_company_accountant`` — группа (раскрывается в подходящие email её"
 " участников)"
-msgstr "``GROUP_company_accountant`` — a group, expanded to eligible member email addresses"
+msgstr ""
+"``GROUP_company_accountant`` — a group, expanded to eligible member email"
+" addresses"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:172
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:178
 msgid "``emodel/authority-group@company_accountant`` — recordRef группы"
 msgstr "``emodel/authority-group@company_accountant`` — group recordRef"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:173
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:179
 msgid "``emodel/person@ivan`` — recordRef пользователя"
 msgstr "``emodel/person@ivan`` — user recordRef"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:174
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:180
 #, python-brace-format
 msgid ""
 "``${someVariable}`` — переменная процесса, содержащая любое из "
@@ -368,35 +392,66 @@ msgstr ""
 "``${someVariable}`` — a process variable containing any of the above "
 "values"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:175
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:181
 #, python-brace-format
 msgid "``${someService.getEmails()},petya.voks`` — несколько через запятую"
 msgstr ""
 "``${someService.getEmails()},petya.voks`` — multiple values separated by "
 "a comma"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:177
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:183
 msgid ""
-"``COMBINED`` формирует одно письмо всем адресатам; ``PER_ROLE`` — письмо "
-"каждой непустой роли и отдельную группу адресатов из выражений; "
-"``PER_RECIPIENT`` — письмо на адрес внутри каждой группы. Один человек в "
-"разных ролях может получить несколько сообщений. Для сообщений роли в "
-"дополнительной модели доступны ``recipientRoleId`` и "
-"``recipientRoleName``."
-msgstr "``COMBINED`` creates one email for all recipients; ``PER_ROLE`` one per nonempty role plus a separate expression recipient group; ``PER_RECIPIENT`` one per address within each group. A person in different roles may receive multiple messages. Role messages expose ``recipientRoleId`` and ``recipientRoleName`` in the additional model."
+"Для нескольких динамических получателей используйте строку с разделителем"
+" ``,`` без пробелов вокруг адресов либо отдельные элементы JSON-массива. "
+"Например, ``confirmer = \"ivan.petrov\"`` для второго XML-примера или "
+"``confirmer = \"ivan.petrov,petya.voks\"`` для двух пользователей. Не "
+"рассчитывайте на автоматическое раскрытие произвольного объекта или "
+"коллекции из переменной: после вычисления содержимое разбирается как "
+"строковые значения получателей."
+msgstr "For multiple dynamic recipients, use a string separated by ``,`` without spaces around addresses, or separate JSON array elements. For example, ``confirmer = \"ivan.petrov\"`` for the second XML example or ``confirmer = \"ivan.petrov,petya.voks\"`` for two users. Do not rely on automatic expansion of an arbitrary object or collection variable: after evaluation, the contents are parsed as recipient strings."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:179
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:185
+msgid ""
+"``COMBINED`` формирует одно уведомление всем адресатам на стороне BPMN; "
+"``PER_ROLE`` — уведомление каждой непустой роли и отдельную группу "
+"адресатов из выражений; ``PER_RECIPIENT`` — уведомление на адрес внутри "
+"каждой группы. Один человек в разных ролях может получить несколько "
+"сообщений. Для сообщений роли в дополнительной модели доступны "
+"``recipientRoleId`` и ``recipientRoleName`` (мультиязычное название "
+"роли). В ``model`` шаблона их можно получить как ``$recipientRoleId`` и "
+"``$recipientRoleName``."
+msgstr "``COMBINED`` creates one notification for all recipients on the BPMN side; ``PER_ROLE`` creates a notification for each nonempty role and a separate group of expression recipients; ``PER_RECIPIENT`` creates a notification per address within each group. One person in multiple roles may receive several messages. Role messages expose ``recipientRoleId`` and ``recipientRoleName`` (multilingual role name) in the additional model. Retrieve them in the template ``model`` as ``$recipientRoleId`` and ``$recipientRoleName``."
+
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:187
+msgid ""
+"ecos-notifications может дополнительно разделить уведомление по "
+"настройкам внешнего портала получателей (``extPortalUrl``), если CC/BCC "
+"пусты. Поэтому ``COMBINED`` не гарантирует ровно одно физическое письмо "
+"для всех адресатов."
+msgstr "ecos-notifications may further split a notification according to recipient external portal settings (``extPortalUrl``) if CC/BCC are empty. Thus, ``COMBINED`` does not guarantee exactly one physical email for all recipients."
+
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:189
 msgid ""
 "Отключённые пользователи и пустые email отбрасываются при разрешении "
 "пользовательских ссылок. Если адресаты не найдены, уведомление может "
 "завершиться статусом ``RECIPIENTS_NOT_FOUND``."
-msgstr "Disabled users and empty emails are excluded when resolving user references. Missing recipients may result in ``RECIPIENTS_NOT_FOUND``."
+msgstr ""
+"Disabled users and empty emails are excluded when resolving user "
+"references. Missing recipients may result in ``RECIPIENTS_NOT_FOUND``."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:182
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:191
+msgid ""
+"Email, указанный напрямую, не проходит проверку ``personDisabled``. "
+"Успешное выполнение Send Task означает передачу уведомления сервису, а не"
+" подтверждение получения письма адресатом. Результат отправки проверяйте "
+"в журнале уведомлений."
+msgstr "An email specified directly bypasses the ``personDisabled`` check. Successful Send Task execution means the notification was handed to the service, rather than confirming recipient delivery. Check the sending result in the notifications journal."
+
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:194
 msgid "4. Приглашение в календарь (iCal)"
 msgstr "4. Calendar Invitation (iCal)"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:184
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:196
 msgid ""
 "Send Task поддерживает отправку iCal-вложения (приглашения в календарь) "
 "вместе с письмом."
@@ -404,66 +459,74 @@ msgstr ""
 "Send Task supports sending an iCal attachment (calendar invitation) "
 "together with the email."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:186
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:198
 msgid ""
 "В текущей реализации зона организатора преобразуется в UTC или "
 "фиксированное целочасовое смещение. При сезонном переводе времени и "
 "дробных смещениях проверьте результат в используемом клиенте."
-msgstr "The current implementation converts the organizer zone to UTC or a fixed whole-hour offset. Test daylight saving and fractional offsets in your client."
+msgstr ""
+"The current implementation converts the organizer zone to UTC or a fixed "
+"whole-hour offset. Test daylight saving and fractional offsets in your "
+"client."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:218
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:231
 msgid "``ecos:notificationSendCalendarEvent``"
 msgstr "``ecos:notificationSendCalendarEvent``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:219
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:232
 msgid "Включить отправку calendar invite: ``true`` / ``false``."
 msgstr "Enable sending a calendar invite: ``true`` / ``false``."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:220
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:233
 msgid "``ecos:notificationCalendarEventSummary``"
 msgstr "``ecos:notificationCalendarEventSummary``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:221
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:234
 #, python-brace-format
 msgid "Название события в календаре. Поддерживает expression: ``${someVar}``."
 msgstr "Calendar event title. Supports expressions: ``${someVar}``."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:222
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:235
 msgid "``ecos:notificationCalendarEventDescription``"
 msgstr "``ecos:notificationCalendarEventDescription``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:223
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:236
 #, python-brace-format
 msgid "Описание события. Поддерживает expression: ``${someVar}``."
 msgstr "Event description. Supports expressions: ``${someVar}``."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:224
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:237
 msgid "``ecos:notificationCalendarEventOrganizer``"
 msgstr "``ecos:notificationCalendarEventOrganizer``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:225
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:238
 msgid ""
 "ID роли организатора, например ``initiator``. Если роль содержит "
 "несколько пользователей, берётся первый вычисленный email."
-msgstr "Organizer role ID, such as ``initiator``. For multiple users, the first resolved email is used."
+msgstr ""
+"Organizer role ID, such as ``initiator``. For multiple users, the first "
+"resolved email is used."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:226
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:239
 msgid "``ecos:notificationCalendarEventOrganizerExpression``"
 msgstr "``ecos:notificationCalendarEventOrganizerExpression``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:227
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:240
 #, python-brace-format
 msgid ""
 "Организатор через выражение, например ``${organizerEmail}``, либо "
 "имя/email/RecordRef. Если роль организатора также заполнена и дала адрес,"
 " она имеет приоритет."
-msgstr "Organizer expression, such as ``${organizerEmail}``, or a name/email/RecordRef. A populated organizer role that resolves an address takes precedence."
+msgstr ""
+"Organizer expression, such as ``${organizerEmail}``, or a "
+"name/email/RecordRef. A populated organizer role that resolves an address"
+" takes precedence."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:228
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:241
 msgid "``ecos:notificationCalendarEventDate``"
 msgstr "``ecos:notificationCalendarEventDate``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:229
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:242
 #, python-brace-format
 msgid ""
 "Дата начала события. Переменная процесса типа ``Instant`` или ISO "
@@ -474,23 +537,27 @@ msgstr ""
 "string. Example: ``${meetingDate}`` or ``2025-12-01T10:00:00Z``. The "
 "organizer's time zone is used when creating the event."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:232
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:245
 msgid "``ecos:notificationCalendarEventDateExpression``"
 msgstr "``ecos:notificationCalendarEventDateExpression``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:233
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:246
 msgid ""
 "Альтернатива ``ecos:notificationCalendarEventDate`` — expression для "
 "вычисления даты. Должно вернуть непустой ``java.util.Date`` или значение,"
 " представимое корректной ISO 8601-строкой Instant. ``null`` приводит к "
 "ошибке разбора даты."
-msgstr "Alternative to ``ecos:notificationCalendarEventDate``: an expression calculating the date. It must return a nonempty ``java.util.Date`` or a value representable as a valid ISO 8601 Instant string. ``null`` causes a parse error."
+msgstr ""
+"Alternative to ``ecos:notificationCalendarEventDate``: an expression "
+"calculating the date. It must return a nonempty ``java.util.Date`` or a "
+"value representable as a valid ISO 8601 Instant string. ``null`` causes a"
+" parse error."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:235
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:248
 msgid "``ecos:notificationCalendarEventDuration``"
 msgstr "``ecos:notificationCalendarEventDuration``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:236
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:249
 msgid ""
 "Длительность события в формате `ISO 8601 "
 "<https://en.wikipedia.org/wiki/ISO_8601>`_. Примеры: ``PT15S``, "
@@ -499,11 +566,11 @@ msgstr ""
 "Event duration in `ISO 8601 <https://en.wikipedia.org/wiki/ISO_8601>`_ "
 "format. Examples: ``PT15S``, ``PT1H30M``, ``P14D``."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:238
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:251
 msgid "``ecos:notificationCalendarEventDurationExpression``"
 msgstr "``ecos:notificationCalendarEventDurationExpression``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:239
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:252
 msgid ""
 "Альтернатива ``ecos:notificationCalendarEventDuration`` — expression для "
 "длительности."
@@ -511,20 +578,41 @@ msgstr ""
 "An alternative to ``ecos:notificationCalendarEventDuration`` — an "
 "expression for computing the duration."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:241
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:254
 msgid ""
 "При включённом приглашении обязательны название, описание, организатор, "
 "дата и длительность. Если заданы и основное поле даты/длительности, и "
 "альтернативное expression, используется непустое основное поле. Перед "
 "публикацией также проверяются тело или шаблон и наличие хотя бы одного из"
 " списков To/CC/BCC."
-msgstr "Enabled invitations require title, description, organizer, date and duration. If both primary date/duration and alternative expression are set, the nonempty primary field is used. Publication also checks body or template and at least one To/CC/BCC list."
+msgstr ""
+"Enabled invitations require title, description, organizer, date and "
+"duration. If both primary date/duration and alternative expression are "
+"set, the nonempty primary field is used. Publication also checks body or "
+"template and at least one To/CC/BCC list."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:244
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:256
+msgid ""
+"Для примера выше задайте строковую переменную ``meetingDescription`` "
+"(например, «Необходимо согласовать договор № 123») и переменную "
+"``meetingDate`` со значением ``Instant``, ``java.util.Date`` или ISO "
+"8601-строкой с часовым поясом. В список участников iCal попадают адресаты"
+" To; CC/BCC автоматически участниками события не становятся."
+msgstr "For the example above, set a string ``meetingDescription`` variable (for example, “Contract No. 123 requires approval”) and a ``meetingDate`` variable containing an ``Instant``, ``java.util.Date``, or ISO 8601 string with a time zone. To recipients become iCal attendees; CC/BCC do not automatically become event attendees."
+
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:258
+msgid ""
+"Идентификатор события и номер его версии хранятся в переменных процесса "
+"``eventUid`` и ``eventSequence``. При повторном выполнении используется "
+"сохранённый идентификатор и увеличивается версия; при раздельной отправке"
+" идентификатор дополнительно различается по роли или получателю."
+msgstr "The event identifier and version number are stored in the ``eventUid`` and ``eventSequence`` process variables. Repeated execution uses the saved identifier and increments the version; separate sending further distinguishes the identifier by role or recipient."
+
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:261
 msgid "5. Шаблон уведомления"
 msgstr "5. Notification Template"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:246
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:263
 msgid ""
 "Ссылка на шаблон задаётся в атрибуте ``ecos:notificationTemplate`` в "
 "формате:"
@@ -532,14 +620,17 @@ msgstr ""
 "The template reference is specified in the ``ecos:notificationTemplate`` "
 "attribute in the format:"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:252
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:269
 msgid ""
 "Где ``<template-id>`` — идентификатор из метаданных шаблона. Имя каталога"
 " может отличаться. Для локального шаблона используйте полный RecordRef с "
 "префиксом области, полученный системой."
-msgstr "Here ``<template-id>`` is the metadata identifier. Directory names may differ. For local templates, use the full system-provided RecordRef including scope prefix."
+msgstr ""
+"Here ``<template-id>`` is the metadata identifier. Directory names may "
+"differ. For local templates, use the full system-provided RecordRef "
+"including scope prefix."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:254
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:271
 msgid ""
 "Подробно о создании шаблонов — см. :ref:`Шаблоны "
 "уведомлений<notification_templates>`."
@@ -547,25 +638,25 @@ msgstr ""
 "For details on creating templates, see :ref:`Notification "
 "Templates<notification_templates>`."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:257
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:274
 msgid "6. Переменные шаблона"
 msgstr "6. Template Variables"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:259
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:276
 msgid "В шаблоне доступны:"
 msgstr "The following are available in the template:"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:261
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:278
 msgid "**Атрибуты документа** — резолвятся по полю ``model`` метафайла шаблона."
 msgstr ""
 "**Document attributes** — resolved via the ``model`` field of the "
 "template meta file."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:262
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:279
 msgid "**Переменные процесса** — через ``$process.<имя переменной>`` в ``model``."
 msgstr "**Process variables** — via ``$process.<variable name>`` in ``model``."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:263
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:280
 msgid ""
 "**Переменные события** (для event sub-process) — через "
 "``$process.event.<атрибут>``."
@@ -573,85 +664,92 @@ msgstr ""
 "**Event variables** (for event sub-processes) — via "
 "``$process.event.<attribute>``."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:264
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:281
 msgid "**Контекстные переменные**:"
 msgstr "**Contextual variables**:"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:271
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:288
 msgid "Выражение в ``model``"
 msgstr "Expression in ``model``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:273
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:290
 msgid "``$now``"
 msgstr "``$now``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:274
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:291
 msgid "Текущая дата и время."
 msgstr "Current date and time."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:275
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:292
 msgid "``$user``"
 msgstr "``$user``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:276
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:293
 msgid "Текущий пользователь системы."
 msgstr "Current system user."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:277
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:294
 msgid "``$process.webUrl``"
 msgstr "``$process.webUrl``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:278
-msgid "URL процесса."
-msgstr "Process URL."
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:295
+msgid ""
+"Значение переменной процесса ``webUrl``, если она задана. Send Task не "
+"добавляет её автоматически; это не готовая ссылка на экземпляр процесса. "
+"Для формирования ссылок на документы используйте средства шаблонизации "
+"уведомлений."
+msgstr "The value of the ``webUrl`` process variable, if set. Send Task does not add it automatically; this is not a ready-made process instance link. Use notification templating tools to build document links."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:279
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:296
 msgid "``$process.someVar``"
 msgstr "``$process.someVar``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:280
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:297
 msgid "Переменная процесса ``someVar``."
 msgstr "Process variable ``someVar``."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:281
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:298
 msgid "``$process.event.text``"
 msgstr "``$process.event.text``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:282
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:299
 msgid "Атрибут события, запустившего уведомление. Например, текст комментария."
 msgstr ""
 "Attribute of the event that triggered the notification. For example, the "
 "comment text."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:283
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:300
 msgid "``$process.event._meta.id``"
 msgstr "``$process.event._meta.id``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:284
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:301
 msgid "ID события."
 msgstr "Event ID."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:285
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:302
 msgid "``$process.event._meta.type``"
 msgstr "``$process.event._meta.type``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:286
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:303
 msgid "Тип события."
 msgstr "Event type."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:287
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:304
 msgid "``$process.currentRunAsUser``"
 msgstr "``$process.currentRunAsUser``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:288
-msgid "Пользователь, от имени которого выполняется процесс."
-msgstr "The user on whose behalf the process is running."
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:305
+msgid ""
+"Ссылка на пользователя, от имени которого выполняется Send Task, "
+"зафиксированная при подготовке уведомления. Для имени используйте "
+"``$process.currentRunAsUser?disp``."
+msgstr "Reference to the user on whose behalf Send Task runs, captured during notification preparation. For the name, use ``$process.currentRunAsUser?disp``."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:289
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:306
 msgid "``$str.<КОНСТАНТА>``"
 msgstr "``$str.<CONSTANT>``"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:290
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:307
 msgid ""
 "Строковая константа без вычисления. Например: ``$str.APPROVED`` → "
 "``\"APPROVED\"``."
@@ -659,37 +757,37 @@ msgstr ""
 "A string constant without evaluation. Example: ``$str.APPROVED`` → "
 "``\"APPROVED\"``."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:292
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:309
 msgid "Пример ``model`` для уведомления по событию добавления комментария:"
 msgstr "Example ``model`` for a notification triggered by a comment-added event:"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:306
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:323
 msgid "Для прикрепления вложений из события (например, файлов из комментария):"
 msgstr "To attach attachments from the event (e.g., files from a comment):"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:315
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:332
 msgid "7. Дополнительная модель (additional meta)"
 msgstr "7. Additional Model (additional meta)"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:317
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:334
 msgid ""
 "Через ``ecos:notificationAdditionalMeta`` можно передать дополнительные "
-"данные в шаблон, не извлекая их из документа или процесса через "
-"``model``."
-msgstr ""
-"Via ``ecos:notificationAdditionalMeta``, additional data can be passed to"
-" the template without extracting it from the document or process via "
-"``model``."
+"данные в шаблон, не извлекая их из документа или переменных процесса. В "
+"``Model`` шаблона укажите, какие контекстные данные нужно загрузить и под"
+" какими именами использовать в Freemarker."
+msgstr "``ecos:notificationAdditionalMeta`` passes additional data to the template without extracting it from the document or process variables. In the template ``Model``, specify which context data to load and which names to use in Freemarker."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:320
-msgid "Ключ — имя переменной, доступной в шаблоне."
-msgstr "The key is the name of the variable available in the template."
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:337
+msgid ""
+"Ключ — имя контекстного атрибута, доступного в ``Model`` через "
+"``$<ключ>``."
+msgstr "The key is the context attribute name, available in ``Model`` through ``$<key>``."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:321
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:338
 msgid "Значение:"
 msgstr "Value:"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:323
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:340
 msgid ""
 "Если начинается с ``!str_`` — символы после префикса передаются как "
 "строка-константа."
@@ -697,22 +795,43 @@ msgstr ""
 "If it starts with ``!str_``, the characters after the prefix are passed "
 "as a string constant."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:324
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:341
 msgid ""
-"Иначе — строка считается recordRef, и платформа пытается загрузить "
-"атрибуты по этому ref."
-msgstr ""
-"Otherwise, the string is treated as a recordRef, and the platform "
-"attempts to load attributes by this ref."
+"Иначе строка преобразуется в RecordRef (``EntityRef``). Атрибуты этой "
+"записи можно запрашивать через ``model`` шаблона; само преобразование не "
+"загружает все атрибуты."
+msgstr "Otherwise, the string is converted to a RecordRef (``EntityRef``). Attributes of this record can be requested through the template ``model``; conversion itself does not load all attributes."
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:326
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:343
+#, python-brace-format
+msgid ""
+"Значения ``${variable}`` в ``notificationAdditionalMeta`` не вычисляются "
+"как выражения процесса. Переменные процесса передаются отдельно в объекте"
+" ``process`` и доступны через ``$process.<имя>`` в ``model``. Ключ "
+"``process`` зарезервирован: значение из пользовательского JSON заменяется"
+" переменными процесса и снимком ``currentRunAsUser``."
+msgstr "``${variable}`` values in ``notificationAdditionalMeta`` are not evaluated as process expressions. Process variables are passed separately in the ``process`` object and are available through ``$process.<name>`` in ``model``. The ``process`` key is reserved: the custom JSON value is replaced with process variables and a ``currentRunAsUser`` snapshot."
+
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:345
 msgid "Пример:"
 msgstr "Example:"
 
-#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:335
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:354
+msgid "В **Модель / Model** шаблона добавьте:"
+msgstr "Add to the template **Model**:"
+
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:363
 #, python-brace-format
-msgid "В шаблоне ``${myConstant}`` вернёт ``someValue``."
-msgstr "In the template, ``${myConstant}`` will return ``someValue``."
+msgid ""
+"После этого ``${myConstant}`` вернёт ``someValue``, а "
+"``${relatedDocName}`` — отображаемое название связанного документа."
+msgstr "Then ``${myConstant}`` returns ``someValue``, and ``${relatedDocName}`` returns the related document's display name."
+
+#: ../../settings_kb/notifications/notifications_from_ecos_bpmn.rst:365
+msgid ""
+"Ссылку ``emodel/some-type@some-id`` замените реальной ссылкой на запись "
+"вашего стенда."
+msgstr "Replace ``emodel/some-type@some-id`` with a real record reference from your environment."
 
 #~ msgid ""
 #~ "Ссылка на шаблон уведомления в формате"
@@ -742,3 +861,48 @@ msgstr "In the template, ``${myConstant}`` will return ``someValue``."
 #~ "Where ``<template-id>`` is the template"
 #~ " identifier matching the artifact directory"
 #~ " name."
+
+#~ msgid ""
+#~ "Несмотря на название, Send Task в "
+#~ "Citeck не является стандартным BPMN Send"
+#~ " Task: его поведение полностью определяется"
+#~ " Citeck-расширениями и реализует отправку "
+#~ "уведомлений через микросервис ecos-"
+#~ "notifications."
+#~ msgstr ""
+#~ "Despite the name, Send Task in "
+#~ "Citeck is not a standard BPMN Send"
+#~ " Task: its behavior is entirely "
+#~ "defined by Citeck extensions and "
+#~ "implements sending notifications via the "
+#~ "ecos-notifications microservice."
+
+#~ msgid ""
+#~ "Роли и выражения можно комбинировать: "
+#~ "статические роли — в ``*To``, "
+#~ "динамические — в ``*ToExpression``."
+#~ msgstr ""
+#~ "Roles and expressions can be combined:"
+#~ " static roles in ``*To``, dynamic "
+#~ "ones in ``*ToExpression``."
+
+#~ msgid "URL процесса."
+#~ msgstr "Process URL."
+
+#~ msgid "Пользователь, от имени которого выполняется процесс."
+#~ msgstr "The user on whose behalf the process is running."
+
+#~ msgid "Ключ — имя переменной, доступной в шаблоне."
+#~ msgstr "The key is the name of the variable available in the template."
+
+#~ msgid ""
+#~ "Иначе — строка считается recordRef, и"
+#~ " платформа пытается загрузить атрибуты по"
+#~ " этому ref."
+#~ msgstr ""
+#~ "Otherwise, the string is treated as "
+#~ "a recordRef, and the platform attempts"
+#~ " to load attributes by this ref."
+
+#~ msgid "В шаблоне ``${myConstant}`` вернёт ``someValue``."
+#~ msgstr "In the template, ``${myConstant}`` will return ``someValue``."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -43,102 +43,260 @@ msgstr "Typeahead"
 #: ../../settings_kb/interface/forms/form_components/components/text
 #: field.rst:11
 msgid ""
-"Во вкладке **Данные (Data)** появился чекбокс **Упреждающий ввод "
-"(Typeahead)**, активировав который, появляется возможность выбора способа"
-" формирования списка и текстовое поле для ввода соответствующего списка:"
-msgstr ""
-"In the **Data** tab, a **Typeahead** checkbox has appeared. Activating it"
-" provides the ability to select a list generation method and a text field"
-" for entering the corresponding list:"
+"На вкладке **Данные (Data)** включите **Упреждающий ввод (Typeahead)** и "
+"в поле **Тип источника данных (Data Source Type)** выберите способ "
+"формирования списка подсказок. По умолчанию упреждающий ввод выключен."
+msgstr "On **Data**, enable **Typeahead** and choose how to build suggestions in **Data Source Type**. Typeahead is off by default."
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:13
+msgid ""
+"При получении фокуса пустым полем отображаются все полученные варианты. "
+"При вводе список фильтруется по вхождению подстроки с учётом регистра. "
+"Подсказки позволяют выбрать готовое значение; собственное значение также "
+"можно ввести, если его допускает настроенная валидация."
+msgstr "Focusing an empty field displays all obtained options. Typing filters by case-sensitive substring. Suggestions select an existing value; custom text is also allowed if configured validation accepts it."
 
 #: ../../settings_kb/interface/forms/form_components/components/text field.rst
-msgid "Custom"
+msgid "Пользовательский (Custom)"
 msgstr "Custom"
 
 #: ../../settings_kb/interface/forms/form_components/components/text
-#: field.rst:21
-msgid "Вводим код в формате:"
-msgstr "Enter code in the format:"
+#: field.rst:23
+msgid ""
+"В поле **Пользовательские значения (Custom Values)** введите код в "
+"формате:"
+msgstr "In **Custom Values**, enter code in this format:"
 
 #: ../../settings_kb/interface/forms/form_components/components/text field.rst
-msgid "Values"
+msgid "Значения (Values)"
 msgstr "Values"
 
 #: ../../settings_kb/interface/forms/form_components/components/text
-#: field.rst:29
+#: field.rst:31
 msgid ""
-"Инпут, в котором вводятся значения и добавляются по Enter (используется "
-"компонент Tags):"
-msgstr ""
-"An input where values are entered and added by pressing Enter (uses the "
-"Tags component):"
+"В поле **Значения источника данных (Data Source Values)** введите "
+"значения и добавляйте их клавишей Enter (используется компонент Tags):"
+msgstr "In **Data Source Values**, enter values and add each with Enter (uses Tags):"
 
 #: ../../settings_kb/interface/forms/form_components/components/text field.rst
-msgid "Raw JSON"
+msgid "Необработанный JSON (Raw JSON)"
 msgstr "Raw JSON"
 
 #: ../../settings_kb/interface/forms/form_components/components/text
-#: field.rst:37
+#: field.rst:39
 msgid ""
-"В текстовое поле вводим JSON-массив без дополнительного преобразования в "
-"строковый литерал:"
-msgstr "Enter a JSON array in the text field without converting it to an additional string literal:"
+"В поле **JSON источника данных (Data Source Raw JSON)** введите "
+"JSON-массив без дополнительного преобразования в строковый литерал:"
+msgstr "In **Data Source Raw JSON**, enter a JSON array without additionally converting it to a string literal:"
 
 #: ../../settings_kb/interface/forms/form_components/components/text
-#: field.rst:43
+#: field.rst:45
 msgid ""
-"Для асинхронного источника **Custom** переменной ``values`` нужно "
-"присвоить Promise, возвращающий массив строк. Если запрос возвращает "
-"объекты, извлеките из них текстовые значения:"
-msgstr "For asynchronous **Custom** sources, assign ``values`` a Promise returning a string array. If the query returns objects, extract their text values:"
+"Источнику рекомендуется возвращать массив строк. Числа, как в примере "
+"**Необработанный JSON (Raw JSON)**, при выборе подсказки записываются в "
+"поле как текст. Объекты с полями ``label`` и ``value`` не обрабатываются "
+"как отдельные подпись и значение: предварительно преобразуйте объекты в "
+"строки."
+msgstr "The source should return strings. Numbers, as in **Raw JSON**, are written as text when selected. Objects with ``label`` and ``value`` are not interpreted as separate labels and values: convert them to strings first."
 
 #: ../../settings_kb/interface/forms/form_components/components/text
-#: field.rst:52
+#: field.rst:48
+msgid "Асинхронный источник"
+msgstr "Asynchronous source"
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:50
 msgid ""
-"В редакторе форм у поля **Имя свойства (Property Name)** также есть "
-"автодополнение. Подсказки берутся из атрибутов модели родительской формы,"
-" а при их отсутствии — из типа редактируемой формы, если он определён. "
-"Этот список помогает выбрать атрибут модели; он не является списком уже "
-"занятых ключей компонентов."
-msgstr "The form editor's **Property Name** also supports completion. Suggestions come from parent form model attributes, or otherwise the edited form type if known. This helps select model attributes; it is not a list of already used component keys."
+"Для асинхронного источника **Пользовательский (Custom)** переменной "
+"``values`` нужно присвоить Promise, возвращающий массив строк. Если "
+"запрос возвращает объекты, извлеките из них текстовые значения:"
+msgstr "For an asynchronous **Custom** source, assign a Promise returning strings to ``values``. If the query returns objects, extract their text values:"
 
 #: ../../settings_kb/interface/forms/form_components/components/text
 #: field.rst:59
-msgid "Ввод маски"
-msgstr "Input Mask"
+msgid ""
+"Источник вычисляется при получении фокуса и при изменении значения поля в"
+" фокусе. Если код источника выполняет запрос, он может отправляться "
+"повторно. В примере ошибка запроса обрабатывается возвратом пустого "
+"списка."
+msgstr "The source is evaluated on focus and when the focused field value changes. If source code sends a query, it may run repeatedly. The example handles query errors by returning an empty list."
 
 #: ../../settings_kb/interface/forms/form_components/components/text
 #: field.rst:61
 msgid ""
+"Компонент не кеширует результат источника и не отменяет предыдущие "
+"запросы. Для частых или длительных запросов предусмотрите в "
+"пользовательском коде кеширование и обработку ответов, пришедших в другом"
+" порядке."
+msgstr "The component does not cache source results or cancel previous requests. For frequent or slow queries, implement caching and handling of out-of-order responses in custom code."
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:64
+msgid "Настройка в JSON формы"
+msgstr "Configuration in form JSON"
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:66
+msgid "При ручном редактировании схемы используйте следующие свойства:"
+msgstr "When editing the schema manually, use these properties:"
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:72
+msgid "Свойство"
+msgstr "Property"
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:73
+msgid "Назначение"
+msgstr "Purpose"
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:74
+msgid "``isTypeahead``"
+msgstr "``isTypeahead``"
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:75
+msgid "Включает подсказки; по умолчанию ``false``."
+msgstr "Enables suggestions; default ``false``."
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:76
+msgid "``dataSrc``"
+msgstr "``dataSrc``"
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:77
+msgid ""
+"Выбор источника в редакторе: ``custom`` (по умолчанию), ``values`` или "
+"``json``."
+msgstr "Editor source selection: ``custom`` (default), ``values``, or ``json``."
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:78
+msgid "``hintData.custom``"
+msgstr "``hintData.custom``"
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:79
+msgid "JavaScript-код, присваивающий массив или Promise переменной ``values``."
+msgstr "JavaScript assigning an array or Promise to ``values``."
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:80
+msgid "``hintData.values``"
+msgstr "``hintData.values``"
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:81
+msgid "Массив значений для источника **Значения (Values)**."
+msgstr "Value array for the **Values** source."
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:82
+msgid "``hintData.json``"
+msgstr "``hintData.json``"
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:83
+msgid ""
+"Строка с текстом валидного JSON-массива для источника **Необработанный "
+"JSON (Raw JSON)**. В редакторе вводится сам массив, как в примере выше."
+msgstr "String containing a valid JSON array for **Raw JSON**. In the editor, enter the array itself as above."
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:85
+msgid ""
+"Оставляйте заполненным только поле ``hintData``, соответствующее "
+"выбранному источнику. При отображении подсказок компонент выбирает первое"
+" непустое поле в порядке ``hintData.custom`` → ``hintData.values`` → "
+"``hintData.json``. Одного изменения ``dataSrc`` недостаточно, если в "
+"схеме остались данные другого источника. Ошибка разбора некорректного "
+"JSON не обрабатывается компонентом."
+msgstr "Populate only the ``hintData`` field matching the selected source. When displaying suggestions, the component selects the first nonempty field in this order: ``hintData.custom`` → ``hintData.values`` → ``hintData.json``. Changing ``dataSrc`` alone is insufficient if another source's data remains in the schema. Invalid JSON parse errors are not handled by the component."
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:88
+msgid "Подсказки для имени свойства"
+msgstr "Property name suggestions"
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:90
+msgid ""
+"В редакторе форм у поля **Имя свойства (Property Name)** также есть "
+"автодополнение. Подсказки содержат идентификаторы атрибутов модели "
+"родительской формы. Поиск выполняется по цепочке родительских форм до "
+"первого определённого списка ``data.modelAttributes``; пустой список "
+"также останавливает поиск. Этот список помогает выбрать атрибут модели; "
+"он не является списком уже занятых ключей компонентов."
+msgstr "In the form editor, **Property Name** also has autocomplete. Suggestions contain parent form model attribute identifiers. Lookup follows parent forms to the first defined ``data.modelAttributes`` list; an empty list also stops it. This list helps select model attributes; it is not a list of occupied component keys."
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:92
+msgid ""
+"Если список идентификаторов пуст и определён идентификатор редактируемой "
+"формы, редактор пытается загрузить атрибуты из её типа."
+msgstr "If the identifier list is empty and the edited form identifier is known, the editor attempts to load attributes from its type."
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:96
+msgid ""
+"В текущей реализации резервная загрузка из типа формы возвращает объекты "
+"атрибутов без преобразования в строки ``id``. Поэтому корректное "
+"отображение идентификаторов в этой ветке не гарантируется."
+msgstr "The current fallback load from the form type returns attribute objects without converting them to ``id`` strings. Correct identifier display is therefore not guaranteed in this branch."
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:103
+msgid "Ввод маски"
+msgstr "Input Mask"
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:105
+msgid ""
 "На вкладке **Вид (View)** можно предопределить формат ввода. Маска "
 "полезна для принудительного использования форматов ввода, таких как "
 "номера телефонов, почтовые индексы и т. д."
-msgstr "On **View**, define an input format. Masks enforce formats such as telephone numbers and postal codes."
+msgstr ""
+"On **View**, define an input format. Masks enforce formats such as "
+"telephone numbers and postal codes."
 
 #: ../../settings_kb/interface/forms/form_components/components/text
-#: field.rst:63
+#: field.rst:107
 msgid "В поле **Маска для поля (Input Mask)** введите маску с использованием:"
 msgstr "In the **Input Mask** field, enter a mask using:"
 
 #: ../../settings_kb/interface/forms/form_components/components/text
-#: field.rst:65
+#: field.rst:109
 msgid "``9`` — цифра;"
 msgstr "``9`` — digit;"
 
 #: ../../settings_kb/interface/forms/form_components/components/text
-#: field.rst:66
+#: field.rst:110
 msgid "``a`` — буква;"
 msgstr "``a`` — letter;"
 
 #: ../../settings_kb/interface/forms/form_components/components/text
-#: field.rst:67
+#: field.rst:111
 msgid "``*`` — буква или цифра."
 msgstr "``*`` — letter or digit."
 
 #: ../../settings_kb/interface/forms/form_components/components/text
-#: field.rst:69
-msgid "Например:"
-msgstr "For example:"
+#: field.rst:113
+msgid ""
+"Например, маска ``(999) 999-9999`` преобразует ``1234567890`` в ``(123) "
+"456-7890``. Форматированная строка становится значением компонента, "
+"возвращаемым методом ``getValue()``. Если настройка **Текст для пустого "
+"поля (Placeholder)** не задана, подсказка формируется по маске."
+msgstr "For example, mask ``(999) 999-9999`` converts ``1234567890`` to ``(123) 456-7890``. The formatted string becomes the component value returned by ``getValue()``. If **Placeholder** is unset, it is generated from the mask."
+
+#: ../../settings_kb/interface/forms/form_components/components/text
+#: field.rst:115
+msgid ""
+"На изображении показан пример маски для номера телефона с префиксом "
+"``+7``:"
+msgstr "The image shows a phone number mask with prefix ``+7``:"
 
 #~ msgid "Однострочное текстовое поле."
 #~ msgstr "Single-line text field."
@@ -204,3 +362,33 @@ msgstr "For example:"
 
 #~ msgid "*: буквенно-цифровой*"
 #~ msgstr "*: alphanumeric*"
+
+#~ msgid ""
+#~ "Во вкладке **Данные (Data)** появился "
+#~ "чекбокс **Упреждающий ввод (Typeahead)**, "
+#~ "активировав который, появляется возможность "
+#~ "выбора способа формирования списка и "
+#~ "текстовое поле для ввода соответствующего "
+#~ "списка:"
+#~ msgstr ""
+#~ "In the **Data** tab, a **Typeahead** "
+#~ "checkbox has appeared. Activating it "
+#~ "provides the ability to select a "
+#~ "list generation method and a text "
+#~ "field for entering the corresponding "
+#~ "list:"
+
+#~ msgid "Custom"
+#~ msgstr "Custom"
+
+#~ msgid "Вводим код в формате:"
+#~ msgstr "Enter code in the format:"
+
+#~ msgid "Values"
+#~ msgstr "Values"
+
+#~ msgid "Raw JSON"
+#~ msgstr "Raw JSON"
+
+#~ msgid "Например:"
+#~ msgstr "For example:"

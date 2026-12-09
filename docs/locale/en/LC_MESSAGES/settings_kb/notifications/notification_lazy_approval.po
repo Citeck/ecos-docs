@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 19:08+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -44,15 +44,12 @@ msgstr ""
 msgid ""
 "Пользователь получает письмо с кликабельными ссылками-вердиктами. При "
 "нажатии на ссылку открывается почтовый клиент с предзаполненным ответным "
-"письмом. После отправки ответа система автоматически завершает задачу от "
-"имени пользователя."
-msgstr ""
-"The user receives an email with clickable verdict links. Clicking a link "
-"opens the email client with a pre-filled reply message. After sending the"
-" reply, the system automatically completes the task on behalf of the "
-"user."
+"письмом. После отправки ответа система проверяет задачу, вердикт, токен и"
+" права пользователя и при успешной проверке завершает задачу от его "
+"имени. Нажатие ссылки само по себе задачу не завершает."
+msgstr "The user receives an email with clickable outcome links. Clicking opens an email client with a prefilled reply. After the reply is sent, the system validates the task, outcome, token, and user permissions and, if successful, completes the task on their behalf. Clicking the link alone does not complete the task."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:17
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:16
 msgid ""
 "Для работы необходимы совместимые версии ``ecos-process``, ``ecos-"
 "integrations`` и ``ecos-notifications``, лицензия и настроенный маршрут "
@@ -62,21 +59,21 @@ msgstr ""
 "notifications`` versions, a license and a reply mail reading route are "
 "required."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:20
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:19
 msgid "1. Принцип работы"
 msgstr "1. General Working Principle"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:22
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:21
 msgid "Задача создаётся в BPMN-процессе (UserTask с ``ecos:laEnabled=\"true\"``)."
 msgstr ""
 "The task is created in a BPMN process (UserTask with "
 "``ecos:laEnabled=\"true\"``)."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:23
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:22
 msgid "Система отправляет email исполнителю(ям) задачи с вердиктами-ссылками."
 msgstr "The system sends an email to the task assignee(s) with verdict links."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:24
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:23
 msgid ""
 "Пользователь нажимает на ссылку вердикта → почтовый клиент открывает "
 "предзаполненное ответное письмо с нужной темой и телом."
@@ -84,7 +81,7 @@ msgstr ""
 "The user clicks a verdict link → the email client opens a pre-filled "
 "reply message with the required subject and body."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:25
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:24
 msgid ""
 "Пользователь добавляет комментарий между метками "
 "``[comment]...[comment]`` и отправляет письмо."
@@ -92,7 +89,7 @@ msgstr ""
 "The user adds a comment between the ``[comment]...[comment]`` markers and"
 " sends the email."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:26
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:25
 msgid ""
 "Apache Camel читает почтовый ящик через IMAP и передаёт письмо в "
 "``LazyApprovalEndpoint`` (ecos-integrations)."
@@ -100,18 +97,18 @@ msgstr ""
 "Apache Camel reads the mailbox via IMAP and passes the email to "
 "``LazyApprovalEndpoint`` (ecos-integrations)."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:27
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:26
 #, python-brace-format
 msgid "Система парсит тему письма: ``Prefix-{taskId}-{outcome}-{taskToken}``."
 msgstr ""
 "The system parses the email subject: "
 "``Prefix-{taskId}-{outcome}-{taskToken}``."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:28
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:27
 msgid "Система извлекает комментарий из тела письма."
 msgstr "The system extracts the comment from the email body."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:29
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:28
 msgid ""
 "Задача завершается от имени пользователя с нужным вердиктом и "
 "комментарием."
@@ -119,19 +116,19 @@ msgstr ""
 "The task is completed on behalf of the user with the corresponding "
 "verdict and comment."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:30
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:29
 msgid "Отправляется отчётное письмо (если настроено)."
 msgstr "A report email is sent (if configured)."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:32
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:31
 msgid "**Формат темы ответного письма:**"
 msgstr "**Reply email subject format:**"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:38
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:37
 msgid "Где:"
 msgstr "Where:"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:40
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:39
 msgid ""
 "``Prefix`` — произвольная строка (например ``CA``); текущий парсер не "
 "использует её как отдельный тип письма."
@@ -139,7 +136,7 @@ msgstr ""
 "``Prefix`` is an arbitrary string, such as ``CA``; the current parser "
 "does not use it as a separate message type."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:41
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:40
 #, python-brace-format
 msgid ""
 "``taskId`` — UUID идентификатор задачи Camunda. Подставляется "
@@ -148,7 +145,7 @@ msgstr ""
 "``taskId`` — UUID identifier of the Camunda task. Automatically "
 "substituted via the ``${task_id}`` variable."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:42
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:41
 msgid ""
 "``Outcome`` — идентификатор вердикта (``id`` из ``ecos:outcomes`` "
 "задачи). **Должен совпадать с id вердикта задачи.**"
@@ -156,20 +153,19 @@ msgstr ""
 "``Outcome`` — the verdict identifier (``id`` from the task's "
 "``ecos:outcomes``). **Must match the task's verdict id.**"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:43
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:42
 #, python-brace-format
 msgid ""
-"``taskToken`` — UUID токен безопасности, генерируемый при создании "
-"задачи. Подставляется через ``${task_token}``."
-msgstr ""
-"``taskToken`` — UUID security token generated when the task is created. "
-"Substituted via ``${task_token}``."
+"``taskToken`` — UUID токен, генерируемый при подготовке письма Lazy "
+"approval и сохраняемый локально в задаче. Подставляется через "
+"``${task_token}``."
+msgstr "``taskToken`` — UUID token generated when preparing a Lazy approval email and saved locally in the task. Inserted through ``${task_token}``."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:45
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:44
 msgid "**Извлечение комментария из тела письма:**"
 msgstr "**Extracting a comment from the email body:**"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:47
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:46
 msgid ""
 "Комментарий извлекается из текста между метками ``[comment]`` и "
 "``[comment]``:"
@@ -177,22 +173,19 @@ msgstr ""
 "The comment is extracted from the text between the ``[comment]`` and "
 "``[comment]`` markers:"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:61
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:58
 msgid ""
 "Пользователь сам редактирует текст между маркерами; автоматической замены"
-" ``$[comment]`` почтовым клиентом не предусмотрено. Парсер извлекает "
-"текст между ``[comment]`` и ``[comment]``, удаляет HTML-теги и обрезает "
-"пробелы. Если фрагмент не найден, передаётся пустой комментарий; "
-"обязательность комментария определяется отдельными правилами завершения "
-"задачи."
-msgstr ""
-"The user edits text between markers; mail clients do not automatically "
-"replace ``$[comment]``. The parser extracts text between ``[comment]`` "
-"and ``[comment]``, strips HTML and trims whitespace. If absent, an empty "
-"comment is passed; separate task completion rules determine whether "
-"comments are required."
+" ``$[comment]`` почтовым клиентом не предусмотрено. Символ ``$`` перед "
+"первым маркером на существующих снимках не обязателен для парсера. Парсер"
+" извлекает текст между ``[comment]`` и ``[comment]``, удаляет HTML-теги и"
+" обрезает пробелы. Если фрагмент не найден, передаётся пустой "
+"комментарий; обязательность комментария определяется отдельными правилами"
+" завершения задачи. Оставляйте в ответе одну пару маркеров: цитирование "
+"предыдущих писем с такими же метками может повлиять на выбор фрагмента."
+msgstr "The user edits the text between the markers manually; email clients do not automatically replace ``$[comment]``. The ``$`` before the first marker in existing screenshots is optional for the parser. The parser extracts text between ``[comment]`` and ``[comment]``, removes HTML tags, and trims whitespace. If no fragment is found, an empty comment is passed; separate task completion rules determine whether a comment is required. Keep one marker pair in the reply: quoting earlier emails with identical markers may affect fragment selection."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:63
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:60
 msgid ""
 "Текущий парсер ожидает UUID со строчными ``a–f``, а адрес отправителя "
 "извлекает из From вида ``Имя <user@example.com>``. Для MIME-письма "
@@ -205,11 +198,11 @@ msgstr ""
 "messages, it reads direct ``text/plain`` parts; test HTML-only and "
 "complex nested MIME with your client and route."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:67
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:64
 msgid "2. Переменные конфигурации"
 msgstr "2. Configuration Variables"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:69
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:66
 msgid ""
 "Для обеспечения работы Lazy approval необходимо заполнить некоторые "
 "переменные в конфигурации Citeck:"
@@ -217,24 +210,24 @@ msgstr ""
 "To ensure Lazy approval works, some variables in the Citeck configuration"
 " need to be filled:"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:80
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:77
 msgid "Ключ конфигурации"
 msgstr "Configuration Key"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:81
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:102
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:206
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:239
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:422
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:449
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:78
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:99
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:209
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:241
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:427
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:453
 msgid "Описание"
 msgstr "Description"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:82
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:79
 msgid "``lazy-approval-mail-for-reply``"
 msgstr "``lazy-approval-mail-for-reply``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:83
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:80
 #, python-brace-format
 msgid ""
 "Email-адрес, на который пользователь отправляет ответ с вердиктом. Именно"
@@ -245,11 +238,11 @@ msgstr ""
 "the address configured in Camel DSL for reading incoming emails. "
 "Substituted into the template via the ``${mail_for_answer}`` variable."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:86
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:83
 msgid "``lazy-approval-default-comment``"
 msgstr "``lazy-approval-default-comment``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:87
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:84
 #, python-brace-format
 msgid ""
 "Комментарий по умолчанию, который вставляется в тело ответного письма. "
@@ -258,11 +251,11 @@ msgstr ""
 "Default comment inserted into the body of the reply email. Substituted "
 "into the template via the ``${default_comment}`` variable."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:92
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:89
 msgid "3. Настройка UserTask в BPMN"
 msgstr "3. Configuring UserTask in BPMN"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:94
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:91
 msgid ""
 "Lazy approval включается на уровне конкретного UserTask через "
 "ECOS-атрибуты."
@@ -270,15 +263,15 @@ msgstr ""
 "Lazy approval is enabled at the level of a specific UserTask via ECOS "
 "attributes."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:101
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:98
 msgid "Атрибут"
 msgstr "Attribute"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:103
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:100
 msgid "``ecos:laEnabled=\"true\"``"
 msgstr "``ecos:laEnabled=\"true\"``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:104
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:101
 msgid ""
 "Включает Lazy approval для задачи. При создании задачи система "
 "автоматически готовит письмо при наличии лицензии, адресатов и шаблона; "
@@ -291,31 +284,31 @@ msgstr ""
 "locally in the task during email preparation. Reassigning an existing "
 "task alone does not guarantee another email."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:106
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:103
 msgid "``ecos:laNotificationType=\"EMAIL_NOTIFICATION\"``"
 msgstr "``ecos:laNotificationType=\"EMAIL_NOTIFICATION\"``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:107
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:104
 msgid ""
 "Тип уведомления. На текущий момент поддерживается только "
 "``EMAIL_NOTIFICATION``."
 msgstr "Notification type. Currently, only ``EMAIL_NOTIFICATION`` is supported."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:108
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:105
 msgid "``ecos:laNotificationTemplate=\"notifications/template@<id>\"``"
 msgstr "``ecos:laNotificationTemplate=\"notifications/template@<id>\"``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:109
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:106
 msgid "Ссылка на шаблон уведомления с вердиктами. Статически заданный шаблон."
 msgstr ""
 "Reference to the notification template with verdicts. A statically "
 "defined template."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:110
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:107
 msgid "``ecos:laManualNotificationTemplateEnabled=\"true\"``"
 msgstr "``ecos:laManualNotificationTemplateEnabled=\"true\"``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:111
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:108
 msgid ""
 "Включает режим динамического шаблона (из переменной процесса). Если "
 "``true``, используется ``laManualNotificationTemplate`` вместо "
@@ -325,12 +318,12 @@ msgstr ""
 "``laManualNotificationTemplate`` is used instead of "
 "``laNotificationTemplate``."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:113
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:110
 #, python-brace-format
 msgid "``ecos:laManualNotificationTemplate=\"${variable}\"``"
 msgstr "``ecos:laManualNotificationTemplate=\"${variable}\"``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:114
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:111
 #, python-brace-format
 msgid ""
 "Шаблон уведомления из переменной процесса. Может содержать expression "
@@ -339,27 +332,33 @@ msgstr ""
 "Notification template from a process variable. May contain an expression "
 "``${varName}`` or a direct ref ``notifications/template@<id>``."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:117
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:114
 msgid "``ecos:laNotificationAdditionalMeta``"
 msgstr "``ecos:laNotificationAdditionalMeta``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:118
-msgid "Дополнительные переменные для модели шаблона (JSON-объект)."
-msgstr "Additional variables for the template model (JSON object)."
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:115
+#, python-brace-format
+msgid ""
+"Дополнительные переменные для модели шаблона (JSON-объект). Для строковой"
+" константы используйте префикс ``!str_``, например "
+"``{\"source\":\"!str_email\"}``; прочие строки преобразуются в ссылки на "
+"записи. Выражения ``${variable}`` в этом JSON не вычисляются. Переменные "
+"процесса доступны через ``$process.<имя>`` в Model."
+msgstr "Additional template model variables (JSON object). Use the ``!str_`` prefix for string constants, for example ``{\"source\":\"!str_email\"}``; other strings become record references. ``${variable}`` expressions are not evaluated in this JSON. Process variables are available through ``$process.<name>`` in Model."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:119
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:116
 msgid "``ecos:laReportEnabled=\"true\"``"
 msgstr "``ecos:laReportEnabled=\"true\"``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:120
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:117
 msgid "Включает отправку отчётного письма после обработки ответа пользователя."
 msgstr "Enables sending a report email after processing the user's reply."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:121
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:118
 msgid "``ecos:laSuccessReportNotificationTemplate``"
 msgstr "``ecos:laSuccessReportNotificationTemplate``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:122
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:119
 msgid ""
 "Шаблон отчётного письма об успешном завершении задачи (переопределяет "
 "значение из конфигурации)."
@@ -367,11 +366,11 @@ msgstr ""
 "Report email template for successful task completion (overrides the value"
 " from configuration)."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:123
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:120
 msgid "``ecos:laErrorReportNotificationTemplate``"
 msgstr "``ecos:laErrorReportNotificationTemplate``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:124
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:121
 msgid ""
 "Настройка шаблона ошибочного отчёта задачи. В проверенной версии её "
 "применение ограничено дефектом, описанным в разделе отчётов ниже."
@@ -379,7 +378,7 @@ msgstr ""
 "Task error report template setting. Its use in the checked version is "
 "limited by the defect described below."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:126
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:123
 #, python-brace-format
 msgid ""
 "Режим ``${varName}`` читает переменную с указанным именем. Это не "
@@ -388,19 +387,27 @@ msgstr ""
 "``${varName}`` reads the named variable. It does not evaluate arbitrary "
 "JUEL expressions, such as service calls."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:128
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:125
 msgid "**Пример XML UserTask с Lazy approval:**"
 msgstr "**XML UserTask example with Lazy approval:**"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:141
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:127
+msgid ""
+"Ниже приведены фрагменты UserTask: назначения исполнителей, вердикты и "
+"связи с другими элементами задаются отдельно в BPMN-модели. Для "
+"приведённых далее ссылок создайте вердикты с точными Id ``Approve`` и "
+"``Rework``."
+msgstr "The UserTask fragments below require assignee assignments, outcomes, and connections to other elements to be configured separately in the BPMN model. For the links below, create outcomes with the exact Ids ``Approve`` and ``Rework``."
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:140
 msgid "**Пример с шаблоном из переменной процесса:**"
 msgstr "**Example with a template from a process variable:**"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:158
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:157
 msgid "4. Настройка обработки ответных сообщений через Camel DSL"
 msgstr "4. Configuring Response Message Processing via Camel DSL"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:160
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:159
 msgid ""
 "В системе обработка ответных сообщений от пользователей обеспечивается за"
 " счет чтения почты на основе конфигурации через Camel DSL:"
@@ -408,15 +415,33 @@ msgstr ""
 "In the system, processing of response messages from users is provided by "
 "reading email based on configuration through Camel DSL:"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:166
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:165
 msgid "Пример настройки Camel DSL **lazy-approval-email-configuration**:"
 msgstr "Camel DSL configuration example **lazy-approval-email-configuration**:"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:190
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:185
+msgid ""
+"Замените ``imap.example.org``, адрес ящика и пароль параметрами своего "
+"почтового сервера. Адрес ``lazyapproval@example.org`` в примере должен "
+"быть значением ``lazy-approval-mail-for-reply``. На снимке ниже показан "
+"этот демонстрационный пример; для подключения к почте его параметры нужно"
+" заменить реальными."
+msgstr "Replace ``imap.example.org``, the mailbox address, and password with your mail server settings. The example ``lazyapproval@example.org`` address must be the value of ``lazy-approval-mail-for-reply``. The screenshot below shows this demonstration example; replace its settings with real values to connect to email."
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:187
+msgid ""
+"Пример выше — полный артефакт. При заполнении формы Camel DSL выберите "
+"**Тип / Type** = ``Yaml`` и **Состояние / State** = ``Started``. В поле "
+"**Содержимое контекста / Context content** вставьте только содержимое "
+"``content`` — список, начинающийся с ``- beans:``, без внешних полей "
+"``id``, ``type``, ``state`` и ``content``."
+msgstr "The example above is a complete artifact. In the Camel DSL form, select **Type** = ``Yaml`` and **State** = ``Started``. Paste only the contents of ``content`` into **Context content** — the list starting with ``- beans:``, without the outer ``id``, ``type``, ``state``, or ``content`` fields."
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:193
 msgid "**Общий принцип работы:**"
 msgstr "**General working principle:**"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:192
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:195
 msgid ""
 "В системе создается бин типа **\"email\"**, что указывает, что сообщения "
 "необходимо обрабатывать, как сообщения, пришедшие из почты. (В дальнейшем"
@@ -426,7 +451,7 @@ msgstr ""
 "messages should be processed as messages coming from email. (In the "
 "future, the number of types may be expanded)."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:194
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:197
 msgid ""
 "Затем устанавливается **route**, в котором указываются настройки "
 "параметров подключения почты и правил обработки сообщений."
@@ -434,7 +459,7 @@ msgstr ""
 "Then a **route** is set up, which specifies the email connection "
 "parameter settings and message processing rules."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:196
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:199
 msgid ""
 "Полученные сообщения из почты отправляются в систему, где бин (который "
 "описан выше) их обрабатывает и делает соответствующие действия в системе."
@@ -443,49 +468,48 @@ msgstr ""
 "(described above) processes them and performs appropriate actions in the "
 "system."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:198
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:201
 msgid "Параметры **route uri**:"
 msgstr "**Route uri** parameters:"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:205
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:208
 msgid "Параметр"
 msgstr "Parameter"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:207
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:210
 msgid "``username``"
 msgstr "``username``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:208
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:211
 msgid ""
-"Email-адрес, на котором настроено чтение ответных писем. Должен совпадать"
-" со значением конфига ``lazy-approval-mail-for-reply``."
-msgstr ""
-"Email address configured to read reply emails. Must match the value of "
-"the ``lazy-approval-mail-for-reply`` config."
+"Имя пользователя для входа в почтовый ящик. Часто это email-адрес, но "
+"формат зависит от сервера. Читаемый ящик должен принимать письма, "
+"отправленные на ``lazy-approval-mail-for-reply``."
+msgstr "Mailbox login username. This is often an email address, but the format depends on the server. The monitored mailbox must receive emails sent to ``lazy-approval-mail-for-reply``."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:210
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:212
 msgid "``password``"
 msgstr "``password``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:211
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:213
 msgid "Пароль для подключения к почтовому серверу."
 msgstr "Password for connecting to the mail server."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:212
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:214
 msgid "``delete``"
 msgstr "``delete``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:213
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:215
 msgid "Удалять ли письма из ящика после обработки. Рекомендуется ``false``."
 msgstr ""
 "Whether to delete emails from the mailbox after processing. Recommended: "
 "``false``."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:214
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:216
 msgid "``unseen``"
 msgstr "``unseen``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:215
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:217
 msgid ""
 "Выбирать непрочитанные письма. Используйте ``true`` и проверьте, как "
 "маршрут помечает обработанные сообщения. Один этот параметр не "
@@ -495,11 +519,11 @@ msgstr ""
 "processed messages. This parameter alone does not guarantee exactly-once "
 "handling under every failure."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:216
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:218
 msgid "``delay``"
 msgstr "``delay``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:217
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:219
 msgid ""
 "Частота проверки почтового ящика в **миллисекундах**. Пример: ``60000`` ="
 " 1 минута."
@@ -507,54 +531,50 @@ msgstr ""
 "Mailbox check frequency in **milliseconds**. Example: ``60000`` = 1 "
 "minute."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:221
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:223
 msgid "5. Шаблоны уведомлений для Lazy approval"
 msgstr "5. Notification Templates for Lazy Approval"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:228
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:230
 msgid "5.1 Переменные шаблона"
 msgstr "5.1 Template Variables"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:230
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:232
 msgid ""
 "Помимо стандартных переменных из :ref:`модели "
-"шаблона<notification_templates>`, в шаблонах Lazy approval автоматически "
-"доступны следующие переменные:"
-msgstr ""
-"In addition to the standard variables from the :ref:`template "
-"model<notification_templates>`, the following variables are automatically"
-" available in Lazy approval templates:"
+"шаблона<notification_templates>`, сервис передаёт в дополнительные данные"
+" уведомления (``additionalMeta``) следующие значения:"
+msgstr "Besides standard :ref:`template model <notification_templates>` variables, the service passes these values in notification additional data (``additionalMeta``):"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:238
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:448
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:240
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:452
 msgid "Переменная"
 msgstr "Variable"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:240
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:242
 msgid "``task_id``"
 msgstr "``task_id``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:241
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:243
 msgid "UUID идентификатор задачи. Используется в теме ответного письма."
 msgstr "UUID task identifier. Used in the reply email subject."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:242
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:244
 msgid "``task_token``"
 msgstr "``task_token``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:243
-msgid ""
-"UUID токен безопасности, сгенерированный при создании задачи. Защищает от"
-" несанкционированного завершения задачи."
-msgstr ""
-"UUID security token generated when the task is created. Protects against "
-"unauthorized task completion."
-
 #: ../../settings_kb/notifications/notification_lazy_approval.rst:245
+msgid ""
+"UUID токен, созданный при подготовке письма и сохранённый локально в "
+"задаче. При обработке ответа сверяется с сохранённым значением вместе с "
+"проверкой пользователя и вердикта."
+msgstr "UUID token created when preparing the email and saved locally in the task. When processing the reply, it is checked against the saved value along with the user and outcome."
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:246
 msgid "``mail_for_answer``"
 msgstr "``mail_for_answer``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:246
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:247
 msgid ""
 "Email для отправки ответа с вердиктом. Берётся из конфигурации ``lazy-"
 "approval-mail-for-reply``."
@@ -562,11 +582,11 @@ msgstr ""
 "Email address for sending the reply with a verdict. Taken from the "
 "``lazy-approval-mail-for-reply`` configuration."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:248
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:249
 msgid "``default_comment``"
 msgstr "``default_comment``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:249
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:250
 msgid ""
 "Комментарий по умолчанию. Берётся из конфигурации ``lazy-approval-"
 "default-comment``."
@@ -575,22 +595,51 @@ msgstr ""
 "configuration."
 
 #: ../../settings_kb/notifications/notification_lazy_approval.rst:257
+#, python-brace-format
+msgid ""
+"Для использования этих значений в FTL настройте **Модель / Model** "
+"шаблона, как на снимке: ключ ``task_id`` → значение ``$task_id``, "
+"``task_token`` → ``$task_token``, ``default_comment`` → "
+"``$default_comment``, ``mail_for_answer`` → ``$mail_for_answer``. Тогда в"
+" теле шаблона используются подстановки ``${task_id}`` и аналогичные. Не "
+"заменяйте динамические Id и токен фиксированными значениями из примера "
+"письма."
+msgstr "To use these values in FTL, configure the template **Model** as in the screenshot: key ``task_id`` → value ``$task_id``, ``task_token`` → ``$task_token``, ``default_comment`` → ``$default_comment``, ``mail_for_answer`` → ``$mail_for_answer``. Then use ``${task_id}`` and similar substitutions in the body. Do not replace dynamic Ids and tokens with fixed values from the example email."
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:259
+msgid ""
+"Системные ключи ``task_id``, ``task_token``, ``default_comment`` и "
+"``mail_for_answer`` имеют приоритет над одноимёнными значениями из "
+"``laNotificationAdditionalMeta``. Для собственного параметра используйте "
+"другое имя."
+msgstr "System keys ``task_id``, ``task_token``, ``default_comment``, and ``mail_for_answer`` take priority over matching values from ``laNotificationAdditionalMeta``. Use a different name for a custom parameter."
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:262
 msgid "5.2 FTL-шаблон с вердиктами"
 msgstr "5.2 FTL Template with Verdicts"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:259
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:264
 msgid "FTL шаблон с использованием вердиктов:"
 msgstr "FTL template using verdicts:"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:276
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:280
+msgid ""
+"Этот пример предполагает вердикт с ``id = Approve``. Если в вашей задаче "
+"другой Id, замените его в теме ссылки. Для динамического текста в "
+"параметрах ``mailto:`` используйте URL-кодирование, как для "
+"``default_comment`` в примере; в HTML разделитель параметров записывается"
+" как ``&amp;``."
+msgstr "This example assumes an outcome with ``id = Approve``. If your task uses another Id, replace it in the link subject. URL-encode dynamic text in ``mailto:`` parameters, as for ``default_comment`` in the example; in HTML, write the parameter separator as ``&amp;``."
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:283
 msgid "**Структура ссылки вердикта:**"
 msgstr "**Verdict link structure:**"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:284
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:291
 msgid "``CA`` — произвольный префикс (может быть любым)."
 msgstr "``CA`` — an arbitrary prefix (can be anything)."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:285
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:292
 msgid ""
 "``<Outcome>`` — **id вердикта**, строго совпадающий с ``id`` в "
 "``ecos:outcomes`` задачи."
@@ -598,23 +647,40 @@ msgstr ""
 "``<Outcome>`` — the **verdict id**, strictly matching the ``id`` in the "
 "task's ``ecos:outcomes``."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:286
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:293
 msgid "``%0D%0A`` — перенос строки (URL-encoded ``\\r\\n``)."
 msgstr "``%0D%0A`` — line break (URL-encoded ``\\r\\n``)."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:287
-msgid "``$[comment]`` / ``[comment]`` — маркеры для извлечения комментария."
-msgstr "``$[comment]`` / ``[comment]`` — markers for extracting the comment."
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:294
+msgid ""
+"``[comment]`` и ``[comment]`` — начало и конец комментария; вариант с "
+"``$`` перед первой меткой на старых снимках также разбирается."
+msgstr "``[comment]`` and ``[comment]`` mark the start and end of the comment; the variant with ``$`` before the first marker in old screenshots is also parsed."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:289
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:296
 msgid "Итоговый шаблон должен выглядеть примерно следующим образом:"
 msgstr "The final template should look approximately like this:"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:302
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:298
+msgid ""
+"В блоке **Тело уведомления / Notification body** обязательно укажите "
+"**Язык / Lang**, например ``ru`` для русского текста. Заполните модель "
+"шаблона перечисленными выше переменными."
+msgstr "In **Notification body**, always specify **Lang**, for example ``ru`` for Russian text. Populate the template model with the variables listed above."
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:300
+msgid ""
+"На снимке используется шаблон с Id ``test-la-notification`` — на него "
+"ссылается первый XML-пример. В динамическом примере переменная "
+"``laTemplateRef`` должна содержать полную ссылку на существующий шаблон, "
+"например ``notifications/template@test-la-notification``."
+msgstr "The screenshot uses template Id ``test-la-notification``, referenced by the first XML example. In the dynamic example, ``laTemplateRef`` must contain the full reference to an existing template, such as ``notifications/template@test-la-notification``."
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:308
 msgid "5.3 Пример уведомления Lazy approval к задаче"
 msgstr "5.3 Example of a Lazy Approval Notification for a Task"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:304
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:310
 msgid ""
 "Рассмотрим пример уведомления Lazy approval к задаче согласования со "
 "следующими вердиктами:"
@@ -622,11 +688,11 @@ msgstr ""
 "Let's consider an example of a Lazy approval notification for an approval"
 " task with the following verdicts:"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:310
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:316
 msgid "Тело шаблона:"
 msgstr "Template body:"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:329
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:335
 msgid ""
 "Помимо описанных выше задана дополнительная переменная "
 "**registrationNumber**- номер тестовой заявки, который берется из "
@@ -636,19 +702,19 @@ msgstr ""
 "**registrationNumber** is set - the test application number, which is "
 "taken from the card."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:341
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:347
 msgid "Уведомление"
 msgstr "Notification"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:342
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:348
 msgid "Ответ с вердиктом"
 msgstr "Response with verdict"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:364
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:370
 msgid "6. Сообщения с отчетами об обработке"
 msgstr "6. Processing Report Messages"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:366
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:372
 msgid ""
 "В системе предусмотрены ответные сообщения пользователю об успешно "
 "выполненных задачах через Lazy approval или о неудачных выполнениях."
@@ -656,23 +722,23 @@ msgstr ""
 "The system provides response messages to the user about successfully "
 "completed tasks via Lazy approval or about unsuccessful executions."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:368
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:374
 msgid "Они делятся на 3 типа:"
 msgstr "They are divided into 3 types:"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:375
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:381
 msgid "Тип сообщения"
 msgstr "Message Type"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:376
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:382
 msgid "Когда отправляется"
 msgstr "When Sent"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:377
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:383
 msgid "Базовое сообщение об ошибке"
 msgstr "Basic error message"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:378
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:384
 msgid ""
 "Отправляется при наличии общего шаблона и адреса ответа; флаг отчётов "
 "задачи его не отключает. Обрабатывает ошибки, возникшие раньше, чем "
@@ -683,43 +749,39 @@ msgstr ""
 "not disable it. Handles errors before the system can access the task "
 "configuration, such as subject parsing failures."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:381
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:456
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:387
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:460
 msgid "Уведомление об успешном выполнении задачи"
 msgstr "Notification of successful task completion"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:382
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:388
 msgid ""
-"Задаётся в самой задаче. Если шаблон в задаче не указан — используется "
-"базовый шаблон из конфигурации Citeck."
-msgstr ""
-"Set in the task itself. If no template is specified in the task, the "
-"basic template from the Citeck configuration is used."
+"Отправляется при включённых отчётах задачи (``laReportEnabled``). Если "
+"шаблон в задаче не указан — используется базовый шаблон из конфигурации "
+"Citeck."
+msgstr "Sent when task reports are enabled (``laReportEnabled``). If no task template is specified, the base template from Citeck configuration is used."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:383
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:459
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:462
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:465
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:389
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:463
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:466
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:469
 msgid "Уведомление о неудачном выполнении задачи"
 msgstr "Notification of unsuccessful task completion"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:384
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:390
 msgid ""
-"Задаётся в самой задаче, можно отключить через свойство задачи. Если "
-"шаблон в задаче не указан — используется базовый шаблон из конфигурации "
-"Citeck."
-msgstr ""
-"Set in the task itself; can be disabled via a task property. If no "
-"template is specified in the task, the basic template from the Citeck "
-"configuration is used."
+"Отключается через ``laReportEnabled``. В текущей реализации отправляется "
+"по общему ``la-report-error-template``; ограничение выбора шаблона "
+"описано ниже."
+msgstr "Disabled through ``laReportEnabled``. The current implementation sends it using the common ``la-report-error-template``; the template selection limitation is described below."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:387
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:392
 msgid ""
 "**Установление шаблонов по умолчанию для ответных сообщений Lazy "
 "approval**"
 msgstr "**Setting Default Templates for Lazy Approval Response Messages**"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:389
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:394
 msgid ""
 "Через конфигурацию Citeck устанавливаются базовые версии шаблонов для "
 "отправки ответных сообщений пользователям о результатах обработки их "
@@ -729,7 +791,7 @@ msgstr ""
 "sending response messages to users about the results of processing their "
 "messages sent via Lazy Approval."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:391
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:396
 msgid ""
 "Ключи конфигурации: ``la-base-error-template``, ``la-report-success-"
 "template`` и ``la-report-error-template``. Отправка требует доступного "
@@ -742,16 +804,17 @@ msgstr ""
 "address (Return-Path or From) and template. ``laReportEnabled`` disables "
 "task success/error reports but not early parse error messages."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:395
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:400
 msgid ""
-"В проверенной версии ``ecos-integrations 2.40.0`` есть дефект: ошибочный "
-"отчёт отправляется по общему ``la-report-error-template``, даже если в "
-"задаче выбран другой error-шаблон. Не рассчитывайте на переопределение "
-"ошибочного отчёта задачей до исправления сервиса. Успешный отчёт "
-"использует выбранный шаблон с переходом к общему при его отсутствии."
-msgstr "The verified ``ecos-integrations 2.40.0`` version has a defect: error reports use the shared ``la-report-error-template`` even when the task specifies a different error template. Do not rely on task-level error report overrides until the service is fixed. Successful reports use the selected template, falling back to the shared template if it is absent."
+"В проверенных исходниках ``ecos-integrations`` (``2.40.0-SNAPSHOT``) есть"
+" дефект: ошибочный отчёт отправляется по общему ``la-report-error-"
+"template``, даже если в задаче выбран другой error-шаблон. Не "
+"рассчитывайте на переопределение ошибочного отчёта задачей до исправления"
+" сервиса. Успешный отчёт использует выбранный шаблон с переходом к общему"
+" при его отсутствии."
+msgstr "The inspected ``ecos-integrations`` sources (``2.40.0-SNAPSHOT``) contain a defect: error reports use the common ``la-report-error-template`` even if another error template is selected in the task. Do not rely on task overrides for error reports until the service is fixed. Success reports use the selected template, falling back to the common one when absent."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:407
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:412
 msgid ""
 "Данный шаблон будет выбран в том случае, если необходимо отправить "
 "сообщение пользователю, но в задаче не указан шаблон."
@@ -759,7 +822,7 @@ msgstr ""
 "This template will be selected if it is necessary to send a message to "
 "the user, but no template is specified in the task."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:409
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:414
 msgid ""
 "В случае, если шаблон нигде не указан (ни в конфигурации, ни в задаче), "
 "то сообщение отправлено не будет."
@@ -767,61 +830,61 @@ msgstr ""
 "If a template is not specified anywhere (neither in configuration nor in "
 "the task), the message will not be sent."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:412
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:417
 msgid "6.1 Коды ошибок"
 msgstr "6.1 Error Codes"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:414
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:419
 msgid "Все коды ошибок, доступные в переменной ``error_code`` отчётных шаблонов:"
 msgstr ""
 "All error codes available in the ``error_code`` variable of report "
 "templates:"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:421
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:426
 msgid "Код"
 msgstr "Code"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:423
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:428
 msgid "``INCORRECT_DATA``"
 msgstr "``INCORRECT_DATA``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:424
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:429
 msgid ""
-"Не удалось разобрать тему письма (неверный формат ``Prefix-taskId-"
-"Outcome-token``). Возникает до поиска задачи."
-msgstr ""
-"Failed to parse the email subject (invalid format ``Prefix-taskId-"
-"Outcome-token``). Occurs before task lookup."
+"Не удалось получить обязательные данные: taskId, вердикт, токен или email"
+" отправителя. Например, неверен формат темы ``Prefix-taskId-Outcome-"
+"token`` либо From не содержит адрес в угловых скобках. Возникает до "
+"поиска задачи."
+msgstr "Required data could not be obtained: taskId, outcome, token, or sender email. For example, the ``Prefix-taskId-Outcome-token`` subject format is incorrect or From lacks an address in angle brackets. Occurs before the task lookup."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:426
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:430
 msgid "``USER_NOT_FOUND``"
 msgstr "``USER_NOT_FOUND``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:427
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:431
 msgid "Пользователь, с email которого пришло письмо, не найден в системе."
 msgstr "The user whose email sent the message was not found in the system."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:428
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:432
 msgid "``TASK_NOT_FOUND``"
 msgstr "``TASK_NOT_FOUND``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:429
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:433
 msgid "Задача с указанным ``taskId`` не найдена."
 msgstr "The task with the specified ``taskId`` was not found."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:430
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:434
 msgid "``TASK_ALREADY_COMPLETED``"
 msgstr "``TASK_ALREADY_COMPLETED``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:431
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:435
 msgid "Задача уже завершена ранее."
 msgstr "The task has already been completed."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:432
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:436
 msgid "``OUTCOME_NOT_FOUND``"
 msgstr "``OUTCOME_NOT_FOUND``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:433
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:437
 msgid ""
 "Указанный в теме письма вердикт не найден среди доступных вердиктов "
 "задачи."
@@ -829,40 +892,41 @@ msgstr ""
 "The verdict specified in the email subject was not found among the "
 "available task verdicts."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:434
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:438
 msgid "``TOKEN_NOT_FOUND``"
 msgstr "``TOKEN_NOT_FOUND``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:435
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:439
 msgid "Токен безопасности из темы письма не совпадает с токеном задачи."
 msgstr "The security token from the email subject does not match the task's token."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:436
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:440
 msgid "``EXCEPTION``"
 msgstr "``EXCEPTION``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:437
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:441
 msgid "Произошла непредвиденная ошибка при завершении задачи."
 msgstr "An unexpected error occurred while completing the task."
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:440
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:444
 msgid "6.2 Переменные шаблонов отчётов"
 msgstr "6.2 Report Template Variables"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:447
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:451
 msgid "Тип отчёта"
 msgstr "Report Type"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:450
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:453
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:454
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:457
 msgid "Базовый шаблон об ошибке"
 msgstr "Basic error template"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:451
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:455
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:483
 msgid "``subject``"
 msgstr "``subject``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:452
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:456
 msgid ""
 "Тема сообщения от пользователя с префиксом \"Re: \" (для формирования "
 "письма как ответного сообщения)"
@@ -870,12 +934,13 @@ msgstr ""
 "Subject of the message from the user with the prefix \"Re: \" (to form "
 "the email as a response message)"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:454
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:463
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:458
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:467
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:486
 msgid "``error_code``"
 msgstr "``error_code``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:455
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:459
 msgid ""
 "Код сообщения об ошибке. Возможные варианты: ``INCORRECT_DATA``, "
 "``USER_NOT_FOUND``, ``TASK_NOT_FOUND``"
@@ -883,17 +948,18 @@ msgstr ""
 "Error message code. Possible values: ``INCORRECT_DATA``, "
 "``USER_NOT_FOUND``, ``TASK_NOT_FOUND``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:457
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:460
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:461
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:464
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:489
 msgid "``task_name``"
 msgstr "``task_name``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:458
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:461
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:462
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:465
 msgid "Название задачи"
 msgstr "Task name"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:464
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:468
 msgid ""
 "Код сообщения об ошибке. Возможные варианты: ``TASK_ALREADY_COMPLETED``, "
 "``OUTCOME_NOT_FOUND``, ``TOKEN_NOT_FOUND``, ``EXCEPTION``"
@@ -901,13 +967,72 @@ msgstr ""
 "Error message code. Possible values: ``TASK_ALREADY_COMPLETED``, "
 "``OUTCOME_NOT_FOUND``, ``TOKEN_NOT_FOUND``, ``EXCEPTION``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:466
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:470
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:492
 msgid "``error_message``"
 msgstr "``error_message``"
 
-#: ../../settings_kb/notifications/notification_lazy_approval.rst:467
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:471
 msgid "Текст сообщения об ошибке"
 msgstr "Error message text"
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:473
+msgid ""
+"Эти значения передаются в ``additionalMeta``. Для использования в FTL "
+"добавьте соответствующие строки в **Модель / Model** отчётного шаблона:"
+msgstr "These values are passed in ``additionalMeta``. To use them in FTL, add corresponding rows to the report template **Model**:"
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:480
+msgid "Ключ (Key)"
+msgstr "Key"
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:481
+msgid "Значение (Value)"
+msgstr "Value"
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:482
+msgid "Где используется"
+msgstr "Where used"
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:484
+msgid "``$subject``"
+msgstr "``$subject``"
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:485
+msgid "Базовый отчёт об ошибке."
+msgstr "Base error report."
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:487
+msgid "``$error_code``"
+msgstr "``$error_code``"
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:488
+msgid "Базовый и задачный отчёты об ошибке."
+msgstr "Base and task error reports."
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:490
+msgid "``$task_name``"
+msgstr "``$task_name``"
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:491
+msgid "Отчёты об успехе и ошибке задачи."
+msgstr "Task success and error reports."
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:493
+msgid "``$error_message``"
+msgstr "``$error_message``"
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:494
+msgid "Отчёт об ошибке задачи; текст может отсутствовать для некоторых кодов."
+msgstr "Task error report; text may be absent for some codes."
+
+#: ../../settings_kb/notifications/notification_lazy_approval.rst:496
+msgid ""
+"В тексте шаблона используйте, например, ``${error_code!\"\"}`` и "
+"``${error_message!\"\"}``. Базовый отчёт отправляется без документа "
+"(``RecordRef.EMPTY``), поэтому его модель должна опираться на контекстные"
+" данные, а не на обязательные атрибуты документа."
+msgstr "In template text, use, for example, ``${error_code!\"\"}`` and ``${error_message!\"\"}``. The base report is sent without a document (``RecordRef.EMPTY``), so its model must rely on context data rather than required document attributes."
 
 #~ msgid "Пример настройки Camel DSL:"
 #~ msgstr "Camel DSL configuration example:"
@@ -1123,3 +1248,49 @@ msgstr "Error message text"
 #~ "same email will be processed "
 #~ "indefinitely."
 
+#~ msgid "Дополнительные переменные для модели шаблона (JSON-объект)."
+#~ msgstr "Additional variables for the template model (JSON object)."
+
+#~ msgid ""
+#~ "Email-адрес, на котором настроено чтение "
+#~ "ответных писем. Должен совпадать со "
+#~ "значением конфига ``lazy-approval-mail-"
+#~ "for-reply``."
+#~ msgstr ""
+#~ "Email address configured to read reply"
+#~ " emails. Must match the value of "
+#~ "the ``lazy-approval-mail-for-reply`` "
+#~ "config."
+
+#~ msgid ""
+#~ "UUID токен безопасности, сгенерированный при"
+#~ " создании задачи. Защищает от "
+#~ "несанкционированного завершения задачи."
+#~ msgstr ""
+#~ "UUID security token generated when the"
+#~ " task is created. Protects against "
+#~ "unauthorized task completion."
+
+#~ msgid "``$[comment]`` / ``[comment]`` — маркеры для извлечения комментария."
+#~ msgstr "``$[comment]`` / ``[comment]`` — markers for extracting the comment."
+
+#~ msgid ""
+#~ "Задаётся в самой задаче, можно отключить"
+#~ " через свойство задачи. Если шаблон в"
+#~ " задаче не указан — используется "
+#~ "базовый шаблон из конфигурации Citeck."
+#~ msgstr ""
+#~ "Set in the task itself; can be "
+#~ "disabled via a task property. If "
+#~ "no template is specified in the "
+#~ "task, the basic template from the "
+#~ "Citeck configuration is used."
+
+#~ msgid ""
+#~ "Не удалось разобрать тему письма "
+#~ "(неверный формат ``Prefix-taskId-Outcome-"
+#~ "token``). Возникает до поиска задачи."
+#~ msgstr ""
+#~ "Failed to parse the email subject "
+#~ "(invalid format ``Prefix-taskId-Outcome-"
+#~ "token``). Occurs before task lookup."

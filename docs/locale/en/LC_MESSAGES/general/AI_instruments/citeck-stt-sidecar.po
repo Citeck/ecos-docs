@@ -75,14 +75,20 @@ msgid ""
 "Аудио нарезается на 25-секундные чанки с перекрытием 1 секунду. Это "
 "позволяет обрабатывать длинные записи без переполнения памяти и не терять"
 " слова на границах фрагментов. Каждый чанк транскрибируется моделью "
-"**GigaAM-v3 (Сбер)** — основной моделью распознавания русской речи. "
+"**GigaAM v4 (Сбер)** (``v4_ctc``), которая распознаёт русскую и английскую "
+"речь и возвращает текст со знаками препинания и нормализацией. "
 "Результат — список сегментов с временными метками."
 msgstr ""
 "Audio is split into 25-second chunks with a 1-second overlap. This allows"
 " long recordings to be processed without memory overflow and prevents "
 "words from being lost at chunk boundaries. Each chunk is transcribed by "
-"the **GigaAM-v3 (Sber)** model — the primary Russian speech recognition "
-"model. The result is a list of segments with timestamps."
+"the **GigaAM v4 (Sber)** model (``v4_ctc``), which recognizes Russian and "
+"English speech and returns punctuated, normalized text. The result is a "
+"list of segments with timestamps."
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:26
+msgid "Веса модели (файл ``v4_ctc.ckpt``, около 470 МБ) скачиваются с CDN Сбера при первом запуске в каталог ``GIGAAM_MODELS_PATH``. Для первого запуска сервису нужен доступ к ``cdn.chatwm.opensmodel.sberdevices.ru``, а каталог кэша должен находиться на постоянном томе, иначе веса скачиваются заново при каждом перезапуске."
+msgstr "The model weights (the ``v4_ctc.ckpt`` file, about 470 MB) are downloaded from the Sber CDN into the ``GIGAAM_MODELS_PATH`` directory on first start. The first start requires access to ``cdn.chatwm.opensmodel.sberdevices.ru``, and the cache directory must be on a persistent volume, otherwise the weights are downloaded again on every restart."
 
 #: ../../general/AI_instruments/citeck-stt-sidecar.rst:27
 msgid "Диаризация"
@@ -92,7 +98,7 @@ msgstr "Diarization"
 msgid ""
 "Диаризация выполняется библиотекой **pyannote.audio** и загружается "
 "лениво — только при первом запросе к ``/transcribe-diarize``. Если "
-"переменная ``HF_TOKEN`` не задана, диаризация отключается gracefully, "
+"переменная ``HF_TOKEN`` не задана, диаризация отключается без ошибки, "
 "сервис продолжает работу в режиме только транскрипции."
 msgstr ""
 "Diarization is performed by the **pyannote.audio** library and is loaded "
@@ -225,8 +231,8 @@ msgid "**FastAPI + Uvicorn** — асинхронный REST API (порт 8090)
 msgstr "**FastAPI + Uvicorn** — asynchronous REST API (port 8090)"
 
 #: ../../general/AI_instruments/citeck-stt-sidecar.rst:97
-msgid "**GigaAM-v3 (Сбер)** — распознавание русской речи"
-msgstr "**GigaAM-v3 (Sber)** — Russian speech recognition"
+msgid "**GigaAM v4 (Сбер)** — распознавание русской и английской речи"
+msgstr "**GigaAM v4 (Sber)** — Russian and English speech recognition"
 
 #: ../../general/AI_instruments/citeck-stt-sidecar.rst:98
 msgid "**pyannote.audio** — диаризация"
@@ -302,9 +308,11 @@ msgstr "``Dockerfile`` / ``docker-compose.yml``"
 
 #: ../../general/AI_instruments/citeck-stt-sidecar.rst:121
 msgid ""
-"Python 3.11-slim, лимит памяти 2 ГБ, модели монтируются как volume из "
-"citeck-ai"
+"Python 3.11-slim, PyTorch для CPU (сборка с CUDA — ``--build-arg "
+"TORCH_CPU_ONLY=false``), лимит памяти 2 ГБ, модели монтируются как volume "
+"из citeck-ai"
 msgstr ""
-"Python 3.11-slim, 2 GB memory limit, models are mounted as a volume from "
-"citeck-ai"
+"Python 3.11-slim, CPU build of PyTorch (CUDA build — ``--build-arg "
+"TORCH_CPU_ONLY=false``), 2 GB memory limit, models are mounted as a volume "
+"from citeck-ai"
 

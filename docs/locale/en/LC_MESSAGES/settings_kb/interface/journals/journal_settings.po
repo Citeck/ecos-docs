@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -38,11 +38,21 @@ msgstr ""
 "configuring association-based search, and displaying sums for numeric "
 "columns."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:14
+#: ../../settings_kb/interface/journals/journal_settings.rst:11
+msgid ""
+"Примеры используют ECOS Model: журнал договоров с источником ``emodel"
+"/ecos-contract`` и справочник контрагентов ``emodel/ecos-counterparty``. "
+"У контрагента полное наименование хранится в ``fullOrganizationName``, "
+"ИНН — в ``inn``; в договоре ссылка на контрагента хранится в "
+"``counterparty``, сумма — в ``amount``. Эти типы и атрибуты должны быть "
+"доступны в вашей системе."
+msgstr "The examples use ECOS Model: a contracts journal with source ``emodel/ecos-contract`` and a counterparties data list ``emodel/ecos-counterparty``. A counterparty stores its full name in ``fullOrganizationName`` and tax ID in ``inn``; a contract stores the counterparty reference in ``counterparty`` and the amount in ``amount``. These types and attributes must be available in your system."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:16
 msgid "Выражения в качестве атрибутов"
 msgstr "Expressions as Attributes"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:18
+#: ../../settings_kb/interface/journals/journal_settings.rst:20
 msgid ""
 "Выражения должны поддерживаться источником данных. Фронтенд передаёт "
 "настроенные атрибуты в источник данных «как есть» и ожидает, что сервер "
@@ -52,17 +62,18 @@ msgstr ""
 " configured attributes to the data source \"as is\" and expects the "
 "server to understand how to work with them."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:21
+#: ../../settings_kb/interface/journals/journal_settings.rst:23
 msgid ""
-"При настройке колонки журнала можно перейти в расширенные настройки и в "
-"поле **«Атрибут»** указать сложное выражение, которое в дальнейшем можно "
-"будет использовать для группировки, сортировки, поиска и отображения."
-msgstr ""
-"When configuring a journal column, you can go to advanced settings and "
-"specify a complex expression in the **\"Attribute\"** field, which can "
-"later be used for grouping, sorting, searching, and display."
+"При настройке колонки журнала нажмите **Дополнительно (Additional)** и в "
+"поле **Атрибут для загрузки (по умолчанию системное имя) (Attribute to "
+"load (system name by default))** укажите выражение. Например, ``(2 * "
+"power(amount, 2))`` вычисляет удвоенный квадрат суммы договора. Для такой"
+" колонки задайте тип **Число (Number)**. Использование выражения для "
+"группировки, сортировки и поиска зависит от возможностей источника данных"
+" и флагов колонки."
+msgstr "When configuring a journal column, click **Additional** and enter an expression in **Attribute to load (system name by default)**. For example, ``(2 * power(amount, 2))`` calculates twice the square of the contract amount. Set this column to **Number**. Using an expression for grouping, sorting, and searching depends on data source capabilities and column flags."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:28
+#: ../../settings_kb/interface/journals/journal_settings.rst:29
 msgid ""
 "Выражение должно быть записано в круглых скобках. Исключение — если "
 "выражение состоит из одной функции, то скобки не требуются."
@@ -70,7 +81,7 @@ msgstr ""
 "The expression must be enclosed in parentheses. Exception — if the "
 "expression consists of a single function, parentheses are not required."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:30
+#: ../../settings_kb/interface/journals/journal_settings.rst:31
 msgid ""
 "Подробнее о синтаксисе и списке доступных функций можно посмотреть в :ref"
 ":`ecos-data <ecos_data_functions>`."
@@ -78,42 +89,44 @@ msgstr ""
 "For more details about syntax and available functions, see :ref:`ecos-"
 "data <ecos_data_functions>`."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:36
+#: ../../settings_kb/interface/journals/journal_settings.rst:33
+msgid ""
+"Структура редактора и остальные параметры колонок описаны в "
+":ref:`new_journal`."
+msgstr "The editor structure and other column parameters are described in :ref:`new_journal`."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:39
 msgid "Фильтрация записей журнала по текущему пользователю"
 msgstr "Filtering journal records by current user"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:38
+#: ../../settings_kb/interface/journals/journal_settings.rst:41
 msgid ""
 "Чтобы в журнале отображались только записи, связанные с текущим "
-"пользователем (например, где он является инициатором, ответственным, "
-"автором и т.д.), в настройках журнала перейдите во вкладку **Расширенные "
-"настройки** и в **Предикате** укажите:"
-msgstr ""
-"To display only records related to the current user in the journal (e.g.,"
-" where they are the initiator, responsible party, author, etc.), go to "
-"the **Advanced settings** tab in the journal settings and specify in the "
-"**Predicate**:"
+"пользователем (например, где он является инициатором или ответственным), "
+"в настройках журнала перейдите во вкладку **Расширенные настройки "
+"(Advanced settings)** и в поле **Предикат (Predicate)** укажите:"
+msgstr "To display only records associated with the current user (for example, as initiator or responsible person), open **Advanced settings** in the journal settings and enter in **Predicate**:"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:44
-#: ../../settings_kb/interface/journals/journal_settings.rst:303
+#: ../../settings_kb/interface/journals/journal_settings.rst:47
+#: ../../settings_kb/interface/journals/journal_settings.rst:357
 msgid "где:"
 msgstr "where:"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:51
-#: ../../settings_kb/interface/journals/journal_settings.rst:310
+#: ../../settings_kb/interface/journals/journal_settings.rst:54
+#: ../../settings_kb/interface/journals/journal_settings.rst:364
 msgid "Атрибут"
 msgstr "Attribute"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:52
-#: ../../settings_kb/interface/journals/journal_settings.rst:311
+#: ../../settings_kb/interface/journals/journal_settings.rst:55
+#: ../../settings_kb/interface/journals/journal_settings.rst:365
 msgid "Описание"
 msgstr "Description"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:53
+#: ../../settings_kb/interface/journals/journal_settings.rst:56
 msgid "``initiator``"
 msgstr "``initiator``"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:54
+#: ../../settings_kb/interface/journals/journal_settings.rst:57
 msgid ""
 "Атрибут (ассоциация), по которому выполняется фильтрация. Замените на "
 "нужный атрибут, например: ``author``, ``responsible``, ``assignee`` и "
@@ -122,11 +135,11 @@ msgstr ""
 "The attribute (association) used for filtering. Replace it with the "
 "required attribute, e.g.: ``author``, ``responsible``, ``assignee``, etc."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:55
+#: ../../settings_kb/interface/journals/journal_settings.rst:58
 msgid "``$user``"
 msgstr "``$user``"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:56
+#: ../../settings_kb/interface/journals/journal_settings.rst:59
 #, python-brace-format
 msgid ""
 "Контекстный атрибут, содержащий данные текущего пользователя. Выражение "
@@ -135,204 +148,298 @@ msgstr ""
 "A context attribute containing the current user's data. The expression "
 "``${$user?id}`` returns the current user's identifier."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:60
+#: ../../settings_kb/interface/journals/journal_settings.rst:63
 msgid ""
-"Данный подход универсален — достаточно заменить имя атрибута в ``att`` на"
-" любую ассоциацию с пользователем, чтобы фильтровать записи по нужному "
-"полю."
-msgstr ""
-"This approach is universal — simply replace the attribute name in ``att``"
-" with any user association to filter records by the required field."
+"Замените ``initiator`` на атрибут вашей модели. Источник должен "
+"поддерживать контекстное выражение и сравнение выбранного атрибута с "
+"идентификатором пользователя. Предикат журнала не заменяет настройку прав"
+" доступа к записям."
+msgstr "Replace ``initiator`` with your model attribute. The source must support the context expression and comparison of the selected attribute with the user identifier. A journal predicate does not replace record access permissions."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:65
+#: ../../settings_kb/interface/journals/journal_settings.rst:68
 msgid "Параметр «Атрибут для поиска»"
 msgstr "Parameter «Search Attribute»"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:67
+#: ../../settings_kb/interface/journals/journal_settings.rst:70
 msgid ""
-"Параметр ``searchConfig.searchAttribute`` (**«Атрибут для поиска»**) "
-"задаёт атрибут основного предиката при фильтрации колонки. Он позволяет "
-"отображать одно значение, а искать по другому атрибуту записи."
-msgstr "``searchConfig.searchAttribute`` (**\"Search attribute\"**) sets the main predicate attribute when filtering a column, allowing display of one value and search by another record attribute."
+"Параметр ``searchConfig.searchAttribute`` — **Атрибут для поиска (Search "
+"attribute)** — задаёт атрибут основного предиката при фильтрации колонки."
+" Он позволяет отображать ассоциацию, а искать по текстовому атрибуту "
+"связанной записи."
+msgstr "``searchConfig.searchAttribute`` — **Search attribute** — sets the main predicate attribute when filtering a column. It allows displaying an association while searching a text attribute of the related record."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:69
-msgid ""
-"От него отличается ``searchConfig.searchByText.innerQueryAttribute`` — "
-"атрибут, извлекаемый из записей внутреннего запроса. По умолчанию из "
-"подзапроса берутся идентификаторы найденных записей. См. "
-":ref:`inner_query_filter`."
-msgstr "``searchConfig.searchByText.innerQueryAttribute`` instead selects an attribute from inner query records. By default, subqueries return matched record identifiers. See :ref:`inner_query_filter`."
-
-#: ../../settings_kb/interface/journals/journal_settings.rst:71
-msgid ""
-"В любом журнале со включёнными фильтрами выбрать столбец с текстовым "
-"поиском, задать фильтр."
-msgstr ""
-"In any journal with filters enabled, select a column with text search, "
-"set a filter."
-
-#: ../../settings_kb/interface/journals/journal_settings.rst:73
-msgid ""
-"При применении фильтра UI строит и отправляет запрос с url: "
-"``http://host/gateway/api/records/query?``"
-msgstr ""
-"When applying a filter, the UI builds and sends a request with the URL: "
-"``http://host/gateway/api/records/query?``"
+#: ../../settings_kb/interface/journals/journal_settings.rst
+msgid "Пример: поиск договоров по полному наименованию контрагента"
+msgstr "Example: searching contracts by the counterparty full name"
 
 #: ../../settings_kb/interface/journals/journal_settings.rst:75
-msgid "В теле запроса — query-предикат, который был задан фильтром по столбцу:"
-msgstr "In the request body — the query predicate set by the column filter:"
+msgid "В дополнительных настройках колонки ``counterparty``:"
+msgstr "In the ``counterparty`` column additional settings:"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:89
+#: ../../settings_kb/interface/journals/journal_settings.rst:77
 msgid ""
-"При построении этого query в предикате значение ``att`` меняется на "
-"значение параметра ``searchAttribute`` из конфигурации столбца журнала."
-msgstr ""
-"When building this query, the ``att`` value in the predicate is replaced "
-"with the value of the ``searchAttribute`` parameter from the journal "
-"column configuration."
+"Разрешите **Можно ли искать по атрибуту (Is search allowed by "
+"attribute)** и **Можно ли искать в шапке колонки (Is allowed to search in"
+" the column header)**."
+msgstr "Enable **Is search allowed by attribute** and **Is allowed to search in the column header**."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:83
+msgid ""
+"В панели **Конфигурация фильтра в заголовке (Header Filter "
+"Configuration)** задайте **Тип редактора (Editor type)** — ``text``."
+msgstr "In **Header Filter Configuration**, set **Editor type** to ``text``."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:84
+msgid ""
+"В панели **Конфигурация поиска (Search Config)** задайте **Атрибут для "
+"поиска (Search attribute)** — ``counterparty.fullOrganizationName``."
+msgstr "In **Search Config**, set **Search attribute** to ``counterparty.fullOrganizationName``."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:85
+msgid ""
+"Подзапрос не задавайте. Если он был настроен ранее, удалите "
+"``searchConfig.searchByText.innerQuery`` из конфигурации."
+msgstr "Do not configure an inner query. If one was configured previously, remove ``searchConfig.searchByText.innerQuery`` from the configuration."
 
 #: ../../settings_kb/interface/journals/journal_settings.rst:91
 msgid ""
-"Так можно, например, отображать вычисляемое значение, а фильтрацию "
-"выполнять по поддерживаемому источником атрибуту, указанному в "
-"``searchAttribute``."
-msgstr "For example, display a computed value while filtering on a source-supported ``searchAttribute``."
+"Сохраните журнал и примените фильтр **Содержит (Contains)** по части "
+"названия контрагента из существующего договора."
+msgstr "Save the journal and apply a **Contains** filter using part of a counterparty name from an existing contract."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:96
-msgid "Фильтр по тексту в колонке «assoc». Настройки innerQuery"
-msgstr "Text filter in the «assoc» column. innerQuery Settings"
+#: ../../settings_kb/interface/journals/journal_settings.rst:97
+msgid "Конфигурация колонки:"
+msgstr "Column configuration:"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:98
+#: ../../settings_kb/interface/journals/journal_settings.rst:111
+msgid "При вводе ``Стальпром`` условие фильтра будет таким:"
+msgstr "Entering ``Стальпром`` produces this filter condition:"
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:121
 msgid ""
-"Расширены настройки — добавлена возможность использовать "
-"**RecordsQuery**. Например, на вычисляемых полях, что позволяет "
-"формировать произвольный запрос к разным источникам данных."
-msgstr ""
-"Settings have been expanded — added the ability to use **RecordsQuery**. "
-"For example, on computed fields, which allows forming arbitrary queries "
-"to different data sources."
+"Атрибут колонки остаётся ``counterparty``: в ячейке отображается "
+"контрагент, а текстовое условие применяется к его полному наименованию. "
+"Источник договоров должен поддерживать фильтрацию по вложенному атрибуту "
+"ассоциации."
+msgstr "The column attribute remains ``counterparty``: the cell displays the counterparty, while the text condition applies to its full name. The contracts source must support filtering by nested association attributes."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:99
-msgid ""
-"Для решения вопроса — когда пользователь выбирает произвольные предикаты "
-"(Contains, Equals, Starts with, …) при настройке фильтра — добавлен ещё "
-"один тег в запрос: **$PREDICATE_TYPE** — для его замены на клиентской "
-"части."
-msgstr ""
-"To address the issue — when the user selects arbitrary predicates "
-"(Contains, Equals, Starts with, …) when configuring a filter — another "
-"tag has been added to the query: **$PREDICATE_TYPE** — for replacement on"
-" the client side."
+#: ../../settings_kb/interface/journals/journal_settings.rst:126
+msgid "Поиск по ассоциации через подзапрос"
+msgstr "Searching an association through an inner query"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:100
+#: ../../settings_kb/interface/journals/journal_settings.rst:128
 msgid ""
-"**innerQueryAttribute** задаёт извлекаемый из результатов подзапроса "
-"атрибут для фильтрации основного запроса:"
-msgstr "**innerQueryAttribute** specifies which subquery result attribute filters the main query:"
+"В ``searchConfig.searchByText.innerQuery`` задаётся запрос RecordsAPI к "
+"источнику связанных записей. Клиент выполняет его с языком ``predicate``,"
+" заменяя ``$TEXT`` на введённое значение, а ``$PREDICATE_TYPE`` — на "
+"выбранный оператор, например **Содержит (Contains)** или **Равно "
+"(Equals)**."
+msgstr "``searchConfig.searchByText.innerQuery`` specifies a RecordsAPI query to the related records source. The client runs it with the ``predicate`` language, replacing ``$TEXT`` with the entered value and ``$PREDICATE_TYPE`` with the selected operator, such as **Contains** or **Equals**."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:130
+msgid ""
+"Найденные ссылки используются для условий равенства по "
+"``searchAttribute`` (если задан) или атрибуту колонки. Условия "
+"объединяются через OR и добавляются к основному запросу через AND. "
+"``innerQueryAttribute`` в текущем загрузчике не участвует в этом "
+"преобразовании."
+msgstr "Found references are used for equality conditions on ``searchAttribute`` (if set) or the column attribute. Conditions are combined with OR and added to the main query with AND. The current loader does not use ``innerQueryAttribute`` in this transformation."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:134
+msgid ""
+"В текущей клиентской реализации исходный текстовый предикат также "
+"остаётся в основном запросе. Например, к ``counterparty contains "
+"\"Туров\"`` добавляется равенство по ссылке найденного контрагента. Если "
+"источник не поддерживает такое текстовое условие по ассоциации, итоговый "
+"фильтр не найдёт договоры даже при успешном подзапросе. Для поиска по "
+"названию используйте :ref:`searchAttribute` и вложенный текстовый атрибут"
+" без подзапроса."
+msgstr "In the current client implementation, the original text predicate also remains in the main query. For example, an equality condition on the found counterparty reference is added to ``counterparty contains \"Туров\"``. If the source does not support this text condition on an association, the final filter finds no contracts even when the inner query succeeds. To search by name, use :ref:`searchAttribute` with a nested text attribute and no inner query."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:136
+msgid ""
+"Следующий пример показывает настройку подзапроса к реальному справочнику "
+"контрагентов ECOS Model. Он позволяет проверить поиск ссылок, но его "
+"успешное выполнение отдельно не гарантирует результат основного фильтра."
+msgstr "The next example configures an inner query to a real ECOS Model counterparties data list. It allows testing reference lookup, but successful execution alone does not guarantee the main filter result."
 
 #: ../../settings_kb/interface/journals/journal_settings.rst
-msgid "Пример: настройка поиска по колонке «Статус»"
-msgstr "Example: configuring search for the «Status» column"
+msgid "Заполнение полей подзапроса и проверка результата"
+msgstr "Populating inner query fields and checking the result"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:137
-msgid "Перейти в дополнительные настройки колонки:"
-msgstr "Go to additional column settings:"
-
-#: ../../settings_kb/interface/journals/journal_settings.rst:143
-msgid "Тип редактора указать **text**:"
-msgstr "Set editor type to **text**:"
-
-#: ../../settings_kb/interface/journals/journal_settings.rst:149
-msgid "В разделе **Search Config** в **запросе** введите:"
-msgstr "In the **Search Config** section, in the **query** field, enter:"
-
-#: ../../settings_kb/interface/journals/journal_settings.rst:153
+#: ../../settings_kb/interface/journals/journal_settings.rst:164
 msgid ""
-"Запрос нужно задавать как можно точнее, с указанием типа запрашиваемой "
-"ноды."
-msgstr ""
-"The query should be specified as precisely as possible, indicating the "
-"type of the requested node."
+"Откройте **Дополнительно (Additional)** у колонки ``counterparty``. В "
+"панели **Конфигурация поиска (Search Config)** заполните:"
+msgstr "Open **Additional** for the ``counterparty`` column. In **Search Config**, populate:"
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:171
+msgid "Поле"
+msgstr "Field"
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:172
+msgid "Значение"
+msgstr "Value"
 
 #: ../../settings_kb/interface/journals/journal_settings.rst:173
-msgid "Укажите необходимое **Количество записей подзапроса**:"
-msgstr "Specify the required **Subquery Record Count**:"
+msgid "**Разделители (Delimiters)**"
+msgstr "**Delimiters**"
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:174
+msgid "Пусто"
+msgstr "Empty"
 
 #: ../../settings_kb/interface/journals/journal_settings.rst:175
-msgid ""
-"**Количество записей подзапроса** — сколько максимально записей на данный"
-" запрос вернёт сервер. Далее эти ноды будут использоваться как фильтр для"
-" формирования основного запроса — для отображения нужных записей в самом "
-"журнале."
-msgstr ""
-"**Subquery Record Count** — the maximum number of records the server will"
-" return for this query. These nodes will then be used as a filter to form"
-" the main query — to display the required records in the journal itself."
+msgid "**Идентификатор источника данных (Source ID)**"
+msgstr "**Source ID**"
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:176
+msgid "``emodel/ecos-counterparty``"
+msgstr "``emodel/ecos-counterparty``"
 
 #: ../../settings_kb/interface/journals/journal_settings.rst:177
-msgid ""
-"Но в ответе также будет приходить число, сколько сервер всего нашёл "
-"записей, и если это число больше указанного количества записей "
-"подзапроса, то в интерфейсе будет показываться сообщение о необходимости "
-"задать более точный фильтр."
-msgstr ""
-"But the response will also include the total number of records found by "
-"the server, and if this number is greater than the specified subquery "
-"record count, the interface will show a message about the need to set a "
-"more precise filter."
+msgid "**Количество записей подзапроса (Number of inner query records)**"
+msgstr "**Number of inner query records**"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:183
-msgid "Сохраните."
-msgstr "Save."
+#: ../../settings_kb/interface/journals/journal_settings.rst:178
+msgid "``20``"
+msgstr "``20``"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:185
-msgid "Поиск осуществляется только по колонке **«Статус»**:"
-msgstr "Search is performed only for the **«Status»** column:"
+#: ../../settings_kb/interface/journals/journal_settings.rst:179
+msgid "**Настраиваемый атрибут (Custom attribute)**"
+msgstr "**Custom attribute**"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:192
-msgid "Настройки фильтрации колонки"
-msgstr "Column Filtering Settings"
+#: ../../settings_kb/interface/journals/journal_settings.rst:180
+msgid "Пусто; текущий загрузчик не использует ``innerQueryAttribute``"
+msgstr "Empty; the current loader does not use ``innerQueryAttribute``"
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:181
+msgid "**Атрибут для поиска (Search attribute)**"
+msgstr "**Search attribute**"
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:182
+#: ../../settings_kb/interface/journals/journal_settings.rst:366
+msgid "``counterparty``"
+msgstr "``counterparty``"
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:184
+msgid "В поле **Запрос (Query)** введите только предикат:"
+msgstr "Enter only the predicate in **Query**:"
 
 #: ../../settings_kb/interface/journals/journal_settings.rst:194
 msgid ""
-"В журнале для колонок появилась настройка **headerFilterEditor**. В "
-"настройках типа данных можно изменить фильтр с Select Journal на "
-"текстовое поле."
-msgstr ""
-"The **headerFilterEditor** setting has been added for columns in the "
-"journal. In the data type settings, you can change the filter from Select"
-" Journal to a text field."
+"**Вычисляемые значения (Calculated values)** для этого примера не нужны. "
+"Пустой ``sourceId`` означает источник основного журнала, поэтому для "
+"поиска контрагентов из журнала договоров укажите его явно."
+msgstr "**Calculated values** are unnecessary for this example. An empty ``sourceId`` denotes the main journal source, so explicitly specify it when searching counterparties from a contracts journal."
 
 #: ../../settings_kb/interface/journals/journal_settings.rst:196
-msgid "Фильтр **Select Journal**:"
+msgid ""
+"Клиент запрашивает на одну запись больше лимита. Если дополнительная "
+"запись получена, он показывает предупреждение и отбрасывает её. Основной "
+"фильтр строится по оставшимся ссылкам и может быть неполным — уточните "
+"текст поиска. Общее число найденных записей для этой проверки не "
+"используется."
+msgstr "The client requests one more record than the limit. If this extra record is returned, it displays a warning and discards it. The main filter uses the remaining references and may be incomplete — refine the search text. The total match count is not used for this check."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:198
+msgid ""
+"Подтвердите настройки колонки и нажмите **Сохранить (Save)** в форме "
+"журнала."
+msgstr "Confirm the column settings and click **Save** in the journal form."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:200
+msgid "Для отдельной проверки справочника выполните в консоли разработчика:"
+msgstr "To check the data list separately, run in the developer console:"
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:215
+msgid ""
+"Замените ``Стальпром`` частью полного наименования контрагента, "
+"связанного с существующим договором. В консоли используются конкретные "
+"значения: ``$TEXT`` и ``$PREDICATE_TYPE`` подставляются только при работе"
+" фильтра колонки."
+msgstr "Replace ``Стальпром`` with part of the full name of a counterparty linked to an existing contract. The console uses concrete values: ``$TEXT`` and ``$PREDICATE_TYPE`` are substituted only when the column filter runs."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:217
+msgid ""
+"Если контрагент найден, а журнал пуст, проверьте наличие договоров с этой"
+" ссылкой. Например, загрузите несколько договоров и посмотрите, какие "
+"контрагенты в них указаны:"
+msgstr "If a counterparty is found but the journal is empty, check for contracts with that reference. For example, load a few contracts and examine their counterparties:"
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:228
+msgid ""
+"Затем в инструментах разработчика откройте **Сеть (Network)** → "
+"``records/query`` → **Полезная нагрузка (Payload)** и сравните подзапрос "
+"к контрагентам с основным запросом к договорам. Проверяйте также **Ответ "
+"(Response)**: наличие контрагента в справочнике не доказывает наличие "
+"доступного договора с этой ассоциацией."
+msgstr "Then open **Network** → ``records/query`` → **Payload** in developer tools and compare the counterparties inner query with the main contracts query. Also check **Response**: a counterparty existing in the data list does not prove that an accessible contract with that association exists."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:231
+msgid "Настройки фильтрации колонки"
+msgstr "Column Filtering Settings"
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:233
+msgid ""
+"Настройка ``headerFilterEditor`` задаёт отдельный редактор фильтра в "
+"заголовке. В конфигурации журнала можно заменить **Выбор из журнала "
+"(Select Journal)** на текстовое поле, сохранив редактор ячейки. При "
+"пустом ``headerFilterEditor.type`` фильтр использует общий ``editor`` "
+"колонки."
+msgstr "``headerFilterEditor`` defines a separate column header filter editor. In journal configuration, you can replace **Select Journal** with a text field while retaining the cell editor. When ``headerFilterEditor.type`` is empty, the filter uses the column's common ``editor``."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:237
+msgid ""
+"Текстовый фильтр по ``_status`` ищет по коду статуса, который может "
+"отличаться от отображаемого названия."
+msgstr "A text filter on ``_status`` searches the status code, which may differ from its display name."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:239
+msgid "Фильтр **Выбор из журнала (Select Journal)**:"
 msgstr "**Select Journal** filter:"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:202
+#: ../../settings_kb/interface/journals/journal_settings.rst:245
 msgid "Для изменения:"
 msgstr "To make changes:"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:204
-msgid "В журнале рядом с названием колонки нажать:"
-msgstr "In the journal, click next to the column name:"
+#: ../../settings_kb/interface/journals/journal_settings.rst:247
+msgid ""
+"Нажмите шестерёнку рядом с названием журнала, чтобы открыть его "
+"конфигурацию. Для этого необходимы права на её изменение:"
+msgstr "Click the gear beside the journal name to open its configuration. This requires permission to modify it:"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:210
-msgid "У необходимой колонки нажать **«Дополнительно»**:"
-msgstr "For the required column, click **«Advanced»**:"
+#: ../../settings_kb/interface/journals/journal_settings.rst:253
+msgid ""
+"На вкладке **Основные (Main)** у нужной колонки нажмите **Дополнительно "
+"(Additional)**:"
+msgstr "On **Main**, click **Additional** for the required column:"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:216
-msgid "Указать настройки, как ниже:"
-msgstr "Specify settings as below:"
+#: ../../settings_kb/interface/journals/journal_settings.rst:259
+msgid ""
+"В панели **Конфигурация фильтра в заголовке (Header Filter "
+"Configuration)** задайте **Тип редактора (Editor type)** — ``text``. "
+"Общий редактор колонки оставьте прежним. Для поиска по названию "
+"контрагента дополнительно задайте ``searchConfig.searchAttribute: "
+"counterparty.fullOrganizationName``, как в :ref:`примере выше "
+"<searchAttribute>`."
+msgstr "In **Header Filter Configuration**, set **Editor type** to ``text``. Keep the common column editor unchanged. To search by counterparty name, also set ``searchConfig.searchAttribute: counterparty.fullOrganizationName``, as in the :ref:`example above <searchAttribute>`."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:222
-msgid "Результат — фильтр **Select Journal** изменён на текстовый:"
-msgstr "Result — the **Select Journal** filter is changed to text:"
+#: ../../settings_kb/interface/journals/journal_settings.rst:261
+msgid "Эквивалентный фрагмент конфигурации колонки:"
+msgstr "Equivalent column configuration fragment:"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:231
+#: ../../settings_kb/interface/journals/journal_settings.rst:272
+msgid ""
+"Сохраните журнал. Вместо кнопки выбора записи фильтр показывает текстовое"
+" поле:"
+msgstr "Save the journal. The filter displays a text field instead of a record selection button:"
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:281
 msgid "Настройки отображения суммы для колонки"
 msgstr "Column Sum Display Settings"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:233
+#: ../../settings_kb/interface/journals/journal_settings.rst:283
 msgid ""
 "Добавлена поддержка группировки по всем записям в журнале с "
 "использованием :ref:`предиката <ecos-predicate_main>`."
@@ -340,44 +447,62 @@ msgstr ""
 "Added support for grouping by all records in the journal using "
 ":ref:`predicate <ecos-predicate_main>`."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:235
+#: ../../settings_kb/interface/journals/journal_settings.rst:285
 msgid "Получить сумму как часть ответа ``query``:"
 msgstr "Get the sum as part of the ``query`` response:"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:241
+#: ../../settings_kb/interface/journals/journal_settings.rst:291
 msgid "Получить только числовое значение через ``queryOne``:"
 msgstr "Get only the numeric value via ``queryOne``:"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:247
+#: ../../settings_kb/interface/journals/journal_settings.rst:297
 msgid ""
-"Включение или выключение отображения суммы для каждой колонки "
-"производится отдельно по каждому атрибуту. Тип атрибута должен быть "
-"**Number**."
-msgstr ""
-"Enabling or disabling sum display for each column is done separately for "
-"each attribute. The attribute type must be **Number**."
+"Источник должен поддерживать агрегацию ``sum`` и группировку ``['*']``. "
+"Примеры выше используют источник ``emodel/ecos-contract`` и его атрибут "
+"``amount`` — замените их на свои."
+msgstr "The source must support ``sum`` aggregation and ``['*']`` grouping. The examples above use source ``emodel/ecos-contract`` and its ``amount`` attribute — replace them with your own."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:259
+#: ../../settings_kb/interface/journals/journal_settings.rst:299
 msgid ""
-"Общая сумма учитывает только форматтеры :ref:`NumberFormatter "
-"<NumberFormatter>` и :ref:`DurationFormatter <DurationFormatter>`."
-msgstr ""
-"The total sum only considers formatters :ref:`NumberFormatter "
-"<NumberFormatter>` and :ref:`DurationFormatter <DurationFormatter>`."
+"Для включения суммы выберите тип колонки **Число (Number)** (``NUMBER``),"
+" затем нажмите **Дополнительно (Additional)**:"
+msgstr "To enable the total, select column type **Number** (``NUMBER``), then click **Additional**:"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:261
+#: ../../settings_kb/interface/journals/journal_settings.rst:305
+msgid ""
+"Включите **Отобразить общую сумму колонки (Display the total amount of "
+"the column)** (``hasTotalSumField: true``). Настройка задаётся отдельно "
+"для каждой колонки."
+msgstr "Enable **Display the total amount of the column** (``hasTotalSumField: true``). Configure this separately for each column."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:311
+msgid ""
+"Сумма вычисляется по всем записям текущего запроса с учётом фильтров и "
+"рабочего пространства, а не только по открытой странице. К итоговому "
+"значению применяются форматтеры :ref:`NumberFormatter <NumberFormatter>` "
+"(``number``) и :ref:`DurationFormatter <DurationFormatter>` "
+"(``duration``); остальные форматтеры колонки для итога не вызываются."
+msgstr "The sum covers all records of the current query, including filters and workspace, rather than only the current page. :ref:`NumberFormatter <NumberFormatter>` (``number``) and :ref:`DurationFormatter <DurationFormatter>` (``duration``) apply to the total; other column formatters are not called for it."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:313
+msgid ""
+"В текущем UI нулевая сумма отображается пустой ячейкой из-за проверки "
+"значения на ложность."
+msgstr "The current UI displays a zero total as an empty cell because of a falsy value check."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:315
 msgid "В нижней части столбца будет отображаться общая сумма значений столбца:"
 msgstr ""
 "The total sum of column values will be displayed at the bottom of the "
 "column:"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:269
+#: ../../settings_kb/interface/journals/journal_settings.rst:323
 msgid "Отображение имени сущности при поиске по вложенному атрибуту ассоциации"
 msgstr ""
 "Displaying the entity name when searching by a nested association "
 "attribute"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:273
+#: ../../settings_kb/interface/journals/journal_settings.rst:327
 msgid ""
 "Если настроить атрибут для загрузки через точку, то фильтрация, "
 "сортировка и группировка будут работать, но уже не по ассоциации, а по "
@@ -387,7 +512,7 @@ msgstr ""
 "sorting, and grouping will work, but by the nested attribute type rather "
 "than the association."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:275
+#: ../../settings_kb/interface/journals/journal_settings.rst:329
 msgid ""
 "Если нужен поиск по ассоциации, но в колонке должно отображаться имя "
 "сущности, есть два способа:"
@@ -396,29 +521,24 @@ msgstr ""
 "entity name, there are two approaches:"
 
 #: ../../settings_kb/interface/journals/journal_settings.rst
-msgid "Display Name Template"
+msgid "Шаблон отображаемого имени (Display Name Template)"
 msgstr "Display Name Template"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:281
+#: ../../settings_kb/interface/journals/journal_settings.rst:335
 #, python-brace-format
 msgid ""
-"Обычно для таких сценариев в типе сущности-справочника настраивается "
-"**Шаблон отображаемого имени (Display Name Template)**, куда выводится "
-"значение нужного атрибута. Например: ``${short}``. Преимущество этого "
-"подхода в том, что ссылки на эти сущности будут человекочитаемыми в любой"
-" части системы и отображаться одинаково."
-msgstr ""
-"For such scenarios, a **Display Name Template** is usually configured in "
-"the reference entity type, outputting the value of the required "
-"attribute. For example: ``${short}``. The advantage of this approach is "
-"that references to these entities will be human-readable throughout the "
-"system and displayed consistently."
+"В типе ``ecos-counterparty`` **Шаблон отображаемого имени (Display Name "
+"Template)** уже настроен на ``${fullOrganizationName}``. Поэтому колонка "
+"``counterparty`` показывает полное наименование связанного контрагента. "
+"Изменение шаблона в типе влияет на отображение ссылок на эти записи в "
+"разных частях системы."
+msgstr "In ``ecos-counterparty``, **Display Name Template** is already set to ``${fullOrganizationName}``. Thus, the ``counterparty`` column shows the related counterparty's full name. Changing the type template affects how references to these records appear throughout the system."
 
 #: ../../settings_kb/interface/journals/journal_settings.rst
 msgid "Форматтер"
 msgstr "Formatter"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:285
+#: ../../settings_kb/interface/journals/journal_settings.rst:339
 msgid ""
 "Если же в большинстве случаев имя сущности должно быть одно, а в колонке "
 "журнала — частный случай, то эту задачу можно решить через форматтеры. "
@@ -428,47 +548,52 @@ msgstr ""
 "journal column specifically, this can be solved using formatters. "
 "Example:"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:312
-msgid "``legalEntity``"
-msgstr "``legalEntity``"
-
-#: ../../settings_kb/interface/journals/journal_settings.rst:313
+#: ../../settings_kb/interface/journals/journal_settings.rst:367
 msgid "Ассоциация."
 msgstr "Association."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:314
+#: ../../settings_kb/interface/journals/journal_settings.rst:368
 msgid "``inn``"
 msgstr "``inn``"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:315
+#: ../../settings_kb/interface/journals/journal_settings.rst:369
 msgid "Вложенный атрибут."
 msgstr "Nested attribute."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:317
+#: ../../settings_kb/interface/journals/journal_settings.rst:371
 msgid ""
-"В таком случае поиск будет работать по ассоциации, а в колонке будет "
-"отображаться значение из указанного атрибута."
-msgstr ""
-"In this case, the search will work by association, and the column will "
-"display the value from the specified attribute."
+"В таком случае атрибут колонки остаётся ассоциацией, а в колонке "
+"отображается значение ``inn``. Пример рассчитан на одиночную ассоциацию; "
+"для множественной настройте ``attSchema`` и поэлементное форматирование, "
+"как описано в :ref:`journals_config`."
+msgstr "In this case, the column attribute remains an association, while the column displays ``inn``. The example assumes a single association; for multiple values, configure ``attSchema`` and per-element formatting as described in :ref:`journals_config`."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:320
+#: ../../settings_kb/interface/journals/journal_settings.rst:374
 msgid "Сортировка колонок журнала"
 msgstr "Journal column sorting"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:325
+#: ../../settings_kb/interface/journals/journal_settings.rst:379
 msgid "Поведение сортировки по клику"
 msgstr "Sort behavior on click"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:327
+#: ../../settings_kb/interface/journals/journal_settings.rst:381
 msgid ""
 "При нажатии на заголовок колонки журнала применяется сортировка. Если "
 "колонка ещё не отсортирована, начальное направление определяется её "
 "типом. Для уже отсортированной колонки нажатие переключает текущее "
 "направление на противоположное."
-msgstr "Clicking a journal column header sorts it. For an unsorted column, the initial direction depends on its type. Clicking an already sorted column reverses its direction."
+msgstr ""
+"Clicking a journal column header sorts it. For an unsorted column, the "
+"initial direction depends on its type. Clicking an already sorted column "
+"reverses its direction."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:329
+#: ../../settings_kb/interface/journals/journal_settings.rst:383
+msgid ""
+"Сортировка доступна только при разрешённом ``sortable`` и поддержке "
+"атрибута источником данных."
+msgstr "Sorting is available only if ``sortable`` is enabled and the data source supports the attribute."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:385
 msgid ""
 "Это улучшает удобство работы: числовые и датовые поля, как правило, "
 "интереснее просматривать в порядке «от новых/больших к старым/меньшим», а"
@@ -478,56 +603,56 @@ msgstr ""
 "useful in descending order (newest/largest first), while text fields are "
 "better in alphabetical order."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:332
+#: ../../settings_kb/interface/journals/journal_settings.rst:388
 msgid "Таблица направлений по умолчанию"
 msgstr "Default sort direction table"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:339
+#: ../../settings_kb/interface/journals/journal_settings.rst:395
 msgid "Тип атрибута"
 msgstr "Attribute type"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:340
+#: ../../settings_kb/interface/journals/journal_settings.rst:396
 msgid "Первый клик"
 msgstr "First click"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:341
+#: ../../settings_kb/interface/journals/journal_settings.rst:397
 msgid "Пример"
 msgstr "Example"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:342
+#: ../../settings_kb/interface/journals/journal_settings.rst:398
 msgid "``DATE``, ``DATETIME``"
 msgstr "``DATE``, ``DATETIME``"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:343
-#: ../../settings_kb/interface/journals/journal_settings.rst:346
+#: ../../settings_kb/interface/journals/journal_settings.rst:399
+#: ../../settings_kb/interface/journals/journal_settings.rst:402
 msgid "По убыванию (``ascending: false``)"
 msgstr "Descending (``ascending: false``)"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:344
+#: ../../settings_kb/interface/journals/journal_settings.rst:400
 msgid "Новые записи — сверху"
 msgstr "Newest records at the top"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:345
+#: ../../settings_kb/interface/journals/journal_settings.rst:401
 msgid "``NUMBER`` (внутренний тип UI — ``double``)"
 msgstr "``NUMBER`` (internal UI type ``double``)"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:347
+#: ../../settings_kb/interface/journals/journal_settings.rst:403
 msgid "Большие значения — сверху"
 msgstr "Largest values at the top"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:348
+#: ../../settings_kb/interface/journals/journal_settings.rst:404
 msgid "Остальные типы (``TEXT``, ``MLTEXT``, ``ASSOC``, ``BOOLEAN`` и др.)"
 msgstr "Other types (``TEXT``, ``MLTEXT``, ``ASSOC``, ``BOOLEAN``, etc.)"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:349
+#: ../../settings_kb/interface/journals/journal_settings.rst:405
 msgid "По возрастанию (``ascending: true``)"
 msgstr "Ascending (``ascending: true``)"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:350
-msgid "Алфавитный порядок A → Z"
-msgstr "Alphabetical order A → Z"
+#: ../../settings_kb/interface/journals/journal_settings.rst:406
+msgid "Для текста — A → Z; для других типов порядок задаёт источник"
+msgstr "For text — A → Z; for other types, the source defines the order"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:352
+#: ../../settings_kb/interface/journals/journal_settings.rst:408
 msgid ""
 "Последующие клики по той же колонке переключают направление на "
 "противоположное. Сортировка по другой колонке сбрасывает предыдущую и "
@@ -537,15 +662,15 @@ msgstr ""
 "different column resets the previous sort and applies the default "
 "direction for the new type."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:355
+#: ../../settings_kb/interface/journals/journal_settings.rst:411
 msgid "Значок сортировки в заголовке"
 msgstr "Sort icon in the header"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:357
+#: ../../settings_kb/interface/journals/journal_settings.rst:413
 msgid "Иконка сортировки в заголовке колонки отображается корректно:"
 msgstr "The sort icon in the column header is displayed correctly:"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:359
+#: ../../settings_kb/interface/journals/journal_settings.rst:415
 msgid ""
 "**Активная сортировка** — иконка подсвечена и показывает направление (↑ "
 "или ↓)."
@@ -553,11 +678,11 @@ msgstr ""
 "**Active sort** — the icon is highlighted and shows the direction (↑ or "
 "↓)."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:360
+#: ../../settings_kb/interface/journals/journal_settings.rst:416
 msgid "**Нет сортировки** — иконка не подсвечена (серая/скрытая)."
 msgstr "**No sort** — the icon is not highlighted (grey/hidden)."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:362
+#: ../../settings_kb/interface/journals/journal_settings.rst:418
 msgid ""
 "Это позволяет сразу определить, по какой колонке и в каком направлении "
 "отсортирован журнал."
@@ -565,33 +690,41 @@ msgstr ""
 "This allows you to immediately identify which column the journal is "
 "sorted by and in which direction."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:365
+#: ../../settings_kb/interface/journals/journal_settings.rst:421
 msgid "Сортировка по умолчанию в конфигурации журнала"
 msgstr "Default sort in journal configuration"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:367
+#: ../../settings_kb/interface/journals/journal_settings.rst:423
 msgid ""
 "Помимо интерактивной сортировки, в конфигурации журнала можно задать "
-"начальную сортировку через поле ``sortBy``. В этом случае журнал "
-"откроется уже отсортированным, независимо от типа атрибута:"
-msgstr ""
-"In addition to interactive sorting, an initial sort can be set in the "
-"journal configuration using the ``sortBy`` field. In this case, the "
-"journal will open already sorted, regardless of the attribute type:"
+"начальную сортировку через поле ``defaultSortBy``. Сервер также принимает"
+" устаревшее имя ``sortBy``. Направление задаётся явно и не зависит от "
+"типа атрибута:"
+msgstr "In addition to interactive sorting, journal configuration can define initial sorting through ``defaultSortBy``. The server also accepts the legacy name ``sortBy``. Direction is explicit and independent of attribute type:"
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:377
+#: ../../settings_kb/interface/journals/journal_settings.rst:433
 msgid ""
 "Поле ``ascending`` задаёт начальную сортировку при открытии журнала. "
 "Нажатие на заголовок уже отсортированной колонки переключает это "
 "направление. Сохранённые пользовательские настройки могут переопределять "
 "исходную конфигурацию."
-msgstr "``ascending`` sets initial journal sorting. Clicking the sorted header reverses it. Saved user settings may override initial configuration."
+msgstr ""
+"``ascending`` sets initial journal sorting. Clicking the sorted header "
+"reverses it. Saved user settings may override initial configuration."
 
-#: ../../settings_kb/interface/journals/journal_settings.rst:379
+#: ../../settings_kb/interface/journals/journal_settings.rst:435
+msgid ""
+"Если начальная сортировка не задана, сервер использует ``_created`` по "
+"убыванию."
+msgstr "If initial sorting is unset, the server uses ``_created`` descending."
+
+#: ../../settings_kb/interface/journals/journal_settings.rst:437
 msgid ""
 "Подробнее о модели конфигурации ``JournalSortByDef`` см. "
 ":ref:`Конфигурация журналов <journals_config>`."
-msgstr "For ``JournalSortByDef``, see :ref:`Journal configuration <journals_config>`."
+msgstr ""
+"For ``JournalSortByDef``, see :ref:`Journal configuration "
+"<journals_config>`."
 
 #~ msgid ""
 #~ "В журнале отобразить документы, в "
@@ -700,3 +833,268 @@ msgstr "For ``JournalSortByDef``, see :ref:`Journal configuration <journals_conf
 #~ "automatic direction is only applied on"
 #~ " the first user click on a "
 #~ "column header."
+
+#~ msgid ""
+#~ "При настройке колонки журнала можно "
+#~ "перейти в расширенные настройки и в "
+#~ "поле **«Атрибут»** указать сложное выражение,"
+#~ " которое в дальнейшем можно будет "
+#~ "использовать для группировки, сортировки, "
+#~ "поиска и отображения."
+#~ msgstr ""
+#~ "When configuring a journal column, you"
+#~ " can go to advanced settings and "
+#~ "specify a complex expression in the "
+#~ "**\"Attribute\"** field, which can later "
+#~ "be used for grouping, sorting, "
+#~ "searching, and display."
+
+#~ msgid ""
+#~ "Данный подход универсален — достаточно "
+#~ "заменить имя атрибута в ``att`` на "
+#~ "любую ассоциацию с пользователем, чтобы "
+#~ "фильтровать записи по нужному полю."
+#~ msgstr ""
+#~ "This approach is universal — simply "
+#~ "replace the attribute name in ``att``"
+#~ " with any user association to filter"
+#~ " records by the required field."
+
+#~ msgid ""
+#~ "От него отличается "
+#~ "``searchConfig.searchByText.innerQueryAttribute`` — "
+#~ "атрибут, извлекаемый из записей внутреннего"
+#~ " запроса. По умолчанию из подзапроса "
+#~ "берутся идентификаторы найденных записей. См."
+#~ " :ref:`inner_query_filter`."
+#~ msgstr ""
+#~ "``searchConfig.searchByText.innerQueryAttribute`` instead "
+#~ "selects an attribute from inner query"
+#~ " records. By default, subqueries return "
+#~ "matched record identifiers. See "
+#~ ":ref:`inner_query_filter`."
+
+#~ msgid ""
+#~ "В любом журнале со включёнными фильтрами"
+#~ " выбрать столбец с текстовым поиском, "
+#~ "задать фильтр."
+#~ msgstr ""
+#~ "In any journal with filters enabled, "
+#~ "select a column with text search, "
+#~ "set a filter."
+
+#~ msgid ""
+#~ "При применении фильтра UI строит и "
+#~ "отправляет запрос с url: "
+#~ "``http://host/gateway/api/records/query?``"
+#~ msgstr ""
+#~ "When applying a filter, the UI "
+#~ "builds and sends a request with "
+#~ "the URL: ``http://host/gateway/api/records/query?``"
+
+#~ msgid "В теле запроса — query-предикат, который был задан фильтром по столбцу:"
+#~ msgstr "In the request body — the query predicate set by the column filter:"
+
+#~ msgid ""
+#~ "При построении этого query в предикате"
+#~ " значение ``att`` меняется на значение "
+#~ "параметра ``searchAttribute`` из конфигурации "
+#~ "столбца журнала."
+#~ msgstr ""
+#~ "When building this query, the ``att``"
+#~ " value in the predicate is replaced"
+#~ " with the value of the "
+#~ "``searchAttribute`` parameter from the journal"
+#~ " column configuration."
+
+#~ msgid ""
+#~ "Так можно, например, отображать вычисляемое"
+#~ " значение, а фильтрацию выполнять по "
+#~ "поддерживаемому источником атрибуту, указанному "
+#~ "в ``searchAttribute``."
+#~ msgstr ""
+#~ "For example, display a computed value"
+#~ " while filtering on a source-"
+#~ "supported ``searchAttribute``."
+
+#~ msgid "Фильтр по тексту в колонке «assoc». Настройки innerQuery"
+#~ msgstr "Text filter in the «assoc» column. innerQuery Settings"
+
+#~ msgid ""
+#~ "Расширены настройки — добавлена возможность"
+#~ " использовать **RecordsQuery**. Например, на "
+#~ "вычисляемых полях, что позволяет формировать"
+#~ " произвольный запрос к разным источникам"
+#~ " данных."
+#~ msgstr ""
+#~ "Settings have been expanded — added "
+#~ "the ability to use **RecordsQuery**. For"
+#~ " example, on computed fields, which "
+#~ "allows forming arbitrary queries to "
+#~ "different data sources."
+
+#~ msgid ""
+#~ "Для решения вопроса — когда пользователь"
+#~ " выбирает произвольные предикаты (Contains, "
+#~ "Equals, Starts with, …) при настройке"
+#~ " фильтра — добавлен ещё один тег "
+#~ "в запрос: **$PREDICATE_TYPE** — для его"
+#~ " замены на клиентской части."
+#~ msgstr ""
+#~ "To address the issue — when the"
+#~ " user selects arbitrary predicates "
+#~ "(Contains, Equals, Starts with, …) when"
+#~ " configuring a filter — another tag"
+#~ " has been added to the query: "
+#~ "**$PREDICATE_TYPE** — for replacement on "
+#~ "the client side."
+
+#~ msgid ""
+#~ "**innerQueryAttribute** задаёт извлекаемый из "
+#~ "результатов подзапроса атрибут для фильтрации"
+#~ " основного запроса:"
+#~ msgstr ""
+#~ "**innerQueryAttribute** specifies which subquery "
+#~ "result attribute filters the main query:"
+
+#~ msgid "Пример: настройка поиска по колонке «Статус»"
+#~ msgstr "Example: configuring search for the «Status» column"
+
+#~ msgid "Тип редактора указать **text**:"
+#~ msgstr "Set editor type to **text**:"
+
+#~ msgid "В разделе **Search Config** в **запросе** введите:"
+#~ msgstr "In the **Search Config** section, in the **query** field, enter:"
+
+#~ msgid ""
+#~ "Запрос нужно задавать как можно точнее,"
+#~ " с указанием типа запрашиваемой ноды."
+#~ msgstr ""
+#~ "The query should be specified as "
+#~ "precisely as possible, indicating the "
+#~ "type of the requested node."
+
+#~ msgid "Укажите необходимое **Количество записей подзапроса**:"
+#~ msgstr "Specify the required **Subquery Record Count**:"
+
+#~ msgid ""
+#~ "**Количество записей подзапроса** — сколько"
+#~ " максимально записей на данный запрос "
+#~ "вернёт сервер. Далее эти ноды будут "
+#~ "использоваться как фильтр для формирования "
+#~ "основного запроса — для отображения "
+#~ "нужных записей в самом журнале."
+#~ msgstr ""
+#~ "**Subquery Record Count** — the maximum"
+#~ " number of records the server will"
+#~ " return for this query. These nodes"
+#~ " will then be used as a filter"
+#~ " to form the main query — to"
+#~ " display the required records in the"
+#~ " journal itself."
+
+#~ msgid ""
+#~ "Но в ответе также будет приходить "
+#~ "число, сколько сервер всего нашёл "
+#~ "записей, и если это число больше "
+#~ "указанного количества записей подзапроса, то"
+#~ " в интерфейсе будет показываться сообщение"
+#~ " о необходимости задать более точный "
+#~ "фильтр."
+#~ msgstr ""
+#~ "But the response will also include "
+#~ "the total number of records found "
+#~ "by the server, and if this number"
+#~ " is greater than the specified "
+#~ "subquery record count, the interface "
+#~ "will show a message about the need"
+#~ " to set a more precise filter."
+
+#~ msgid "Сохраните."
+#~ msgstr "Save."
+
+#~ msgid "Поиск осуществляется только по колонке **«Статус»**:"
+#~ msgstr "Search is performed only for the **«Status»** column:"
+
+#~ msgid ""
+#~ "В журнале для колонок появилась "
+#~ "настройка **headerFilterEditor**. В настройках "
+#~ "типа данных можно изменить фильтр с "
+#~ "Select Journal на текстовое поле."
+#~ msgstr ""
+#~ "The **headerFilterEditor** setting has been"
+#~ " added for columns in the journal."
+#~ " In the data type settings, you "
+#~ "can change the filter from Select "
+#~ "Journal to a text field."
+
+#~ msgid "В журнале рядом с названием колонки нажать:"
+#~ msgstr "In the journal, click next to the column name:"
+
+#~ msgid "У необходимой колонки нажать **«Дополнительно»**:"
+#~ msgstr "For the required column, click **«Advanced»**:"
+
+#~ msgid "Указать настройки, как ниже:"
+#~ msgstr "Specify settings as below:"
+
+#~ msgid "Результат — фильтр **Select Journal** изменён на текстовый:"
+#~ msgstr "Result — the **Select Journal** filter is changed to text:"
+
+#~ msgid ""
+#~ "Включение или выключение отображения суммы "
+#~ "для каждой колонки производится отдельно "
+#~ "по каждому атрибуту. Тип атрибута должен"
+#~ " быть **Number**."
+#~ msgstr ""
+#~ "Enabling or disabling sum display for"
+#~ " each column is done separately for"
+#~ " each attribute. The attribute type "
+#~ "must be **Number**."
+
+#~ msgid ""
+#~ "Общая сумма учитывает только форматтеры "
+#~ ":ref:`NumberFormatter <NumberFormatter>` и "
+#~ ":ref:`DurationFormatter <DurationFormatter>`."
+#~ msgstr ""
+#~ "The total sum only considers formatters"
+#~ " :ref:`NumberFormatter <NumberFormatter>` and "
+#~ ":ref:`DurationFormatter <DurationFormatter>`."
+
+#~ msgid "Display Name Template"
+#~ msgstr "Display Name Template"
+
+#~ msgid ""
+#~ "Обычно для таких сценариев в типе "
+#~ "сущности-справочника настраивается **Шаблон "
+#~ "отображаемого имени (Display Name Template)**,"
+#~ " куда выводится значение нужного атрибута."
+#~ " Например: ``${short}``. Преимущество этого "
+#~ "подхода в том, что ссылки на эти"
+#~ " сущности будут человекочитаемыми в любой"
+#~ " части системы и отображаться одинаково."
+#~ msgstr ""
+#~ "For such scenarios, a **Display Name "
+#~ "Template** is usually configured in the"
+#~ " reference entity type, outputting the "
+#~ "value of the required attribute. For "
+#~ "example: ``${short}``. The advantage of "
+#~ "this approach is that references to "
+#~ "these entities will be human-readable"
+#~ " throughout the system and displayed "
+#~ "consistently."
+
+#~ msgid "``legalEntity``"
+#~ msgstr "``legalEntity``"
+
+#~ msgid ""
+#~ "В таком случае поиск будет работать "
+#~ "по ассоциации, а в колонке будет "
+#~ "отображаться значение из указанного атрибута."
+#~ msgstr ""
+#~ "In this case, the search will work"
+#~ " by association, and the column will"
+#~ " display the value from the specified"
+#~ " attribute."
+
+#~ msgid "Алфавитный порядок A → Z"
+#~ msgstr "Alphabetical order A → Z"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -27,14 +27,10 @@ msgstr "Select orgstruct"
 #: orgstruct.rst:6
 msgid ""
 "Контрол **Select orgstruct** позволяет выбирать пользователей и группы из"
-" организационной структуры системы. Поддерживает фильтрацию по типу "
-"полномочий, типу и подтипу группы, динамическое задание корневой группы и"
-" гибкую настройку отображаемых элементов."
-msgstr ""
-"The **Select orgstruct** control allows selecting users and groups from "
-"the system's organizational structure. It supports filtering by authority"
-" type, group type and subtype, dynamic root group assignment, and "
-"flexible configuration of displayed elements."
+" организационной структуры системы. Предусмотрены настройки разрешённых "
+"типов, исключений, корневой группы и отображения. Ограничения применения "
+"фильтров в текущем клиенте описаны ниже."
+msgstr "**Select orgstruct** selects system users and groups. It provides allowed types, exclusions, root group, and display settings. Current client filtering limitations are described below."
 
 #: ../../settings_kb/interface/forms/form_components/components/select
 #: orgstruct.rst:9
@@ -48,116 +44,128 @@ msgstr "Configuring available selection items"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
 #: orgstruct.rst:18
-msgid ""
-"**Отображать всех пользователей системы** - в компоненте во вкладке **Все"
-" пользователи** будут отображать все пользователи, а не только "
-"пользователи рабочего пространства."
-msgstr ""
-"**Show all system users** - in the component, the **All users** tab will "
-"display all users, not only workspace users."
+msgid "Настройки доступны на вкладке **Кастомные (Custom)**."
+msgstr "Settings are available on **Custom**."
 
 #: ../../settings_kb/interface/forms/form_components/components/select
 #: orgstruct.rst:20
 msgid ""
-"**Таб по умолчанию: Все пользователи, По уровням** - таб, показываемый по"
-" умолчанию:"
-msgstr "**Default tab: All users, By levels** - the tab shown by default:"
+"**Отображать всех пользователей системы (Display all users of the "
+"system)** (``isSkipSearchInWorkspace``) — снимает ограничение по рабочему"
+" пространству на вкладке **Все пользователи (All users)**. По умолчанию "
+"выключена. При включённой поддержке пространств и выключенном флаге "
+"используется пространство из текущего контекста URL. Глобальные настройки"
+" скрытия пользователей, фильтрация отключённых учётных записей и "
+"серверные права продолжают действовать."
+msgstr "**Display all users of the system** (``isSkipSearchInWorkspace``) — removes workspace restriction on **All users**. Off by default. With workspace support enabled and this flag off, it uses the current URL workspace context. Global user hiding, disabled account filtering, and server permissions still apply."
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:26
+#: orgstruct.rst:22
 msgid ""
-"**Разрешенный тип полномочий** - типы элементов, доступные до выбора. "
-"Доступные значения: **USER** - пользователи, **GROUP** - группы. Можно "
-"указать оба типа через запятую."
-msgstr ""
-"**Allowed authority type** - types of elements available for selection. "
-"Available values: **USER** - users, **GROUP** - groups. Both types can be"
-" specified separated by commas."
+"**Таб по умолчанию (Default Tab)** (``defaultTab``) — начальная вкладка: "
+"**Все пользователи (All users)** или **По уровням (By levels)**. По "
+"умолчанию выбрана **По уровням (By levels)**. Отдельная настройка "
+"**Скрыть переключатель вкладок в модальном режиме (Hide Tab Switcher in "
+"Modal)** (``hideTabSwitcher``), выключенная по умолчанию, скрывает "
+"переключатель вкладок."
+msgstr "**Default Tab** (``defaultTab``) — initial tab: **All users** or **By levels**. Defaults to **By levels**. Separate **Hide Tab Switcher in Modal** (``hideTabSwitcher``), off by default, hides the tab switcher."
 
 #: ../../settings_kb/interface/forms/form_components/components/select
 #: orgstruct.rst:28
 msgid ""
-"**Разрешенный тип группы** - типы групп, доступных для выбора. Работает в"
-" случае, если **Разрешенный тип полномочий** содержит **GROUP**. Можно "
-"указать несколько групп через запятую."
-msgstr ""
-"**Allowed group type** - types of groups available for selection. Works "
-"if **Allowed authority type** contains **GROUP**. Multiple groups can be "
-"specified separated by commas."
+"**Разрешенный тип полномочий (Allowed authority type)** "
+"(``allowedAuthorityType``) — типы элементов, разрешённых для выбора: "
+"**USER** — пользователи, **GROUP** — группы. По умолчанию указаны оба "
+"типа через запятую."
+msgstr "**Allowed authority type** (``allowedAuthorityType``) — selectable element types: **USER** for users, **GROUP** for groups. Both are listed comma-separated by default."
 
 #: ../../settings_kb/interface/forms/form_components/components/select
 #: orgstruct.rst:30
 msgid ""
-"**Разрешенный подтип группы** - типы подгрупп, доступных для выбора. "
-"Можно указать несколько подгрупп через запятую. Если поле заполнено, для "
-"выбора будут доступны только те элементы, которые проходят фильтр по "
-"этому полю, остальные группы выбрать нельзя."
-msgstr ""
-"**Allowed group subtype** - types of subgroups available for selection. "
-"Multiple subgroups can be specified separated by commas. If this field is"
-" filled, only elements that pass the filter for this field will be "
-"available for selection; other groups cannot be selected."
+"**Разрешенный тип группы (Allowed group type)** (``allowedGroupType``) — "
+"типы групп, доступных для выбора, если разрешён **GROUP**. Возможные "
+"значения: ``ROLE``, ``BRANCH``, ``GROUP``; по умолчанию — ``ROLE, "
+"BRANCH``. Указываются типы, а не идентификаторы конкретных групп."
+msgstr "**Allowed group type** (``allowedGroupType``) — selectable group types when **GROUP** is allowed. Values: ``ROLE``, ``BRANCH``, ``GROUP``; default ``ROLE, BRANCH``. Specify types, rather than identifiers of particular groups."
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:34
+#: orgstruct.rst:32
+msgid ""
+"**Разрешенный подтип группы (Allowed group subtype)** "
+"(``allowedGroupSubType``) — настройка подтипов самой группы, например "
+"``company`` или ``subdivision``. Несколько значений разделяются запятой. "
+"Это не список дочерних подгрупп."
+msgstr "**Allowed group subtype** (``allowedGroupSubType``) — group subtypes, such as ``company`` or ``subdivision``. Separate multiple values with commas. This is not a list of child subgroups."
+
+#: ../../settings_kb/interface/forms/form_components/components/select
+#: orgstruct.rst:36
+msgid ""
+"В текущем клиенте параметр разрешённых подтипов теряется при передаче в "
+"окно выбора, поэтому его заполнение не гарантирует ограничения по "
+"подтипу. Кроме того, на доступной вкладке **Все пользователи (All "
+"users)** выбор пользователя выполняется независимо от проверки "
+"``allowedAuthorityType``. Для строгого ограничения сохраняемых значений "
+"нужна проверка на сервере; настройки интерфейса её не заменяют."
+msgstr "The current client loses the allowed subtype parameter when passing it to the selector, so setting it does not guarantee subtype restrictions. On the available **All users** tab, users can also be selected independently of ``allowedAuthorityType``. Strict restrictions on saved values require server validation; interface settings do not replace it."
+
+#: ../../settings_kb/interface/forms/form_components/components/select
+#: orgstruct.rst:40
 msgid "Скрытие групп и подгрупп"
 msgstr "Hiding groups and subgroups"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:40
+#: orgstruct.rst:46
 msgid ""
-"**Исключить группы по идентификатору** -  список групп, перечисленных "
-"через запятую, для фильтрации по имени . Группы, добавленные в это поле, "
-"и все их дочерние элементы не отображаются в оргструктуре"
-msgstr ""
-"**Exclude groups by ID** - a comma-separated list of groups for filtering"
-" by name. Groups added to this field and all their child elements are not"
-" displayed in the org structure"
+"**Исключить группы по идентификатору (Exclude authorities by name)** "
+"(``excludeAuthoritiesByName``) — список фрагментов имён через запятую. "
+"Несмотря на название поля, клиент исключает группы по вхождению "
+"(``contains``) в атрибут ``_name``, а не по точному равенству "
+"идентификатора. Указывайте значения без пробелов после запятой: в этом "
+"поле пробелы не обрезаются."
+msgstr "**Exclude authorities by name** (``excludeAuthoritiesByName``) — comma-separated name fragments. Despite the label, the client excludes groups by ``contains`` on ``_name``, rather than exact identifier equality. Do not put spaces after commas: this field does not trim them."
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:42
+#: orgstruct.rst:48
 msgid ""
-"Скрытие ветки дерева и исключение её элементов из результатов поиска — "
-"разные настройки. Обработку шаблонов имён и исключение дочерних элементов"
-" из поиска следует согласовать с серверной конфигурацией: сам компонент "
-"не разбирает нотации ``GROUP_NAME/*`` и ``GROUP_NAME/**`` как правила "
-"глубины вложенности."
-msgstr "Hiding a tree branch and excluding its items from search results are separate settings. Coordinate name patterns and descendant exclusion with server configuration: the component does not interpret ``GROUP_NAME/*`` or ``GROUP_NAME/**`` as nesting depth rules."
+"Скрытая группа не позволяет раскрыть её ветку через этот узел, но её "
+"потомки могут находиться поиском или через другие ветки. Локальное "
+"исключение по имени применяется к запросу групп; оно не является общим "
+"запретом поиска пользователей. Компонент не разбирает нотации "
+"``GROUP_NAME/*`` и ``GROUP_NAME/**`` как правила глубины вложенности."
+msgstr "A hidden group prevents expanding its branch through that node, but descendants may still be found by search or other branches. Local name exclusion applies to group queries; it is not a general user search prohibition. The component does not interpret ``GROUP_NAME/*`` or ``GROUP_NAME/**`` as nesting depth rules."
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:44
+#: orgstruct.rst:50
 msgid ""
-"**Исключить группы по типу или подтипу** - список групп, перечисленных "
-"через запятую, для фильтрации по типу. Элементы, соответствующие этим "
-"типам, не отображаются в оргструктуре."
-msgstr ""
-"**Exclude groups by type or subtype** - a comma-separated list of groups "
-"for filtering by type. Elements matching these types are not displayed in"
-" the org structure."
+"**Исключить группы по типу или подтипу (Exclude authorities by group type"
+" or subtype)** (``excludeAuthoritiesByType``) — список типов или подтипов"
+" через запятую для фильтрации загруженных групп. Группы с пустым типом "
+"проходят отдельную проверку и не исключаются этим фильтром. Рекурсивный "
+"запрет всех потомков не выполняется."
+msgstr "**Exclude authorities by group type or subtype** (``excludeAuthoritiesByType``) — comma-separated types or subtypes for filtering loaded groups. Groups with empty types pass a separate check and are not excluded by this filter. No recursive prohibition of all descendants is performed."
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:47
+#: orgstruct.rst:53
 msgid "Поиск во всех группах"
 msgstr "Search in all groups"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:49
-msgid ""
-"Вкладка **Кастомные** - **«Искать во всех группах»**. По умолчанию  "
-"выключена."
-msgstr "**Custom** tab - **«Search in all groups»**. Disabled by default."
-
-#: ../../settings_kb/interface/forms/form_components/components/select
 #: orgstruct.rst:55
 msgid ""
-"**Выключена** — всё как раньше: поиск находит группы и пользователей "
-"только внутри корневой группы оргструктуры (_orgstruct_home_)."
-msgstr ""
-"**Disabled** — everything works as before: search finds groups and users "
-"only within the root group of the org structure (_orgstruct_home_)."
+"Вкладка **Кастомные (Custom)** — **Искать во всех группах (Search in all "
+"groups)** (``isSearchInAllGroups``). По умолчанию выключена. Настройка "
+"относится к текстовому поиску на вкладке **По уровням (By levels)**."
+msgstr "On **Custom**, **Search in all groups** (``isSearchInAllGroups``) is off by default. It controls text search on **By levels**."
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:56
+#: orgstruct.rst:61
+msgid ""
+"**Выключена** — поиск ограничивается заданной корневой группой (по "
+"умолчанию ``_orgstruct_home_``)."
+msgstr "**Off** — search is limited to the configured root group (default ``_orgstruct_home_``)."
+
+#: ../../settings_kb/interface/forms/form_components/components/select
+#: orgstruct.rst:62
 msgid ""
 "**Включена** — поиск находит группы и пользователей по всей системе, в "
 "том числе группы, которые не входят в оргструктуру (например, системные "
@@ -168,37 +176,54 @@ msgstr ""
 "system groups or portal groups)."
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:58
+#: orgstruct.rst:64
 msgid ""
-"Без ввода текста в поиск окно выбора в обоих случаях показывает дерево "
-"оргструктуры — группы вне её находятся только поиском. Настройку можно "
-"включить, например, для выбора родительских групп или добавления "
-"участников рабочего пространства. Её значение на конкретной форме "
-"определяется конфигурацией этой формы."
-msgstr "Without search text, both cases show the organization tree; groups outside it are found only through search. Enable this, for example, to select parent groups or add workspace members. The particular form configuration determines its value."
+"Без ввода текста в обоих случаях загружаются дочерние элементы заданного "
+"корня — группы вне этой ветки находятся только поиском. Эта настройка "
+"отличается от **Отображать всех пользователей системы (Display all users "
+"of the system)**, которая управляет ограничением по пространству на "
+"вкладке **Все пользователи (All users)**. Настройку можно включить, "
+"например, для выбора родительских групп или добавления участников "
+"рабочего пространства. Её значение на конкретной форме определяется "
+"конфигурацией этой формы."
+msgstr "Without search text, both cases load children of the configured root; groups outside that branch are found only by search. This differs from **Display all users of the system**, which controls workspace restriction on **All users**. It can be enabled, for example, to select parent groups or add workspace members. Its value on a particular form comes from that form configuration."
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:61
+#: orgstruct.rst:67
 msgid "Например, при включенной настройке доступен поиск системных групп:"
 msgstr "For example, with the setting enabled, system groups can be searched:"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:69
+#: orgstruct.rst:75
 msgid "Настройка полей для поиска пользователя"
 msgstr "Configuring fields for user search"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:75
+#: orgstruct.rst:81
 msgid ""
 "Базовые поля поиска — ``id`` и ``_name``. Набор расширяется глобальной "
 "настройкой поиска и дополнительными полями компонента; по отдельному "
 "флагу добавляется ``middleName``. Для многословного поиска предусмотрена "
 "логика комбинирования имени, фамилии и отчества. Фактический набор полей "
 "зависит от конфигурации системы."
-msgstr "Basic search fields are ``id`` and ``_name``. Global search settings and extra component fields extend them; a separate flag adds ``middleName``. Multiword search combines first, last and middle names. Actual fields depend on system configuration."
+msgstr ""
+"Basic search fields are ``id`` and ``_name``. Global search settings and "
+"extra component fields extend them; a separate flag adds ``middleName``. "
+"Multiword search combines first, last and middle names. Actual fields "
+"depend on system configuration."
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:77
+#: orgstruct.rst:83
+msgid ""
+"Дополнительные поля компонента **Поиск пользователя: дополнительное поле "
+"(User search: extra fields)** (``userSearchExtraFields``) перечисляются "
+"через запятую и передаются в поиск вкладки **Все пользователи (All "
+"users)**. При поиске в дереве эти дополнительные поля компонента отдельно"
+" не передаются, поэтому набор полей на двух вкладках может различаться."
+msgstr "**User search: extra fields** (``userSearchExtraFields``) lists extra component fields comma-separated and passes them to **All users** search. Tree search does not separately receive these extra fields, so the two tabs may search different field sets."
+
+#: ../../settings_kb/interface/forms/form_components/components/select
+#: orgstruct.rst:85
 msgid ""
 "Подробно о вариантах расширения списка полей для поиска пользователей см."
 " :ref:`конфигурация компонента оргструктуры <orgstructure_config>`"
@@ -207,63 +232,76 @@ msgstr ""
 "see :ref:`orgstructure component configuration <orgstructure_config>`"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:80
+#: orgstruct.rst:88
 msgid "Возможность динамически задавать корневую группу"
 msgstr "Ability to dynamically set the root group"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:86
+#: orgstruct.rst:94
 msgid ""
-"Для динамического выбора корневой группы задайте выражение "
-"**Пользовательское значение корневой группы** (``customRootGroupName``). "
-"Результат нужно присвоить переменной ``value``. Например:"
-msgstr "To select the root group dynamically, set **Custom root group value** (``customRootGroupName``). Assign the result to ``value``. For example:"
+"Для динамического выбора корневой группы на вкладке **Кастомные "
+"(Custom)** задайте синхронное выражение **Пользовательское значение "
+"корневой группы (Custom value of root group)** (``customRootGroupName``)."
+" Строковый результат нужно присвоить переменной ``value`` в каждой ветке."
+" Например:"
+msgstr "For a dynamic root, set synchronous **Custom value of root group** (``customRootGroupName``) on **Custom**. Assign a string to ``value`` in every branch. For example:"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:96
+#: orgstruct.rst:104
 msgid ""
-"Выражение корневой группы вычисляется независимо от разрешённого типа "
-"полномочий. Настройки **Разрешенный тип полномочий**, **Разрешенный тип "
-"группы** и **Разрешенный подтип группы** определяют, какие элементы "
-"пользователь сможет выбрать."
-msgstr "The root group expression is evaluated independently of the allowed authority type. **Allowed authority type**, **Allowed group type** and **Allowed group subtype** determine selectable items."
+"Если выражение задано, его пустой результат не заменяется статической "
+"корневой группой. Возвращайте ``_orgstruct_home_`` явно, когда нужен "
+"стандартный корень. Статическое поле **Имя корневой группы (Root group "
+"name)** (``rootGroupName``) либо стандартный корень используются только "
+"при отсутствии текста выражения; ``Promise`` не ожидается."
+msgstr "If an expression is set, its empty result does not fall back to the static root. Return ``_orgstruct_home_`` explicitly for the standard root. Static **Root group name** (``rootGroupName``) or the standard root is used only when expression text is absent; ``Promise`` is not awaited."
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:100
+#: orgstruct.rst:106
+msgid ""
+"Выражение вычисляется независимо от разрешённого типа полномочий. "
+"Ограничения фильтрации выбора приведены выше. Корень вычисляется при "
+"отрисовке компонента, а уже открытое дерево сохраняет загруженные данные:"
+" немедленная смена дерева после любого изменения данных не гарантируется."
+" При настройке зависимого корня проверяйте перерисовку и повторное "
+"открытие окна в вашей форме."
+msgstr "The expression is evaluated independently of allowed authority type. Selection filtering limitations are listed above. The root is evaluated on render; an already open tree retains loaded data, so immediate changes after every data edit are not guaranteed. Test redrawing and reopening in your form when configuring a dependent root."
+
+#: ../../settings_kb/interface/forms/form_components/components/select
+#: orgstruct.rst:110
 msgid "Тип данных"
 msgstr "Data Type"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:107
+#: orgstruct.rst:117
 msgid ""
-"Настройка **\"Тип Данных\"** определяет формат данных, отправляемых на "
-"сервер при сохранении формы. Доступны два режима:"
-msgstr ""
-"The **\"Data Type\"** setting defines the format of data sent to the "
-"server when the form is saved. Two modes are available:"
+"На вкладке **Данные (Data)** настройка **Тип данных (Data type)** "
+"определяет формат данных, отправляемых на сервер при сохранении формы. "
+"Доступны два режима:"
+msgstr "On **Data**, **Data type** determines the format sent to the server when saving. Two modes are available:"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:115
+#: orgstruct.rst:125
 msgid "Режим"
 msgstr "Mode"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:116
+#: orgstruct.rst:126
 msgid "Описание"
 msgstr "Description"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:117
+#: orgstruct.rst:127
 msgid "Когда использовать"
 msgstr "When to use"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:118
-msgid "**Node Ref**"
+#: orgstruct.rst:128
+msgid "**Ссылка на запись (Node Ref)**"
 msgstr "**Node Ref**"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:119
+#: orgstruct.rst:129
 msgid ""
 "Сохраняет полную ссылку на сущность в формате :ref:`RecordRef<RecordRef>`"
 " (например, ``emodel/person@user``)"
@@ -272,67 +310,113 @@ msgstr ""
 "format (e.g., ``emodel/person@user``)"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:120
+#: orgstruct.rst:130
 msgid ""
 "Когда атрибут на сервере ожидает ссылку на запись, например ассоциацию с "
 "пользователем или группой"
-msgstr "When the server attribute expects a record reference, such as a user or group association"
+msgstr ""
+"When the server attribute expects a record reference, such as a user or "
+"group association"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:121
-msgid "**Authority**"
+#: orgstruct.rst:131
+msgid "**Идентификатор полномочия (Authority)**"
 msgstr "**Authority**"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:122
+#: orgstruct.rst:132
 msgid ""
 "Отправляет строковый идентификатор (например, ``user`` или "
 "``GROUP_my_group``)"
 msgstr "Sends a string identifier (e.g., ``user`` or ``GROUP_my_group``)"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:123
+#: orgstruct.rst:133
 msgid "Когда атрибут на сервере ожидает строковый идентификатор полномочия"
 msgstr "When the server attribute expects a string authority identifier"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:127
+#: orgstruct.rst:135
 msgid ""
-"Выбирайте формат в соответствии с типом атрибута на сервере. Компонент "
-"поддерживает оба режима; выбор не определяется только тем, является "
-"запись бизнес-сущностью или системным артефактом."
-msgstr "Choose the format according to the server attribute type. Both modes are supported; the choice is not determined solely by whether the record is a business entity or system artifact."
-
-#: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:130
-msgid "Прочее"
-msgstr "Other"
-
-#: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:133
-msgid "Текущий пользователь"
-msgstr "Current user"
+"По умолчанию используется **Ссылка на запись (Node Ref)** (``dataType: "
+"'nodeRef'``); ключ второго режима — ``authority``. При множественном "
+"выборе результат представляет собой массив значений, при одиночном — одно"
+" значение. Входные значения при загрузке формы дополнительно "
+"нормализуются через Records API."
+msgstr "The default is **Node Ref** (``dataType: 'nodeRef'``); the second mode key is ``authority``. Multiple selection returns an array; single selection returns one value. Incoming form values are additionally normalized through Records API."
 
 #: ../../settings_kb/interface/forms/form_components/components/select
 #: orgstruct.rst:139
 msgid ""
-"На вкладке :guilabel:`Кастомные` настройка **Текущий пользователь по "
-"умолчанию** заполняет пустое поле текущим пользователем. Она применяется "
-"к ещё не изменённому пользователем полю при создании записи (``CREATE``),"
-" вне режима чтения. Значение нормализуется в ссылку через Records API."
-msgstr "On :guilabel:`Custom`, **Current user by default** fills an empty field with the current user. It applies to a field not yet changed by the user during record creation (``CREATE``), outside read mode. The Records API normalizes the value to a reference."
+"Выбирайте формат в соответствии с типом атрибута на сервере. Компонент "
+"поддерживает оба режима; выбор не определяется только тем, является "
+"запись бизнес-сущностью или системным артефактом."
+msgstr ""
+"Choose the format according to the server attribute type. Both modes are "
+"supported; the choice is not determined solely by whether the record is a"
+" business entity or system artifact."
 
 #: ../../settings_kb/interface/forms/form_components/components/select
-#: orgstruct.rst:141
-msgid ""
-"На вкладке :guilabel:`Данные` в разделе **Пользовательские значения по "
-"умолчанию**:"
-msgstr "On the :guilabel:`Data` tab in the **Custom default values** section:"
+#: orgstruct.rst:142
+msgid "Прочее"
+msgstr "Other"
+
+#: ../../settings_kb/interface/forms/form_components/components/select
+#: orgstruct.rst:145
+msgid "Отображение выбранных значений"
+msgstr "Displaying selected values"
 
 #: ../../settings_kb/interface/forms/form_components/components/select
 #: orgstruct.rst:147
-msgid "указать:"
-msgstr "specify:"
+msgid ""
+"На вкладке **Вид (Display)** в поле **Выберите тип отображения (Select "
+"the display type)** доступны режимы **Стандартный (Default)**, "
+"**Разделённый линией (Line separated)** и **Тэги (Tags)** "
+"(``viewModeType``: ``default``, ``line-separated``, ``tags``). Исходный "
+"режим — стандартный. Настройка **Отобразить выбранное значение в виде "
+"текста. Значение по умолчанию — ссылка (Display selected value as a text."
+" Default value is link)** (``isSelectedValueAsText``) позволяет выводить "
+"выбранное значение текстом; по умолчанию она выключена."
+msgstr "On **Display**, **Select the display type** provides **Default**, **Line separated**, and **Tags** (``viewModeType``: ``default``, ``line-separated``, ``tags``). The initial mode is Default. **Display selected value as a text. Default value is link** (``isSelectedValueAsText``) displays the selection as text; it is off by default."
+
+#: ../../settings_kb/interface/forms/form_components/components/select
+#: orgstruct.rst:150
+msgid "Текущий пользователь"
+msgstr "Current user"
+
+#: ../../settings_kb/interface/forms/form_components/components/select
+#: orgstruct.rst:156
+msgid ""
+"На вкладке :guilabel:`Кастомные (Custom)` настройка **Текущий "
+"пользователь по умолчанию (Current user by default)** "
+"(``currentUserByDefault``) заполняет пустое поле текущим пользователем. "
+"По умолчанию выключена. Она применяется к ещё не изменённому "
+"пользователем полю при создании записи (``CREATE``), вне режима чтения. "
+"Для множественного поля формируется массив. Значение нормализуется в "
+"ссылку через Records API."
+msgstr "On :guilabel:`Custom`, **Current user by default** (``currentUserByDefault``) fills an empty field with the current user. Off by default. It applies to a field not yet changed by the user during record creation (``CREATE``), outside read mode. Multiple fields receive an array. The value is normalized to a reference through Records API."
+
+#: ../../settings_kb/interface/forms/form_components/components/select
+#: orgstruct.rst:158
+msgid ""
+"Альтернативный способ — выражение на вкладке :guilabel:`Данные (Data)` в "
+"разделе **Пользовательские значения по умолчанию (Custom Default "
+"Value)**. Его не требуется добавлять одновременно со встроенным флагом:"
+msgstr "Alternatively, use an expression in **Custom Default Value** on :guilabel:`Data`. It need not be added together with the built-in flag:"
+
+#: ../../settings_kb/interface/forms/form_components/components/select
+#: orgstruct.rst:164
+msgid "Например, для одиночного поля:"
+msgstr "For example, for a single-value field:"
+
+#: ../../settings_kb/interface/forms/form_components/components/select
+#: orgstruct.rst:170
+msgid ""
+"Это выражение само по себе не повторяет проверки ``CREATE``, "
+"неизменённого поля и режима чтения из встроенного флага. При "
+"необходимости задайте условия явно. Для множественного поля используйте "
+"массив, например ``value = [Citeck.constants.USERNAME];``."
+msgstr "This expression alone does not reproduce the built-in flag's ``CREATE``, unchanged-field, and read-mode checks. Add explicit conditions if needed. For a multiple field, use an array, such as ``value = [Citeck.constants.USERNAME];``."
 
 #~ msgid ""
 #~ "Для того чтобы дочерние группы скрытых"
@@ -422,3 +506,142 @@ msgstr "specify:"
 #~ "the current user is set by "
 #~ "default. Works only for forms in "
 #~ "record creation mode (CREATE)."
+
+#~ msgid ""
+#~ "**Отображать всех пользователей системы** -"
+#~ " в компоненте во вкладке **Все "
+#~ "пользователи** будут отображать все "
+#~ "пользователи, а не только пользователи "
+#~ "рабочего пространства."
+#~ msgstr ""
+#~ "**Show all system users** - in the"
+#~ " component, the **All users** tab "
+#~ "will display all users, not only "
+#~ "workspace users."
+
+#~ msgid ""
+#~ "**Таб по умолчанию: Все пользователи, По"
+#~ " уровням** - таб, показываемый по "
+#~ "умолчанию:"
+#~ msgstr "**Default tab: All users, By levels** - the tab shown by default:"
+
+#~ msgid ""
+#~ "**Разрешенный тип группы** - типы групп,"
+#~ " доступных для выбора. Работает в "
+#~ "случае, если **Разрешенный тип полномочий**"
+#~ " содержит **GROUP**. Можно указать "
+#~ "несколько групп через запятую."
+#~ msgstr ""
+#~ "**Allowed group type** - types of "
+#~ "groups available for selection. Works if"
+#~ " **Allowed authority type** contains "
+#~ "**GROUP**. Multiple groups can be "
+#~ "specified separated by commas."
+
+#~ msgid ""
+#~ "**Разрешенный подтип группы** - типы "
+#~ "подгрупп, доступных для выбора. Можно "
+#~ "указать несколько подгрупп через запятую. "
+#~ "Если поле заполнено, для выбора будут"
+#~ " доступны только те элементы, которые "
+#~ "проходят фильтр по этому полю, остальные"
+#~ " группы выбрать нельзя."
+#~ msgstr ""
+#~ "**Allowed group subtype** - types of "
+#~ "subgroups available for selection. Multiple"
+#~ " subgroups can be specified separated "
+#~ "by commas. If this field is "
+#~ "filled, only elements that pass the "
+#~ "filter for this field will be "
+#~ "available for selection; other groups "
+#~ "cannot be selected."
+
+#~ msgid ""
+#~ "**Исключить группы по идентификатору** -  "
+#~ "список групп, перечисленных через запятую, "
+#~ "для фильтрации по имени . Группы, "
+#~ "добавленные в это поле, и все их"
+#~ " дочерние элементы не отображаются в "
+#~ "оргструктуре"
+#~ msgstr ""
+#~ "**Exclude groups by ID** - a "
+#~ "comma-separated list of groups for "
+#~ "filtering by name. Groups added to "
+#~ "this field and all their child "
+#~ "elements are not displayed in the "
+#~ "org structure"
+
+#~ msgid ""
+#~ "Скрытие ветки дерева и исключение её "
+#~ "элементов из результатов поиска — разные"
+#~ " настройки. Обработку шаблонов имён и "
+#~ "исключение дочерних элементов из поиска "
+#~ "следует согласовать с серверной конфигурацией:"
+#~ " сам компонент не разбирает нотации "
+#~ "``GROUP_NAME/*`` и ``GROUP_NAME/**`` как "
+#~ "правила глубины вложенности."
+#~ msgstr ""
+#~ "Hiding a tree branch and excluding "
+#~ "its items from search results are "
+#~ "separate settings. Coordinate name patterns"
+#~ " and descendant exclusion with server "
+#~ "configuration: the component does not "
+#~ "interpret ``GROUP_NAME/*`` or ``GROUP_NAME/**`` "
+#~ "as nesting depth rules."
+
+#~ msgid ""
+#~ "**Исключить группы по типу или подтипу**"
+#~ " - список групп, перечисленных через "
+#~ "запятую, для фильтрации по типу. "
+#~ "Элементы, соответствующие этим типам, не "
+#~ "отображаются в оргструктуре."
+#~ msgstr ""
+#~ "**Exclude groups by type or subtype**"
+#~ " - a comma-separated list of "
+#~ "groups for filtering by type. Elements"
+#~ " matching these types are not "
+#~ "displayed in the org structure."
+
+#~ msgid ""
+#~ "Вкладка **Кастомные** - **«Искать во "
+#~ "всех группах»**. По умолчанию  выключена."
+#~ msgstr "**Custom** tab - **«Search in all groups»**. Disabled by default."
+
+#~ msgid ""
+#~ "**Выключена** — всё как раньше: поиск"
+#~ " находит группы и пользователей только "
+#~ "внутри корневой группы оргструктуры "
+#~ "(_orgstruct_home_)."
+#~ msgstr ""
+#~ "**Disabled** — everything works as "
+#~ "before: search finds groups and users"
+#~ " only within the root group of "
+#~ "the org structure (_orgstruct_home_)."
+
+#~ msgid ""
+#~ "Выражение корневой группы вычисляется "
+#~ "независимо от разрешённого типа полномочий."
+#~ " Настройки **Разрешенный тип полномочий**, "
+#~ "**Разрешенный тип группы** и **Разрешенный "
+#~ "подтип группы** определяют, какие элементы "
+#~ "пользователь сможет выбрать."
+#~ msgstr ""
+#~ "The root group expression is evaluated"
+#~ " independently of the allowed authority "
+#~ "type. **Allowed authority type**, **Allowed"
+#~ " group type** and **Allowed group "
+#~ "subtype** determine selectable items."
+
+#~ msgid "**Node Ref**"
+#~ msgstr "**Node Ref**"
+
+#~ msgid "**Authority**"
+#~ msgstr "**Authority**"
+
+#~ msgid ""
+#~ "На вкладке :guilabel:`Данные` в разделе "
+#~ "**Пользовательские значения по умолчанию**:"
+#~ msgstr "On the :guilabel:`Data` tab in the **Custom default values** section:"
+
+#~ msgid "указать:"
+#~ msgstr "specify:"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-02 19:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -47,8 +47,14 @@ msgstr ""
 "variables, Docker Compose, Helm chart, or another configuration method."
 
 #: ../../settings_kb/notifications/settings.rst:12
-msgid "Ниже пример настройки для mail.ru."
-msgstr "Below is a configuration example for mail.ru."
+msgid ""
+"Ниже пример для Почты Mail: ``smtp.mail.ru``, порт ``465``, SSL/TLS — "
+"согласно `инструкции провайдера "
+"<https://help.mail.ru/mail/login/mailer/>`_. Вместо ``user@mail.ru`` "
+"укажите свой адрес, а вместо ``REPLACE_WITH_APP_PASSWORD`` — `пароль для "
+"внешнего приложения <https://help.mail.ru/mail/faq/password/external/>`_."
+" Обычный пароль ящика для такого подключения не подходит."
+msgstr "The example below is for Mail: ``smtp.mail.ru``, port ``465``, SSL/TLS — following the `provider instructions <https://help.mail.ru/mail/login/mailer/>`_. Replace ``user@mail.ru`` with your address and ``REPLACE_WITH_APP_PASSWORD`` with an `external application password <https://help.mail.ru/mail/faq/password/external/>`_. The regular mailbox password is unsuitable for this connection."
 
 #: ../../settings_kb/notifications/settings.rst
 msgid "application.yml"
@@ -58,24 +64,65 @@ msgstr "application.yml"
 msgid "Переменные окружения"
 msgstr "Environment Variables"
 
-#: ../../settings_kb/notifications/settings.rst:51
+#: ../../settings_kb/notifications/settings.rst:58
+msgid ""
+"В стандартном `Spring Boot binding <https://docs.spring.io/spring-"
+"boot/reference/features/external-config.html#features.external-config"
+".typesafe-configuration-properties.relaxed-binding.environment-"
+"variables>`_ точки заменяются подчёркиваниями, а дефисы удаляются. "
+"Поэтому ``ecos-notifications.email.from.fixed`` соответствует "
+"``ECOSNOTIFICATIONS_EMAIL_FROM_FIXED``. Дополнительные соглашения об "
+"именах переменных могут задаваться конфигурацией конкретного "
+"развёртывания."
+msgstr "In standard `Spring Boot binding <https://docs.spring.io/spring-boot/reference/features/external-config.html#features.external-config.typesafe-configuration-properties.relaxed-binding.environment-variables>`_, dots become underscores and hyphens are removed. Thus, ``ecos-notifications.email.from.fixed`` maps to ``ECOSNOTIFICATIONS_EMAIL_FROM_FIXED``. Additional variable naming conventions may be defined by a specific deployment configuration."
+
+#: ../../settings_kb/notifications/settings.rst:60
+msgid ""
+"Для другого SMTP-сервера используйте параметры своего провайдера. Если "
+"сервер требует порт ``587`` с STARTTLS, задайте "
+"``spring.mail.properties.mail.smtp.starttls.enable=true`` и "
+"``starttls.required=true``, а ``ssl.enable`` выключите. Не смешивайте "
+"этот режим с SSL/TLS-подключением на порту ``465``."
+msgstr "For another SMTP server, use your provider's settings. If it requires port ``587`` with STARTTLS, set ``spring.mail.properties.mail.smtp.starttls.enable=true`` and ``starttls.required=true``, and disable ``ssl.enable``. Do not mix this mode with SSL/TLS on port ``465``."
+
+#: ../../settings_kb/notifications/settings.rst:62
+msgid ""
+"Параметры ``spring.mail.*`` задают SMTP-подключение, а настройки "
+"**Отправителя / Sender** в интерфейсе определяют, какие уведомления через"
+" него обрабатываются. Проверьте активность ``default-email-sender`` в "
+"журнале :ref:`Отправители<senders>`."
+msgstr "``spring.mail.*`` parameters configure SMTP connectivity, while interface **Sender** settings determine which notifications it processes. Check that ``default-email-sender`` is active in :ref:`Senders <senders>`."
+
+#: ../../settings_kb/notifications/settings.rst:65
 msgid "Выбор исходящего адреса"
 msgstr "Selecting the sender address"
 
-#: ../../settings_kb/notifications/settings.rst:53
+#: ../../settings_kb/notifications/settings.rst:67
 msgid ""
 "Параметр ``ecos-notifications.email.from.fixed`` заменяет From любого "
 "email-уведомления, включая адрес, заданный в BPMN. Если ``fixed`` пустой,"
 " для пустого From сообщения используется ``from.default``, а для "
 "непустого нормализованного адреса применяется ``from.mapping``. Эти "
 "настройки относятся к блоку ``ecos-notifications.email``."
-msgstr "``ecos-notifications.email.from.fixed`` replaces From on every email, including BPMN-specified addresses. If ``fixed`` is empty, empty message From uses ``from.default``; nonempty normalized addresses use ``from.mapping``. These settings belong to ``ecos-notifications.email``."
+msgstr ""
+"``ecos-notifications.email.from.fixed`` replaces From on every email, "
+"including BPMN-specified addresses. If ``fixed`` is empty, empty message "
+"From uses ``from.default``; nonempty normalized addresses use "
+"``from.mapping``. These settings belong to ``ecos-notifications.email``."
 
-#: ../../settings_kb/notifications/settings.rst:56
+#: ../../settings_kb/notifications/settings.rst:69
+msgid ""
+"``spring.mail.username`` — имя входа на SMTP-сервер; оно само по себе не "
+"задаёт From уведомления. В примере выше From явно закреплён через "
+"``fixed``. Если ``fixed`` пуст, ``mapping`` не содержит исходный адрес, а"
+" From сообщения непустой, используется этот исходный адрес."
+msgstr "``spring.mail.username`` is the SMTP login; it does not itself set notification From. The example above explicitly fixes From using ``fixed``. If ``fixed`` is empty, ``mapping`` lacks the original address, and message From is nonempty, that original address is used."
+
+#: ../../settings_kb/notifications/settings.rst:72
 msgid "Параметры, влияющие на повторные отправки"
 msgstr "Parameters Affecting Retries"
 
-#: ../../settings_kb/notifications/settings.rst:58
+#: ../../settings_kb/notifications/settings.rst:74
 msgid ""
 "Помимо параметров подключения, поведение микросервиса при сбоях отправки "
 "задаётся блоком ``ecos-notifications.retry`` — см. :ref:`повторные "
@@ -85,7 +132,7 @@ msgstr ""
 "send failures is set by the ``ecos-notifications.retry`` block — see "
 ":ref:`retry attempts <notifications-label>`."
 
-#: ../../settings_kb/notifications/settings.rst:61
+#: ../../settings_kb/notifications/settings.rst:77
 msgid ""
 "Значения по умолчанию рассчитаны на типовой сценарий, менять их обычно не"
 " требуется."
@@ -93,52 +140,89 @@ msgstr ""
 "The default values are designed for a typical scenario; changing them is "
 "usually not required."
 
-#: ../../settings_kb/notifications/settings.rst:63
+#: ../../settings_kb/notifications/settings.rst:79
 msgid ""
 "Некорректные значения параметров retry могут остановить запуск. "
 "Несоответствие времени аренды размеру пачки и SMTP-таймаутам "
 "диагностируется предупреждением и не исправляется автоматически."
-msgstr "Invalid retry values may prevent startup. A lease duration inconsistent with batch size and SMTP timeouts produces a warning and is not automatically corrected."
-
-#: ../../settings_kb/notifications/settings.rst:67
-msgid ""
-"Следующие SMTP-параметры важны для корректной работы повторов — "
-"переопределять их значения по умолчанию не рекомендуется:"
 msgstr ""
-"The following SMTP parameters are important for retries to work correctly"
-" — overriding their default values is not recommended:"
+"Invalid retry values may prevent startup. A lease duration inconsistent "
+"with batch size and SMTP timeouts produces a warning and is not "
+"automatically corrected."
 
-#: ../../settings_kb/notifications/settings.rst:87
+#: ../../settings_kb/notifications/settings.rst:83
+msgid ""
+"В поставке ecos-notifications заданы конечные SMTP-таймауты ``10000`` мс "
+"и ``sendpartial: true``. При изменении таймаутов учитывайте время аренды "
+"и размер пачки повторов. Значение ``0`` не задаёт конечный таймаут; "
+"сохраняйте положительные значения."
+msgstr "ecos-notifications ships with finite SMTP timeouts of ``10000`` ms and ``sendpartial: true``. When changing timeouts, consider the retry lease time and batch size. ``0`` does not set a finite timeout; retain positive values."
+
+#: ../../settings_kb/notifications/settings.rst:104
 msgid "Параметр"
 msgstr "Parameter"
 
-#: ../../settings_kb/notifications/settings.rst:88
+#: ../../settings_kb/notifications/settings.rst:105
 msgid "Описание"
 msgstr "Description"
 
-#: ../../settings_kb/notifications/settings.rst:89
+#: ../../settings_kb/notifications/settings.rst:106
 msgid "``connectiontimeout``, ``timeout``, ``writetimeout``"
 msgstr "``connectiontimeout``, ``timeout``, ``writetimeout``"
 
-#: ../../settings_kb/notifications/settings.rst:90
+#: ../../settings_kb/notifications/settings.rst:107
 msgid ""
-"Таймауты обязательно должны быть конечными: иначе зависшее соединение "
-"заблокирует уведомление на всё время ожидания ответа сервера."
-msgstr ""
-"Timeouts must always be finite: otherwise a hung connection will block "
-"the notification for the entire time it waits for a server response."
+"Таймауты подключения, чтения и записи соответственно, в миллисекундах. "
+"Должны быть конечными: иначе зависшее соединение может надолго занять "
+"обработчик отправки."
+msgstr "Connection, read, and write timeouts, respectively, in milliseconds. They must be finite; otherwise, a stalled connection can occupy the sending handler for a long time."
 
-#: ../../settings_kb/notifications/settings.rst:92
+#: ../../settings_kb/notifications/settings.rst:108
 msgid "``sendpartial``"
 msgstr "``sendpartial``"
 
-#: ../../settings_kb/notifications/settings.rst:93
+#: ../../settings_kb/notifications/settings.rst:109
 msgid ""
 "Доставлять письмо принявшим его получателям вместо отмены отправки "
-"целиком, если часть адресов отклонена сервером."
-msgstr ""
-"Deliver the email to the recipients who accepted it instead of cancelling"
-" the entire send if some addresses are rejected by the server."
+"целиком, если часть адресов отклонена сервером. При обнаруженном "
+"частичном принятии уведомление получает SENT с примечанием об отклонённых"
+" адресах; автоматического повтора для них не будет. Подробнее — "
+":ref:`Уведомления<notifications-label>`."
+msgstr "Deliver to recipients who accepted the email rather than canceling the entire send if the server rejects some addresses. When partial acceptance is detected, the notification becomes SENT with a note about rejected addresses; they will not be retried automatically. See :ref:`Notifications <notifications-label>`."
 
 #~ msgid "Или то же самое через **переменные окружения**:"
 #~ msgstr "Or the same via **environment variables**:"
+
+#~ msgid "Ниже пример настройки для mail.ru."
+#~ msgstr "Below is a configuration example for mail.ru."
+
+#~ msgid ""
+#~ "Следующие SMTP-параметры важны для корректной"
+#~ " работы повторов — переопределять их "
+#~ "значения по умолчанию не рекомендуется:"
+#~ msgstr ""
+#~ "The following SMTP parameters are "
+#~ "important for retries to work correctly"
+#~ " — overriding their default values is"
+#~ " not recommended:"
+
+#~ msgid ""
+#~ "Таймауты обязательно должны быть конечными:"
+#~ " иначе зависшее соединение заблокирует "
+#~ "уведомление на всё время ожидания ответа"
+#~ " сервера."
+#~ msgstr ""
+#~ "Timeouts must always be finite: "
+#~ "otherwise a hung connection will block"
+#~ " the notification for the entire time"
+#~ " it waits for a server response."
+
+#~ msgid ""
+#~ "Доставлять письмо принявшим его получателям"
+#~ " вместо отмены отправки целиком, если "
+#~ "часть адресов отклонена сервером."
+#~ msgstr ""
+#~ "Deliver the email to the recipients "
+#~ "who accepted it instead of cancelling"
+#~ " the entire send if some addresses"
+#~ " are rejected by the server."
