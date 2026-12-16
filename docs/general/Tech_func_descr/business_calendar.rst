@@ -133,7 +133,9 @@
    :width: 800
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/calendar/calendar_4.png
    :width: 500

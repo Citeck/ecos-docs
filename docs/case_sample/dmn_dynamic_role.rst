@@ -44,7 +44,9 @@
    :width: 400
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/dmn_dynamic_role/03.png
    :width: 500
@@ -108,7 +110,9 @@
    :width: 200
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/dmn_dynamic_role/08.png
    :width: 500
@@ -192,7 +196,9 @@
       :width: 400
       :align: center
 
-   |
+   .. raw:: html
+
+      <div style="height: 1.5rem;"></div>
 
    .. image:: _static/dmn_dynamic_role/org_3.png
       :width: 500

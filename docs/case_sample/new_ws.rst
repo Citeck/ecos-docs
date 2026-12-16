@@ -52,7 +52,9 @@
    :width: 500
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. note::
 
@@ -62,7 +64,9 @@
    :width: 500
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Нажмите **Создать**.
 
@@ -75,7 +79,9 @@
    :width: 750
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Участники пространства могут:
 

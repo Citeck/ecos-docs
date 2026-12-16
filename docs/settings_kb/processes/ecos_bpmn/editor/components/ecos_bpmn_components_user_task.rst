@@ -325,7 +325,9 @@
    :width: 500
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/user_task/56_5.png
    :width: 500
@@ -343,7 +345,9 @@
    :width: 700
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. list-table::
       :widths: 5 10

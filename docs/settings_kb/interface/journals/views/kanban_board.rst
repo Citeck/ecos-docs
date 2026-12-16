@@ -20,7 +20,9 @@
    :width: 700
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/kanban/KB16.png
    :width: 600

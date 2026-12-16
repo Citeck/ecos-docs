@@ -302,7 +302,9 @@
       :width: 600
       :align: center 
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/service_desk/desk_12.png
       :width: 600

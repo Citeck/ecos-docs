@@ -34,7 +34,9 @@
     :width: 400
     :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Доступные действия со снэпшотами:
 

@@ -60,7 +60,9 @@
        :width: 300
        :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. grid:: 1
    :gutter: 2
@@ -148,7 +150,9 @@
        :width: 300
        :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. grid:: 1
    :gutter: 2

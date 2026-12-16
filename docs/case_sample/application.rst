@@ -26,7 +26,9 @@
    :width: 700
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Нажмите **+ — Создать приложение**:
 
@@ -34,13 +36,17 @@
    :width: 500
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/app/App_3.png
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 В открывшейся форме заполните поля:
 
@@ -55,7 +61,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Нажмите **Сохранить**.
 
@@ -77,7 +85,9 @@
    :width: 500
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. seealso::
 

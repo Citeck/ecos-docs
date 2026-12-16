@@ -1104,7 +1104,9 @@
        :width: 500
        :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
  .. image:: _static/offer/bmpn35_1.png
        :width: 500
@@ -1142,7 +1144,9 @@
        :width: 600
        :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
  .. image:: _static/offer/bmpn11_1.png
        :width: 600
@@ -1297,7 +1301,9 @@
        :width: 600
        :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
  .. image:: _static/offer/bmpn26.png
        :width: 600

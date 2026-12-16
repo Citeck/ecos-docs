@@ -17,7 +17,9 @@
       :width: 500
       :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/business_rule_task/b_rule_2.png
       :width: 400

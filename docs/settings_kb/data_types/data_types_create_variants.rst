@@ -75,7 +75,9 @@
       :width: 600
       :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/create_full_1.png
       :width: 300

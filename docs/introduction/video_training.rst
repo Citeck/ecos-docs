@@ -25,7 +25,9 @@
     </iframe>
     </div>
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 2 день. Бизнес-процесс
 -----------------------------
@@ -47,7 +49,9 @@
     </iframe>
     </div>
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 3 день. Расширенный функционал
 --------------------------------
@@ -67,4 +71,6 @@
     </iframe>
     </div>
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>

@@ -105,7 +105,9 @@
        :width: 500
        :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/worklog/worklog_9.png
        :width: 500

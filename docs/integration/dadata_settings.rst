@@ -186,7 +186,9 @@ DaData. Настройка и техническое описание
      :width: 700
      :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: /introduction/functions/_static/client_360/dadata_02.png
      :width: 500

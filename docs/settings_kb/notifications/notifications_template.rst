@@ -523,7 +523,9 @@ map ключ: значение, где ключ – имя переменной,
         :width: 600
         :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/template/notifications_template_image_2.png
         :width: 400

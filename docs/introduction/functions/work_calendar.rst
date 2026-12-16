@@ -25,7 +25,9 @@
        :width: 700
        :align: center 
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
  .. image:: _static/work_calendar/calendar_4.png
        :width: 500
@@ -120,7 +122,9 @@
        :width: 700
        :align: center 
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
  .. image:: _static/work_calendar/calendar_2.png
        :width: 500
