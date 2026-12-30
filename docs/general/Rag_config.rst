@@ -381,6 +381,119 @@
 Значения порога сходства в параметрах ``citeck.rag.search.default-threshold`` и ``citeck.ai.rag.search.threshold`` подобраны под модель по умолчанию. Другая модель может давать иные оценки сходства для тех же текстов, поэтому после смены модели проверьте порог на контрольных запросах.
 
 
+.. _rag-local-embedding:
+
+Локальная модель эмбеддингов
+----------------------------------------------------------------
+
+Если тексты нельзя отправлять во внешний сервис, используйте готовый контейнер ``citeck-embd-sidecar`` с моделью Giga-Embeddings-instruct-480M. Веса модели находятся в образе ``harbor.citeck.ru/community/embd-sidecar``. Видеокарта и доступ в интернет контейнеру не нужны.
+
+**Сколько экземпляров запускать**
+
+Рекомендуются два экземпляра одного образа: первый строит индекс, второй обслуживает поиск. Общий экземпляр ставит поисковый запрос в очередь за пакетами индексации. Во время полной переиндексации ожидание превышает 10 секунд (``citeck.rag.embedding.query-timeout``), и семантический поиск не отвечает. Одного экземпляра достаточно, если такой перерыв допустим.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 25 45
+   :class: tight-table
+
+   * - Экземпляр
+     - Память
+     - Процессор
+   * - Индексация
+     - 2 ГБ
+     - 3 ядра, ``THREADS=3``
+   * - Поиск
+     - 2 ГБ
+     - 1 ядро, ``THREADS=1``
+
+На серверах x86 процессор должен поддерживать AVX2. Образ занимает около 2,3 ГБ на диске. Длительность полной переиндексации зависит от процессора: на Intel Core i9-9980HK два экземпляра на четырёх потоках обрабатывают около 190 токенов в секунду, то есть 3500 фрагментов документации примерно за 1,5 часа.
+
+**Параметры rag**
+
+.. code-block:: yaml
+
+    citeck:
+      rag:
+        embedding:
+          base-url: http://local-embedding:8080
+          query-base-url: http://local-embedding-query:8080
+          model: giga-embeddings-480m-0826
+          dimensions: 1024
+          format: giga
+          version: q8_0
+          api-key: ""
+          probe-interval: PT1M
+        proxy:
+          enabled: false
+        search:
+          default-threshold: 0.25
+
+- ``query-base-url`` — адрес экземпляра для поиска. Если экземпляр один, оставьте значение пустым.
+- ``api-key`` — пустое значение, чтобы ключ внешнего провайдера не передавался в контейнер.
+- ``proxy.enabled`` — прокси применяется ко всем запросам эмбеддингов, а локальный адрес через него обычно недоступен.
+- ``default-threshold`` — порог для этой модели ниже, чем для модели по умолчанию. То же значение задайте в ``citeck.ai.rag.search.threshold`` приложения ``ai``.
+
+После подключения контейнера и после возврата к прежней модели выполните полную переиндексацию всех источников. До её окончания семантический поиск не находит документы: см. :ref:`Обновление эмбеддингов <rag-embedding-freshness>`.
+
+**Запуск в Kubernetes**
+
+Пример экземпляра для индексации. Для поиска создайте такой же ``Deployment`` и ``Service`` с именем ``local-embedding-query``, значением ``THREADS`` ``1`` и запросом одного ядра.
+
+.. code-block:: yaml
+
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: local-embedding
+    spec:
+      replicas: 1
+      selector:
+        matchLabels: {app: local-embedding}
+      template:
+        metadata:
+          labels: {app: local-embedding}
+        spec:
+          containers:
+            - name: local-embedding
+              image: harbor.citeck.ru/community/embd-sidecar:<версия>
+              env:
+                - {name: THREADS, value: "3"}
+              ports:
+                - containerPort: 8080
+              resources:
+                requests: {cpu: "3", memory: 2Gi}
+                limits: {memory: 2Gi}
+              startupProbe:
+                httpGet: {path: /health, port: 8080}
+                periodSeconds: 10
+                failureThreshold: 30
+              readinessProbe:
+                httpGet: {path: /health, port: 8080}
+                timeoutSeconds: 5
+              livenessProbe:
+                httpGet: {path: /health, port: 8080}
+                periodSeconds: 30
+                timeoutSeconds: 5
+                failureThreshold: 5
+    ---
+    apiVersion: v1
+    kind: Service
+    metadata:
+      name: local-embedding
+    spec:
+      selector: {app: local-embedding}
+      ports:
+        - port: 8080
+
+Контейнер не проверяет, кто к нему обращается, поэтому не публикуйте его порт за пределами кластера.
+
+**Если контейнер не запускается**
+
+Перед открытием порта контейнер сверяет векторы модели с эталонными. Если они не совпали или модель не загрузилась, контейнер завершается, а причина записана в его журнале после слов ``NOT STARTED``.
+
+
+
 Records API
 ----------------------------------------------------------------
 
