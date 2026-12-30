@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Citeck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 19:08+0300\n"
+"POT-Creation-Date: 2026-12-30 00:31+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -40,7 +40,7 @@ msgid "Поле"
 msgstr "Field"
 
 #: ../../integration/mango/functions.rst:23
-#: ../../integration/mango/functions.rst:343
+#: ../../integration/mango/functions.rst:352
 msgid "Описание"
 msgstr "Description"
 
@@ -558,14 +558,25 @@ msgid ""
 " при повторе, но не гарантирует уникальность при параллельной обработке "
 "или неопределённом исходе сетевого вызова (см. "
 ":ref:`mango_known_issues`)."
-msgstr "The lead and Call activity are submitted in a single record mutation request linked through an alias, so the server creates them in one transaction. Before creation, the route searches again for an activity by call ID and reuses one if found. This reduces the risk of partial creation and duplicates on retries, but does not guarantee uniqueness during concurrent processing or an uncertain network call outcome (see :ref:`mango_known_issues`)."
+msgstr ""
+"The lead and Call activity are submitted in a single record mutation "
+"request linked through an alias, so the server creates them in one "
+"transaction. Before creation, the route searches again for an activity by"
+" call ID and reuses one if found. This reduces the risk of partial "
+"creation and duplicates on retries, but does not guarantee uniqueness "
+"during concurrent processing or an uncertain network call outcome (see "
+":ref:`mango_known_issues`)."
 
 #: ../../integration/mango/functions.rst:171
 msgid ""
 "Номер попадает в контакты лида, поэтому следующий звонок с того же номера"
 " может найти уже созданный лид. Это предполагает, что ``phoneDigits`` "
 "вычислен, лид входит в окно поиска и не переведён в исключаемый статус."
-msgstr "The number is added to the lead's contacts, so the next call from the same number may find the existing lead. This assumes that ``phoneDigits`` has been calculated, the lead is within the search window, and it has not been moved to an excluded status."
+msgstr ""
+"The number is added to the lead's contacts, so the next call from the "
+"same number may find the existing lead. This assumes that ``phoneDigits``"
+" has been calculated, the lead is within the search window, and it has "
+"not been moved to an excluded status."
 
 #: ../../integration/mango/functions.rst:176
 msgid "Активность «Звонок» в карточке сделки или лида"
@@ -581,7 +592,15 @@ msgid ""
 "активностей сделки или лида. Карточка звонка — это карточка той же "
 "активности; ссылка «Открыть карточку звонка →» на неё хранится в HTML "
 "поля ``text`` активности."
-msgstr "In the normal sequential scenario, an incoming answered call from an identified number creates one Call activity (``call-activity``); repeated notifications look for it by the ``mango://entry/<entry_id>`` call identifier. Concurrent processing may cause duplicates (see :ref:`mango_known_issues`). The activity is displayed in the deal or lead activities widget. The call card is the card of the same activity; the Open call card → link to it is stored in the HTML of the activity's ``text`` field."
+msgstr ""
+"In the normal sequential scenario, an incoming answered call from an "
+"identified number creates one Call activity (``call-activity``); repeated"
+" notifications look for it by the ``mango://entry/<entry_id>`` call "
+"identifier. Concurrent processing may cause duplicates (see "
+":ref:`mango_known_issues`). The activity is displayed in the deal or lead"
+" activities widget. The call card is the card of the same activity; the "
+"Open call card → link to it is stored in the HTML of the activity's "
+"``text`` field."
 
 #: ../../integration/mango/functions.rst:185
 msgid "Что заполняется"
@@ -838,7 +857,12 @@ msgid ""
 ":ref:`mango_delivery_limits`). Если аудиозапись этого звонка уже "
 "сохранена (статус ``completed``), повторное уведомление ничего не "
 "загружает."
-msgstr "A recording notification never creates an activity by itself. If the call activity is not found, the notification is discarded (see :ref:`mango_delivery_limits`). If the recording of this call has already been saved (status ``completed``), a repeated notification downloads nothing."
+msgstr ""
+"A recording notification never creates an activity by itself. If the call"
+" activity is not found, the notification is discarded (see "
+":ref:`mango_delivery_limits`). If the recording of this call has already "
+"been saved (status ``completed``), a repeated notification downloads "
+"nothing."
 
 #: ../../integration/mango/functions.rst:255
 msgid ""
@@ -850,7 +874,16 @@ msgid ""
 "recordings-dlq``. Это правило действует только для скачивания Mango: HTTP"
 " 404 сервиса распознавания считается постоянной ошибкой. Пока повтор уже "
 "ожидает в очереди, подавать то же уведомление вручную не требуется."
-msgstr "The file may become available through the API later than the notification itself. Therefore, an HTTP 404 when downloading from MANGO OFFICE is treated as a temporary error: the call remains in processing, and the route schedules delayed retries after 1, 2, 5, 10, and 30 minutes. When the retry budget is exhausted, ``download-failed`` is set and the message goes to ``mango-recordings-dlq``. This rule applies only to Mango downloads: an HTTP 404 from the recognition service is treated as a permanent error. While a retry is already queued, there is no need to resubmit the same notification manually."
+msgstr ""
+"The file may become available through the API later than the notification"
+" itself. Therefore, an HTTP 404 when downloading from MANGO OFFICE is "
+"treated as a temporary error: the call remains in processing, and the "
+"route schedules delayed retries after 1, 2, 5, 10, and 30 minutes. When "
+"the retry budget is exhausted, ``download-failed`` is set and the message"
+" goes to ``mango-recordings-dlq``. This rule applies only to Mango "
+"downloads: an HTTP 404 from the recognition service is treated as a "
+"permanent error. While a retry is already queued, there is no need to "
+"resubmit the same notification manually."
 
 #: ../../integration/mango/functions.rst:260
 msgid "Распознавание речи"
@@ -858,13 +891,12 @@ msgstr "Speech recognition"
 
 #: ../../integration/mango/functions.rst:262
 msgid ""
-"Загруженный файл передаётся сервису распознавания речи ``citeck-stt-"
-"sidecar`` (см. :ref:`mango_stt_service`). Язык распознавания — русский. В"
-" активность записываются:"
-msgstr ""
-"The downloaded file is passed to the ``citeck-stt-sidecar`` speech "
-"recognition service (see :ref:`mango_stt_service`). The recognition "
-"language is Russian. The following is written to the activity:"
+"Загруженный файл передаётся напрямую сервису ``citeck-stt-sidecar`` с "
+"моделью GigaAM v4 (``v4_ctc``), которая добавляет пунктуацию и "
+"нормализует текст (см. :ref:`mango_stt_service`). Перед распознаванием "
+"ffmpeg преобразует аудио в WAV 16 кГц, моно. Язык распознавания — "
+"русский. В активность записываются:"
+msgstr "The downloaded file is sent directly to ``citeck-stt-sidecar`` using GigaAM v4 (``v4_ctc``), which adds punctuation and normalizes text (see :ref:`mango_stt_service`). Before recognition, ffmpeg converts audio to 16 kHz mono WAV. The recognition language is Russian. The activity stores:"
 
 #: ../../integration/mango/functions.rst:264
 msgid "**полный текст** разговора;"
@@ -874,15 +906,10 @@ msgstr "the **full text** of the conversation;"
 msgid ""
 "**текст по репликам** в виде строк «``SPEAKER_00: …``», «``SPEAKER_01: "
 "…``». Метки обозначают говорящих условно, это не имена сотрудника и "
-"клиента. Реплики разделяются по говорящим, только если в сервисе включена"
-" диаризация. Если сервис не вернул реплик, в это поле записывается полный"
-" текст;"
-msgstr ""
-"**text by speaker turns** as lines \"``SPEAKER_00: …``\", \"``SPEAKER_01:"
-" …``\". The labels identify speakers conventionally; they are not the "
-"names of the employee and the customer. Turns are split by speaker only "
-"if diarization is enabled in the service. If the service returned no "
-"turns, the full text is written to this field;"
+"клиента. При недоступной модели диаризации используется одна метка "
+"``SPEAKER_00``. Если сервис не вернул фрагментов, в это поле записывается"
+" полный текст;"
+msgstr "**speaker-labeled text** as lines such as ``SPEAKER_00: …`` and ``SPEAKER_01: …``. Labels identify speakers provisionally; they are not employee or customer names. If the diarization model is unavailable, the single label ``SPEAKER_00`` is used. If the service returns no segments, this field contains the full text;"
 
 #: ../../integration/mango/functions.rst:266
 msgid ""
@@ -895,12 +922,26 @@ msgstr ""
 "that also fails, the duration is not filled in."
 
 #: ../../integration/mango/functions.rst:268
-msgid "Ожидание ответа сервиса распознавания ограничено 30 минутами."
-msgstr ""
-"Waiting for a response from the speech recognition service is limited to "
-"30 minutes."
+msgid ""
+"Длинная запись разбивается на неперекрывающиеся фрагменты до 25 секунд с "
+"поиском тихого участка для разреза; последний фрагмент может быть короче."
+" Каждому распознанному фрагменту назначается говорящий с наибольшим "
+"временным пересечением по результатам pyannote. Поэтому границы "
+"фрагментов и смена меток не являются точной разметкой отдельных реплик: в"
+" одном фрагменте может оказаться речь нескольких участников."
+msgstr "Long recordings are split into nonoverlapping chunks of up to 25 seconds, seeking a quiet point for each split; the last chunk may be shorter. Each recognized chunk is assigned the speaker with the greatest time overlap in the pyannote results. Chunk boundaries and label changes therefore do not precisely mark individual utterances: one chunk may contain speech from multiple participants."
 
 #: ../../integration/mango/functions.rst:270
+msgid ""
+"Ожидание ответа сервиса распознавания ограничено 30 минутами. По "
+"умолчанию STT обрабатывает одну запись одновременно "
+"(``STT_MAX_CONCURRENCY=1``), а остальные запросы ждут в его пуле потоков;"
+" это ожидание тоже расходует время запроса. При этом ``/health`` "
+"продолжает отвечать. Два потребителя очереди ``mango-recordings`` не "
+"означают два одновременных распознавания в STT."
+msgstr "The recognition service response timeout is 30 minutes. By default, STT processes one recording at a time (``STT_MAX_CONCURRENCY=1``), while other requests wait in its thread pool; this waiting time also counts toward the request timeout. ``/health`` continues to respond. Two consumers of ``mango-recordings`` do not imply two simultaneous STT recognition operations."
+
+#: ../../integration/mango/functions.rst:272
 msgid ""
 "Если сервис окончательно отказал в распознавании (ответил ошибкой 4xx, "
 "кроме кодов 401, 403, 408, 425 и 429, или вернул ответ без текста), "
@@ -914,26 +955,37 @@ msgstr ""
 "card without text with the ``transcription-failed`` status. Temporary "
 "failures are handled by automatic retries (see :ref:`mango_retries`)."
 
-#: ../../integration/mango/functions.rst:275
+#: ../../integration/mango/functions.rst:274
+msgid ""
+"В STT 1.3.0 распознанные ошибки нечитаемого или неподдерживаемого аудио "
+"возвращаются как HTTP ``422``: повтор для того же файла не назначается. "
+"Ошибки окружения, например нехватка памяти или места на диске, и другие "
+"внутренние ошибки возвращаются как HTTP ``500`` и повторяются. HTTP "
+"``400`` означает пустое тело или отсутствие файла в multipart-запросе, "
+"``415`` — неподдерживаемый тип содержимого запроса. Пустое значение поля "
+"``text`` для записи без речи допустимо; отсутствие самого поля считается "
+"ошибкой ответа."
+msgstr "In STT 1.3.0, detected unreadable or unsupported audio errors return HTTP ``422``: the same file is not retried. Environment errors, such as insufficient memory or disk space, and other internal errors return HTTP ``500`` and are retried. HTTP ``400`` means an empty body or missing multipart file; ``415`` means an unsupported request content type. An empty ``text`` value is valid for a recording without speech; a missing field is treated as a response error."
+
+#: ../../integration/mango/functions.rst:279
 msgid "Резюме разговора"
 msgstr "Conversation summary"
 
-#: ../../integration/mango/functions.rst:277
+#: ../../integration/mango/functions.rst:281
 msgid ""
 "Если расшифровка получена и не пуста, интеграция запрашивает у модуля "
-"Citeck AI (микросервис ``citeck-ai``) краткое резюме. Резюме строит "
-"языковая модель (LLM), подключённая в Citeck AI. Ей передаются текст "
-"разговора, реплики с метками говорящих и тайм-кодами, число говорящих и "
-"длительность (о защите данных см. :ref:`mango_security`)."
-msgstr ""
-"If a transcript has been obtained and is not empty, the integration "
-"requests a brief summary from the Citeck AI module (the ``citeck-ai`` "
-"microservice). The summary is generated by the large language model (LLM)"
-" connected in Citeck AI. It receives the conversation text, turns with "
-"speaker labels and timecodes, the number of speakers, and the duration "
-"(for data protection, see :ref:`mango_security`)."
+"Citeck AI (микросервис ``citeck-ai``) краткое резюме через Records API: "
+"источник ``ai/call-summary``, язык запроса ``call-summary``. Источник "
+"доступен системе и администраторам при ``citeck.ai.call-"
+"recording.enabled=true``. Маршрут передаёт текст, фрагменты, число "
+"говорящих и длительность. Перед вызовом языковой модели AI формирует "
+"сообщение из фрагментов с метками говорящих и тайм-кодами, а если "
+"фрагментов нет — использует полный текст. Число говорящих и длительность "
+"отдельными полями в сообщение LLM не включаются (о защите данных см. "
+":ref:`mango_security`)."
+msgstr "If a nonempty transcript is obtained, the integration requests a short summary from the Citeck AI module (``citeck-ai`` microservice) through the Records API: source ``ai/call-summary``, query language ``call-summary``. The source is available to the system and administrators when ``citeck.ai.call-recording.enabled=true``. The route passes the text, segments, speaker count, and duration. Before calling the language model, AI builds a message from segments with speaker labels and timestamps, or uses the full text if no segments exist. Speaker count and duration are not included as separate fields in the LLM message (for data protection, see :ref:`mango_security`)."
 
-#: ../../integration/mango/functions.rst:279
+#: ../../integration/mango/functions.rst:283
 msgid ""
 "Резюме строится на языке разговора. Для короткого разговора это 1–2 "
 "предложения. Для содержательного — разделы «Ключевые темы», «Решения», "
@@ -949,7 +1001,7 @@ msgstr ""
 "summary\" field shows it as plain text, so the headings are visible with "
 "the \"##\" characters."
 
-#: ../../integration/mango/functions.rst:283
+#: ../../integration/mango/functions.rst:287
 msgid ""
 "Резюме формирует языковая модель, и оно может быть неточным: в спорных "
 "случаях опирайтесь на расшифровку и аудиозапись."
@@ -957,30 +1009,24 @@ msgstr ""
 "The summary is generated by a language model and may be inaccurate: in "
 "disputed cases, rely on the transcript and the recording."
 
-#: ../../integration/mango/functions.rst:285
+#: ../../integration/mango/functions.rst:289
 msgid ""
 "Если модуль Citeck AI не установлен, выключен или ответил ошибкой, звонок"
 " сохраняется с аудиозаписью и расшифровкой, но без резюме: ошибка резюме "
 "не отменяет сохранение аудиозаписи и расшифровки. Звонки без речи и "
-"звонки без расшифровки на резюме не отправляются. Отказ при построении "
-"резюме не повторяется и не считается ошибкой обработки звонка."
-msgstr ""
-"If the Citeck AI module is not installed, is disabled, or responded with "
-"an error, the call is saved with the recording and transcript but without"
-" a summary: a summary error does not cancel saving the recording and "
-"transcript. Calls without speech and calls without a transcript are not "
-"sent for summarization. A failure to generate a summary is not retried "
-"and is not considered a call processing error."
+"звонки без расшифровки на резюме не отправляются. Маршрут не назначает "
+"отдельный повтор шага резюме и не считает его отказ ошибкой обработки "
+"звонка. Пустой ответ AI не перезаписывает ранее сохранённое резюме."
+msgstr "If the Citeck AI module is not installed, is disabled, or returns an error, the call is saved with audio and transcript but no summary: a summary error does not undo saving audio and transcription. Calls without speech or a transcript are not submitted for summarization. The route does not schedule a separate retry of the summary step or treat its failure as a call processing error. An empty AI response does not overwrite a previously saved summary."
 
-#: ../../integration/mango/functions.rst:287
+#: ../../integration/mango/functions.rst:291
 msgid ""
-"Каждый звонок с непустой расшифровкой — отдельный запрос к LLM. "
-"Учитывайте это в расходах на провайдера."
-msgstr ""
-"Each call with a non-empty transcript is a separate LLM request. Take "
-"this into account in provider costs."
+"Каждая попытка построения резюме вызывает LLM. При повторной обработке "
+"всей аудиозаписи после сбоя на другом этапе этот запрос может выполняться"
+" снова. Учитывайте это в расходах на провайдера."
+msgstr "Each summary attempt calls the LLM. If the entire recording is reprocessed after a failure at another step, this request may run again. Account for this in provider costs."
 
-#: ../../integration/mango/functions.rst:289
+#: ../../integration/mango/functions.rst:293
 msgid ""
 "Отдельного переключателя резюме для телефонии нет. Свойство ``citeck.ai"
 ".call-recording.enabled=false`` выключает резюме вместе с остальными "
@@ -992,11 +1038,11 @@ msgstr ""
 " other Citeck AI call recording functions; calls are still saved with the"
 " recording and transcript."
 
-#: ../../integration/mango/functions.rst:294
+#: ../../integration/mango/functions.rst:298
 msgid "Статусы обработки аудиозаписи"
 msgstr "Recording processing statuses"
 
-#: ../../integration/mango/functions.rst:296
+#: ../../integration/mango/functions.rst:300
 msgid ""
 "Статус обработки аудиозаписи (атрибут ``recording-"
 "aspect:recordingStatus``) хранится отдельно от статуса самой активности. "
@@ -1008,63 +1054,79 @@ msgstr ""
 "The activity status is immediately \"Completed\" and means that the call "
 "has taken place."
 
-#: ../../integration/mango/functions.rst:303
+#: ../../integration/mango/functions.rst:307
 msgid "Статус"
 msgstr "Status"
 
-#: ../../integration/mango/functions.rst:304
+#: ../../integration/mango/functions.rst:308
 msgid "Когда устанавливается"
 msgstr "When it is set"
 
-#: ../../integration/mango/functions.rst:305
+#: ../../integration/mango/functions.rst:309
 msgid "Что видит пользователь"
 msgstr "What the user sees"
 
-#: ../../integration/mango/functions.rst:306
+#: ../../integration/mango/functions.rst:310
 msgid "не заполнен"
 msgstr "not set"
 
-#: ../../integration/mango/functions.rst:307
+#: ../../integration/mango/functions.rst:311
 msgid "Уведомление о записи ещё не поступало"
 msgstr "No recording notification has been received yet"
 
-#: ../../integration/mango/functions.rst:308
+#: ../../integration/mango/functions.rst:312
 msgid "Активность без аудиозаписи и текста"
 msgstr "An activity without a recording or text"
 
-#: ../../integration/mango/functions.rst:309
+#: ../../integration/mango/functions.rst:313
 msgid "``downloading``"
 msgstr "``downloading``"
 
-#: ../../integration/mango/functions.rst:310
+#: ../../integration/mango/functions.rst:314
 msgid "Уведомление о записи принято, звонок передан в очередь аудиозаписей"
 msgstr ""
 "The recording notification has been accepted, the call has been passed to"
 " the recordings queue"
 
-#: ../../integration/mango/functions.rst:311
+#: ../../integration/mango/functions.rst:315
 msgid "Аудиозапись и текст пока отсутствуют"
 msgstr "The recording and text are not yet available"
 
-#: ../../integration/mango/functions.rst:312
+#: ../../integration/mango/functions.rst:316
 msgid "``completed``"
 msgstr "``completed``"
 
-#: ../../integration/mango/functions.rst:313
+#: ../../integration/mango/functions.rst:317
 msgid "Аудиозапись загружена и распознана, результат сохранён"
 msgstr ""
 "The recording has been downloaded and recognized, the result has been "
 "saved"
 
-#: ../../integration/mango/functions.rst:314
+#: ../../integration/mango/functions.rst:318
 msgid "mp3-файл, расшифровка, длительность и резюме, если оно построено"
 msgstr "mp3 file, transcript, duration, and summary, if generated"
 
-#: ../../integration/mango/functions.rst:315
+#: ../../integration/mango/functions.rst:319
+msgid "``processing``"
+msgstr "``processing``"
+
+#: ../../integration/mango/functions.rst:320
+msgid ""
+"Сохранённая аудиозапись передана на повторную обработку действием Citeck "
+"AI **«Повторить расшифровку»**"
+msgstr "The saved audio has been submitted for reprocessing using the Citeck AI **Retry transcription** action"
+
+#: ../../integration/mango/functions.rst:321
+msgid ""
+"Аудиозапись уже в карточке, результат обработки появится позднее. Штатный"
+" маршрут Mango этот статус не устанавливает"
+msgstr "The audio is already in the card; processing results will appear later. The standard Mango route does not set this status"
+
+#: ../../integration/mango/functions.rst:322
 msgid "``download-failed``"
 msgstr "``download-failed``"
 
-#: ../../integration/mango/functions.rst:316
+#: ../../integration/mango/functions.rst:323
 msgid ""
 "Аудиозапись не получена или не прошла проверку либо повторы исчерпаны до "
 "загрузки"
@@ -1072,19 +1134,19 @@ msgstr ""
 "The recording was not received or failed the check, or the retries were "
 "exhausted before downloading"
 
-#: ../../integration/mango/functions.rst:317
+#: ../../integration/mango/functions.rst:324
 msgid "Аудиозапись и текст отсутствуют"
 msgstr "No recording or text"
 
-#: ../../integration/mango/functions.rst:318
+#: ../../integration/mango/functions.rst:325
 msgid "``transcription-failed``"
 msgstr "``transcription-failed``"
 
-#: ../../integration/mango/functions.rst:319
+#: ../../integration/mango/functions.rst:326
 msgid "Аудиозапись получена, но расшифровка не получена"
 msgstr "The recording was received, but no transcript was obtained"
 
-#: ../../integration/mango/functions.rst:320
+#: ../../integration/mango/functions.rst:327
 msgid ""
 "mp3-файл и длительность без текста — и при окончательном отказе сервиса "
 "распознавания, и после исчерпания повторов. Только статус, без файла, — "
@@ -1094,7 +1156,7 @@ msgstr ""
 "service permanently refused and after the retries were exhausted. Only "
 "the status, without a file, if the mp3 file could not be saved"
 
-#: ../../integration/mango/functions.rst:322
+#: ../../integration/mango/functions.rst:329
 msgid ""
 "Звонок в статусе ``completed`` повторно не загружается и не распознаётся,"
 " а отметка сбоя этот статус не перезаписывает. Исключение — одновременная"
@@ -1108,7 +1170,7 @@ msgstr ""
 "result of the last processing, including ``transcription-failed``, may "
 "replace the previously saved one (see :ref:`mango_known_issues`)."
 
-#: ../../integration/mango/functions.rst:324
+#: ../../integration/mango/functions.rst:331
 msgid ""
 "Статусы ``download-failed`` и ``transcription-failed`` можно исправить: "
 "после устранения причины верните сообщение из очереди недоставленных или "
@@ -1121,7 +1183,15 @@ msgstr ""
 ":ref:`mango_dlq_restore` and :ref:`mango_record_reupload`). MANGO OFFICE "
 "itself does not repeat notifications."
 
-#: ../../integration/mango/functions.rst:326
+#: ../../integration/mango/functions.rst:333
+msgid ""
+"При ``transcription-failed`` и наличии сохранённого файла доступен другой"
+" путь — :ref:`повторная расшифровка через Citeck AI "
+"<mango_retry_transcription>`. Она не требует скачивания из MANGO OFFICE и"
+" использует отдельные настройки и повторы AI."
+msgstr "For ``transcription-failed`` with a saved file, another option is :ref:`retrying transcription through Citeck AI <mango_retry_transcription>`. It does not require downloading from MANGO OFFICE and uses separate AI settings and retries."
+
+#: ../../integration/mango/functions.rst:335
 msgid ""
 "Неудачная повторная попытка не стирает ранее сохранённые текст и резюме: "
 "при отметке сбоя записывается статус, а затем — полученные mp3-файл и "
@@ -1131,7 +1201,7 @@ msgstr ""
 "summary: when a failure is marked, the status is written first, followed "
 "by the received mp3 file and duration."
 
-#: ../../integration/mango/functions.rst:330
+#: ../../integration/mango/functions.rst:339
 msgid ""
 "Статус ошибки в карточке не всегда означает наличие сообщения в очереди "
 "недоставленных. И наоборот, отсутствие статуса ошибки не гарантирует, что"
@@ -1142,19 +1212,19 @@ msgstr ""
 "not guarantee that processing is continuing. Check the card, the queues, "
 "and the log together."
 
-#: ../../integration/mango/functions.rst:335
+#: ../../integration/mango/functions.rst:344
 msgid "Безопасность и защита данных"
 msgstr "Security and data protection"
 
-#: ../../integration/mango/functions.rst:342
+#: ../../integration/mango/functions.rst:351
 msgid "Аспект"
 msgstr "Aspect"
 
-#: ../../integration/mango/functions.rst:344
+#: ../../integration/mango/functions.rst:353
 msgid "Подпись запросов"
 msgstr "Request signature"
 
-#: ../../integration/mango/functions.rst:345
+#: ../../integration/mango/functions.rst:354
 msgid ""
 "Каждое уведомление MANGO OFFICE проверяется по подписи на основе соли. "
 "Неподписанные и подделанные запросы отклоняются с кодом 401. Исходящие "
@@ -1164,11 +1234,11 @@ msgstr ""
 "Unsigned and forged requests are rejected with code 401. Outgoing "
 "requests to MANGO OFFICE are signed in the same way."
 
-#: ../../integration/mango/functions.rst:346
+#: ../../integration/mango/functions.rst:355
 msgid "Хранение учётных данных"
 msgstr "Credential storage"
 
-#: ../../integration/mango/functions.rst:347
+#: ../../integration/mango/functions.rst:356
 msgid ""
 "Код ВАТС и соль хранятся в секрете Citeck ``mango-api``. Один и тот же "
 "секрет служит и для проверки входящих уведомлений, и для подписи запросов"
@@ -1180,11 +1250,11 @@ msgstr ""
 "sign requests to MANGO OFFICE. The salt is not transmitted anywhere and "
 "is not written to either the body or the headers of requests."
 
-#: ../../integration/mango/functions.rst:348
+#: ../../integration/mango/functions.rst:357
 msgid "Учётные данные не попадают в очереди"
 msgstr "Credentials do not get into queues"
 
-#: ../../integration/mango/functions.rst:349
+#: ../../integration/mango/functions.rst:358
 msgid ""
 "В очередь уведомлений передаётся только содержимое уведомления, без кода "
 "ВАТС и подписи. Аудио и учётные данные через брокер не передаются."
@@ -1193,11 +1263,11 @@ msgstr ""
 "without the VPBX code and signature. Audio and credentials are not passed"
 " through the broker."
 
-#: ../../integration/mango/functions.rst:350
+#: ../../integration/mango/functions.rst:359
 msgid "Маскирование в логе"
 msgstr "Masking in the log"
 
-#: ../../integration/mango/functions.rst:351
+#: ../../integration/mango/functions.rst:360
 msgid ""
 "В сообщениях об ошибках, стеках вызовов и телах ответов значения "
 "``vpbx_api_key`` и ``sign`` заменяются на ``***``."
@@ -1205,19 +1275,19 @@ msgstr ""
 "In error messages, stack traces, and response bodies, the values of "
 "``vpbx_api_key`` and ``sign`` are replaced with ``***``."
 
-#: ../../integration/mango/functions.rst:352
+#: ../../integration/mango/functions.rst:361
 msgid "Доступ к настройкам"
 msgstr "Access to settings"
 
-#: ../../integration/mango/functions.rst:353
+#: ../../integration/mango/functions.rst:362
 msgid "Просматривать и изменять вебхуки могут только администраторы и система."
 msgstr "Only administrators and the system can view and change webhooks."
 
-#: ../../integration/mango/functions.rst:354
+#: ../../integration/mango/functions.rst:363
 msgid "Сетевая защита"
 msgstr "Network protection"
 
-#: ../../integration/mango/functions.rst:355
+#: ../../integration/mango/functions.rst:364
 msgid ""
 "MANGO OFFICE отправляет уведомления с фиксированного набора IP-адресов "
 "(см. :ref:`mango_ip_addresses`). Проверку IP-адресов Citeck сам не "
@@ -1227,37 +1297,47 @@ msgstr ""
 ":ref:`mango_ip_addresses`). Citeck itself does not check IP addresses, so"
 " the allowlist is configured at the network or gateway level."
 
-#: ../../integration/mango/functions.rst:356
+#: ../../integration/mango/functions.rst:365
 msgid "Повтор перехваченного запроса"
 msgstr "Replay of an intercepted request"
 
-#: ../../integration/mango/functions.rst:357
+#: ../../integration/mango/functions.rst:366
 msgid ""
 "Подпись MANGO OFFICE не содержит отметки времени, поэтому перехваченный "
 "подлинный запрос можно отправить повторно. Маршрут ищет существующую "
 "активность по идентификатору звонка, но это не гарантирует отсутствие "
 "дублей при конкурентной обработке. Защитой служат HTTPS и белый список "
 "IP-адресов."
-msgstr "The MANGO OFFICE signature does not contain a timestamp, so an intercepted genuine request can be sent again. The route looks for an existing activity by call identifier, but this does not guarantee absence of duplicates during concurrent processing. HTTPS and an IP allowlist provide protection."
+msgstr ""
+"The MANGO OFFICE signature does not contain a timestamp, so an "
+"intercepted genuine request can be sent again. The route looks for an "
+"existing activity by call identifier, but this does not guarantee absence"
+" of duplicates during concurrent processing. HTTPS and an IP allowlist "
+"provide protection."
 
-#: ../../integration/mango/functions.rst:358
+#: ../../integration/mango/functions.rst:367
 msgid "Распознавание речи внутри контура"
 msgstr "Speech recognition within your infrastructure"
 
-#: ../../integration/mango/functions.rst:359
+#: ../../integration/mango/functions.rst:368
 msgid ""
 "Аудиозапись передаётся на настроенный endpoint ``stt-sidecar``. В штатной"
 " конфигурации это сервис ``citeck-stt-sidecar`` внутри инсталляции; при "
 "смене URL проверьте, куда фактически отправляется аудио. Штатный сервис "
 "работает без собственной аутентификации и не должен быть доступен извне "
 "сети Citeck."
-msgstr "The recording is sent to the configured ``stt-sidecar`` endpoint. In the standard configuration, this is the ``citeck-stt-sidecar`` service within the installation; if the URL is changed, check where the audio is actually sent. The standard service has no authentication of its own and must not be accessible from outside the Citeck network."
+msgstr ""
+"The recording is sent to the configured ``stt-sidecar`` endpoint. In the "
+"standard configuration, this is the ``citeck-stt-sidecar`` service within"
+" the installation; if the URL is changed, check where the audio is "
+"actually sent. The standard service has no authentication of its own and "
+"must not be accessible from outside the Citeck network."
 
-#: ../../integration/mango/functions.rst:360
+#: ../../integration/mango/functions.rst:369
 msgid "Хранение аудиозаписей"
 msgstr "Recording storage"
 
-#: ../../integration/mango/functions.rst:361
+#: ../../integration/mango/functions.rst:370
 msgid ""
 "mp3-файл каждого обработанного звонка копируется в хранилище содержимого "
 "Citeck и хранится в активности звонка вместе с расшифровкой и резюме. "
@@ -1282,33 +1362,23 @@ msgstr ""
 "Storage size requirements are given in the :ref:`mango_resources` "
 "section."
 
-#: ../../integration/mango/functions.rst:365
+#: ../../integration/mango/functions.rst:374
 msgid ""
 "**Передача текста разговора языковой модели.** Резюме строит LLM, "
-"подключённая в модуле Citeck AI. Ей передаются полный текст разговора, "
-"реплики с метками говорящих и тайм-кодами, число говорящих и "
-"длительность. Провайдер и модель задаются свойствами Citeck AI "
-"``citeck.ai.call-recording.summary.provider`` и ``citeck.ai.call-"
-"recording.summary.model``; если они не заданы, используется провайдер "
-"Citeck AI по умолчанию. Если это внешний облачный сервис, тексты "
-"разговоров с персональными данными клиентов передаются за пределы вашей "
-"инфраструктуры. Перед включением резюме согласуйте это с ответственным за"
-" обработку персональных данных или подключите модель, развёрнутую внутри "
-"контура."
-msgstr ""
-"**Passing the conversation text to the language model.** The summary is "
-"generated by the LLM connected in the Citeck AI module. It receives the "
-"full conversation text, turns with speaker labels and timecodes, the "
-"number of speakers, and the duration. The provider and model are set by "
-"the Citeck AI properties ``citeck.ai.call-recording.summary.provider`` "
-"and ``citeck.ai.call-recording.summary.model``; if they are not set, the "
-"default Citeck AI provider is used. If it is an external cloud service, "
-"conversation texts containing customers' personal data are transferred "
-"outside your infrastructure. Before enabling summaries, agree on this "
-"with the person responsible for personal data processing, or connect a "
-"model deployed within your infrastructure."
+"подключённая в модуле Citeck AI. Ей передаются фрагменты расшифровки с "
+"метками говорящих и тайм-кодами либо полный текст, если фрагментов нет. "
+"Провайдер и модель задаются свойствами Citeck AI ``citeck.ai.call-"
+"recording.summary.provider`` и ``citeck.ai.call-"
+"recording.summary.model``; если они не заданы, используются настройки "
+"Citeck AI по умолчанию. В проверенном ``application.yml`` модель резюме "
+"берётся из ``citeck.ai.base.model``. Если это внешний облачный сервис, "
+"тексты разговоров с персональными данными клиентов передаются за пределы "
+"вашей инфраструктуры. Перед включением резюме согласуйте это с "
+"ответственным за обработку персональных данных или подключите модель, "
+"развёрнутую внутри контура."
+msgstr "**Sending conversation text to a language model.** The summary is generated by the LLM connected to Citeck AI. It receives transcript segments with speaker labels and timestamps, or the full text if no segments exist. The provider and model are configured through Citeck AI properties ``citeck.ai.call-recording.summary.provider`` and ``citeck.ai.call-recording.summary.model``; when omitted, Citeck AI defaults apply. In the reviewed ``application.yml``, the summary model comes from ``citeck.ai.base.model``. If this is an external cloud service, conversation texts containing customers' personal data leave your infrastructure. Before enabling summaries, coordinate with the person responsible for personal data processing or connect a model hosted within your infrastructure."
 
-#: ../../integration/mango/functions.rst:367
+#: ../../integration/mango/functions.rst:376
 msgid ""
 "Аудиозаписи, расшифровки и номера телефонов относятся к персональным "
 "данным. Порядок их обработки, в том числе уведомление абонентов о записи "
@@ -1321,23 +1391,23 @@ msgstr ""
 "not include API keys, request signatures, or recording contents in "
 "publicly available reports."
 
-#: ../../integration/mango/functions.rst:369
+#: ../../integration/mango/functions.rst:378
 msgid "Интеграция сохраняет и передаёт следующие данные:"
 msgstr "The integration stores and transmits the following data:"
 
-#: ../../integration/mango/functions.rst:376
+#: ../../integration/mango/functions.rst:385
 msgid "Где"
 msgstr "Where"
 
-#: ../../integration/mango/functions.rst:377
+#: ../../integration/mango/functions.rst:386
 msgid "Какие данные"
 msgstr "What data"
 
-#: ../../integration/mango/functions.rst:378
+#: ../../integration/mango/functions.rst:387
 msgid "Активность «Звонок»"
 msgstr "\"Call\" activity"
 
-#: ../../integration/mango/functions.rst:379
+#: ../../integration/mango/functions.rst:388
 msgid ""
 "Номер звонящего (в теме), время звонка, mp3-файл, расшифровка, "
 "длительность, резюме"
@@ -1345,19 +1415,19 @@ msgstr ""
 "Caller's number (in the subject), call time, mp3 file, transcript, "
 "duration, summary"
 
-#: ../../integration/mango/functions.rst:380
+#: ../../integration/mango/functions.rst:389
 msgid "Созданный лид"
 msgstr "Created lead"
 
-#: ../../integration/mango/functions.rst:381
+#: ../../integration/mango/functions.rst:390
 msgid "Номер звонящего в контактах, название, ссылка на контрагента"
 msgstr "Caller's number in contacts, name, link to the counterparty"
 
-#: ../../integration/mango/functions.rst:382
+#: ../../integration/mango/functions.rst:391
 msgid "Лог микросервиса"
 msgstr "Microservice log"
 
-#: ../../integration/mango/functions.rst:383
+#: ../../integration/mango/functions.rst:392
 msgid ""
 "Номер звонящего и ссылки на сделки, лиды и контрагентов в информационных "
 "сообщениях; содержимое уведомления (включая номер) в сообщении о "
@@ -1370,11 +1440,11 @@ msgstr ""
 "and a fragment of the speech recognition service response (up to 200 "
 "characters) on errors"
 
-#: ../../integration/mango/functions.rst:384
+#: ../../integration/mango/functions.rst:393
 msgid "Очереди ``mango-events`` и ``mango-events-dlq``"
 msgstr "Queues ``mango-events`` and ``mango-events-dlq``"
 
-#: ../../integration/mango/functions.rst:385
+#: ../../integration/mango/functions.rst:394
 msgid ""
 "Исходное содержимое уведомления MANGO OFFICE: номера звонящего и "
 "вызываемого, внутренний номер сотрудника, линия"
@@ -1382,11 +1452,11 @@ msgstr ""
 "The original MANGO OFFICE notification content: caller and called "
 "numbers, employee's extension, line"
 
-#: ../../integration/mango/functions.rst:386
+#: ../../integration/mango/functions.rst:395
 msgid "Очереди ``mango-recordings`` и ``mango-recordings-dlq``"
 msgstr "Queues ``mango-recordings`` and ``mango-recordings-dlq``"
 
-#: ../../integration/mango/functions.rst:387
+#: ../../integration/mango/functions.rst:396
 msgid ""
 "Описание звонка: номер звонящего, найденная сделка или лид, названия "
 "сделок, лидов и контрагентов из пометки о неоднозначности, ссылки на "
@@ -1396,15 +1466,17 @@ msgstr ""
 "deals, leads, and counterparties from the ambiguity note, links to "
 "candidates, call and recording identifiers"
 
-#: ../../integration/mango/functions.rst:388
+#: ../../integration/mango/functions.rst:397
 msgid "Провайдер LLM (если включено резюме)"
 msgstr "LLM provider (if summaries are enabled)"
 
-#: ../../integration/mango/functions.rst:389
-msgid "Текст разговора, реплики, число говорящих, длительность"
-msgstr "Conversation text, turns, number of speakers, duration"
+#: ../../integration/mango/functions.rst:398
+msgid ""
+"Фрагменты расшифровки с условными метками говорящих и тайм-кодами; при "
+"отсутствии фрагментов — полный текст"
+msgstr "Transcript segments with provisional speaker labels and timestamps; the full text if no segments exist"
 
-#: ../../integration/mango/functions.rst:391
+#: ../../integration/mango/functions.rst:400
 msgid ""
 "Код ВАТС, подпись и соль не сохраняются ни в активности, ни в очередях, "
 "ни в логе. Сообщения в очередях недоставленных хранятся до ручного "
@@ -1418,11 +1490,11 @@ msgstr ""
 "determined by the system maintenance regulations and your organization's "
 "personal data requirements."
 
-#: ../../integration/mango/functions.rst:396
+#: ../../integration/mango/functions.rst:405
 msgid "Автоматические повторы"
 msgstr "Automatic retries"
 
-#: ../../integration/mango/functions.rst:398
+#: ../../integration/mango/functions.rst:407
 msgid ""
 "MANGO OFFICE не повторяет доставку уведомлений и может отправлять их "
 "параллельно, без гарантии порядка, поэтому надёжность обеспечивается "
@@ -1434,13 +1506,22 @@ msgid ""
 ":ref:`mango_delivery_limits`). Очередь аудиозаписей ``mango-recordings`` "
 "обрабатывается в два потока: долгое распознавание одного разговора не "
 "задерживает звонки других клиентов."
-msgstr "MANGO OFFICE does not retry notification delivery and may send notifications in parallel, without guaranteed ordering, so reliability is provided by RabbitMQ queues and automatic retries. In a single route instance, the ``mango-events`` queue is processed by one consumer: a message received earlier finishes processing before the next one. This does not reorder notifications: a ``record/added`` received before ``summary`` may be discarded (see :ref:`mango_delivery_limits`). The ``mango-recordings`` queue is processed in two threads: lengthy recognition of one conversation does not delay other customers' calls."
+msgstr ""
+"MANGO OFFICE does not retry notification delivery and may send "
+"notifications in parallel, without guaranteed ordering, so reliability is"
+" provided by RabbitMQ queues and automatic retries. In a single route "
+"instance, the ``mango-events`` queue is processed by one consumer: a "
+"message received earlier finishes processing before the next one. This "
+"does not reorder notifications: a ``record/added`` received before "
+"``summary`` may be discarded (see :ref:`mango_delivery_limits`). The "
+"``mango-recordings`` queue is processed in two threads: lengthy "
+"recognition of one conversation does not delay other customers' calls."
 
-#: ../../integration/mango/functions.rst:401
+#: ../../integration/mango/functions.rst:410
 msgid "Аудиозаписи звонков"
 msgstr "Call recordings"
 
-#: ../../integration/mango/functions.rst:403
+#: ../../integration/mango/functions.rst:412
 msgid ""
 "Первая попытка начинается сразу после получения сообщения из ``mango-"
 "recordings``. При ошибке, допускающей повтор, выполняются ещё пять "
@@ -1456,7 +1537,7 @@ msgstr ""
 "transcription, and saving. The time to restore dependencies and for "
 "broker delivery may extend this further."
 
-#: ../../integration/mango/functions.rst:405
+#: ../../integration/mango/functions.rst:414
 msgid ""
 "Ожидание проходит в устойчивых quorum-очередях ``mango-recordings-"
 "retry-<delayMillis>``:"
@@ -1464,11 +1545,11 @@ msgstr ""
 "Waiting takes place in durable quorum queues ``mango-recordings-"
 "retry-<delayMillis>``:"
 
-#: ../../integration/mango/functions.rst:407
+#: ../../integration/mango/functions.rst:416
 msgid "поток потребителя на время паузы освобождается;"
 msgstr "the consumer thread is released for the duration of the pause;"
 
-#: ../../integration/mango/functions.rst:408
+#: ../../integration/mango/functions.rst:417
 msgid ""
 "очереди создаются при первом использовании: их отсутствие до первой "
 "ошибки нормально;"
@@ -1476,13 +1557,13 @@ msgstr ""
 "the queues are created on first use: their absence before the first error"
 " is normal;"
 
-#: ../../integration/mango/functions.rst:409
+#: ../../integration/mango/functions.rst:418
 msgid "после истечения TTL RabbitMQ возвращает сообщение в ``mango-recordings``;"
 msgstr ""
 "after the TTL expires, RabbitMQ returns the message to ``mango-"
 "recordings``;"
 
-#: ../../integration/mango/functions.rst:410
+#: ../../integration/mango/functions.rst:419
 msgid ""
 "номер попытки хранится в заголовке ``mango-recording-retry-attempt``, "
 "поэтому перезапуск приложения не сбрасывает счётчик повторов."
@@ -1490,7 +1571,7 @@ msgstr ""
 "the attempt number is stored in the ``mango-recording-retry-attempt`` "
 "header, so restarting the application does not reset the retry counter."
 
-#: ../../integration/mango/functions.rst:412
+#: ../../integration/mango/functions.rst:421
 msgid ""
 "Исходное сообщение подтверждается только после подтверждённой публикации "
 "отложенного повтора. Если публикация не удалась, исходное сообщение "
@@ -1506,7 +1587,7 @@ msgstr ""
 "lettering (3.10+ with ``stream_queue`` enabled). Broker data must be "
 "stored on a persistent volume."
 
-#: ../../integration/mango/functions.rst:414
+#: ../../integration/mango/functions.rst:423
 msgid ""
 "Каждая новая попытка снова скачивает и расшифровывает аудиозапись. Перед "
 "повтором маршрут проверяет активность: если аудиозапись уже успешно "
@@ -1522,7 +1603,7 @@ msgstr ""
 "after 5 seconds without re-downloading and re-recognition; if it does not"
 " help, the error is raised to the message processing level."
 
-#: ../../integration/mango/functions.rst:416
+#: ../../integration/mango/functions.rst:425
 msgid ""
 "Доставка допускает дубли: сбой между подтверждением публикации повтора и "
 "подтверждением исходного сообщения может привести к повторной работе. "
@@ -1534,35 +1615,39 @@ msgstr ""
 "work. The consequences of simultaneously processing two messages for the "
 "same call are described in the :ref:`mango_known_issues` section."
 
-#: ../../integration/mango/functions.rst:419
+#: ../../integration/mango/functions.rst:428
 msgid "Какие ошибки повторяются"
 msgstr "Which errors are retried"
 
-#: ../../integration/mango/functions.rst:426
+#: ../../integration/mango/functions.rst:435
 msgid "Тип ошибки"
 msgstr "Error type"
 
-#: ../../integration/mango/functions.rst:427
+#: ../../integration/mango/functions.rst:436
 msgid "Какие ошибки относятся и что происходит"
 msgstr "Which errors belong to it and what happens"
 
-#: ../../integration/mango/functions.rst:428
+#: ../../integration/mango/functions.rst:437
 msgid "Временная"
 msgstr "Temporary"
 
-#: ../../integration/mango/functions.rst:429
+#: ../../integration/mango/functions.rst:438
 msgid ""
 "При скачивании и вызове сервиса распознавания: сетевые ошибки "
 "ввода-вывода, тайм-ауты, HTTP 5xx и HTTP ``401``, ``403``, ``408``, "
 "``425``, ``429``. Дополнительно повторяется HTTP ``404`` при скачивании "
 "из MANGO OFFICE. Назначаются отложенные повторы."
-msgstr "During downloading and calls to the recognition service: network I/O errors, timeouts, HTTP 5xx, and HTTP ``401``, ``403``, ``408``, ``425``, ``429``. HTTP ``404`` when downloading from MANGO OFFICE is also retried. Delayed retries are scheduled."
+msgstr ""
+"During downloading and calls to the recognition service: network I/O "
+"errors, timeouts, HTTP 5xx, and HTTP ``401``, ``403``, ``408``, ``425``, "
+"``429``. HTTP ``404`` when downloading from MANGO OFFICE is also retried."
+" Delayed retries are scheduled."
 
-#: ../../integration/mango/functions.rst:430
+#: ../../integration/mango/functions.rst:439
 msgid "Постоянная"
 msgstr "Permanent"
 
-#: ../../integration/mango/functions.rst:431
+#: ../../integration/mango/functions.rst:440
 msgid ""
 "Остальные HTTP 4xx на этих этапах, кроме отдельного правила Mango 404. "
 "HTTP ``404`` сервиса распознавания остаётся постоянной ошибкой. "
@@ -1571,9 +1656,15 @@ msgid ""
 "сохраняет аудио без расшифровки. Отбракованное содержимое скачанного "
 "файла также может завершить обработку со статусом ошибки без попадания в "
 "очередь недоставленных."
-msgstr "Other HTTP 4xx at these stages, except for the separate Mango 404 rule. HTTP ``404`` from the recognition service remains a permanent error. No automatic retry is scheduled: a download error sets ``download-failed``; on a permanent recognition error, the route saves the audio without a transcript. Rejected content in the downloaded file may also end processing with an error status without going to the dead-letter queue."
+msgstr ""
+"Other HTTP 4xx at these stages, except for the separate Mango 404 rule. "
+"HTTP ``404`` from the recognition service remains a permanent error. No "
+"automatic retry is scheduled: a download error sets ``download-failed``; "
+"on a permanent recognition error, the route saves the audio without a "
+"transcript. Rejected content in the downloaded file may also end "
+"processing with an error status without going to the dead-letter queue."
 
-#: ../../integration/mango/functions.rst:435
+#: ../../integration/mango/functions.rst:444
 msgid ""
 "При ``401``/``403`` проверьте доступы и настройки интеграции: повтор сам "
 "по себе неверные настройки не исправляет."
@@ -1581,7 +1672,7 @@ msgstr ""
 "For ``401``/``403``, check the access rights and integration settings: a "
 "retry by itself does not fix incorrect settings."
 
-#: ../../integration/mango/functions.rst:437
+#: ../../integration/mango/functions.rst:446
 msgid ""
 "После исчерпания отложенных повторов маршрут пытается установить "
 "``download-failed`` или ``transcription-failed``, а сообщение попадает в "
@@ -1607,11 +1698,11 @@ msgstr ""
 " dead-letter queue without changing the activity: the call state could "
 "not be read yet."
 
-#: ../../integration/mango/functions.rst:440
+#: ../../integration/mango/functions.rst:449
 msgid "Уведомления и первичная публикация"
 msgstr "Notifications and initial publication"
 
-#: ../../integration/mango/functions.rst:442
+#: ../../integration/mango/functions.rst:451
 msgid ""
 "У ``mango-events`` отдельная политика: три повтора через 30, 60 и 120 "
 "секунд, затем ``mango-events-dlq``. Эти короткие повторы выполняются "
@@ -1625,7 +1716,7 @@ msgstr ""
 "completion and recording readiness notifications. During this time, the "
 "other notifications wait in the queue."
 
-#: ../../integration/mango/functions.rst:444
+#: ../../integration/mango/functions.rst:453
 msgid ""
 "При первичной публикации уведомления в очередь предусмотрены два повтора "
 "через 500 мс. Если публикация окончательно не удалась, в лог записываются"
@@ -1636,7 +1727,7 @@ msgstr ""
 "error and the original notification are written to the log for manual "
 "recovery."
 
-#: ../../integration/mango/functions.rst:448
+#: ../../integration/mango/functions.rst:457
 msgid ""
 "На этом пути есть окно потери: успешный HTTP-ответ вебхука не гарантирует"
 " последующую запись уведомления в RabbitMQ. Автоматического "
@@ -1668,3 +1759,44 @@ msgstr ""
 #~ " without the risk of creating a "
 #~ "second lead."
 
+#~ msgid "Ожидание ответа сервиса распознавания ограничено 30 минутами."
+#~ msgstr ""
+#~ "Waiting for a response from the "
+#~ "speech recognition service is limited to"
+#~ " 30 minutes."
+
+#~ msgid ""
+#~ "Если расшифровка получена и не пуста,"
+#~ " интеграция запрашивает у модуля Citeck "
+#~ "AI (микросервис ``citeck-ai``) краткое "
+#~ "резюме. Резюме строит языковая модель "
+#~ "(LLM), подключённая в Citeck AI. Ей "
+#~ "передаются текст разговора, реплики с "
+#~ "метками говорящих и тайм-кодами, число "
+#~ "говорящих и длительность (о защите "
+#~ "данных см. :ref:`mango_security`)."
+#~ msgstr ""
+#~ "If a transcript has been obtained "
+#~ "and is not empty, the integration "
+#~ "requests a brief summary from the "
+#~ "Citeck AI module (the ``citeck-ai`` "
+#~ "microservice). The summary is generated "
+#~ "by the large language model (LLM) "
+#~ "connected in Citeck AI. It receives "
+#~ "the conversation text, turns with "
+#~ "speaker labels and timecodes, the number"
+#~ " of speakers, and the duration (for"
+#~ " data protection, see :ref:`mango_security`)."
+
+#~ msgid ""
+#~ "Каждый звонок с непустой расшифровкой —"
+#~ " отдельный запрос к LLM. Учитывайте "
+#~ "это в расходах на провайдера."
+#~ msgstr ""
+#~ "Each call with a non-empty "
+#~ "transcript is a separate LLM request."
+#~ " Take this into account in provider"
+#~ " costs."
+
+#~ msgid "Текст разговора, реплики, число говорящих, длительность"
+#~ msgstr "Conversation text, turns, number of speakers, duration"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 16:52+0300\n"
+"POT-Creation-Date: 2026-12-30 00:31+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -32,7 +32,12 @@ msgid ""
 "данных<data_types>`. Он позволяет переиспользовать определения атрибутов,"
 " форму конфигурации и связанное поведение, не копируя их в каждый тип. "
 "При подключении аспекта его атрибуты включаются в итоговую модель типа."
-msgstr "An **aspect** extends the functionality of a :ref:`data type<data_types>`. It enables reuse of attribute definitions, configuration forms and associated behavior without copying them into each type. When attached, its attributes become part of the effective type model."
+msgstr ""
+"An **aspect** extends the functionality of a :ref:`data "
+"type<data_types>`. It enables reuse of attribute definitions, "
+"configuration forms and associated behavior without copying them into "
+"each type. When attached, its attributes become part of the effective "
+"type model."
 
 #: ../../settings_kb/Aspects.rst:11
 msgid ""
@@ -60,12 +65,14 @@ msgstr ""
 #: ../../settings_kb/Aspects.rst:15
 msgid ""
 "Дочерние типы наследуют аспекты родительского типа. При повторном "
-"подключении того же аспекта настройка ``inheritConfig`` определяет основу"
-" конфигурации: при включённом наследовании используется конфигурация "
-"родительского объявления, иначе — конфигурация по умолчанию аспекта. "
-"Собственные значения переопределяют ключи основы по верхнему уровню; "
-"вложенные объекты заменяются целиком."
-msgstr "Child types inherit parent aspects. When the same aspect is attached again, ``inheritConfig`` determines the configuration base: the parent declaration if enabled, otherwise the aspect defaults. Own values override top-level base keys; nested objects are replaced entirely."
+"подключении того же аспекта настройка ``inheritConfig`` (по умолчанию "
+"``true``) определяет основу конфигурации: при включённом наследовании "
+"используется конфигурация родительского объявления, иначе — конфигурация "
+"по умолчанию аспекта. Собственные значения переопределяют ключи основы по"
+" верхнему уровню; вложенные объекты заменяются целиком. Значение "
+"``inheritConfig: false`` сбрасывает наследование конфигурации, но не "
+"удаляет сам аспект из типа."
+msgstr "Child types inherit parent type aspects. When the same aspect is added again, ``inheritConfig`` (``true`` by default) determines the base configuration: with inheritance enabled, it uses the parent declaration's configuration; otherwise, the aspect defaults. Local values override top-level keys; nested objects are replaced entirely. ``inheritConfig: false`` resets configuration inheritance but does not remove the aspect from the type."
 
 #: ../../settings_kb/Aspects.rst:17
 msgid "В Citeck представлены системные аспекты для типовых задач:"
@@ -84,18 +91,22 @@ msgid "генерация штрихкода;"
 msgstr "barcode generation;"
 
 #: ../../settings_kb/Aspects.rst:22
+msgid "формирование контента по шаблону;"
+msgstr "generating content from a template;"
+
+#: ../../settings_kb/Aspects.rst:23
 msgid "конфигурация истории событий;"
 msgstr "event history configuration;"
 
-#: ../../settings_kb/Aspects.rst:23
+#: ../../settings_kb/Aspects.rst:24
 msgid "импорт данных;"
 msgstr "data import;"
 
-#: ../../settings_kb/Aspects.rst:24
+#: ../../settings_kb/Aspects.rst:25
 msgid "обработка активностей."
 msgstr "activity processing."
 
-#: ../../settings_kb/Aspects.rst:26
+#: ../../settings_kb/Aspects.rst:27
 msgid ""
 "Для просмотра существующих аспектов и их редактирования создан журнал "
 "**\"Аспекты\" (Рабочее пространство \"Раздел администратора\" - "
@@ -104,7 +115,7 @@ msgstr ""
 "A journal **\"Aspects\" (Workspace \"Admin Section\" - Model)** has been "
 "created for viewing existing aspects and editing them:"
 
-#: ../../settings_kb/Aspects.rst:32
+#: ../../settings_kb/Aspects.rst:33
 msgid ""
 "В журнале администратору с каждой записью доступен стандартный набор "
 "действий:"
@@ -112,77 +123,83 @@ msgstr ""
 "In the journal, the administrator has a standard set of actions available"
 " for each record:"
 
-#: ../../settings_kb/Aspects.rst:34
+#: ../../settings_kb/Aspects.rst:35
 msgid "редактировать json-файл;"
 msgstr "edit json file;"
 
-#: ../../settings_kb/Aspects.rst:35
+#: ../../settings_kb/Aspects.rst:36
 msgid "редактировать свойства;"
 msgstr "edit properties;"
 
-#: ../../settings_kb/Aspects.rst:36
+#: ../../settings_kb/Aspects.rst:37
 msgid "скачать определение в формате YAML;"
 msgstr "Download the definition as YAML;"
 
-#: ../../settings_kb/Aspects.rst:37
+#: ../../settings_kb/Aspects.rst:38
 msgid "удалить."
 msgstr "delete."
 
-#: ../../settings_kb/Aspects.rst:39
+#: ../../settings_kb/Aspects.rst:40
 msgid "См. больше информации :ref:`о разработке<aspects>`"
 msgstr "See more information :ref:`on development<aspects>`"
 
-#: ../../settings_kb/Aspects.rst:41
+#: ../../settings_kb/Aspects.rst:42
 msgid ""
 "Для изменения определений аспектов нужны права администратора. Через API "
 "изменение также доступно под SYSTEM. Это отдельные права, не определяющие"
 " доступ к значениям атрибутов конкретных записей."
-msgstr "Changing aspect definitions requires administrator permissions. The API also allows SYSTEM. These are separate permissions and do not determine access to attribute values on individual records."
+msgstr ""
+"Changing aspect definitions requires administrator permissions. The API "
+"also allows SYSTEM. These are separate permissions and do not determine "
+"access to attribute values on individual records."
 
-#: ../../settings_kb/Aspects.rst:44
+#: ../../settings_kb/Aspects.rst:45
 msgid "Создание нового аспекта"
 msgstr "Creating a New Aspect"
 
-#: ../../settings_kb/Aspects.rst:46
+#: ../../settings_kb/Aspects.rst:47
 msgid "Форма создания нового аспекта состоит из 2 вкладок."
 msgstr "The form for creating a new aspect consists of 2 tabs."
 
-#: ../../settings_kb/Aspects.rst:48
+#: ../../settings_kb/Aspects.rst:49
 msgid "**Вкладка \"Основные\":**"
 msgstr "**\"Main\" Tab:**"
 
-#: ../../settings_kb/Aspects.rst:60 ../../settings_kb/Aspects.rst:97
+#: ../../settings_kb/Aspects.rst:61 ../../settings_kb/Aspects.rst:98
 msgid "п/п"
 msgstr "No."
 
-#: ../../settings_kb/Aspects.rst:61 ../../settings_kb/Aspects.rst:98
+#: ../../settings_kb/Aspects.rst:62 ../../settings_kb/Aspects.rst:99
 msgid "Наименование"
 msgstr "Name"
 
-#: ../../settings_kb/Aspects.rst:62 ../../settings_kb/Aspects.rst:99
-#: ../../settings_kb/Aspects.rst:264 ../../settings_kb/Aspects.rst:496
+#: ../../settings_kb/Aspects.rst:63 ../../settings_kb/Aspects.rst:100
+#: ../../settings_kb/Aspects.rst:186 ../../settings_kb/Aspects.rst:325
+#: ../../settings_kb/Aspects.rst:586
 msgid "Описание"
 msgstr "Description"
 
-#: ../../settings_kb/Aspects.rst:63 ../../settings_kb/Aspects.rst:101
+#: ../../settings_kb/Aspects.rst:64 ../../settings_kb/Aspects.rst:102
 msgid "1"
 msgstr "1"
 
-#: ../../settings_kb/Aspects.rst:64
+#: ../../settings_kb/Aspects.rst:65
 msgid "**Идентификатор**"
 msgstr "**Identifier**"
 
-#: ../../settings_kb/Aspects.rst:65
+#: ../../settings_kb/Aspects.rst:66
 msgid ""
 "уникальный идентификатор аспекта; допускаются латинские буквы, цифры, "
 "подчёркивание и дефис"
-msgstr "Unique aspect identifier; Latin letters, digits, underscores and hyphens are allowed"
+msgstr ""
+"Unique aspect identifier; Latin letters, digits, underscores and hyphens "
+"are allowed"
 
-#: ../../settings_kb/Aspects.rst:66 ../../settings_kb/Aspects.rst:105
+#: ../../settings_kb/Aspects.rst:67 ../../settings_kb/Aspects.rst:106
 msgid "2"
 msgstr "2"
 
-#: ../../settings_kb/Aspects.rst:67
+#: ../../settings_kb/Aspects.rst:68
 msgid "**Префикс**"
 msgstr "**Prefix**"
 
@@ -215,23 +232,23 @@ msgstr "If the prefix is not specified separately, it defaults to the identifier
 msgid "Эффективный префикс должен быть уникален среди аспектов."
 msgstr "The effective prefix must be unique among aspects."
 
-#: ../../settings_kb/Aspects.rst:73 ../../settings_kb/Aspects.rst:109
+#: ../../settings_kb/Aspects.rst:74 ../../settings_kb/Aspects.rst:110
 msgid "3"
 msgstr "3"
 
-#: ../../settings_kb/Aspects.rst:74
+#: ../../settings_kb/Aspects.rst:75
 msgid "**Название**"
 msgstr "**Title**"
 
-#: ../../settings_kb/Aspects.rst:75
+#: ../../settings_kb/Aspects.rst:76
 msgid "локализованное наименование"
 msgstr "localized name"
 
-#: ../../settings_kb/Aspects.rst:76 ../../settings_kb/Aspects.rst:113
+#: ../../settings_kb/Aspects.rst:77 ../../settings_kb/Aspects.rst:114
 msgid "4"
 msgstr "4"
 
-#: ../../settings_kb/Aspects.rst:77
+#: ../../settings_kb/Aspects.rst:78
 msgid "**Форма конфигурации**"
 msgstr "**Configuration Form**"
 
@@ -245,17 +262,19 @@ msgstr ""
 msgid "Форма может быть выбрана из ранее созданных или создана."
 msgstr "The form can be selected from previously created ones or created."
 
-#: ../../settings_kb/Aspects.rst:81
+#: ../../settings_kb/Aspects.rst:82
 msgid ""
 "Идентификатор и префикс задаются при создании; при редактировании в "
 "штатной форме эти поля заблокированы."
-msgstr "The identifier and prefix are set during creation; these fields are locked in the standard editing form."
+msgstr ""
+"The identifier and prefix are set during creation; these fields are "
+"locked in the standard editing form."
 
-#: ../../settings_kb/Aspects.rst:83
+#: ../../settings_kb/Aspects.rst:84
 msgid "**Вкладка \"Атрибуты\":**"
 msgstr "**\"Attributes\" Tab:**"
 
-#: ../../settings_kb/Aspects.rst:89
+#: ../../settings_kb/Aspects.rst:90
 msgid ""
 "Атрибуты аспекта и системные атрибуты аспекта, которые будут добавлены к "
 "сущностям с данным аспектом."
@@ -263,87 +282,91 @@ msgstr ""
 "Aspect attributes and system aspect attributes that will be added to "
 "entities with this aspect."
 
-#: ../../settings_kb/Aspects.rst:100
+#: ../../settings_kb/Aspects.rst:101
 msgid "Пример заполнения"
 msgstr "Example of Filling"
 
-#: ../../settings_kb/Aspects.rst:102
+#: ../../settings_kb/Aspects.rst:103
 msgid "**Id**"
 msgstr "**Id**"
 
-#: ../../settings_kb/Aspects.rst:103
-msgid "идентификатор поля, по которому оно будет доступно на форме, в журнале."
-msgstr ""
-"field identifier by which it will be available on the form, in the "
-"journal."
-
 #: ../../settings_kb/Aspects.rst:104
+msgid ""
+"идентификатор поля, по которому оно будет доступно на форме, в журнале. "
+"Штатная форма требует начинать его с латинской буквы или подчёркивания; "
+"далее допускаются латинские буквы, цифры, подчёркивание, дефис и "
+"двоеточие."
+msgstr "the field identifier used to access it in forms and journals. The standard form requires it to start with a Latin letter or underscore; subsequent characters may be Latin letters, digits, underscores, hyphens, or colons."
+
+#: ../../settings_kb/Aspects.rst:105
 msgid "testAttribute (camelCase)"
 msgstr "testAttribute (camelCase)"
 
-#: ../../settings_kb/Aspects.rst:106
+#: ../../settings_kb/Aspects.rst:107
 msgid "**Имя**"
 msgstr "**Name**"
 
-#: ../../settings_kb/Aspects.rst:107
+#: ../../settings_kb/Aspects.rst:108
 msgid "имя поля для отображения пользователю."
 msgstr "field name for display to the user."
 
-#: ../../settings_kb/Aspects.rst:108
+#: ../../settings_kb/Aspects.rst:109
 msgid "Тестовый атрибут"
 msgstr "Test Attribute"
 
-#: ../../settings_kb/Aspects.rst:110
+#: ../../settings_kb/Aspects.rst:111
 msgid "**Тип**"
 msgstr "**Type**"
 
-#: ../../settings_kb/Aspects.rst:111
+#: ../../settings_kb/Aspects.rst:112
 msgid "тип поля. :ref:`Поддерживаемые типы данных<ecos-model_types>`"
 msgstr "field type. :ref:`Supported data types<ecos-model_types>`"
 
-#: ../../settings_kb/Aspects.rst:112
+#: ../../settings_kb/Aspects.rst:113
 msgid "выбирается из списка предлагаемых. По умолчанию выставляется text."
 msgstr "selected from the proposed list. Default is text."
 
-#: ../../settings_kb/Aspects.rst:114
+#: ../../settings_kb/Aspects.rst:115
 msgid "**Множественный**"
 msgstr "**Multiple**"
 
-#: ../../settings_kb/Aspects.rst:115
+#: ../../settings_kb/Aspects.rst:116
 msgid "множественный ввод разрешен"
 msgstr "multiple input allowed"
 
-#: ../../settings_kb/Aspects.rst:116 ../../settings_kb/Aspects.rst:120
+#: ../../settings_kb/Aspects.rst:117 ../../settings_kb/Aspects.rst:121
 msgid "флаг"
 msgstr "flag"
 
-#: ../../settings_kb/Aspects.rst:117
+#: ../../settings_kb/Aspects.rst:118
 msgid "5"
 msgstr "5"
 
-#: ../../settings_kb/Aspects.rst:118
+#: ../../settings_kb/Aspects.rst:119
 msgid "**Обязательный**"
 msgstr "**Mandatory**"
 
-#: ../../settings_kb/Aspects.rst:119
+#: ../../settings_kb/Aspects.rst:120
 msgid "поле обязательно к заполнению"
 msgstr "field is mandatory"
 
-#: ../../settings_kb/Aspects.rst:121
+#: ../../settings_kb/Aspects.rst:122
 msgid "6"
 msgstr "6"
 
-#: ../../settings_kb/Aspects.rst:122
+#: ../../settings_kb/Aspects.rst:123
 msgid "**Вычисляемые атрибуты**"
 msgstr "**Calculated Attributes**"
 
-#: ../../settings_kb/Aspects.rst:123
+#: ../../settings_kb/Aspects.rst:124
 msgid ""
 "функционал, позволяющий создавать производные атрибуты с помощью "
 "выражений и скриптов. :ref:`См. подробно<count_attributes>`"
-msgstr "Functionality for creating derived attributes using expressions and scripts. :ref:`Details<count_attributes>`"
+msgstr ""
+"Functionality for creating derived attributes using expressions and "
+"scripts. :ref:`Details<count_attributes>`"
 
-#: ../../settings_kb/Aspects.rst:124
+#: ../../settings_kb/Aspects.rst:125
 msgid ""
 "настройка конфигурации в зависимости от типа и сложности вычисления "
 "атрибута"
@@ -351,16 +374,21 @@ msgstr ""
 "configuration setting depending on the type and complexity of attribute "
 "calculation"
 
-#: ../../settings_kb/Aspects.rst:126
+#: ../../settings_kb/Aspects.rst:127
 msgid ""
 "Полное имя атрибута ``prefix:attributeId`` может содержать латинские "
 "буквы, цифры, подчёркивание, дефис и двоеточие. Для атрибутов, "
 "сохраняемых как столбцы, длина полного имени ограничена 63 байтами UTF-8,"
 " включая префикс и двоеточие. Для атрибутов, не сохраняемых как столбцы, "
 "ограничение длины не применяется, но требования к символам сохраняются."
-msgstr "The full attribute name ``prefix:attributeId`` may contain Latin letters, digits, underscores, hyphens and colons. For attributes stored as columns, the full name is limited to 63 UTF-8 bytes including prefix and colon. Non-column attributes have no length limit but retain character requirements."
+msgstr ""
+"The full attribute name ``prefix:attributeId`` may contain Latin letters,"
+" digits, underscores, hyphens and colons. For attributes stored as "
+"columns, the full name is limited to 63 UTF-8 bytes including prefix and "
+"colon. Non-column attributes have no length limit but retain character "
+"requirements."
 
-#: ../../settings_kb/Aspects.rst:128
+#: ../../settings_kb/Aspects.rst:129
 msgid ""
 "В поле ``_aspects`` как и при добавлении любого другого аспекта вносится "
 "информация об аспекте."
@@ -368,95 +396,226 @@ msgstr ""
 "Information about the aspect is entered in the ``_aspects`` field, as "
 "when adding any other aspect."
 
-#: ../../settings_kb/Aspects.rst:136
+#: ../../settings_kb/Aspects.rst:137
 msgid ""
 "Аспект можно подключить явно во вкладке **Аспекты** типа данных. "
 "Автоматическое добавление зависит от реализации конкретного аспекта и "
 "конфигурации платформы."
-msgstr "An aspect can be attached explicitly on the data type **Aspects** tab. Automatic addition depends on the specific aspect implementation and platform configuration."
+msgstr ""
+"An aspect can be attached explicitly on the data type **Aspects** tab. "
+"Automatic addition depends on the specific aspect implementation and "
+"platform configuration."
 
-#: ../../settings_kb/Aspects.rst:140
+#: ../../settings_kb/Aspects.rst:141
 msgid "Примеры"
 msgstr "Examples"
 
-#: ../../settings_kb/Aspects.rst:143
+#: ../../settings_kb/Aspects.rst:144
 msgid "Связан с другим документом"
 msgstr "Associated with Another Document"
 
-#: ../../settings_kb/Aspects.rst:145
+#: ../../settings_kb/Aspects.rst:146
 msgid ""
-"Аспект **\"Связан с другим документом\"** создан для работы виджета "
-"**\"Связи документа\"** (добавление и отображение связей с сущностью ):"
-msgstr ""
-"The aspect **\"Associated with Another Document\"** is created for the "
-"operation of the **\"Document Links\"** widget (adding and displaying "
-"links with an entity):"
+"Аспект **«Связан с другим документом»** (``associated``, ссылка "
+"``emodel/aspect@associated``) поставляется модулем ``ecos-model`` и "
+"используется для работы виджета **«Связи документа»**:"
+msgstr "The **Associated with another document** aspect (``associated``, reference ``emodel/aspect@associated``) is supplied by ``ecos-model`` and supports the **Document links** widget:"
 
-#: ../../settings_kb/Aspects.rst:151
-msgid "В поле ``assoc:associatedWith`` вносится информация о связанных сущностях."
-msgstr ""
-"Information about related entities is entered in the "
-"``assoc:associatedWith`` field."
-
-#: ../../settings_kb/Aspects.rst:162
-msgid "Имеет штрихкод"
-msgstr "Has Barcode"
-
-#: ../../settings_kb/Aspects.rst:164
+#: ../../settings_kb/Aspects.rst:152
 msgid ""
-"Аспект **\"Имеет штрихкод\"** создан для формирования штрихкода к "
-"документу:"
-msgstr ""
-"The aspect **\"Has Barcode\"** is created for generating a barcode for "
-"the document:"
+"Аспект использует префикс ``assoc`` и добавляет множественный атрибут "
+"``associatedWith`` типа ``ASSOC`` со ссылкой на тип ``emodel/type@case``."
+" Его полное имя — ``assoc:associatedWith``; значение содержит ссылки на "
+"связанные записи."
+msgstr "The aspect uses the ``assoc`` prefix and adds the multivalued ``associatedWith`` attribute of type ``ASSOC``, referencing ``emodel/type@case``. Its full name is ``assoc:associatedWith``; its value contains references to linked records."
 
-#: ../../settings_kb/Aspects.rst:170
-msgid "В аспекте нет атрибутов, но есть форма настройки:"
-msgstr "The aspect has no attributes, but has a configuration form:"
+#: ../../settings_kb/Aspects.rst:163
+msgid "Имеет штрих-код"
+msgstr "Has barcode"
 
-#: ../../settings_kb/Aspects.rst:176
+#: ../../settings_kb/Aspects.rst:165
 msgid ""
-"При выборе аспекта в типе данных можно настроить формат штрих-кода и "
-"атрибут, из которого брать данные для формирования штрих-кода (по "
-"умолчанию номер документа ``_docNum``)."
-msgstr ""
-"When selecting the aspect in the data type, you can configure the barcode"
-" format and the attribute from which to take data for generating the "
-"barcode (by default, the document number ``_docNum``)."
+"Аспект **«Имеет штрих-код»** (``barcode``, ссылка "
+"``emodel/aspect@barcode``) поставляется микросервисом :ref:`ecos-"
+"transformations <transformation>` и задаёт источник значения, текст "
+"подписи и формат штрихкода документа:"
+msgstr "The **Has barcode** aspect (``barcode``, reference ``emodel/aspect@barcode``) is supplied by the :ref:`ecos-transformations <transformation>` microservice and specifies the value source, caption text, and document barcode format:"
 
-#: ../../settings_kb/Aspects.rst:178
+#: ../../settings_kb/Aspects.rst:171
 msgid ""
-"Для реализации сложной логики - необходимо создать :ref:`вычисляемый "
-"атрибут<count_attributes>`, и на основе него добавить аспект и далее "
-"брать настройку штрих-кода из атрибута."
-msgstr ""
-"To implement complex logic, it is necessary to create a :ref:`calculated "
-"attribute<count_attributes>`, and based on it, add an aspect and then "
-"take the barcode setting from the attribute."
+"Аспект не добавляет атрибутов к записи. Настройки хранятся в конфигурации"
+" аспекта типа данных и редактируются через форму ``uiserv/form@barcode-"
+"aspect-form``:"
+msgstr "The aspect does not add record attributes. Settings are stored in the data type's aspect configuration and edited through ``uiserv/form@barcode-aspect-form``:"
 
-#: ../../settings_kb/Aspects.rst:184
+#: ../../settings_kb/Aspects.rst:177
+msgid ""
+"При подключении аспекта на вкладке **Аспекты** типа данных доступны "
+"следующие настройки:"
+msgstr "When adding the aspect on the data type's **Aspects** tab, these settings are available:"
+
+#: ../../settings_kb/Aspects.rst:184 ../../settings_kb/Aspects.rst:324
+msgid "Настройка"
+msgstr "Setting"
+
+#: ../../settings_kb/Aspects.rst:185
+msgid "Ключ конфигурации"
+msgstr "Configuration Key"
+
+#: ../../settings_kb/Aspects.rst:187
+msgid "Формат штрих-кода"
+msgstr "Barcode format"
+
+#: ../../settings_kb/Aspects.rst:188
+msgid "``format``"
+msgstr "``format``"
+
+#: ../../settings_kb/Aspects.rst:189
+msgid ""
+"Формат кодирования. По умолчанию — ``CODE_128``; для QR-кода выберите "
+"``QR_CODE``."
+msgstr "Encoding format. Defaults to ``CODE_128``; select ``QR_CODE`` for a QR code."
+
+#: ../../settings_kb/Aspects.rst:190
+msgid "Атрибут с содержимым для штрих-кода"
+msgstr "Barcode content attribute"
+
+#: ../../settings_kb/Aspects.rst:191
+msgid "``attribute``"
+msgstr "``attribute``"
+
+#: ../../settings_kb/Aspects.rst:192
+msgid ""
+"Имя атрибута записи, значение которого кодируется. По умолчанию "
+"используется номер документа ``_docNum``."
+msgstr "The name of the record attribute whose value is encoded. Defaults to the document number, ``_docNum``."
+
+#: ../../settings_kb/Aspects.rst:193
+msgid "Атрибут с текстом для штрих-кода"
+msgstr "Barcode text attribute"
+
+#: ../../settings_kb/Aspects.rst:194
+msgid "``textAttribute``"
+msgstr "``textAttribute``"
+
+#: ../../settings_kb/Aspects.rst:195
+msgid ""
+"Имя атрибута для подписи под изображением. Если не задан, подпись берётся"
+" из атрибута с кодируемым значением."
+msgstr "The attribute name for the caption below the image. If omitted, the caption uses the encoded value attribute."
+
+#: ../../settings_kb/Aspects.rst:197
+msgid ""
+"Форма предлагает ``CODE_128``, ``QR_CODE``, ``CODE_93``, ``CODE_39``, "
+"``CODABAR``, ``AZTEC``, ``DATA_MATRIX``, ``EAN_8``, ``EAN_13``, ``ITF``, "
+"``PDF_417``, ``UPC_A`` и ``UPC_E``. Значение читается как текст и должно "
+"соответствовать ограничениям выбранного формата."
+msgstr "The form offers ``CODE_128``, ``QR_CODE``, ``CODE_93``, ``CODE_39``, ``CODABAR``, ``AZTEC``, ``DATA_MATRIX``, ``EAN_8``, ``EAN_13``, ``ITF``, ``PDF_417``, ``UPC_A``, and ``UPC_E``. The value is read as text and must meet the selected format's constraints."
+
+#: ../../settings_kb/Aspects.rst:199
+msgid ""
+"Пример подключения аспекта к типу данных с номером в "
+"``registrationNumber`` и подписью из ``name``:"
+msgstr "Example of adding the aspect to a data type with the number in ``registrationNumber`` and caption from ``name``:"
+
+#: ../../settings_kb/Aspects.rst:210
+msgid ""
+"Атрибуты ``registrationNumber`` и ``name`` должны быть доступны у записи."
+" Для сложной логики формирования значения создайте :ref:`вычисляемый "
+"атрибут <count_attributes>` и укажите его полное имя в ``attribute`` или "
+"``textAttribute``."
+msgstr "``registrationNumber`` and ``name`` must be available on the record. For complex value construction, create a :ref:`computed attribute <count_attributes>` and specify its full name in ``attribute`` or ``textAttribute``."
+
+#: ../../settings_kb/Aspects.rst:212
+msgid ""
+"Подключение аспекта не генерирует изображение автоматически и не "
+"присваивает документу новый номер. Настройки используются при запросе "
+"изображения через :ref:`виджет «Штрих-код» <widget_barcode>` или при "
+":ref:`размещении штрихкода в PDF <barcode_pdf>`. Видимость подписи, "
+"размер и положение изображения задаются параметрами генерации или "
+"преобразования, а не конфигурацией аспекта."
+msgstr "Adding the aspect does not automatically generate an image or assign a new document number. Settings are used when requesting an image through the :ref:`Barcode widget <widget_barcode>` or :ref:`placing a barcode in a PDF <barcode_pdf>`. Caption visibility, image size, and position are controlled by generation or transformation parameters, rather than aspect configuration."
+
+#: ../../settings_kb/Aspects.rst:218
+msgid "Шаблонизируемый контент"
+msgstr "Templated content"
+
+#: ../../settings_kb/Aspects.rst:220
+msgid ""
+"Аспект **«Шаблонизируемый контент»** (``templated-content``, ссылка "
+"``emodel/aspect@templated-content``) поставляется микросервисом :ref"
+":`ecos-transformations <transformation>` и позволяет выбрать шаблон для "
+"формирования содержимого записи."
+msgstr "The **Templated content** aspect (``templated-content``, reference ``emodel/aspect@templated-content``) is supplied by the :ref:`ecos-transformations <transformation>` microservice and lets you select a template for generating record content."
+
+#: ../../settings_kb/Aspects.rst:222
+msgid ""
+"Добавьте аспект на вкладке **Аспекты** типа данных. Его форма "
+"конфигурации ``uiserv/form@templated-content-aspect-form`` содержит поле "
+"**Шаблон** (ключ ``template``), в котором выбирается запись журнала "
+"``document-templates``."
+msgstr "Add the aspect on the data type's **Aspects** tab. Its configuration form, ``uiserv/form@templated-content-aspect-form``, contains a **Template** field (key ``template``) for selecting a ``document-templates`` journal record."
+
+#: ../../settings_kb/Aspects.rst:224
+msgid "Пример подключения (замените ссылку на свой шаблон):"
+msgstr "Configuration example (replace the template reference with your own):"
+
+#: ../../settings_kb/Aspects.rst:233
+msgid ""
+"Аспект объявляет необязательный одиночный атрибут ``autoGenerate`` типа "
+"``BOOLEAN`` — **Автоматическая генерация**. Его полное имя в записи — "
+"``templated-content:autoGenerate``. Это атрибут записи; поле выбора "
+"шаблона ``template`` относится к конфигурации аспекта в типе данных."
+msgstr "The aspect declares the optional single-valued ``autoGenerate`` attribute of type ``BOOLEAN``, labeled **Automatic generation**. Its full record name is ``templated-content:autoGenerate``. This is a record attribute; the ``template`` selection field belongs to the data type's aspect configuration."
+
+#: ../../settings_kb/Aspects.rst:235
+msgid ""
+"Автоматическая генерация зависит от подключения интеграции с генератором "
+"шаблонизируемого контента в платформе. Само определение аспекта не задаёт"
+" момент запуска генерации. Для явного вызова микросервис предоставляет "
+"источник Records API ``transformations/templated-content``; для него "
+"обязательны ссылки на запись (``record``) и шаблон (``template``), а "
+"атрибут результата по умолчанию — ``_content``."
+msgstr "Automatic generation depends on connecting the templated content generator integration in the platform. The aspect definition alone does not determine when generation starts. For an explicit call, the microservice provides the Records API source ``transformations/templated-content``; it requires record (``record``) and template (``template``) references, and the output attribute defaults to ``_content``."
+
+#: ../../settings_kb/Aspects.rst:237
+msgid ""
+"Подробнее о настройке и использовании: :ref:`Автоматическая генерация "
+"контента из шаблона <templated_content>`."
+msgstr "For configuration and usage details, see :ref:`Automatic content generation from a template <templated_content>`."
+
+#: ../../settings_kb/Aspects.rst:243
 msgid "Учет времени"
 msgstr "Time Tracking"
 
-#: ../../settings_kb/Aspects.rst:186
+#: ../../settings_kb/Aspects.rst:245
 msgid ""
-"Аспект **\"Учет времени\"** создает записи о потраченном времени по "
-"задаче:"
-msgstr "The aspect **\"Time Tracking\"** creates records of time spent on a task:"
+"Аспект **«Учет времени»** (``time-trackable``) используется для связи "
+"задачи с записями о потраченном времени:"
+msgstr "The **Time tracking** aspect (``time-trackable``) links tasks to time entries:"
 
-#: ../../settings_kb/Aspects.rst:192
-msgid "В аспекте есть атрибут ``timeTracking`` - запись о потраченном времени:"
-msgstr "The aspect has an attribute ``timeTracking`` - a record of time spent:"
+#: ../../settings_kb/Aspects.rst:251
+msgid "Атрибут ``timeTracking`` содержит ссылки на записи учёта времени:"
+msgstr "The ``timeTracking`` attribute contains references to time entries:"
 
-#: ../../settings_kb/Aspects.rst:198
+#: ../../settings_kb/Aspects.rst:257
 msgid "Отражается в виде дочерней ассоциации: ``time-trackable:timeTracking``:"
 msgstr "Reflected as a child association: ``time-trackable:timeTracking``:"
 
-#: ../../settings_kb/Aspects.rst:204
+#: ../../settings_kb/Aspects.rst:263
 msgid "При таком выборе атрибут аспекта является дочерней ассоциацией."
 msgstr "With this choice, the aspect attribute is a child association."
 
-#: ../../settings_kb/Aspects.rst:206
+#: ../../settings_kb/Aspects.rst:265
+msgid ""
+"Сами записи создаются действием приложения. Например, в Service Desk "
+"действие **«Записать работу»** создаёт запись типа ``ecos-time-tracking-"
+"sd-type`` и заполняет ``_parent`` ссылкой на текущую задачу, а "
+"``_parentAtt`` — значением ``time-trackable:timeTracking``. Подключение "
+"аспекта само по себе не создаёт запись о работе."
+msgstr "Entries are created by an application action. For example, the Service Desk **Log work** action creates an ``ecos-time-tracking-sd-type`` record, sets ``_parent`` to the current task reference and ``_parentAtt`` to ``time-trackable:timeTracking``. Adding the aspect alone does not create a work entry."
+
+#: ../../settings_kb/Aspects.rst:267
 msgid ""
 "Следовательно, по сущности ``timeTracking`` можно перейти к родителю. В "
 "атрибуте ``timeTracking``, соответственно, содержатся ссылки на все "
@@ -466,34 +625,40 @@ msgstr ""
 "``timeTracking`` entity. The ``timeTracking`` attribute, accordingly, "
 "contains links to all child entities."
 
-#: ../../settings_kb/Aspects.rst:208
+#: ../../settings_kb/Aspects.rst:269
 msgid "Таким образом образуется двухсторонняя связь:"
 msgstr "Thus, a two-way connection is formed:"
 
-#: ../../settings_kb/Aspects.rst:210
+#: ../../settings_kb/Aspects.rst:271
 msgid "от дочернего к родителю по системному атрибуту ``_parent``,"
 msgstr "from child to parent via the system attribute ``_parent``,"
 
-#: ../../settings_kb/Aspects.rst:211
+#: ../../settings_kb/Aspects.rst:272
 msgid "от родителя к дочернему по настроенному атрибуту."
 msgstr "from parent to child via the configured attribute."
 
-#: ../../settings_kb/Aspects.rst:213
+#: ../../settings_kb/Aspects.rst:274
 msgid ""
 "По умолчанию при удалении родителя удаляются записи по дочерним "
 "ассоциациям. Если для дочерней ассоциации включена настройка сохранения "
 "дочерних записей (``allowChildDetach``), они сохраняются при удалении "
 "связи или родителя."
-msgstr "By default, deleting a parent deletes records in child associations. If child record preservation (``allowChildDetach``) is enabled, they remain when the association or parent is deleted."
+msgstr ""
+"By default, deleting a parent deletes records in child associations. If "
+"child record preservation (``allowChildDetach``) is enabled, they remain "
+"when the association or parent is deleted."
 
-#: ../../settings_kb/Aspects.rst:215
+#: ../../settings_kb/Aspects.rst:276
 msgid ""
 "Доступ к записям ``timeTracking`` зависит от настроек прав дочернего типа"
 " и наследования прав от родителя. При настройке учёта времени проверьте "
 "доступ к дочерним записям для нужных пользователей."
-msgstr "Access to ``timeTracking`` records depends on child type permissions and permission inheritance from the parent. When configuring time tracking, check child record access for the required users."
+msgstr ""
+"Access to ``timeTracking`` records depends on child type permissions and "
+"permission inheritance from the parent. When configuring time tracking, "
+"check child record access for the required users."
 
-#: ../../settings_kb/Aspects.rst:217
+#: ../../settings_kb/Aspects.rst:278
 msgid ""
 "При создании ``timeTracking``- сущности доступны 2 атрибута, которые "
 "позволяют сделать связь с родителем:"
@@ -501,26 +666,28 @@ msgstr ""
 "When creating a ``timeTracking`` entity, 2 attributes are available that "
 "allow making a connection with the parent:"
 
-#: ../../settings_kb/Aspects.rst:224
+#: ../../settings_kb/Aspects.rst:285
 msgid ""
 "Вместо ``emodel/<source-id>@<record-id>`` подставьте фактический "
 "RecordRef заявки. Ссылка вида ``emodel/type@document`` указывает на "
 "определение типа, а не на экземпляр документа."
-msgstr "Replace ``emodel/<source-id>@<record-id>`` with the actual request RecordRef. ``emodel/type@document`` refers to a type definition, not a document instance."
+msgstr ""
+"Replace ``emodel/<source-id>@<record-id>`` with the actual request "
+"RecordRef. ``emodel/type@document`` refers to a type definition, not a "
+"document instance."
 
-#: ../../settings_kb/Aspects.rst:230
+#: ../../settings_kb/Aspects.rst:291
 msgid "Конфигурация истории"
 msgstr "History Configuration"
 
-#: ../../settings_kb/Aspects.rst:232
+#: ../../settings_kb/Aspects.rst:293
 msgid ""
-"Аспект **«Конфигурация истории»** создан для возможности конфигурации "
-"записи свойств в историю."
-msgstr ""
-"The aspect **\"History Configuration\"** is created for the possibility "
-"of configuring the recording of properties into history."
+"Аспект **«Конфигурация истории»** (``history-config``, ссылка "
+"``emodel/aspect@history-config``) задаёт настройки записи изменений "
+"атрибутов в историю."
+msgstr "The **History configuration** aspect (``history-config``, reference ``emodel/aspect@history-config``) configures how attribute changes are recorded in history."
 
-#: ../../settings_kb/Aspects.rst:249
+#: ../../settings_kb/Aspects.rst:310
 msgid ""
 "Для настройки необходимо добавить этот аспект в тип данных на вкладке "
 "**Аспекты**:"
@@ -528,7 +695,7 @@ msgstr ""
 "To configure, you need to add this aspect to the data type on the "
 "**Aspects** tab:"
 
-#: ../../settings_kb/Aspects.rst:255
+#: ../../settings_kb/Aspects.rst:316
 msgid ""
 "Аспект добавляет 3 настройки, которые можно задать как в форме, так и "
 "напрямую в json:"
@@ -536,19 +703,15 @@ msgstr ""
 "The aspect adds 3 settings that can be specified either in the form or "
 "directly in json:"
 
-#: ../../settings_kb/Aspects.rst:263
-msgid "Настройка"
-msgstr "Setting"
-
-#: ../../settings_kb/Aspects.rst:265
+#: ../../settings_kb/Aspects.rst:326
 msgid "**Исключенные атрибуты** (``excludedAtts``)"
 msgstr "**Excluded Attributes** (``excludedAtts``)"
 
-#: ../../settings_kb/Aspects.rst:266
+#: ../../settings_kb/Aspects.rst:327
 msgid "атрибуты, изменение которых не записывается в историю"
 msgstr "attributes whose changes are not recorded in history"
 
-#: ../../settings_kb/Aspects.rst:267
+#: ../../settings_kb/Aspects.rst:328
 msgid ""
 "**Атрибуты для записи истории при создании** "
 "(``onCreationHistoricalAtts``)"
@@ -556,23 +719,30 @@ msgstr ""
 "**Attributes for Recording History on Creation** "
 "(``onCreationHistoricalAtts``)"
 
-#: ../../settings_kb/Aspects.rst:268
-msgid "атрибуты, создание которых записывается в историю"
-msgstr "attributes whose creation is recorded in history"
+#: ../../settings_kb/Aspects.rst:329
+msgid "атрибуты, значения которых нужно записать в историю при создании записи"
+msgstr "attributes whose values should be recorded in history when a record is created"
 
-#: ../../settings_kb/Aspects.rst:269
-msgid "**Отключить историю**"
-msgstr "**Disable History**"
+#: ../../settings_kb/Aspects.rst:330
+msgid "**Отключить историю** (``disableHistory``)"
+msgstr "**Disable history** (``disableHistory``)"
 
-#: ../../settings_kb/Aspects.rst:270
-msgid "полностью отключает запись изменений в историю"
-msgstr "completely disables recording of changes in history"
+#: ../../settings_kb/Aspects.rst:331
+msgid "отключает запись изменений атрибутов в историю"
+msgstr "disables recording attribute changes in history"
 
-#: ../../settings_kb/Aspects.rst:273
+#: ../../settings_kb/Aspects.rst:333
+msgid ""
+"Параметры находятся в ``config`` подключения аспекта к типу данных. "
+"Пример исключения служебных атрибутов, используемый для запланированных "
+"активностей:"
+msgstr "Parameters belong in the aspect connection's ``config`` in the data type. Example excluding service attributes, as used for planned activities:"
+
+#: ../../settings_kb/Aspects.rst:349
 msgid "Исключенные атрибуты"
 msgstr "Excluded Attributes"
 
-#: ../../settings_kb/Aspects.rst:275
+#: ../../settings_kb/Aspects.rst:351
 msgid ""
 "По кнопке **Настроить** в строке **Исключенные атрибуты** доступен выбор "
 "атрибутов типа данных, информация об изменении которых не будет "
@@ -584,7 +754,7 @@ msgstr ""
 "will not be recorded in **history**, and accordingly, will not be "
 "displayed in the **\"Event History\"** widget."
 
-#: ../../settings_kb/Aspects.rst:292
+#: ../../settings_kb/Aspects.rst:368
 msgid ""
 "Например, если в карточке изменить информацию о наименовании, категории и"
 " стоимости, то в виджете **«История событий»** отразится информация "
@@ -594,7 +764,7 @@ msgstr ""
 " in the card, then only information about the changed cost will be "
 "reflected in the **\"Event History\"** widget:"
 
-#: ../../settings_kb/Aspects.rst:298
+#: ../../settings_kb/Aspects.rst:374
 msgid ""
 "Если в типе данных настроены аспекты (например, **Версионные данные**, "
 "**Имеет документы**), то атрибуты из них так же можно выбрать:"
@@ -603,135 +773,146 @@ msgstr ""
 "Data**, **Has Documents**), then attributes from them can also be "
 "selected:"
 
-#: ../../settings_kb/Aspects.rst:317
+#: ../../settings_kb/Aspects.rst:393
 msgid "Атрибуты для записи истории при создании"
 msgstr "Attributes for Recording History on Creation"
 
-#: ../../settings_kb/Aspects.rst:319
+#: ../../settings_kb/Aspects.rst:395
 msgid ""
 "По кнопке **Настроить** в строке **Атрибуты для записи истории при "
-"создании** доступен выбор атрибутов типа данных, информация о создании "
-"которых будет записываться в **историю**, и отражаться в виджете "
-"**«История событий»**, соответственно."
-msgstr ""
-"By clicking the **Configure** button in the **Attributes for Recording "
-"History on Creation** row, you can select data type attributes, "
-"information about the creation of which will be recorded in **history**, "
-"and accordingly, will be displayed in the **\"Event History\"** widget."
+"создании** доступен выбор атрибутов типа данных, значения которых нужно "
+"включить в **историю** при создании записи. Эти сведения отображаются в "
+"виджете **«История событий»**."
+msgstr "Click **Configure** in **Attributes to record in history on creation** to select data type attributes whose values should be included in **history** when a record is created. This information appears in the **Event history** widget."
 
-#: ../../settings_kb/Aspects.rst:336
+#: ../../settings_kb/Aspects.rst:412
 msgid "Например:"
 msgstr "For example:"
 
-#: ../../settings_kb/Aspects.rst:343
+#: ../../settings_kb/Aspects.rst:419
 msgid "Также можно вносить атрибуты непосредственно в json:"
 msgstr "Attributes can also be entered directly in json:"
 
-#: ../../settings_kb/Aspects.rst:345
+#: ../../settings_kb/Aspects.rst:421
 msgid "**excludedAtts** - исключенные атрибуты;"
 msgstr "**excludedAtts** - excluded attributes;"
 
-#: ../../settings_kb/Aspects.rst:346
-msgid "**onCreationHistoricalAtts** - атрибуты для записи истории при создании"
-msgstr ""
-"**onCreationHistoricalAtts** - attributes for recording history on "
-"creation"
+#: ../../settings_kb/Aspects.rst:422
+msgid "**onCreationHistoricalAtts** - атрибуты для записи истории при создании;"
+msgstr "**onCreationHistoricalAtts** - attributes to record in history on creation;"
 
-#: ../../settings_kb/Aspects.rst:365
+#: ../../settings_kb/Aspects.rst:423
+msgid "**disableHistory** - отключение записи изменений атрибутов в историю."
+msgstr "**disableHistory** - disables recording attribute changes in history."
+
+#: ../../settings_kb/Aspects.rst:442
 msgid "Отключить историю"
 msgstr "Disable History"
 
-#: ../../settings_kb/Aspects.rst:371
+#: ../../settings_kb/Aspects.rst:448
 msgid ""
-"При выставленном чекбоксе **Отключить историю** при изменении никакие "
-"данные не будут записываться в **историю**, и отражаться в виджете "
-"**«История событий»**, соответственно."
-msgstr ""
-"With the **Disable History** checkbox checked, no data will be recorded "
-"in **history** when changed, and accordingly, will not be displayed in "
-"the **\"Event History\"** widget."
+"Чекбокс **Отключить историю** задаёт ``disableHistory: true`` — "
+"отключение записи изменений атрибутов. Эта настройка относится к истории "
+"изменений записи, а не ко всем событиям, которые могут отображаться в "
+"виджете **«История событий»**."
+msgstr "The **Disable history** checkbox sets ``disableHistory: true``, disabling attribute change recording. This setting concerns record change history, rather than all events that may appear in the **Event history** widget."
 
-#: ../../settings_kb/Aspects.rst:377
+#: ../../settings_kb/Aspects.rst:454
 msgid "Импорт данных"
 msgstr "Data Import"
 
-#: ../../settings_kb/Aspects.rst:379
+#: ../../settings_kb/Aspects.rst:456
 msgid ""
-"Аспект **import-data-config (Импорт данных)** - необходим для настройки "
-"вариантов импорта данных."
-msgstr ""
-"The aspect **import-data-config (Data Import)** - is necessary for "
-"configuring data import options."
+"Аспект **«Импорт данных»** (``import-data-config``, ссылка "
+"``emodel/aspect@import-data-config``) задаёт варианты импорта для типа "
+"данных. Аспект не добавляет атрибутов к записи; настройки хранятся в его "
+"конфигурации."
+msgstr "The **Data import** aspect (``import-data-config``, reference ``emodel/aspect@import-data-config``) defines data type import variants. It does not add record attributes; settings are stored in its configuration."
 
-#: ../../settings_kb/Aspects.rst:381
+#: ../../settings_kb/Aspects.rst:458
 msgid ""
 "Определение аспекта поставляется модулем ``ecos-integrations`` и "
 "использует форму конфигурации ``uiserv/form@import-data-aspect-form``."
-msgstr "The aspect definition is supplied by ``ecos-integrations`` and uses ``uiserv/form@import-data-aspect-form``."
+msgstr ""
+"The aspect definition is supplied by ``ecos-integrations`` and uses "
+"``uiserv/form@import-data-aspect-form``."
 
-#: ../../settings_kb/Aspects.rst:387
+#: ../../settings_kb/Aspects.rst:464
 msgid "Форма настройки:"
 msgstr "Configuration Form:"
 
-#: ../../settings_kb/Aspects.rst:393
-msgid "**id** - id варианта."
-msgstr "**id** - option id."
+#: ../../settings_kb/Aspects.rst:470
+msgid "**Id** (``variantId``) — идентификатор варианта."
+msgstr "**Id** (``variantId``): variant identifier."
 
-#: ../../settings_kb/Aspects.rst:394
-msgid "**Название** - название варианта, которое будет отображаться в журнале."
-msgstr "**Title** - the title of the option that will be displayed in the journal."
+#: ../../settings_kb/Aspects.rst:471
+msgid "**Название** (``name``) — локализованное название варианта в журнале."
+msgstr "**Name** (``name``): localized variant name in the journal."
 
-#: ../../settings_kb/Aspects.rst:395
+#: ../../settings_kb/Aspects.rst:472
 msgid ""
-"**Camel DSL** - Camel DSL с типом IMPORT_DATA, в котором описана "
-"обработка данных."
-msgstr ""
-"**Camel DSL** - Camel DSL with type IMPORT_DATA, which describes data "
-"processing."
+"**Camel DSL** (``camelDslRef``) — ссылка на Camel DSL с типом "
+"``IMPORT_DATA``, в котором описана обработка данных."
+msgstr "**Camel DSL** (``camelDslRef``): reference to a Camel DSL of type ``IMPORT_DATA`` describing data processing."
 
-#: ../../settings_kb/Aspects.rst:396
+#: ../../settings_kb/Aspects.rst:473
 msgid ""
-"**Разрешен для** - можно указать группы или пользователей напрямую. Если "
-"оставить пустым, вариант будет доступен всем."
-msgstr ""
-"**Allowed for** - you can specify groups or users directly. If left "
-"empty, the option will be available to everyone."
+"**Разрешен для** (``allowedFor``) — пользователи или группы, которым "
+"разрешён запуск. Пустой список не ограничивает запуск по этому параметру;"
+" доступ к записям определяется отдельно."
+msgstr "**Allowed for** (``allowedFor``): users or groups allowed to start the import. An empty list imposes no restriction through this parameter; record access is determined separately."
 
-#: ../../settings_kb/Aspects.rst:398
-msgid "Для типа данных может быть добавлено несколько конфигураций импорта."
-msgstr "Several import configurations can be added for a data type."
+#: ../../settings_kb/Aspects.rst:475
+msgid ""
+"В конфигурации одного подключения аспекта можно задать несколько "
+"вариантов в списке ``variants``. Проверка ``allowedFor`` выполняется "
+"сервером при запуске импорта; для администратора и SYSTEM это ограничение"
+" не применяется."
+msgstr "A single aspect connection configuration can contain multiple variants in ``variants``. The server checks ``allowedFor`` when starting an import; this restriction does not apply to administrators and SYSTEM."
 
-#: ../../settings_kb/Aspects.rst:400
+#: ../../settings_kb/Aspects.rst:477
 msgid "Созданные конфигурации будут доступны в журнале по кнопке **Импорт**:"
 msgstr ""
 "The created configurations will be available in the journal via the "
 "**Import** button:"
 
-#: ../../settings_kb/Aspects.rst:407
+#: ../../settings_kb/Aspects.rst:484
 msgid "Вариант «По умолчанию»"
 msgstr "**\"Default\" Option**"
 
-#: ../../settings_kb/Aspects.rst:413
+#: ../../settings_kb/Aspects.rst:490
 msgid ""
-"Если вариант **«По умолчанию»** включен, можно указать **Маппинг для "
-"ассоциаций**."
-msgstr ""
-"If the **\"Default\"** option is enabled, you can specify **Mapping for "
-"Associations**."
+"В форме настройка называется **Включить вариант «По умолчанию»** "
+"(``enabledDefaultVariant``), а в списке вариантов импорта стандартный "
+"вариант отображается как **«Текущий журнал»** с идентификатором "
+"``default-import-data``."
+msgstr "The form setting is called **Enable the Default variant** (``enabledDefaultVariant``), while the standard variant appears in the import variant list as **Current journal**, with ID ``default-import-data``."
 
-#: ../../settings_kb/Aspects.rst:415
+#: ../../settings_kb/Aspects.rst:492
 msgid ""
-"Указывается **атрибут** в Типе данных и **атрибут** в связанном типе, "
-"**для поиска**. Атрибутов для поиска может быть указано несколько. Если "
-"поле оставить пустым, то поиск будет вестись по системному атрибуту "
-"**_name**."
-msgstr ""
-"Specify the **attribute** in the Data Type and the **attribute** in the "
-"related type, **for search**. Several search attributes can be specified."
-" If the field is left empty, the search will be conducted by the system "
-"attribute **_name**."
+"Он добавляется только при включённой системной настройке ``default-"
+"import-data-variant-enabled`` и разрешении в конфигурации типа "
+"(``enabledDefaultVariant: true``). При выключенной системной настройке "
+"чекбокс в форме скрыт. Если аспект не подключён, стандартный вариант "
+"может быть доступен для наследников ``user-base`` при включённой "
+"системной настройке."
+msgstr "It is added only when the system setting ``default-import-data-variant-enabled`` is enabled and the type configuration permits it (``enabledDefaultVariant: true``). When the system setting is disabled, the checkbox is hidden. Without the aspect, the standard variant may be available for ``user-base`` descendants when the system setting is enabled."
 
-#: ../../settings_kb/Aspects.rst:420
+#: ../../settings_kb/Aspects.rst:494
+msgid ""
+"Для стандартного варианта можно указать **Маппинг для ассоциаций** "
+"(``assocMapping``)."
+msgstr "For the standard variant, you can specify **Association mapping** (``assocMapping``)."
+
+#: ../../settings_kb/Aspects.rst:496
+msgid ""
+"Указывается **атрибут** типа данных (``attribute``) и имена атрибутов "
+"связанного типа **для поиска** (``findByAttribute``). Несколько имён для "
+"поиска разделяются запятыми. Если поле поиска пустое, используется "
+"``_name``."
+msgstr "Specify the data type **attribute** (``attribute``) and associated type attribute names **to search by** (``findByAttribute``). Separate multiple search names with commas. If the search field is empty, ``_name`` is used."
+
+#: ../../settings_kb/Aspects.rst:500
 msgid ""
 "Шаблон для варианта **«По умолчанию»** формируется по журналу, в котором "
 "выполняется скачивание шаблона."
@@ -739,23 +920,23 @@ msgstr ""
 "The template for the **\"Default\"** option is generated based on the "
 "journal in which the template is downloaded."
 
-#: ../../settings_kb/Aspects.rst:422
+#: ../../settings_kb/Aspects.rst:502
 msgid ""
-"Если в типе присутствуют обязательные атрибуты, которых нет в журнале, "
-"они будут добавлены в конец столбцов в шаблоне."
-msgstr ""
-"If the type has mandatory attributes that are not in the journal, they "
-"will be added to the end of the columns in the template."
+"В шаблон сначала включаются допустимые обычные атрибуты типа из колонок "
+"журнала. Обязательные допустимые атрибуты, которых среди них нет, "
+"добавляются в конец."
+msgstr "The template first includes eligible regular type attributes from journal columns. Eligible required attributes missing from these columns are appended."
 
-#: ../../settings_kb/Aspects.rst:424
+#: ../../settings_kb/Aspects.rst:504
 msgid ""
-"В шаблон не выгружаются системные, вычисляемые (созданные и в типе "
-"данных, и в журнале), вложенные поля."
-msgstr ""
-"System, calculated (created both in the data type and in the journal), "
-"and nested fields are not uploaded to the template."
+"Используются определения из ``model.attributes``. Системные атрибуты, "
+"вычисляемые атрибуты и типы ``CONTENT``, ``JSON``, ``BINARY`` не "
+"включаются. Колонки с явно заданным выражением ``attribute`` также не "
+"используются; колонка должна соответствовать обычному атрибуту по своему "
+"``id``."
+msgstr "Definitions from ``model.attributes`` are used. System and computed attributes, and ``CONTENT``, ``JSON``, and ``BINARY`` types are excluded. Columns with an explicitly specified ``attribute`` expression are also excluded; a column must match a regular attribute by its ``id``."
 
-#: ../../settings_kb/Aspects.rst:426
+#: ../../settings_kb/Aspects.rst:506
 msgid ""
 "Для варианта **«По умолчанию»** добавлен универсальный CamelDSL "
 "**default-import-data**."
@@ -763,15 +944,25 @@ msgstr ""
 "A universal CamelDSL **default-import-data** has been added for the "
 "**\"Default\"** option."
 
-#: ../../settings_kb/Aspects.rst:432
+#: ../../settings_kb/Aspects.rst:512
 msgid "Имеет активности"
 msgstr "Has Activities"
 
-#: ../../settings_kb/Aspects.rst:434
-msgid "Чтобы письмо обрабатывалось и добавлялось как активность необходимо:"
-msgstr "For an email to be processed and added as an activity, it is necessary:"
+#: ../../settings_kb/Aspects.rst:514
+msgid ""
+"Аспект **«Имеет активности»** (``has-ecos-activities``, ссылка "
+"``emodel/aspect@has-ecos-activities``) поставляется модулем ``ecos-"
+"model``. Он добавляет множественную дочернюю ассоциацию ``has-ecos-"
+"activities:ecosActivities`` с типом ``emodel/type@ecos-activity``. Для "
+"обработки входящих писем используется форма конфигурации ``uiserv/form"
+"@has-ecos-activities-form``."
+msgstr "The **Has activities** aspect (``has-ecos-activities``, reference ``emodel/aspect@has-ecos-activities``) is supplied by ``ecos-model``. It adds the multivalued child association ``has-ecos-activities:ecosActivities`` of type ``emodel/type@ecos-activity``. Incoming email processing uses the configuration form ``uiserv/form@has-ecos-activities-form``."
 
-#: ../../settings_kb/Aspects.rst:436
+#: ../../settings_kb/Aspects.rst:516
+msgid "Чтобы письмо обрабатывалось и добавлялось как активность, необходимо:"
+msgstr "To process an email and add it as an activity:"
+
+#: ../../settings_kb/Aspects.rst:518
 msgid ""
 "Добавить в тип данных аспект **Имеет активности** (has-ecos-activities) и"
 " настроить его конфигурацию:"
@@ -779,21 +970,37 @@ msgstr ""
 "Add the **Has Activities** (has-ecos-activities) aspect to the data type "
 "and configure its settings:"
 
-#: ../../settings_kb/Aspects.rst:442
+#: ../../settings_kb/Aspects.rst:524
 msgid ""
-"Указать **алиас**, по которому будет осуществляться поиск типа данных в "
-"заголовке письма, выбрать **атрибут** типа данных."
-msgstr ""
-"Specify the **alias** by which the data type will be searched in the "
-"email header, select the **attribute** of the data type."
+"Указать **Алиас** (``alias``) для поиска типа данных по теме письма и "
+"**Атрибут для поиска** (``searchAtt``) записи. Алиас обязателен, может "
+"содержать латинские и русские буквы и цифры. Используйте отдельный алиас "
+"для каждого типа. Если ``searchAtt`` пуст, сервер ищет запись по "
+"``_docNum``."
+msgstr "Specify an **Alias** (``alias``) to find the data type from the email subject, and a record **Search attribute** (``searchAtt``). The alias is required and may contain Latin and Cyrillic letters and digits. Use a separate alias for each type. If ``searchAtt`` is empty, the server searches by ``_docNum``."
 
-#: ../../settings_kb/Aspects.rst:444
+#: ../../settings_kb/Aspects.rst:526
 msgid "В Теме сообщения в конце указывать связь в формате **(Алиас: Значение)**"
 msgstr ""
 "In the Subject of the message, specify the connection at the end in the "
 "format **(Alias: Value)**"
 
-#: ../../settings_kb/Aspects.rst:450
+#: ../../settings_kb/Aspects.rst:532
+msgid ""
+"По стандартному шаблону после двоеточия нужен один пробел, а значение не "
+"должно содержать пробелы, двоеточия или круглые скобки. Например: "
+"``Согласование договора (DOC: 2026-001)``. Маркер должен завершать тему "
+"письма. Шаблон разбора задаётся настройкой ``mail.activity.pattern`` "
+"сервиса ``ecos-ecom``."
+msgstr "The standard pattern requires one space after the colon, and the value must contain no spaces, colons, or parentheses. For example: ``Согласование договора (DOC: 2026-001)``. The marker must end the email subject. The parsing pattern is configured through ``mail.activity.pattern`` in ``ecos-ecom``."
+
+#: ../../settings_kb/Aspects.rst:534
+msgid ""
+"Если тема пуста, маркер не распознан или тип с таким алиасом не найден, "
+"письмо не добавляется как активность этим маршрутом."
+msgstr "If the subject is empty, the marker is not recognized, or no type with this alias is found, this route does not add the email as an activity."
+
+#: ../../settings_kb/Aspects.rst:536
 msgid ""
 "Для рабочих пространств по умолчанию добавлена следующая настройка "
 "аспекта:"
@@ -801,21 +1008,35 @@ msgstr ""
 "The following aspect configuration has been added for workspaces by "
 "default:"
 
-#: ../../settings_kb/Aspects.rst:456
+#: ../../settings_kb/Aspects.rst:542
 msgid ""
-"Для включения обработки писем в виджете \"Активности\" необходимо указать"
-" почтовый ящик в настройке :ref:`mail-inbox-activity<mail-inbox-"
-"activity>`."
-msgstr ""
-"To enable email processing in the \"Activities\" widget, you need to "
-"specify a mailbox in the :ref:`mail-inbox-activity<mail-inbox-activity>` "
-"setting."
+"В определении типа рабочего пространства используется ``alias: WS`` и "
+"``searchAtt: id`` с ``inheritConfig: false``. Например, маркер ``(WS: "
+"example)`` указывает на рабочее пространство с идентификатором "
+"``example``."
+msgstr "The workspace type definition uses ``alias: WS`` and ``searchAtt: id`` with ``inheritConfig: false``. For example, ``(WS: example)`` points to the workspace with ID ``example``."
 
-#: ../../settings_kb/Aspects.rst:462
+#: ../../settings_kb/Aspects.rst:544
+msgid ""
+"Для включения обработки входящих писем в ``ecos-ecom`` необходимо "
+"настроить почтовый ящик :ref:`mail-inbox-activity <mail-inbox-activity>`."
+" В поставляемой конфигурации его значение — ``disabled``."
+msgstr "To enable incoming email processing in ``ecos-ecom``, configure the :ref:`mail-inbox-activity <mail-inbox-activity>` mailbox. Its shipped value is ``disabled``."
+
+#: ../../settings_kb/Aspects.rst:546
+msgid ""
+"Обработчик создаёт запись типа ``email-activity`` в источнике "
+"``emodel/activity`` и связывает её с найденным документом через "
+"``_parent`` и ``_parentAtt: has-ecos-activities:ecosActivities``. "
+"Вложения сохраняются отдельно в дочернюю связь ``docs:documents``; для "
+"этого у документа должна быть предусмотрена соответствующая связь."
+msgstr "The handler creates an ``email-activity`` record in ``emodel/activity`` and links it to the matched document through ``_parent`` and ``_parentAtt: has-ecos-activities:ecosActivities``. Attachments are saved separately in the ``docs:documents`` child association, which must be defined for the document."
+
+#: ../../settings_kb/Aspects.rst:552
 msgid "Вычисляемые атрибуты в аспекте"
 msgstr "Calculated attributes in an aspect"
 
-#: ../../settings_kb/Aspects.rst:464
+#: ../../settings_kb/Aspects.rst:554
 msgid ""
 "Пример показывает, как один раз описать :ref:`вычисляемые "
 "атрибуты<count_attributes>` в аспекте и переиспользовать их в нескольких "
@@ -829,43 +1050,43 @@ msgstr ""
 "type the aspect is attached to, and can read its attributes via "
 "``value.load(...)``."
 
-#: ../../settings_kb/Aspects.rst:466
+#: ../../settings_kb/Aspects.rst:556
 msgid "Пример состоит из трёх файлов:"
 msgstr "The example consists of three files:"
 
-#: ../../settings_kb/Aspects.rst:474
+#: ../../settings_kb/Aspects.rst:564
 msgid "Файл"
 msgstr "File"
 
-#: ../../settings_kb/Aspects.rst:475
+#: ../../settings_kb/Aspects.rst:565
 msgid "Назначение"
 msgstr "Purpose"
 
-#: ../../settings_kb/Aspects.rst:476
+#: ../../settings_kb/Aspects.rst:566
 msgid "``age-test-aspect.yml``"
 msgstr "``age-test-aspect.yml``"
 
-#: ../../settings_kb/Aspects.rst:477
+#: ../../settings_kb/Aspects.rst:567
 msgid "аспект **«Вычисление возраста»** с вычисляемыми атрибутами"
 msgstr ""
 "the **«Вычисление возраста»** (\"Age calculation\") aspect with "
 "calculated attributes"
 
-#: ../../settings_kb/Aspects.rst:478
+#: ../../settings_kb/Aspects.rst:568
 msgid "``age-example-a-type.yml``"
 msgstr "``age-example-a-type.yml``"
 
-#: ../../settings_kb/Aspects.rst:479
+#: ../../settings_kb/Aspects.rst:569
 msgid "тип данных **«Пример возраста — тип A»**, к которому подключён аспект"
 msgstr ""
 "the **«Пример возраста — тип A»** (\"Age example — type A\") data type to"
 " which the aspect is attached"
 
-#: ../../settings_kb/Aspects.rst:480
+#: ../../settings_kb/Aspects.rst:570
 msgid "``age-example-b-type.yml``"
 msgstr "``age-example-b-type.yml``"
 
-#: ../../settings_kb/Aspects.rst:481
+#: ../../settings_kb/Aspects.rst:571
 msgid ""
 "тип данных **«Пример возраста — тип B»**, к которому подключён тот же "
 "аспект"
@@ -873,11 +1094,11 @@ msgstr ""
 "the **«Пример возраста — тип B»** (\"Age example — type B\") data type to"
 " which the same aspect is attached"
 
-#: ../../settings_kb/Aspects.rst:484
+#: ../../settings_kb/Aspects.rst:574
 msgid "Аспект"
 msgstr "Aspect"
 
-#: ../../settings_kb/Aspects.rst:486
+#: ../../settings_kb/Aspects.rst:576
 msgid ""
 "Аспект ``age-test`` содержит два вычисляемых атрибута типа ``SCRIPT``. "
 "Оба используют ``storingType: ON_MUTATE`` — значение пересчитывается и "
@@ -887,23 +1108,23 @@ msgstr ""
 "``SCRIPT`` type. Both use ``storingType: ON_MUTATE`` — the value is "
 "recalculated and saved on every record change."
 
-#: ../../settings_kb/Aspects.rst:494
+#: ../../settings_kb/Aspects.rst:584
 msgid "Атрибут"
 msgstr "Attribute"
 
-#: ../../settings_kb/Aspects.rst:495
+#: ../../settings_kb/Aspects.rst:585
 msgid "Тип"
 msgstr "Type"
 
-#: ../../settings_kb/Aspects.rst:497
+#: ../../settings_kb/Aspects.rst:587
 msgid "``constant``"
 msgstr "``constant``"
 
-#: ../../settings_kb/Aspects.rst:498
+#: ../../settings_kb/Aspects.rst:588
 msgid "TEXT"
 msgstr "TEXT"
 
-#: ../../settings_kb/Aspects.rst:499
+#: ../../settings_kb/Aspects.rst:589
 msgid ""
 "всегда возвращает строку ``\"Любой текст\"``. Служит для проверки, что "
 "вычисляемые атрибуты аспекта работают на типе"
@@ -911,15 +1132,15 @@ msgstr ""
 "always returns the string ``\"Любой текст\"`` (\"Any text\"). Used to "
 "check that the aspect's calculated attributes work on the type"
 
-#: ../../settings_kb/Aspects.rst:500
+#: ../../settings_kb/Aspects.rst:590
 msgid "``age``"
 msgstr "``age``"
 
-#: ../../settings_kb/Aspects.rst:501
+#: ../../settings_kb/Aspects.rst:591
 msgid "NUMBER"
 msgstr "NUMBER"
 
-#: ../../settings_kb/Aspects.rst:502
+#: ../../settings_kb/Aspects.rst:592
 msgid ""
 "возраст на дату расчёта, вычисленный по атрибутам записи ``dateBirth`` и "
 "``calculationDate``"
@@ -927,11 +1148,11 @@ msgstr ""
 "age as of the calculation date, computed from the record attributes "
 "``dateBirth`` and ``calculationDate``"
 
-#: ../../settings_kb/Aspects.rst:504
+#: ../../settings_kb/Aspects.rst:594
 msgid "Алгоритм вычисления атрибута ``age``:"
 msgstr "Algorithm for calculating the ``age`` attribute:"
 
-#: ../../settings_kb/Aspects.rst:506
+#: ../../settings_kb/Aspects.rst:596
 msgid ""
 "Прочитать из записи ``dateBirth`` и ``calculationDate`` в строковом виде "
 "(``?str``)."
@@ -939,11 +1160,11 @@ msgstr ""
 "Read ``dateBirth`` and ``calculationDate`` from the record as strings "
 "(``?str``)."
 
-#: ../../settings_kb/Aspects.rst:507
+#: ../../settings_kb/Aspects.rst:597
 msgid "Если хотя бы одна из дат не заполнена — вернуть ``null``."
 msgstr "If at least one of the dates is empty, return ``null``."
 
-#: ../../settings_kb/Aspects.rst:508
+#: ../../settings_kb/Aspects.rst:598
 msgid ""
 "Разобрать обе даты на год, месяц и день (первые 10 символов в формате "
 "``ГГГГ-ММ-ДД``)."
@@ -951,11 +1172,11 @@ msgstr ""
 "Parse both dates into year, month, and day (the first 10 characters in "
 "the ``YYYY-MM-DD`` format)."
 
-#: ../../settings_kb/Aspects.rst:509
+#: ../../settings_kb/Aspects.rst:599
 msgid "Если дата расчёта раньше даты рождения — вернуть ``null``."
 msgstr "If the calculation date is earlier than the birth date, return ``null``."
 
-#: ../../settings_kb/Aspects.rst:510
+#: ../../settings_kb/Aspects.rst:600
 msgid ""
 "Вычесть год рождения из года расчёта. Если в году расчёта день рождения "
 "ещё не наступил — уменьшить результат на 1."
@@ -967,11 +1188,11 @@ msgstr ""
 msgid "age-test-aspect.yml"
 msgstr "age-test-aspect.yml"
 
-#: ../../settings_kb/Aspects.rst:567
+#: ../../settings_kb/Aspects.rst:657
 msgid "Типы данных"
 msgstr "Data types"
 
-#: ../../settings_kb/Aspects.rst:569
+#: ../../settings_kb/Aspects.rst:659
 msgid ""
 "Оба типа наследуются от ``emodel/type@user-base``, хранятся в "
 "``ECOS_MODEL`` и подключают аспект через ``aspects: - ref: emodel/aspect"
@@ -993,7 +1214,7 @@ msgstr "Type A"
 msgid "Тип B"
 msgstr "Type B"
 
-#: ../../settings_kb/Aspects.rst:635
+#: ../../settings_kb/Aspects.rst:725
 msgid ""
 "В результате у записей обоих типов автоматически появляются атрибуты "
 "аспекта, которые вычисляются по данным самой записи. Префикс в аспекте не"
@@ -1005,26 +1226,34 @@ msgstr ""
 " set in the aspect, so it equals the identifier, and the attributes are "
 "available as ``age-test:constant`` and ``age-test:age``."
 
-#: ../../settings_kb/Aspects.rst:639
+#: ../../settings_kb/Aspects.rst:729
 msgid ""
 "Аспект не объявляет атрибуты ``dateBirth`` и ``calculationDate`` — их "
 "нужно объявить в типе данных, как в примерах выше. Если одно из входных "
 "значений пустое, скрипт возвращает ``null``."
-msgstr "The aspect does not declare ``dateBirth`` and ``calculationDate``; declare them in the data type as above. If either input is empty, the script returns ``null``."
+msgstr ""
+"The aspect does not declare ``dateBirth`` and ``calculationDate``; "
+"declare them in the data type as above. If either input is empty, the "
+"script returns ``null``."
 
-#: ../../settings_kb/Aspects.rst:641
+#: ../../settings_kb/Aspects.rst:731
 msgid ""
 "Чтобы сделать аспект самодостаточным, ``dateBirth`` и ``calculationDate``"
 " можно перенести в ``attributes`` самого аспекта. Тогда в типах их "
 "объявлять не нужно, но в скрипте необходимо использовать имена с "
 "префиксом:"
-msgstr "To make the aspect self-contained, move ``dateBirth`` and ``calculationDate`` to the aspect's ``attributes``. Types then need not declare them, but the script must use prefixed names:"
+msgstr ""
+"To make the aspect self-contained, move ``dateBirth`` and "
+"``calculationDate`` to the aspect's ``attributes``. Types then need not "
+"declare them, but the script must use prefixed names:"
 
-#: ../../settings_kb/Aspects.rst:648
+#: ../../settings_kb/Aspects.rst:738
 msgid ""
 "Эти же полные имена используйте в формах, журналах и других обращениях к "
 "перенесённым атрибутам."
-msgstr "Use these full names in forms, journals and other references to the moved attributes."
+msgstr ""
+"Use these full names in forms, journals and other references to the moved"
+" attributes."
 
 #~ msgid "Аспект  расширяет функционал типа данных без изменения самого типа."
 #~ msgstr ""
@@ -1103,3 +1332,165 @@ msgstr "Use these full names in forms, journals and other references to the move
 #~ "without these attributes, ``age`` will "
 #~ "always be ``null``, and no error "
 #~ "will occur."
+
+#~ msgid "идентификатор поля, по которому оно будет доступно на форме, в журнале."
+#~ msgstr ""
+#~ "field identifier by which it will "
+#~ "be available on the form, in the"
+#~ " journal."
+
+#~ msgid ""
+#~ "Аспект **\"Связан с другим документом\"** "
+#~ "создан для работы виджета **\"Связи "
+#~ "документа\"** (добавление и отображение связей"
+#~ " с сущностью ):"
+#~ msgstr ""
+#~ "The aspect **\"Associated with Another "
+#~ "Document\"** is created for the "
+#~ "operation of the **\"Document Links\"** "
+#~ "widget (adding and displaying links with"
+#~ " an entity):"
+
+#~ msgid ""
+#~ "В поле ``assoc:associatedWith`` вносится "
+#~ "информация о связанных сущностях."
+#~ msgstr ""
+#~ "Information about related entities is "
+#~ "entered in the ``assoc:associatedWith`` field."
+
+#~ msgid ""
+#~ "Аспект **\"Имеет штрихкод\"** создан для "
+#~ "формирования штрихкода к документу:"
+#~ msgstr ""
+#~ "The aspect **\"Has Barcode\"** is "
+#~ "created for generating a barcode for "
+#~ "the document:"
+
+#~ msgid "В аспекте нет атрибутов, но есть форма настройки:"
+#~ msgstr "The aspect has no attributes, but has a configuration form:"
+
+#~ msgid ""
+#~ "При выборе аспекта в типе данных "
+#~ "можно настроить формат штрих-кода и "
+#~ "атрибут, из которого брать данные для"
+#~ " формирования штрих-кода (по умолчанию "
+#~ "номер документа ``_docNum``)."
+#~ msgstr ""
+#~ "When selecting the aspect in the "
+#~ "data type, you can configure the "
+#~ "barcode format and the attribute from"
+#~ " which to take data for generating"
+#~ " the barcode (by default, the "
+#~ "document number ``_docNum``)."
+
+#~ msgid ""
+#~ "Для реализации сложной логики - "
+#~ "необходимо создать :ref:`вычисляемый "
+#~ "атрибут<count_attributes>`, и на основе него"
+#~ " добавить аспект и далее брать "
+#~ "настройку штрих-кода из атрибута."
+#~ msgstr ""
+#~ "To implement complex logic, it is "
+#~ "necessary to create a :ref:`calculated "
+#~ "attribute<count_attributes>`, and based on it,"
+#~ " add an aspect and then take "
+#~ "the barcode setting from the attribute."
+
+#~ msgid ""
+#~ "Аспект **«Конфигурация истории»** создан для"
+#~ " возможности конфигурации записи свойств в"
+#~ " историю."
+#~ msgstr ""
+#~ "The aspect **\"History Configuration\"** is"
+#~ " created for the possibility of "
+#~ "configuring the recording of properties "
+#~ "into history."
+
+#~ msgid "атрибуты, создание которых записывается в историю"
+#~ msgstr "attributes whose creation is recorded in history"
+
+#~ msgid ""
+#~ "При выставленном чекбоксе **Отключить "
+#~ "историю** при изменении никакие данные "
+#~ "не будут записываться в **историю**, и"
+#~ " отражаться в виджете **«История "
+#~ "событий»**, соответственно."
+#~ msgstr ""
+#~ "With the **Disable History** checkbox "
+#~ "checked, no data will be recorded "
+#~ "in **history** when changed, and "
+#~ "accordingly, will not be displayed in"
+#~ " the **\"Event History\"** widget."
+
+#~ msgid ""
+#~ "Аспект **import-data-config (Импорт "
+#~ "данных)** - необходим для настройки "
+#~ "вариантов импорта данных."
+#~ msgstr ""
+#~ "The aspect **import-data-config (Data"
+#~ " Import)** - is necessary for "
+#~ "configuring data import options."
+
+#~ msgid "**id** - id варианта."
+#~ msgstr "**id** - option id."
+
+#~ msgid ""
+#~ "**Разрешен для** - можно указать группы"
+#~ " или пользователей напрямую. Если оставить"
+#~ " пустым, вариант будет доступен всем."
+#~ msgstr ""
+#~ "**Allowed for** - you can specify "
+#~ "groups or users directly. If left "
+#~ "empty, the option will be available "
+#~ "to everyone."
+
+#~ msgid "Для типа данных может быть добавлено несколько конфигураций импорта."
+#~ msgstr "Several import configurations can be added for a data type."
+
+#~ msgid ""
+#~ "Указывается **атрибут** в Типе данных и"
+#~ " **атрибут** в связанном типе, **для "
+#~ "поиска**. Атрибутов для поиска может "
+#~ "быть указано несколько. Если поле "
+#~ "оставить пустым, то поиск будет вестись"
+#~ " по системному атрибуту **_name**."
+#~ msgstr ""
+#~ "Specify the **attribute** in the Data"
+#~ " Type and the **attribute** in the"
+#~ " related type, **for search**. Several "
+#~ "search attributes can be specified. If"
+#~ " the field is left empty, the "
+#~ "search will be conducted by the "
+#~ "system attribute **_name**."
+
+#~ msgid ""
+#~ "Если в типе присутствуют обязательные "
+#~ "атрибуты, которых нет в журнале, они "
+#~ "будут добавлены в конец столбцов в "
+#~ "шаблоне."
+#~ msgstr ""
+#~ "If the type has mandatory attributes "
+#~ "that are not in the journal, they"
+#~ " will be added to the end of"
+#~ " the columns in the template."
+
+#~ msgid ""
+#~ "В шаблон не выгружаются системные, "
+#~ "вычисляемые (созданные и в типе данных,"
+#~ " и в журнале), вложенные поля."
+#~ msgstr ""
+#~ "System, calculated (created both in the"
+#~ " data type and in the journal), "
+#~ "and nested fields are not uploaded "
+#~ "to the template."
+
+#~ msgid ""
+#~ "Указать **алиас**, по которому будет "
+#~ "осуществляться поиск типа данных в "
+#~ "заголовке письма, выбрать **атрибут** типа "
+#~ "данных."
+#~ msgstr ""
+#~ "Specify the **alias** by which the "
+#~ "data type will be searched in the"
+#~ " email header, select the **attribute** "
+#~ "of the data type."

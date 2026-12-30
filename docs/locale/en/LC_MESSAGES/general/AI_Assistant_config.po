@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 19:56+0300\n"
+"POT-Creation-Date: 2026-12-30 00:31+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -50,11 +50,12 @@ msgstr ""
 
 #: ../../general/AI_Assistant_config.rst:15
 msgid ""
-"Для работы AI Ассистента необходима Enterprise-лицензия с флагом ``ai`` и"
-" наличие пользователя в группе ``GROUP_ai-feature-allowed``."
-msgstr ""
-"The AI assistant requires an Enterprise license with the ``ai`` flag and "
-"the user must be a member of the ``GROUP_ai-feature-allowed`` group."
+"Для работы AI Ассистента необходима лицензия с флагом ``ai`` или "
+"developer-лицензия. Обычным пользователям требуется членство в группе "
+"``GROUP_ai-feature-allowed``; администраторы и системные процессы "
+"проходят проверку без членства в группе. Анонимным и гостевым "
+"пользователям AI-функции недоступны."
+msgstr "The AI Assistant requires a license with the ``ai`` flag or a developer license. Regular users must belong to ``GROUP_ai-feature-allowed``; administrators and system processes pass the check without group membership. AI features are unavailable to anonymous and guest users."
 
 #: ../../general/AI_Assistant_config.rst:18
 msgid "Архитектурные решения"
@@ -225,11 +226,19 @@ msgstr "``ai-yandex-deepseek``"
 msgid "Yandex Cloud как провайдер, модель DeepSeek внутри него"
 msgstr "Yandex Cloud as the provider, with a DeepSeek model inside it"
 
-#: ../../general/AI_Assistant_config.rst:76
+#: ../../general/AI_Assistant_config.rst:77
+msgid ""
+"Профиль ``ai-deepseek`` также увеличивает время исполнения конвейера до "
+"30 минут (``citeck.ai.agent-execution.max-wall-time``) и срок жизни "
+"запроса до 45 минут (``request-timeout``). Базовые значения без этого "
+"переопределения — 10 и 30 минут соответственно."
+msgstr "The ``ai-deepseek`` profile also increases the pipeline execution time to 30 minutes (``citeck.ai.agent-execution.max-wall-time``) and the request lifetime to 45 minutes (``request-timeout``). The base values without this override are 10 and 30 minutes, respectively."
+
+#: ../../general/AI_Assistant_config.rst:80
 msgid "Подключение в Citeck Launcher"
 msgstr "Connecting in Citeck Launcher"
 
-#: ../../general/AI_Assistant_config.rst:78
+#: ../../general/AI_Assistant_config.rst:82
 msgid ""
 "На текущий момент, чтобы конфигурация настроек в лаунчере не "
 "перезаписывалась при обновлении версиий в ките, необходимо настраивать "
@@ -242,23 +251,27 @@ msgstr ""
 "custom application-launcher.yml. A dedicated interface for convenient AI "
 "assistant connection setup is planned for future releases."
 
-#: ../../general/AI_Assistant_config.rst:83
+#: ../../general/AI_Assistant_config.rst:87
 msgid ""
 "В Citeck Launcher 2.20 и новее с бандлами Enterprise начиная с 2026.4 "
 "провайдеров можно настраивать в веб-интерфейсе LLM-шлюза LiteLLM (beta): "
 "``ai`` и ``rag`` подключаются к нему автоматически. См. :ref:`LLM-шлюз "
 "LiteLLM <litellm-gateway>`."
-msgstr "In Citeck Launcher 2.20 and later, with Enterprise bundles from 2026.4, providers can be configured in the LiteLLM gateway web interface (beta): ``ai`` and ``rag`` connect to it automatically. See :ref:`LiteLLM gateway <litellm-gateway>`."
+msgstr ""
+"In Citeck Launcher 2.20 and later, with Enterprise bundles from 2026.4, "
+"providers can be configured in the LiteLLM gateway web interface (beta): "
+"``ai`` and ``rag`` connect to it automatically. See :ref:`LiteLLM gateway"
+" <litellm-gateway>`."
 
 #: ../../general/AI_Assistant_config.rst
 msgid "Как подключить AI Ассистента в Citeck Launcher"
 msgstr "How to Connect the AI Assistant in Citeck Launcher"
 
-#: ../../general/AI_Assistant_config.rst:88
+#: ../../general/AI_Assistant_config.rst:92
 msgid "Найдите микросервис **ai** в списке микросервисов."
 msgstr "Find the **ai** microservice in the microservices list."
 
-#: ../../general/AI_Assistant_config.rst:89
+#: ../../general/AI_Assistant_config.rst:93
 msgid ""
 "Нажмите **левой кнопкой мыши** на шестеренку настроек микросервиса и "
 "добавьте переменные окружения:"
@@ -266,7 +279,7 @@ msgstr ""
 "**Left-click** on the microservice settings gear icon and add environment"
 " variables:"
 
-#: ../../general/AI_Assistant_config.rst:91
+#: ../../general/AI_Assistant_config.rst:95
 msgid ""
 "``CTK_YANDEX_AI_FOLDER_ID``, ``CTK_YANDEX_AI_API_KEY`` — для Yandex AI "
 "Studio (профили ``ai-default`` и ``ai-yandex-gpt-oss``)"
@@ -274,7 +287,7 @@ msgstr ""
 "``CTK_YANDEX_AI_FOLDER_ID``, ``CTK_YANDEX_AI_API_KEY`` — for Yandex AI "
 "Studio (``ai-default`` and ``ai-yandex-gpt-oss`` profiles)"
 
-#: ../../general/AI_Assistant_config.rst:92
+#: ../../general/AI_Assistant_config.rst:96
 msgid ""
 "``CTK_ANTHROPIC_API_KEY`` — только при ручной настройке провайдера "
 "Anthropic (в готовых профилях не используется)"
@@ -282,7 +295,7 @@ msgstr ""
 "``CTK_ANTHROPIC_API_KEY`` — only when manually configuring the Anthropic "
 "provider (not used in the ready-made profiles)"
 
-#: ../../general/AI_Assistant_config.rst:96
+#: ../../general/AI_Assistant_config.rst:100
 msgid ""
 "Для профиля ``ai-yandex-gpt-oss`` также добавьте его в строку "
 "``SPRING_PROFILES_ACTIVE``."
@@ -290,7 +303,7 @@ msgstr ""
 "For the ``ai-yandex-gpt-oss`` profile, also add it to the "
 "``SPRING_PROFILES_ACTIVE`` line."
 
-#: ../../general/AI_Assistant_config.rst:98
+#: ../../general/AI_Assistant_config.rst:102
 msgid ""
 "Нажмите **правой кнопкой мыши** на ту же шестеренку и выберите "
 "``application-launcher.yml``."
@@ -298,7 +311,7 @@ msgstr ""
 "**Right-click** on the same settings gear and select ``application-"
 "launcher.yml``."
 
-#: ../../general/AI_Assistant_config.rst:99
+#: ../../general/AI_Assistant_config.rst:103
 msgid "Вставьте содержимое нужного профиля:"
 msgstr "Paste the contents of the required profile:"
 
@@ -306,7 +319,7 @@ msgstr "Paste the contents of the required profile:"
 msgid "ai-default"
 msgstr "ai-default"
 
-#: ../../general/AI_Assistant_config.rst:130
+#: ../../general/AI_Assistant_config.rst:134
 msgid ""
 "Профиль задаёт только конфигурацию по умолчанию — поддержка остальных "
 "провайдеров и моделей (Anthropic Claude, OpenAI GPT, DeepSeek, Ollama) "
@@ -324,7 +337,7 @@ msgstr ""
 msgid "ai-yandex-gpt-oss"
 msgstr "ai-yandex-gpt-oss"
 
-#: ../../general/AI_Assistant_config.rst:153
+#: ../../general/AI_Assistant_config.rst:157
 msgid ""
 "Если для доступа к AI API требуется прокси-сервер, добавьте блок "
 "``proxy`` в конфигурацию — пример см. в разделе `Настройка прокси`_."
@@ -333,7 +346,7 @@ msgstr ""
 "block to the configuration — see the example in the `Proxy "
 "Configuration`_ section."
 
-#: ../../general/AI_Assistant_config.rst:155
+#: ../../general/AI_Assistant_config.rst:159
 #, python-brace-format
 msgid ""
 "Замените переменные ``${CTK_YANDEX_AI_API_KEY}`` и "
@@ -342,11 +355,11 @@ msgstr ""
 "Replace the variables ``${CTK_YANDEX_AI_API_KEY}`` and "
 "``${CTK_YANDEX_AI_FOLDER_ID}`` with real values."
 
-#: ../../general/AI_Assistant_config.rst:156
+#: ../../general/AI_Assistant_config.rst:160
 msgid "Сохраните настройку, микросервис перезапустится автоматически."
 msgstr "Save the setting — the microservice will restart automatically."
 
-#: ../../general/AI_Assistant_config.rst:160
+#: ../../general/AI_Assistant_config.rst:164
 msgid ""
 "Профиль ``ai-default`` — рекомендуемый минимум для стабильной работы "
 "ассистента: один провайдер (Yandex Cloud) с моделью ``deepseek-v4-flash``"
@@ -358,7 +371,7 @@ msgstr ""
 "``deepseek-v4-flash`` model covers all tasks, including BPMN generation, "
 "and does not require access to external foreign APIs."
 
-#: ../../general/AI_Assistant_config.rst:164
+#: ../../general/AI_Assistant_config.rst:168
 msgid ""
 "При использовании Anthropic в качестве провайдера (например, при ручной "
 "настройке более мощной модели для генерации BPMN) необходимо обеспечить "
@@ -370,11 +383,11 @@ msgstr ""
 " API must be available — for example, configure an HTTP proxy (see the "
 "`Proxy Configuration`_ section)."
 
-#: ../../general/AI_Assistant_config.rst:167
+#: ../../general/AI_Assistant_config.rst:171
 msgid "Провайдеры LLM"
 msgstr "LLM Providers"
 
-#: ../../general/AI_Assistant_config.rst:169
+#: ../../general/AI_Assistant_config.rst:173
 msgid ""
 "Citeck AI Ассистент поддерживает работу с различными провайдерами больших"
 " языковых моделей (LLM)."
@@ -382,19 +395,19 @@ msgstr ""
 "Citeck AI Assistant supports working with various Large Language Model "
 "(LLM) providers."
 
-#: ../../general/AI_Assistant_config.rst:172
+#: ../../general/AI_Assistant_config.rst:176
 msgid "Поддерживаемые провайдеры"
 msgstr "Supported Providers"
 
-#: ../../general/AI_Assistant_config.rst:174
+#: ../../general/AI_Assistant_config.rst:178
 msgid "**openai** - GPT-модели (gpt-5.1 и др.)"
 msgstr "**openai** - GPT models (gpt-5.1, etc.)"
 
-#: ../../general/AI_Assistant_config.rst:175
+#: ../../general/AI_Assistant_config.rst:179
 msgid "**anthropic** - Claude модели (claude-opus-4-5 и др.)"
 msgstr "**anthropic** - Claude models (claude-opus-4-5, etc.)"
 
-#: ../../general/AI_Assistant_config.rst:176
+#: ../../general/AI_Assistant_config.rst:180
 msgid ""
 "**deepseek** - модели DeepSeek (``deepseek-flash`` — DeepSeek-V4.1-Flash,"
 " мультимодальная)"
@@ -402,37 +415,50 @@ msgstr ""
 "**deepseek** - DeepSeek models (``deepseek-flash`` — DeepSeek-V4.1-Flash,"
 " multimodal)"
 
-#: ../../general/AI_Assistant_config.rst:177
+#: ../../general/AI_Assistant_config.rst:181
 msgid "**ollama** - локальные модели (granite3.3, llama3, mistral)"
 msgstr "**ollama** - local models (granite3.3, llama3, mistral)"
 
-#: ../../general/AI_Assistant_config.rst:180
+#: ../../general/AI_Assistant_config.rst:184
 msgid "Выбор провайдера по умолчанию"
 msgstr "Selecting the Default Provider"
 
-#: ../../general/AI_Assistant_config.rst:182
+#: ../../general/AI_Assistant_config.rst:186
 msgid ""
-"Провайдер по умолчанию указывается в ``citeck.ai.default.provider``. Этот"
-" провайдер используется для всех ассистентов, если не указан специфичный:"
-msgstr ""
-"The default provider is specified in ``citeck.ai.default.provider``. This"
-" provider is used for all assistants unless a specific one is specified:"
+"Провайдер по умолчанию указывается в ``citeck.ai.default.provider``. При "
+"выборе провайдера применяется следующий приоритет:"
+msgstr "The default provider is specified in ``citeck.ai.default.provider``. Provider selection uses the following priority:"
 
-#: ../../general/AI_Assistant_config.rst:193
+#: ../../general/AI_Assistant_config.rst:188
+msgid "Явный параметр ``provider`` ассистента."
+msgstr "The assistant's explicit ``provider`` parameter."
+
+#: ../../general/AI_Assistant_config.rst:189
+msgid ""
+"Провайдер, определённый по имени модели: например, ``claude-*`` — "
+"Anthropic, ``deepseek-*`` — DeepSeek, ``gpt-*`` — OpenAI, ``llama*``, "
+"``granite*`` и ``mistral*`` — Ollama."
+msgstr "The provider inferred from the model name: for example, ``claude-*`` means Anthropic, ``deepseek-*`` means DeepSeek, ``gpt-*`` means OpenAI, and ``llama*``, ``granite*``, and ``mistral*`` mean Ollama."
+
+#: ../../general/AI_Assistant_config.rst:190
+msgid ""
+"``citeck.ai.default.provider``, если имя модели не позволило определить "
+"провайдера."
+msgstr "``citeck.ai.default.provider``, if the provider cannot be inferred from the model name."
+
+#: ../../general/AI_Assistant_config.rst:201
 msgid ""
 "Для каждого типа ассистента можно указать своего провайдера через "
-"параметр ``provider``. Если не указан - используется "
-"``citeck.ai.default.provider``."
-msgstr ""
-"For each assistant type, a specific provider can be set via the "
-"``provider`` parameter. If not specified, ``citeck.ai.default.provider`` "
-"is used."
+"параметр ``provider``. Он имеет приоритет перед именем модели и значением"
+" по умолчанию. При работе через OpenAI-совместимый API с именем модели "
+"другого провайдера укажите ``provider: openai`` явно."
+msgstr "Each assistant type can specify its own provider through the ``provider`` parameter. It takes precedence over the model name and default value. When using an OpenAI-compatible API with another provider's model name, explicitly set ``provider: openai``."
 
-#: ../../general/AI_Assistant_config.rst:196
+#: ../../general/AI_Assistant_config.rst:204
 msgid "Базовая конфигурация модели"
 msgstr "Base Model Configuration"
 
-#: ../../general/AI_Assistant_config.rst:198
+#: ../../general/AI_Assistant_config.rst:206
 msgid ""
 "Для работы системы необходимо указать базовую модель в "
 "``citeck.ai.base.model``. Эта модель используется по умолчанию для всех "
@@ -442,11 +468,11 @@ msgstr ""
 "``citeck.ai.base.model``. This model is used by default for all "
 "assistants unless a specific model is specified:"
 
-#: ../../general/AI_Assistant_config.rst:208
+#: ../../general/AI_Assistant_config.rst:216
 msgid "Настройка моделей для разных ассистентов"
 msgstr "Configuring Models for Different Assistants"
 
-#: ../../general/AI_Assistant_config.rst:210
+#: ../../general/AI_Assistant_config.rst:218
 msgid ""
 "В рамках выбранного провайдера каждый тип ассистента может использовать "
 "свою модель и дополнительные параметры:"
@@ -454,7 +480,7 @@ msgstr ""
 "Within the selected provider, each assistant type can use its own model "
 "and additional parameters:"
 
-#: ../../general/AI_Assistant_config.rst:244
+#: ../../general/AI_Assistant_config.rst:252
 msgid ""
 "Слот ``universal`` не относится к чату. Агент чата по умолчанию задаётся "
 "свойством ``citeck.ai.agents.default-operational`` (по умолчанию — "
@@ -472,7 +498,7 @@ msgstr ""
 " made outside an agent. If a generator is invoked by an agent tool, the "
 "agent's model is used, and the slot serves as a fallback value."
 
-#: ../../general/AI_Assistant_config.rst:253
+#: ../../general/AI_Assistant_config.rst:261
 msgid ""
 "Слот ``intent-detection`` задаёт модель для служебных вызовов агентного "
 "режима: построение и пересмотр плана, разбор ответа пользователя на "
@@ -492,11 +518,11 @@ msgstr ""
 "empty, these calls run on the Spring AI provider's default model "
 "(``spring.ai.<provider>.chat.options.model``)."
 
-#: ../../general/AI_Assistant_config.rst:261
+#: ../../general/AI_Assistant_config.rst:269
 msgid "Параметры ассистентов"
 msgstr "Assistant Parameters"
 
-#: ../../general/AI_Assistant_config.rst:263
+#: ../../general/AI_Assistant_config.rst:271
 msgid ""
 "``provider`` - провайдер для данного ассистента (если не указан - "
 "используется ``citeck.ai.default.provider``)"
@@ -504,7 +530,7 @@ msgstr ""
 "``provider`` - provider for this assistant (if not specified, "
 "``citeck.ai.default.provider`` is used)"
 
-#: ../../general/AI_Assistant_config.rst:264
+#: ../../general/AI_Assistant_config.rst:272
 msgid ""
 "``model`` - модель для использования (должна быть доступна у выбранного "
 "провайдера)"
@@ -512,7 +538,7 @@ msgstr ""
 "``model`` - the model to use (must be available with the selected "
 "provider)"
 
-#: ../../general/AI_Assistant_config.rst:265
+#: ../../general/AI_Assistant_config.rst:273
 msgid ""
 "``temperature`` - температура генерации (0.0-1.0); значение ``~`` (null) "
 "— параметр не передаётся провайдеру (нужно для моделей, которые не "
@@ -524,7 +550,7 @@ msgstr ""
 " that do not accept temperature, e.g. Anthropic Claude in extended "
 "reasoning mode)"
 
-#: ../../general/AI_Assistant_config.rst:266
+#: ../../general/AI_Assistant_config.rst:274
 msgid ""
 "``reasoning-effort`` - уровень рассуждений: ``minimal``, ``low``, "
 "``medium``, ``high``; значение ``none`` (синонимы ``off``, ``disabled``, "
@@ -534,11 +560,11 @@ msgstr ""
 " ``high``; the value ``none`` (synonyms ``off``, ``disabled``, "
 "``default``) means the parameter is not sent to the provider"
 
-#: ../../general/AI_Assistant_config.rst:267
+#: ../../general/AI_Assistant_config.rst:275
 msgid "``streaming`` - включить потоковый вывод"
 msgstr "``streaming`` - enable streaming output"
 
-#: ../../general/AI_Assistant_config.rst:268
+#: ../../general/AI_Assistant_config.rst:276
 msgid ""
 "``use-native-structured-output`` - использовать нативный structured "
 "output провайдера"
@@ -546,13 +572,13 @@ msgstr ""
 "``use-native-structured-output`` - use the provider's native structured "
 "output"
 
-#: ../../general/AI_Assistant_config.rst:270
+#: ../../general/AI_Assistant_config.rst:278
 msgid "Помимо ``assistants``, свои блоки конфигурации имеют подсистемы:"
 msgstr ""
 "In addition to ``assistants``, the following subsystems have their own "
 "configuration blocks:"
 
-#: ../../general/AI_Assistant_config.rst:272
+#: ../../general/AI_Assistant_config.rst:280
 msgid ""
 "``citeck.ai.agents`` - агенты по умолчанию: ``default-operational`` "
 "(агент чата, когда пользователь не выбрал агента явно; по умолчанию "
@@ -568,7 +594,7 @@ msgstr ""
 "\"optimize\" actions and free-form requests; ``platform-config-agent`` by"
 " default)"
 
-#: ../../general/AI_Assistant_config.rst:273
+#: ../../general/AI_Assistant_config.rst:281
 msgid ""
 "``citeck.ai.multimodal`` - анализ загружаемых файлов: ``enabled``, "
 "``limits.max-file-size-mb`` (по умолчанию 10)"
@@ -576,7 +602,7 @@ msgstr ""
 "``citeck.ai.multimodal`` - analysis of uploaded files: ``enabled``, "
 "``limits.max-file-size-mb`` (10 by default)"
 
-#: ../../general/AI_Assistant_config.rst:274
+#: ../../general/AI_Assistant_config.rst:282
 msgid ""
 "``citeck.ai.image`` - генерация изображений (см. раздел `Генерация "
 "изображений`_)"
@@ -584,7 +610,7 @@ msgstr ""
 "``citeck.ai.image`` - image generation (see the `Image Generation`_ "
 "section)"
 
-#: ../../general/AI_Assistant_config.rst:275
+#: ../../general/AI_Assistant_config.rst:283
 msgid ""
 "``citeck.ai.model-capabilities`` - таблица возможностей моделей (какие "
 "модели мультимодальны и читают PDF нативно); дополняется шаблонами "
@@ -594,7 +620,7 @@ msgstr ""
 "models are multimodal and read PDF natively); extended with ``patterns`` "
 "templates and point ``overrides``"
 
-#: ../../general/AI_Assistant_config.rst:276
+#: ../../general/AI_Assistant_config.rst:284
 msgid ""
 "``citeck.ai.rag`` - семантический поиск (:ref:`настройка RAG <rag-"
 "config>`)"
@@ -602,7 +628,7 @@ msgstr ""
 "``citeck.ai.rag`` - semantic search (:ref:`RAG configuration <rag-"
 "config>`)"
 
-#: ../../general/AI_Assistant_config.rst:277
+#: ../../general/AI_Assistant_config.rst:285
 msgid ""
 "``citeck.ai.call-recording`` - :ref:`запись и резюме совещаний <call-"
 "recording-module>`"
@@ -610,7 +636,7 @@ msgstr ""
 "``citeck.ai.call-recording`` - :ref:`meeting recording and summary <call-"
 "recording-module>`"
 
-#: ../../general/AI_Assistant_config.rst:278
+#: ../../general/AI_Assistant_config.rst:286
 msgid ""
 "``citeck.ai.artifacts.workspace-creatable`` - виды артефактов, которые "
 "разрешено создавать внутри рабочего пространства. Список поддерживается "
@@ -634,33 +660,28 @@ msgstr ""
 "warns about it. To keep record actions from being created from workspaces"
 " on such a version, remove ``action`` from the list"
 
-#: ../../general/AI_Assistant_config.rst:279
+#: ../../general/AI_Assistant_config.rst:287
 msgid ""
 "``citeck.ai.agent-execution`` - ограничения конвейера: ``max-steps``, "
 "``max-retries-per-step``, ``max-retries-search-analyze``, ``max-wall-"
-"time``, ``request-timeout``, ``parallel-steps`` (см. :ref:`архитектуру "
-"агентов <ai-architecture>`)"
-msgstr ""
-"``citeck.ai.agent-execution`` - pipeline limits: ``max-steps``, ``max-"
-"retries-per-step``, ``max-retries-search-analyze``, ``max-wall-time``, "
-"``request-timeout``, ``parallel-steps`` (see :ref:`agent architecture "
-"<ai-architecture>`)"
+"time``, ``request-timeout``, ``parallel-steps``; ограничения внутреннего "
+"цикла генерации — ``generation-max-repeated-refusals`` (по умолчанию 3 "
+"одинаковых отказа подряд) и ``generation-max-tool-calls`` (по умолчанию "
+"80 вызовов); предел строк одного справочника в требованиях — ``reference-"
+"rows-max`` (по умолчанию 200). См. :ref:`архитектуру агентов <ai-"
+"architecture>`"
+msgstr "``citeck.ai.agent-execution`` - pipeline limits: ``max-steps``, ``max-retries-per-step``, ``max-retries-search-analyze``, ``max-wall-time``, ``request-timeout``, ``parallel-steps``; internal generation loop limits: ``generation-max-repeated-refusals`` (3 identical consecutive refusals by default) and ``generation-max-tool-calls`` (80 calls by default); maximum rows per reference list in requirements: ``reference-rows-max`` (200 by default). See :ref:`agent architecture <ai-architecture>`"
 
-#: ../../general/AI_Assistant_config.rst:280
+#: ../../general/AI_Assistant_config.rst:288
 msgid ""
 "``citeck.ai.deepseek.thinking`` - режим рассуждений на собственном API "
-"DeepSeek, где модель рассуждает по умолчанию и провайдер не даёт это "
-"отключить штатными средствами: ``endpoint-default`` (ничего не менять), "
-"``light-off`` (поставляемое значение — рассуждения отключены только для "
-"лёгких генераций), ``disabled`` (для всех вызовов)"
-msgstr ""
-"``citeck.ai.deepseek.thinking`` - reasoning mode on DeepSeek's own API, "
-"where the model reasons by default and the provider offers no standard "
-"way to turn it off: ``endpoint-default`` (change nothing), ``light-off`` "
-"(shipped value — reasoning is disabled only for lightweight generations),"
-" ``disabled`` (for all calls)"
+"DeepSeek: ``endpoint-default`` (не передавать настройку, использовать "
+"поведение эндпойнта), ``light-off`` (поставляемое значение — рассуждения "
+"отключены только для лёгких генераций), ``disabled`` (отключить для всех "
+"вызовов), ``enabled`` (включить для всех вызовов)"
+msgstr "``citeck.ai.deepseek.thinking`` - reasoning mode for the native DeepSeek API: ``endpoint-default`` (omit the setting and use the endpoint's behavior), ``light-off`` (the shipped value: disable reasoning only for lightweight generation), ``disabled`` (disable for all calls), ``enabled`` (enable for all calls)"
 
-#: ../../general/AI_Assistant_config.rst:281
+#: ../../general/AI_Assistant_config.rst:289
 msgid ""
 "``citeck.ai.agents.pin-to-base-model`` - игнорировать модель, записанную "
 "в самих агентах, и выполнять всех агентов на базовой модели профиля (по "
@@ -670,15 +691,13 @@ msgstr ""
 "the agents themselves and run all agents on the profile's base model "
 "(default ``false``)"
 
-#: ../../general/AI_Assistant_config.rst:285
+#: ../../general/AI_Assistant_config.rst:293
 msgid ""
-"Два значения проверяются при старте, и неверное значение НЕ ДАЁТ "
-"приложению запуститься:"
-msgstr ""
-"Two values are validated at startup, and an invalid value PREVENTS the "
-"application from starting:"
+"При старте проверяется корректность настроек. Приложение не запустится в "
+"следующих случаях:"
+msgstr "Settings are validated at startup. The application will not start if:"
 
-#: ../../general/AI_Assistant_config.rst:287
+#: ../../general/AI_Assistant_config.rst:295
 msgid ""
 "пустой список или неизвестный вид артефакта в ``citeck.ai.artifacts"
 ".workspace-creatable``;"
@@ -686,19 +705,23 @@ msgstr ""
 "an empty list or an unknown artifact kind in ``citeck.ai.artifacts"
 ".workspace-creatable``;"
 
-#: ../../general/AI_Assistant_config.rst:288
+#: ../../general/AI_Assistant_config.rst:296
 msgid ""
 "``citeck.ai.agent-execution.request-timeout`` не больше ``max-wall-time``"
-" (в том числе равен ему)."
-msgstr ""
-"``citeck.ai.agent-execution.request-timeout`` is not greater than ``max-"
-"wall-time`` (including when it is equal to it)."
+" (в том числе равен ему);"
+msgstr "``citeck.ai.agent-execution.request-timeout`` is less than or equal to ``max-wall-time``;"
 
-#: ../../general/AI_Assistant_config.rst:293
+#: ../../general/AI_Assistant_config.rst:297
+msgid ""
+"любой числовой лимит или интервал времени в ``citeck.ai.agent-execution``"
+" равен нулю или отрицателен."
+msgstr "any numeric limit or time interval in ``citeck.ai.agent-execution`` is zero or negative."
+
+#: ../../general/AI_Assistant_config.rst:302
 msgid "Модели AI-агентов"
 msgstr "Models of AI Agents"
 
-#: ../../general/AI_Assistant_config.rst:295
+#: ../../general/AI_Assistant_config.rst:304
 msgid ""
 "У :ref:`пользовательских агентов <user-agents>` провайдер и модель — "
 "реквизиты записи агента (``aiProvider``, ``aiModel``, ``temperature``, "
@@ -714,45 +737,41 @@ msgstr ""
 "generators: a data type, form, or process created on request through the "
 "configuration agent is generated using that agent's model."
 
-#: ../../general/AI_Assistant_config.rst:297
+#: ../../general/AI_Assistant_config.rst:306
 msgid ""
 "Поля ``aiProvider`` и ``aiModel`` обязательны. У преднастроенных агентов "
 "они заполнены при поставке; чтобы перевести агента на другую модель, "
-"измените их в карточке агента — платформенные значения "
-"``citeck.ai.default.provider`` и ``citeck.ai.base.model`` на агентов не "
-"распространяются. Настройка модели в карточке сохраняется при обновлении "
-"версии платформы (см. примечание о синхронизации преднастроенных агентов "
-"в статье :ref:`Пользовательские AI-агенты <user-agents>`)."
-msgstr ""
-"The ``aiProvider`` and ``aiModel`` fields are required. For preconfigured"
-" agents, they are populated out of the box; to switch an agent to a "
-"different model, change them in the agent's card — the platform-wide "
-"``citeck.ai.default.provider`` and ``citeck.ai.base.model`` values do not"
-" apply to agents. The model setting in the card is preserved when the "
-"platform version is updated (see the note on preconfigured agent "
-"synchronization in the :ref:`Custom AI Agents <user-agents>` article)."
+"измените их в карточке агента. Настройка модели в карточке сохраняется "
+"при обновлении версии платформы (см. примечание о синхронизации "
+"преднастроенных агентов в статье :ref:`Пользовательские AI-агенты <user-"
+"agents>`)."
+msgstr "The ``aiProvider`` and ``aiModel`` fields are required. They are populated for preconfigured agents in the distribution; to switch an agent to another model, change them in the agent card. The model setting in the card is preserved during platform upgrades (see the note on synchronizing preconfigured agents in :ref:`Custom AI agents <user-agents>`)."
 
-#: ../../general/AI_Assistant_config.rst:299
+#: ../../general/AI_Assistant_config.rst:308
+msgid ""
+"Это правило действует при ``citeck.ai.agents.pin-to-base-model=false``. "
+"Если свойство включено, провайдер и модель из карточек игнорируются: "
+"агенты используют ``citeck.ai.default.provider`` и "
+"``citeck.ai.base.model`` профиля. Поставляемый профиль ``ai-deepseek`` "
+"включает этот режим."
+msgstr "This rule applies when ``citeck.ai.agents.pin-to-base-model=false``. If the property is enabled, the provider and model from the cards are ignored: agents use the profile's ``citeck.ai.default.provider`` and ``citeck.ai.base.model``. The shipped ``ai-deepseek`` profile enables this mode."
+
+#: ../../general/AI_Assistant_config.rst:310
 msgid ""
 "Пример распределения моделей между агентами: мощная модель — агенту "
 "конфигурирования (генерация артефактов), экономичная — операционному "
 "агенту (массовые операции с записями), локальная — агенту, работающему с "
-"чувствительными данными. Исключение — помощник по изображениям: ему нужна"
-" мультимодальная модель для анализа картинок, поэтому экономичную или "
-"локальную модель ему назначать нельзя."
-msgstr ""
-"Example of distributing models among agents: a powerful model for the "
-"configuration agent (artifact generation), an economical one for the "
-"operational agent (bulk operations on records), and a local one for the "
-"agent that works with sensitive data. The exception is the image "
-"assistant: it needs a multimodal model to analyze images, so an "
-"economical or local model cannot be assigned to it."
+"чувствительными данными. Для анализа изображений выбирайте "
+"мультимодальную модель с поддерживаемой интеграцией; стоимость и "
+"локальное размещение сами по себе выбор не ограничивают. Генерация "
+"картинок использует отдельную модель и ключ из блока ``citeck.ai.image``."
+msgstr "Example model assignment: a powerful model for the configuration agent (artifact generation), an economical model for the operational agent (bulk record operations), and a local model for an agent handling sensitive data. For image analysis, choose a multimodal model with a supported integration; cost and local hosting alone do not restrict the choice. Image generation uses a separate model and key from ``citeck.ai.image``."
 
-#: ../../general/AI_Assistant_config.rst:304
+#: ../../general/AI_Assistant_config.rst:315
 msgid "Телеметрия и расход токенов"
 msgstr "Telemetry and Token Usage"
 
-#: ../../general/AI_Assistant_config.rst:306
+#: ../../general/AI_Assistant_config.rst:317
 msgid ""
 "По каждому обращению к LLM в журнал приложения ``citeck-ai`` записываются"
 " метрики: токены запроса, ответа и суммарные; расширенные метрики при их "
@@ -770,7 +789,7 @@ msgstr ""
 "provider quota is used (by tokens or by number of requests), a warning is"
 " written to the log."
 
-#: ../../general/AI_Assistant_config.rst:308
+#: ../../general/AI_Assistant_config.rst:319
 msgid ""
 "Кроме того, каждый вызов с данными о расходе токенов сохраняется записью "
 "типа «Вызов LLM» (``emodel/ai-llm-call``). В административном разделе AI "
@@ -784,34 +803,30 @@ msgstr ""
 " many tokens did a specific agent, model, or user spend\" without needing"
 " the application log. The call card opens from the journal."
 
-#: ../../general/AI_Assistant_config.rst:310
+#: ../../general/AI_Assistant_config.rst:321
 msgid ""
-"**Что записывается.** Одна запись на вызов LLM: агент (ссылка на карточку"
-" агента), диалог, провайдер, модель, пользователь, рабочее пространство, "
-"пять счётчиков токенов (запроса, ответа, суммарно, рассуждений, "
-"кэшированные), длительность в секундах, время до первого токена (только "
-"для потокового режима), причина завершения, дата вызова."
-msgstr ""
-"**What is recorded.** One record per LLM call: agent (link to the agent "
-"card), dialogue, provider, model, user, workspace, five token counters "
-"(request, response, total, reasoning, cached), duration in seconds, time "
-"to first token (streaming mode only), finish reason, call date."
+"**Что записывается.** Параметры вызова: агент, диалог, провайдер, модель,"
+" пользователь, рабочее пространство, счётчики токенов (запроса, ответа, "
+"суммарно, рассуждений, чтения и записи кэша), число обращений к модели и "
+"размер наибольшего промпта, длительность, время до первого токена, вид "
+"вызова, признак потокового режима и причина завершения. Для агентных "
+"прогонов также сохраняются идентификатор, исход и время прогона. Полный "
+"состав полей описан в статье :ref:`Вызовы LLM <llm-log>`."
+msgstr "**Recorded data.** Call parameters: agent, conversation, provider, model, user, workspace, token counters (input, output, total, reasoning, cache reads and writes), model call count and largest prompt size, duration, time to first token, call type, streaming flag, and finish reason. Agent runs also store the run ID, outcome, and duration. The complete field list is described in :ref:`LLM calls <llm-log>`."
 
-#: ../../general/AI_Assistant_config.rst:312
+#: ../../general/AI_Assistant_config.rst:323
 msgid "**Чего в записи нет и почему:**"
 msgstr "**What is not in the record and why:**"
 
-#: ../../general/AI_Assistant_config.rst:314
+#: ../../general/AI_Assistant_config.rst:325
 msgid ""
-"вызов, по которому провайдер не вернул сведений о расходе, не "
-"записывается вовсе — строка из нулей неотличима от действительно "
-"бесплатного вызова и исказила бы любую сумму по журналу;"
-msgstr ""
-"a call for which the provider did not return usage information is not "
-"recorded at all — a row of zeros would be indistinguishable from a "
-"genuinely free call and would distort any total in the journal;"
+"успешный вызов без сведений о расходе не записывается — строка из нулей "
+"неотличима от действительно бесплатного вызова; ошибочный вызов "
+"сохраняется и без сведений о расходе, с причиной завершения вида "
+"``error:<Exception>``;"
+msgstr "a successful call without usage data is not recorded: a row of zeros cannot be distinguished from a genuinely free call; a failed call is saved even without usage data, with a finish reason such as ``error:<Exception>``;"
 
-#: ../../general/AI_Assistant_config.rst:315
+#: ../../general/AI_Assistant_config.rst:326
 msgid ""
 "вызов без агента (фоновые службы, AI-задача процесса с собственным "
 "промптом) записывается с пустым полем агента: токены потрачены и должны "
@@ -822,19 +837,21 @@ msgstr ""
 "and must be accounted for, and \"a call without an agent\" is a fact, not"
 " a loss of data."
 
-#: ../../general/AI_Assistant_config.rst:317
+#: ../../general/AI_Assistant_config.rst:328
+msgid ""
+"Записи телеметрии сохраняются асинхронно. Ошибка их сохранения "
+"фиксируется в журнале приложения и не прерывает ответ ассистента."
+msgstr "Telemetry records are saved asynchronously. A failure to save them is logged in the application log and does not interrupt the assistant's response."
+
+#: ../../general/AI_Assistant_config.rst:330
 msgid ""
 "**Преднастройки группировки.** В «Шаблонах настроек» журнала поставляются"
 " шесть разрезов расхода: по агентам, по моделям, по пользователям, по "
 "дням, по месяцам и по рабочим пространствам. Каждый показывает ключевой "
-"столбец разреза и суммы пяти счётчиков токенов."
-msgstr ""
-"**Preconfigured groupings.** The journal's \"Setting Templates\" ship "
-"with six usage breakdowns: by agent, by model, by user, by day, by month,"
-" and by workspace. Each shows the key breakdown column and the sums of "
-"the five token counters."
+"столбец разреза и суммы шести счётчиков токенов."
+msgstr "**Grouping presets.** The journal's Settings templates include six usage breakdowns: by agent, model, user, day, month, and workspace. Each displays the key column for the breakdown and the sums of six token counters."
 
-#: ../../general/AI_Assistant_config.rst:321
+#: ../../general/AI_Assistant_config.rst:334
 msgid ""
 "Шаблоны разрезов видны **только администраторам** (группа "
 "``GROUP_ECOS_ADMINISTRATORS``) и только в административном разделе. Под "
@@ -846,7 +863,7 @@ msgstr ""
 "section. They are not present in the journal's template list for a "
 "regular user — this is an access restriction, not a configuration error."
 
-#: ../../general/AI_Assistant_config.rst:325
+#: ../../general/AI_Assistant_config.rst:338
 msgid ""
 "Итоги считаются «на лету» по детальным записям: отдельного хранилища "
 "агрегированных сумм нет. Поэтому срок хранения записей не ограничен, а "
@@ -859,11 +876,11 @@ msgstr ""
 "usage history for the corresponding period — the totals disappear "
 "together with the records they were calculated from."
 
-#: ../../general/AI_Assistant_config.rst:328
+#: ../../general/AI_Assistant_config.rst:341
 msgid "Графики расхода"
 msgstr "Usage Charts"
 
-#: ../../general/AI_Assistant_config.rst:330
+#: ../../general/AI_Assistant_config.rst:343
 msgid ""
 "Помимо табличных разрезов, по тем же записям строятся графики — виджетом "
 ":ref:`Графическая статистика <widget_graphic_statistics>` на дашборде. "
@@ -875,83 +892,92 @@ msgstr ""
 " widget on a dashboard. Widget setup: the **\"LLM Calls\"** journal, a "
 "breakdown template, a grouping attribute, and an aggregation attribute."
 
-#: ../../general/AI_Assistant_config.rst:332
+#: ../../general/AI_Assistant_config.rst:345
 msgid ""
-"Готовый дашборд входит в поставку модуля: административный раздел **AI → "
-"«Графики расхода»**. На нём три графика из типового набора, приведённого "
-"ниже. Настраивать его не нужно — графики заполняются сразу, как только в "
-"системе появляются записи вызовов. Свои графики по тем же данным "
-"добавляются обычным образом, через настройку дашборда."
-msgstr ""
-"A ready-made dashboard ships with the module: the **AI → \"Usage "
-"Charts\"** administrative section. It holds three charts from the "
-"standard set listed below. It needs no configuration — the charts fill in"
-" as soon as call records appear in the system. Your own charts over the "
-"same data are added the usual way, through the dashboard settings."
+"Готовый дашборд **«Расход токенов ИИ»** входит в поставку модуля и "
+"открывается в административном разделе **AI → «Графики расхода»**. На нём"
+" четыре графика из набора, приведённого ниже. Настраивать его не нужно — "
+"графики заполняются сразу, как только в системе появляются записи "
+"вызовов. Свои графики по тем же данным добавляются обычным образом, через"
+" настройку дашборда."
+msgstr "The ready-to-use **AI token usage** dashboard is included in the module and opens under **AI → Usage charts** in the administration section. It contains four charts from the set below. No configuration is required: the charts populate as soon as call records appear in the system. You can add custom charts based on the same data through the dashboard settings."
 
-#: ../../general/AI_Assistant_config.rst:334
+#: ../../general/AI_Assistant_config.rst:347
 msgid "Типовой набор, закрывающий обычные вопросы о расходе:"
 msgstr "A typical set that covers common usage questions:"
 
-#: ../../general/AI_Assistant_config.rst:341
+#: ../../general/AI_Assistant_config.rst:354
 msgid "Что показывает"
 msgstr "What it shows"
 
-#: ../../general/AI_Assistant_config.rst:342
+#: ../../general/AI_Assistant_config.rst:355
 msgid "Тип графика"
 msgstr "Chart type"
 
-#: ../../general/AI_Assistant_config.rst:343
+#: ../../general/AI_Assistant_config.rst:356
 msgid "Группировка"
 msgstr "Grouping"
 
-#: ../../general/AI_Assistant_config.rst:344
+#: ../../general/AI_Assistant_config.rst:357
 msgid "Агрегация"
 msgstr "Aggregation"
 
-#: ../../general/AI_Assistant_config.rst:345
+#: ../../general/AI_Assistant_config.rst:358
 msgid "Расход по агентам"
 msgstr "Usage by agent"
 
-#: ../../general/AI_Assistant_config.rst:346
+#: ../../general/AI_Assistant_config.rst:359
+#: ../../general/AI_Assistant_config.rst:371
 msgid "Столбчатый"
 msgstr "Bar"
 
-#: ../../general/AI_Assistant_config.rst:347
+#: ../../general/AI_Assistant_config.rst:360
 msgid "Агент"
 msgstr "Agent"
 
-#: ../../general/AI_Assistant_config.rst:348
-#: ../../general/AI_Assistant_config.rst:352
-#: ../../general/AI_Assistant_config.rst:356
+#: ../../general/AI_Assistant_config.rst:361
+#: ../../general/AI_Assistant_config.rst:365
+#: ../../general/AI_Assistant_config.rst:369
 msgid "Сумма поля «Токенов всего»"
 msgstr "Sum of the \"Total tokens\" field"
 
-#: ../../general/AI_Assistant_config.rst:349
+#: ../../general/AI_Assistant_config.rst:362
 msgid "Доля моделей в расходе"
 msgstr "Share of models in usage"
 
-#: ../../general/AI_Assistant_config.rst:350
+#: ../../general/AI_Assistant_config.rst:363
 msgid "Круговой"
 msgstr "Pie"
 
-#: ../../general/AI_Assistant_config.rst:351
+#: ../../general/AI_Assistant_config.rst:364
 msgid "Модель"
 msgstr "Model"
 
-#: ../../general/AI_Assistant_config.rst:353
+#: ../../general/AI_Assistant_config.rst:366
 msgid "Динамика расхода"
 msgstr "Usage over time"
 
-#: ../../general/AI_Assistant_config.rst:354
+#: ../../general/AI_Assistant_config.rst:367
 msgid "Линейный"
 msgstr "Line"
 
-#: ../../general/AI_Assistant_config.rst:355
+#: ../../general/AI_Assistant_config.rst:368
 msgid "Дата вызова, период «сутки»"
 msgstr "Call date, \"day\" period"
 
-#: ../../general/AI_Assistant_config.rst:358
+#: ../../general/AI_Assistant_config.rst:370
+msgid "Длительность прогонов по исходу"
+msgstr "Run duration by outcome"
+
+#: ../../general/AI_Assistant_config.rst:372
+msgid "Исход прогона"
+msgstr "Run outcome"
+
+#: ../../general/AI_Assistant_config.rst:373
+msgid "Сумма поля «Чистое время прогона, с»"
+msgstr "Sum of the Net run time, s field"
+
+#: ../../general/AI_Assistant_config.rst:375
 msgid ""
 "Вызовы без агента (фоновые службы, AI-задача процесса с собственным "
 "промптом) образуют на графике по агентам отдельную группу — это "
@@ -961,7 +987,7 @@ msgstr ""
 "own prompt) form a separate group on the by-agent chart — this is normal;"
 " the tokens for them were spent and must be accounted for."
 
-#: ../../general/AI_Assistant_config.rst:362
+#: ../../general/AI_Assistant_config.rst:379
 msgid ""
 "Виджет графической статистики поставляется со сборкой интерфейса и "
 "доступен не в каждой инсталляции; табличные разрезы журнала работают в "
@@ -979,11 +1005,11 @@ msgstr ""
 " the journal's breakdowns. Practical configuration details are in the "
 ":ref:`\"Graphic Statistics\" Widget <widget_graphic_statistics>` article."
 
-#: ../../general/AI_Assistant_config.rst:365
+#: ../../general/AI_Assistant_config.rst:382
 msgid "Генерация изображений"
 msgstr "Image Generation"
 
-#: ../../general/AI_Assistant_config.rst:367
+#: ../../general/AI_Assistant_config.rst:384
 msgid ""
 "Генерация изображений настраивается блоком ``citeck.ai.image`` и работает"
 " **только через OpenAI** (``api.openai.com``) независимо от того, какой "
@@ -993,7 +1019,7 @@ msgstr ""
 "works **only through OpenAI** (``api.openai.com``), regardless of which "
 "provider is selected for chat:"
 
-#: ../../general/AI_Assistant_config.rst:394
+#: ../../general/AI_Assistant_config.rst:411
 msgid ""
 "Ключ для генерации изображений задаётся **отдельной** переменной "
 "``CTK_AI_IMAGE_OPENAI_API_KEY``. Если чат работает через другого "
@@ -1011,7 +1037,7 @@ msgstr ""
 "chat key is substituted automatically only when chat itself runs through "
 "``api.openai.com``."
 
-#: ../../general/AI_Assistant_config.rst:396
+#: ../../general/AI_Assistant_config.rst:413
 msgid ""
 "Модель ``gpt-image-2`` не поддерживает прозрачный фон: запросы с "
 "прозрачным фоном автоматически выполняются моделью из ``transparent-"
@@ -1023,7 +1049,7 @@ msgstr ""
 "model from ``transparent-fallback-model``. To get an explicit error "
 "instead, set the parameter to an empty value."
 
-#: ../../general/AI_Assistant_config.rst:398
+#: ../../general/AI_Assistant_config.rst:415
 msgid ""
 "Доступ пользователей к генерации изображений дополнительно ограничен "
 "группой ``ai-image-allowed`` (администраторы и системные процессы имеют "
@@ -1035,23 +1061,23 @@ msgstr ""
 "without group membership) — see the :ref:`AI Feature Security <ai-"
 "security>` article for details."
 
-#: ../../general/AI_Assistant_config.rst:401
+#: ../../general/AI_Assistant_config.rst:418
 msgid "Пример использования разных провайдеров"
 msgstr "Example of Using Different Providers"
 
-#: ../../general/AI_Assistant_config.rst:422
+#: ../../general/AI_Assistant_config.rst:439
 msgid "Все указанные модели должны быть доступны в рамках выбранного провайдера."
 msgstr "All specified models must be available within the selected provider."
 
-#: ../../general/AI_Assistant_config.rst:425
+#: ../../general/AI_Assistant_config.rst:442
 msgid "Настройка Structured Output"
 msgstr "Structured Output Configuration"
 
-#: ../../general/AI_Assistant_config.rst:427
+#: ../../general/AI_Assistant_config.rst:444
 msgid "Конфигурация retry-механизма для структурированного вывода:"
 msgstr "Retry mechanism configuration for structured output:"
 
-#: ../../general/AI_Assistant_config.rst:442
+#: ../../general/AI_Assistant_config.rst:459
 msgid ""
 "Повторы при сетевых сбоях обращений к провайдеру (таймауты, обрывы "
 "соединения) настраиваются отдельно — стандартным блоком Spring AI "
@@ -1062,7 +1088,7 @@ msgstr ""
 "AI ``spring.ai.retry`` block; 3 attempts with increasing delay by "
 "default."
 
-#: ../../general/AI_Assistant_config.rst:445
+#: ../../general/AI_Assistant_config.rst:462
 msgid "Примеры конфигурации основных провайдеров"
 msgstr "Configuration Examples for Main Providers"
 
@@ -1082,7 +1108,7 @@ msgstr "DeepSeek"
 msgid "Yandex Cloud (через OpenAI-совместимый API)"
 msgstr "Yandex Cloud (via OpenAI-compatible API)"
 
-#: ../../general/AI_Assistant_config.rst:508
+#: ../../general/AI_Assistant_config.rst:525
 msgid ""
 "Для Yandex Cloud рекомендуется использовать готовые профили **``ai-"
 "default``** или **``ai-yandex-gpt-oss``** — см. раздел `Spring-профили`_ "
@@ -1092,25 +1118,25 @@ msgstr ""
 "default``** or **``ai-yandex-gpt-oss``** — see the `Spring Profiles`_ "
 "section above. Manual configuration is shown below."
 
-#: ../../general/AI_Assistant_config.rst:528
+#: ../../general/AI_Assistant_config.rst:545
 #, python-brace-format
 msgid "Замените ``{folder_id}`` на реальный идентификатор каталога Yandex Cloud"
 msgstr "Replace ``{folder_id}`` with the real Yandex Cloud folder identifier"
 
-#: ../../general/AI_Assistant_config.rst:529
+#: ../../general/AI_Assistant_config.rst:546
 msgid "Поддержка Yandex Cloud через OpenAI-совместимый API является частичной"
 msgstr "Yandex Cloud support via the OpenAI-compatible API is partial"
 
-#: ../../general/AI_Assistant_config.rst:530
+#: ../../general/AI_Assistant_config.rst:547
 #, python-brace-format
 msgid "Формат модели: ``gpt://{folder_id}/model-name/latest``"
 msgstr "Model format: ``gpt://{folder_id}/model-name/latest``"
 
-#: ../../general/AI_Assistant_config.rst:531
+#: ../../general/AI_Assistant_config.rst:548
 msgid "Доступные модели: ``gpt-oss-120b``, и другие модели Yandex Cloud"
 msgstr "Available models: ``gpt-oss-120b``, and other Yandex Cloud models"
 
-#: ../../general/AI_Assistant_config.rst:532
+#: ../../general/AI_Assistant_config.rst:549
 msgid ""
 "Во всех настройках ``citeck.ai.*.model`` необходимо указать модель в "
 "формате Yandex Cloud"
@@ -1118,11 +1144,11 @@ msgstr ""
 "In all ``citeck.ai.*.model`` settings, the model must be specified in "
 "Yandex Cloud format"
 
-#: ../../general/AI_Assistant_config.rst:535
+#: ../../general/AI_Assistant_config.rst:552
 msgid "Настройка прокси"
 msgstr "Proxy Configuration"
 
-#: ../../general/AI_Assistant_config.rst:537
+#: ../../general/AI_Assistant_config.rst:554
 msgid ""
 "Citeck AI Ассистент поддерживает работу через прокси-сервер для доступа к"
 " внешним AI-сервисам."
@@ -1130,23 +1156,23 @@ msgstr ""
 "Citeck AI Assistant supports working through a proxy server to access "
 "external AI services."
 
-#: ../../general/AI_Assistant_config.rst:540
+#: ../../general/AI_Assistant_config.rst:557
 msgid "Поддерживаемые протоколы прокси"
 msgstr "Supported Proxy Protocols"
 
-#: ../../general/AI_Assistant_config.rst:542
+#: ../../general/AI_Assistant_config.rst:559
 msgid "**HTTP** - стандартный HTTP прокси"
 msgstr "**HTTP** - standard HTTP proxy"
 
-#: ../../general/AI_Assistant_config.rst:543
+#: ../../general/AI_Assistant_config.rst:560
 msgid "**HTTPS** - защищенный HTTPS прокси"
 msgstr "**HTTPS** - secure HTTPS proxy"
 
-#: ../../general/AI_Assistant_config.rst:546
+#: ../../general/AI_Assistant_config.rst:563
 msgid "Переменные окружения"
 msgstr "Environment Variables"
 
-#: ../../general/AI_Assistant_config.rst:564
+#: ../../general/AI_Assistant_config.rst:581
 msgid "Пример конфигурации в application.yml"
 msgstr "Configuration Example in application.yml"
 
@@ -1350,3 +1376,48 @@ msgstr "Configuration Example in application.yml"
 #~ "maintained manually and is the single"
 #~ " source of truth for where artifacts"
 #~ " can be created"
+
+#~ msgid ""
+#~ "Для работы AI Ассистента необходима "
+#~ "Enterprise-лицензия с флагом ``ai`` и "
+#~ "наличие пользователя в группе ``GROUP_ai-"
+#~ "feature-allowed``."
+#~ msgstr ""
+#~ "The AI assistant requires an Enterprise"
+#~ " license with the ``ai`` flag and "
+#~ "the user must be a member of "
+#~ "the ``GROUP_ai-feature-allowed`` group."
+
+#~ msgid ""
+#~ "Для каждого типа ассистента можно "
+#~ "указать своего провайдера через параметр "
+#~ "``provider``. Если не указан - "
+#~ "используется ``citeck.ai.default.provider``."
+#~ msgstr ""
+#~ "For each assistant type, a specific "
+#~ "provider can be set via the "
+#~ "``provider`` parameter. If not specified, "
+#~ "``citeck.ai.default.provider`` is used."
+
+#~ msgid ""
+#~ "Два значения проверяются при старте, и"
+#~ " неверное значение НЕ ДАЁТ приложению "
+#~ "запуститься:"
+#~ msgstr ""
+#~ "Two values are validated at startup, "
+#~ "and an invalid value PREVENTS the "
+#~ "application from starting:"
+
+#~ msgid ""
+#~ "вызов, по которому провайдер не вернул"
+#~ " сведений о расходе, не записывается "
+#~ "вовсе — строка из нулей неотличима "
+#~ "от действительно бесплатного вызова и "
+#~ "исказила бы любую сумму по журналу;"
+#~ msgstr ""
+#~ "a call for which the provider did"
+#~ " not return usage information is not"
+#~ " recorded at all — a row of "
+#~ "zeros would be indistinguishable from a"
+#~ " genuinely free call and would "
+#~ "distort any total in the journal;"

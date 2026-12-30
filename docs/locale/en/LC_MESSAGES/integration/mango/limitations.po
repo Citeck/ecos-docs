@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Citeck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 19:08+0300\n"
+"POT-Creation-Date: 2026-12-30 00:31+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -321,34 +321,49 @@ msgstr ""
 
 #: ../../integration/mango/limitations.rst:64
 msgid ""
-"Повреждённое аудио, на которое сервис распознавания отвечает HTTP 500, "
-"сейчас повторяется как временная ошибка и после исчерпания попыток "
-"попадает в очередь недоставленных со статусом ``transcription-failed``: "
-"аудиозапись и длительность сохраняются, текста нет. Не запускайте "
-"бесконечный ручной повтор такого сообщения: сначала устраните проблему с "
-"файлом."
-msgstr ""
-"Corrupted audio to which the recognition service responds with HTTP 500 "
-"is currently retried as a temporary error and, after the attempts are "
-"exhausted, goes to the dead-letter queue with the ``transcription-"
-"failed`` status: the recording and duration are saved, but there is no "
-"text. Do not start an endless manual retry of such a message: fix the "
-"problem with the file first."
+"В STT 1.3.0 распознанные ошибки нечитаемого или неподдерживаемого аудио "
+"возвращаются как HTTP ``422``. Это постоянная ошибка: маршрут сохраняет "
+"аудиозапись и длительность без текста со статусом ``transcription-"
+"failed``, без отложенных повторов и передачи в DLQ при успешном "
+"сохранении результата. Ошибки окружения и другие внутренние ошибки "
+"возвращаются как HTTP ``500`` и проходят повторы. В более ранних версиях "
+"STT повреждённое аудио тоже могло возвращать ``500``."
+msgstr "In STT 1.3.0, detected unreadable or unsupported audio errors return HTTP ``422``. This is a permanent error: the route saves the audio and duration without text, with ``transcription-failed``, without delayed retries or DLQ delivery if the result is saved successfully. Environment and other internal errors return HTTP ``500`` and go through retries. In earlier STT versions, corrupted audio could also return ``500``."
 
 #: ../../integration/mango/limitations.rst:65
+msgid ""
+"Распознавание разбивает длинную запись на фрагменты до 25 секунд и "
+"назначает каждому одну метку говорящего. Это не точная разметка смены "
+"участников внутри фрагмента. При недоступной модели pyannote текст "
+"сохраняется с общей меткой ``SPEAKER_00``."
+msgstr "Recognition splits long recordings into chunks of up to 25 seconds and assigns each one speaker label. This does not precisely mark speaker changes within a chunk. If the pyannote model is unavailable, text is saved with the shared label ``SPEAKER_00``."
+
+#: ../../integration/mango/limitations.rst:66
+msgid ""
+"По умолчанию в STT выполняется одно распознавание одновременно, остальные"
+" запросы ждут. Очередь ожидания может привести к превышению 30-минутного "
+"тайм-аута маршрута, хотя ``/health`` продолжает отвечать успешно."
+msgstr "By default, STT performs one recognition operation at a time, while other requests wait. Queuing may cause the route's 30-minute timeout to expire even though ``/health`` continues responding successfully."
+
+#: ../../integration/mango/limitations.rst:67
 msgid ""
 "Уведомление ``record/added`` не гарантирует немедленную доступность файла"
 " по API. HTTP 404 скачивания Mango проходит отложенные повторы; это "
 "увеличивает время ожидания и для действительно отсутствующей или "
 "удалённой записи. HTTP 404 сервиса распознавания, напротив, считается "
 "постоянной ошибкой."
-msgstr "The ``record/added`` notification does not guarantee immediate file availability through the API. A Mango download HTTP 404 goes through delayed retries; this also increases the wait for a genuinely missing or deleted recording. An HTTP 404 from the recognition service, by contrast, is treated as a permanent error."
+msgstr ""
+"The ``record/added`` notification does not guarantee immediate file "
+"availability through the API. A Mango download HTTP 404 goes through "
+"delayed retries; this also increases the wait for a genuinely missing or "
+"deleted recording. An HTTP 404 from the recognition service, by contrast,"
+" is treated as a permanent error."
 
-#: ../../integration/mango/limitations.rst:70
+#: ../../integration/mango/limitations.rst:72
 msgid "Время звонка"
 msgstr "Call time"
 
-#: ../../integration/mango/limitations.rst:72
+#: ../../integration/mango/limitations.rst:74
 msgid ""
 "Время звонка берётся из поля ``create_time`` итога вызова (при его "
 "отсутствии — из ``talk_time`` или ``end_time``) как Unix-время без сдвига"
@@ -366,11 +381,11 @@ msgstr ""
 "commissioning, be sure to compare the time of the test call with the "
 "account (see :ref:`mango_step_check`)."
 
-#: ../../integration/mango/limitations.rst:75
+#: ../../integration/mango/limitations.rst:77
 msgid "Эксплуатация"
 msgstr "Operation"
 
-#: ../../integration/mango/limitations.rst:77
+#: ../../integration/mango/limitations.rst:79
 msgid ""
 "Интеграция рассчитана на один экземпляр микросервиса ``ecos-"
 "integrations``: порядок уведомлений обеспечивается единственным "
@@ -387,15 +402,15 @@ msgstr ""
 "and recording notifications will be discarded more often. If several "
 "instances are required, agree on the configuration with Citeck support."
 
-#: ../../integration/mango/limitations.rst:78
+#: ../../integration/mango/limitations.rst:80
 msgid "Соединение с брокером RabbitMQ по TLS не поддерживается."
 msgstr "A TLS connection to the RabbitMQ broker is not supported."
 
-#: ../../integration/mango/limitations.rst:79
+#: ../../integration/mango/limitations.rst:81
 msgid "Очереди недоставленных разбираются вручную (см. :ref:`mango_dlq_restore`)."
 msgstr "Dead-letter queues are reviewed manually (see :ref:`mango_dlq_restore`)."
 
-#: ../../integration/mango/limitations.rst:80
+#: ../../integration/mango/limitations.rst:82
 msgid ""
 "Не входят в интеграцию обработка исходящих звонков и управление звонками "
 "из Citeck (обратный звонок, запуск записи). Возможные направления "
@@ -405,3 +420,25 @@ msgstr ""
 "starting a recording) are not part of the integration. Possible "
 "development directions are listed in the :ref:`mango_telecom` article."
 
+#~ msgid ""
+#~ "Повреждённое аудио, на которое сервис "
+#~ "распознавания отвечает HTTP 500, сейчас "
+#~ "повторяется как временная ошибка и после"
+#~ " исчерпания попыток попадает в очередь "
+#~ "недоставленных со статусом ``transcription-"
+#~ "failed``: аудиозапись и длительность "
+#~ "сохраняются, текста нет. Не запускайте "
+#~ "бесконечный ручной повтор такого сообщения:"
+#~ " сначала устраните проблему с файлом."
+#~ msgstr ""
+#~ "Corrupted audio to which the recognition"
+#~ " service responds with HTTP 500 is"
+#~ " currently retried as a temporary "
+#~ "error and, after the attempts are "
+#~ "exhausted, goes to the dead-letter "
+#~ "queue with the ``transcription-failed`` "
+#~ "status: the recording and duration are"
+#~ " saved, but there is no text. "
+#~ "Do not start an endless manual "
+#~ "retry of such a message: fix the"
+#~ " problem with the file first."

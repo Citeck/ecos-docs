@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-15 13:51+0300\n"
+"POT-Creation-Date: 2026-12-30 00:31+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -38,11 +38,17 @@ msgstr ""
 "Citeck platform. It processes conference recordings from the ``citeck-"
 "meeting-recorder`` / ``citeck-ai`` pipeline."
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:12
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:11
+msgid ""
+"Версия сервиса — **1.2.0**. Он также принимает запросы от других "
+"HTTP-клиентов, в том числе Camel-маршрутов."
+msgstr "The service version is **1.2.0**. It also accepts requests from other HTTP clients, including Camel routes."
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:14
 msgid "Принцип работы"
 msgstr "How It Works"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:14
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:16
 msgid ""
 "Сервис принимает аудиофайл, преобразует его в нужный формат, разбивает на"
 " чанки для транскрипции и при необходимости определяет, кто из участников"
@@ -52,61 +58,89 @@ msgstr ""
 "splits it into chunks for transcription, and if needed, identifies which "
 "participant is speaking in each segment."
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:17
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:19
 msgid "Конвертация аудио"
 msgstr "Audio Conversion"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:19
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:21
 msgid ""
-"Любой входящий формат (WebM, Opus и др.) преобразуется в WAV 16 кГц / "
-"mono / PCM16 через ``ffmpeg``. Временные файлы, созданные в процессе "
-"конвертации, гарантированно удаляются в ``finally``-блоках."
-msgstr ""
-"Any input format (WebM, Opus, etc.) is converted to WAV 16 kHz / mono / "
-"PCM16 via ``ffmpeg``. Temporary files created during conversion are "
-"guaranteed to be deleted in ``finally`` blocks."
+"Входное аудио в формате, поддерживаемом установленным ``ffmpeg`` "
+"(например, WebM/Opus, WAV или MP3), преобразуется в WAV 16 кГц / mono / "
+"PCM16. Видеодорожка игнорируется. Конвертация запускается напрямую через "
+"``subprocess``, без использования pydub."
+msgstr "Input audio in a format supported by the installed ``ffmpeg`` (such as WebM/Opus, WAV, or MP3) is converted to 16 kHz / mono / PCM16 WAV. Video tracks are ignored. Conversion runs directly through ``subprocess``, without pydub."
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:22
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:23
+msgid ""
+"Временный входной файл удаляется после конвертации, незавершённый WAV — "
+"при её ошибке. Готовый WAV удаляется после обработки запроса, в том числе"
+" при ошибке распознавания. Временные WAV-файлы отдельных чанков "
+"закрываются и удаляются контекстным менеджером."
+msgstr "The temporary input file is deleted after conversion, and an incomplete WAV is deleted if conversion fails. The completed WAV is deleted after request processing, including recognition failures. Temporary WAV chunk files are closed and deleted by a context manager."
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:26
 msgid "Чанковая транскрипция"
 msgstr "Chunked Transcription"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:24
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:28
 msgid ""
-"Аудио нарезается на 25-секундные чанки с перекрытием 1 секунду. Это "
-"позволяет обрабатывать длинные записи без переполнения памяти и не терять"
-" слова на границах фрагментов. Каждый чанк транскрибируется моделью "
-"**GigaAM v4 (Сбер)** (``v4_ctc``), которая распознаёт русскую и английскую "
-"речь и возвращает текст со знаками препинания и нормализацией. "
-"Результат — список сегментов с временными метками."
-msgstr ""
-"Audio is split into 25-second chunks with a 1-second overlap. This allows"
-" long recordings to be processed without memory overflow and prevents "
-"words from being lost at chunk boundaries. Each chunk is transcribed by "
-"the **GigaAM v4 (Sber)** model (``v4_ctc``), which recognizes Russian and "
-"English speech and returns punctuated, normalized text. The result is a "
-"list of segments with timestamps."
+"Аудио нарезается на 25-секундные чанки с перекрытием 1 секунду (шаг — 24 "
+"секунды). Каждый чанк транскрибируется моделью **GigaAM v4 (Сбер)** "
+"(``v4_ctc``), которая распознаёт русскую и английскую речь. Из ответа "
+"модели используется нормализованный текст ``e2e`` со знаками препинания."
+msgstr "Audio is split into 25-second chunks with a 1-second overlap (24-second stride). Each chunk is transcribed by **GigaAM v4 (Sber)** (``v4_ctc``), which recognizes Russian and English speech. The normalized ``e2e`` text with punctuation is taken from the model response."
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:26
-msgid "Веса модели (файл ``v4_ctc.ckpt``, около 470 МБ) скачиваются с CDN Сбера при первом запуске в каталог ``GIGAAM_MODELS_PATH``. Для первого запуска сервису нужен доступ к ``cdn.chatwm.opensmodel.sberdevices.ru``, а каталог кэша должен находиться на постоянном томе, иначе веса скачиваются заново при каждом перезапуске."
-msgstr "The model weights (the ``v4_ctc.ckpt`` file, about 470 MB) are downloaded from the Sber CDN into the ``GIGAAM_MODELS_PATH`` directory on first start. The first start requires access to ``cdn.chatwm.opensmodel.sberdevices.ru``, and the cache directory must be on a persistent volume, otherwise the weights are downloaded again on every restart."
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:30
+msgid ""
+"Непустой текст каждого чанка становится одним сегментом; ``start`` и "
+"``end`` указывают границы чанка в секундах. Это не временные метки "
+"отдельных слов или реплик. Тексты соединяются пробелом; отдельного "
+"удаления повторов на перекрытиях нет. Поле ``confidence`` сейчас всегда "
+"равно ``0.0`` и не отражает оценку уверенности модели."
+msgstr "Each nonempty chunk transcript becomes one segment; ``start`` and ``end`` indicate the chunk boundaries in seconds. These are not individual word or utterance timestamps. Texts are joined with spaces; overlap repetitions are not separately removed. ``confidence`` is currently always ``0.0`` and does not reflect model confidence."
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:27
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:32
+msgid ""
+"Разбиение ограничивает размер входа модели, но весь HTTP-запрос читается "
+"в память, а WAV целиком загружается через ``soundfile``. При выборе "
+"памяти контейнера учитывайте длительность записей и число одновременных "
+"обработок."
+msgstr "Chunking limits the model input size, but the entire HTTP request is read into memory and the full WAV is loaded through ``soundfile``. Account for recording duration and concurrent processing when sizing container memory."
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:34
+msgid ""
+"Веса модели (файл ``v4_ctc.ckpt``, около 470 МБ) скачиваются с CDN Сбера "
+"при первом запуске. Для первого запуска сервису нужен доступ к "
+"``cdn.chatwm.opensmodel.sberdevices.ru``. В Docker Compose каталог хоста "
+"``GIGAAM_MODELS_PATH`` монтируется в контейнер как "
+"``/root/.cache/gigaam``. Сохраняйте кэш на постоянном томе, чтобы не "
+"скачивать веса заново при пересоздании контейнера."
+msgstr "Model weights (``v4_ctc.ckpt``, approximately 470 MB) are downloaded from Sber's CDN on first startup. The service needs access to ``cdn.chatwm.opensmodel.sberdevices.ru`` for this initial run. In Docker Compose, the host directory ``GIGAAM_MODELS_PATH`` is mounted as ``/root/.cache/gigaam`` inside the container. Keep the cache on a persistent volume to avoid downloading weights again when recreating the container."
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:37
 msgid "Диаризация"
 msgstr "Diarization"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:29
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:39
 msgid ""
-"Диаризация выполняется библиотекой **pyannote.audio** и загружается "
-"лениво — только при первом запросе к ``/transcribe-diarize``. Если "
-"переменная ``HF_TOKEN`` не задана, диаризация отключается без ошибки, "
-"сервис продолжает работу в режиме только транскрипции."
-msgstr ""
-"Diarization is performed by the **pyannote.audio** library and is loaded "
-"lazily — only on the first request to ``/transcribe-diarize``. If the "
-"``HF_TOKEN`` variable is not set, diarization is disabled gracefully, and"
-" the service continues running in transcription-only mode."
+"Диаризация выполняется библиотекой **pyannote.audio 3.3.2**, пайплайн — "
+"``pyannote/speaker-diarization-3.1``. Сервис пытается загрузить его при "
+"старте, после GigaAM. Для загрузки нужен ``HF_TOKEN`` с доступом к "
+"модели. При неудачной загрузке сервис продолжает работу и повторяет "
+"попытку при следующем запросе с диаризацией. ``GET /health`` только "
+"читает текущее состояние и не загружает модель."
+msgstr "Diarization uses **pyannote.audio 3.3.2** with the ``pyannote/speaker-diarization-3.1`` pipeline. The service attempts to load it at startup after GigaAM. Loading requires an ``HF_TOKEN`` with model access. If loading fails, the service continues and retries on the next diarization request. ``GET /health`` only reads the current state and does not load the model."
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:31
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:41
+msgid ""
+"Если токен не задан или пайплайн не загрузился, ``/transcribe-diarize`` "
+"обрабатывает всё аудио как речь одного говорящего: ``SPEAKER_00``, "
+"``speakerCount=1``. Успешный ответ в таком режиме не означает, что "
+"реальные участники разделены; доступность пайплайна проверяйте по "
+"``diarization_available`` в ``/health``."
+msgstr "If no token is set or the pipeline fails to load, ``/transcribe-diarize`` treats all audio as a single speaker: ``SPEAKER_00``, ``speakerCount=1``. A successful response in this mode does not mean actual participants have been separated; check ``diarization_available`` in ``/health`` for pipeline availability."
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:43
 msgid ""
 "После получения результатов транскрипции и диаризации сервис сопоставляет"
 " сегменты: для каждого текстового отрезка определяется говорящий по "
@@ -116,161 +150,370 @@ msgstr ""
 "matches segments: for each text segment, the speaker is determined by the"
 " maximum overlap with the diarization segments."
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:34
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:45
+msgid ""
+"Один 25-секундный текстовый сегмент получает одного говорящего, даже если"
+" внутри чанка говорили несколько участников. Если подходящий говорящий не"
+" найден, используется ``SPEAKER_00``. ``speakerCount`` считается по "
+"результату диаризации и может отличаться от числа говорящих в непустых "
+"текстовых сегментах."
+msgstr "Each 25-second text segment receives one speaker, even if several participants spoke within the chunk. If no suitable speaker is found, ``SPEAKER_00`` is used. ``speakerCount`` is calculated from diarization results and may differ from the number of speakers in nonempty text segments."
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:48
+msgid "Параллельная обработка"
+msgstr "Concurrent processing"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:50
+msgid ""
+"Конвертация, транскрипция и диаризация выполняются в отдельном "
+"``ThreadPoolExecutor``. Число одновременных обработок задаёт "
+"``STT_MAX_CONCURRENCY`` (по умолчанию ``1``, минимальное значение — "
+"``1``). Запросы сверх лимита ждут в очереди; API не возвращает "
+"идентификатор фоновой задачи. HTTP-ответ приходит после завершения "
+"обработки."
+msgstr "Conversion, transcription, and diarization run in a separate ``ThreadPoolExecutor``. ``STT_MAX_CONCURRENCY`` sets the number of simultaneous processing operations (default ``1``, minimum ``1``). Requests above this limit wait in a queue; the API does not return a background task ID. The HTTP response arrives after processing completes."
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:52
+msgid ""
+"Длительное распознавание не блокирует цикл событий FastAPI, поэтому "
+"``/health`` отвечает во время обработки записи. Настройте тайм-аут "
+"клиента и прокси с учётом длительности распознавания и ожидания в "
+"очереди. Увеличение параллелизма повышает требования к памяти и CPU."
+msgstr "Long-running recognition does not block the FastAPI event loop, so ``/health`` responds while a recording is being processed. Configure client and proxy timeouts to allow for recognition and queue waiting. Increasing concurrency raises memory and CPU requirements."
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:55
 msgid "Поток обработки"
 msgstr "Processing Flow"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:50
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:72
 msgid "API"
 msgstr "API"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:57
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:79
 msgid "Эндпоинт"
 msgstr "Endpoint"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:58
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:80
 msgid "Метод"
 msgstr "Method"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:59
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:81
 msgid "Описание"
 msgstr "Description"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:60
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:82
 msgid "``/health``"
 msgstr "``/health``"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:61
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:83
 msgid "``GET``"
 msgstr "``GET``"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:62
-msgid "Состояние сервиса и доступность моделей"
-msgstr "Service status and model availability"
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:84
+msgid "``status``, ``model`` (``gigaam-v4``) и ``diarization_available``"
+msgstr "``status``, ``model`` (``gigaam-v4``), and ``diarization_available``"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:63
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:85
 msgid "``/transcribe``"
 msgstr "``/transcribe``"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:64
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:67
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:86
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:89
 msgid "``POST``"
 msgstr "``POST``"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:65
-msgid "Транскрипция аудиофайла (только текст, без диаризации)"
-msgstr "Audio file transcription (text only, without diarization)"
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:87
+msgid ""
+"Транскрипция: multipart-поле ``file``; возвращает текст и сегменты без "
+"говорящих"
+msgstr "Transcription: multipart field ``file``; returns text and segments without speakers"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:66
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:88
 msgid "``/transcribe-diarize``"
 msgstr "``/transcribe-diarize``"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:68
-msgid "Транскрипция + определение говорящих"
-msgstr "Transcription + speaker identification"
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:90
+msgid ""
+"Транскрипция и определение говорящих: multipart-поле ``file`` либо сырое "
+"тело ``audio/*`` / ``application/octet-stream``"
+msgstr "Transcription and speaker identification: multipart field ``file`` or a raw ``audio/*`` / ``application/octet-stream`` body"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:72
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:93
+msgid "Форматы запросов и ответов"
+msgstr "Request and response formats"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:95
+msgid ""
+"Оба POST-эндпоинта принимают query-параметр ``language`` (по умолчанию "
+"``ru``). Он возвращается в JSON, но не передаётся модели GigaAM и не "
+"переключает язык распознавания."
+msgstr "Both POST endpoints accept the ``language`` query parameter (``ru`` by default). It is returned in JSON but is not passed to GigaAM and does not switch the recognition language."
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:97
+msgid "Пример multipart-запроса:"
+msgstr "Example multipart request:"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:104
+msgid ""
+"Сырое тело поддерживается только в ``/transcribe-diarize``, например для "
+"Camel:"
+msgstr "Only ``/transcribe-diarize`` supports a raw body, for example for Camel:"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:112
+msgid ""
+"Ответ ``/transcribe`` содержит ``text``, ``segments``, ``language`` и "
+"``duration``. Каждый сегмент содержит ``start``, ``end``, ``text`` и "
+"``confidence``. В ответе ``/transcribe-diarize`` дополнительно "
+"возвращаются ``speakerCount`` и ``speakerId`` каждого сегмента. "
+"``duration`` и границы сегментов измеряются в секундах."
+msgstr "The ``/transcribe`` response contains ``text``, ``segments``, ``language``, and ``duration``. Each segment contains ``start``, ``end``, ``text``, and ``confidence``. The ``/transcribe-diarize`` response additionally contains ``speakerCount`` and a ``speakerId`` for each segment. ``duration`` and segment boundaries are measured in seconds."
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:114
+msgid ""
+"В :ref:`модуле записи совещаний <call-recording-module>` клиент "
+"``GigaAmSttProvider`` сервиса ``citeck-ai`` отправляет объединённую "
+"запись в multipart-поле ``file`` после завершения сессии. Эндпоинт "
+"выбирается настройкой ``citeck.ai.call-recording.stt.enable-"
+"diarization``. Для внешней интеграции, уже получившей транскрипцию от "
+"sidecar, доступна отдельная генерация резюме через Records-источник ``ai"
+"/call-summary``."
+msgstr "In the :ref:`meeting recording module <call-recording-module>`, the ``citeck-ai`` service's ``GigaAmSttProvider`` client sends the combined recording in the multipart field ``file`` after the session ends. The endpoint is selected using ``citeck.ai.call-recording.stt.enable-diarization``. External integrations that already have a sidecar transcript can generate a summary separately through the Records source ``ai/call-summary``."
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:117
+msgid "Ошибки API"
+msgstr "API errors"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:124
+msgid "Код"
+msgstr "Code"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:125
+msgid "Причина"
+msgstr "Reason"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:126
+msgid "``400``"
+msgstr "``400``"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:127
+msgid ""
+"В ``/transcribe-diarize`` отсутствует multipart-файл ``file`` или "
+"переданы пустые аудиоданные"
+msgstr "The ``/transcribe-diarize`` request has no multipart ``file`` or contains empty audio data"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:128
+msgid "``415``"
+msgstr "``415``"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:129
+msgid ""
+"В ``/transcribe-diarize`` отсутствует или не поддерживается ``Content-"
+"Type`` (например, передан JSON)"
+msgstr "The ``/transcribe-diarize`` request has no ``Content-Type`` or uses an unsupported type (for example JSON)"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:130
+msgid "``422``"
+msgstr "``422``"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:131
+msgid ""
+"``ffmpeg`` распознал данные как повреждённое или нечитаемое аудио; "
+"повторная отправка тех же байтов не исправит ошибку. В ``/transcribe`` "
+"этот код также используется FastAPI при отсутствии обязательного "
+"multipart-поля ``file``"
+msgstr "``ffmpeg`` identified the data as corrupted or unreadable audio; resending the same bytes will not fix the error. In ``/transcribe``, FastAPI also uses this code when the required multipart ``file`` field is missing"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:132
+msgid "``500``"
+msgstr "``500``"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:133
+msgid ""
+"Внутренняя ошибка конвертации или распознавания, в том числе нехватка "
+"ресурсов; устраните причину перед повтором"
+msgstr "Internal conversion or recognition error, including insufficient resources; resolve the cause before retrying"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:135
+#, python-brace-format
+msgid ""
+"Ошибки обработки возвращаются как ``{\"error\": \"...\"}``; ошибки "
+"валидации FastAPI имеют стандартное поле ``detail``. Для ошибок "
+"конвертации клиент получает короткое сообщение, полный вывод ``ffmpeg`` "
+"записывается в журнал сервиса. Ошибка окружения (например, заполненный "
+"диск или завершение ``ffmpeg`` сигналом) не классифицируется как "
+"повреждённое аудио."
+msgstr "Processing errors are returned as ``{\"error\": \"...\"}``; FastAPI validation errors use the standard ``detail`` field. For conversion errors, the client receives a short message and the full ``ffmpeg`` output is written to the service log. An environment error (such as a full disk or ``ffmpeg`` termination by a signal) is not classified as corrupted audio."
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:139
 msgid "Переменные окружения"
 msgstr "Environment Variables"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:79
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:146
 msgid "Переменная"
 msgstr "Variable"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:80
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:147
 msgid "По умолчанию"
 msgstr "Default"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:81
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:111
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:148
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:201
 msgid "Назначение"
 msgstr "Purpose"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:82
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:149
 msgid "``HF_TOKEN``"
 msgstr "``HF_TOKEN``"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:83
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:150
 msgid "—"
 msgstr "—"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:84
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:151
 msgid "Токен HuggingFace (необходим для диаризации через pyannote)"
 msgstr "HuggingFace token (required for diarization via pyannote)"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:85
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:152
 msgid "``GIGAAM_MODELS_PATH``"
 msgstr "``GIGAAM_MODELS_PATH``"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:86
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:153
 msgid "``../citeck-ai/models``"
 msgstr "``../citeck-ai/models``"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:87
-msgid "Путь к кэшу модели GigaAM (монтируется как volume из citeck-ai)"
-msgstr "Path to the GigaAM model cache (mounted as a volume from citeck-ai)"
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:154
+msgid ""
+"Путь на хосте для Docker Compose; монтируется в ``/root/.cache/gigaam`` "
+"контейнера"
+msgstr "Host path for Docker Compose; mounted at ``/root/.cache/gigaam`` in the container"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:88
-msgid "``PORT`` / ``STT_PORT``"
-msgstr "``PORT`` / ``STT_PORT``"
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:155
+msgid "``STT_MAX_CONCURRENCY``"
+msgstr "``STT_MAX_CONCURRENCY``"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:89
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:156
+msgid "``1``"
+msgstr "``1``"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:157
+msgid ""
+"Число потоков обработки аудио в одном процессе; значение приводится к "
+"минимуму ``1``"
+msgstr "Audio processing threads per process; the value is clamped to a minimum of ``1``"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:158
+msgid "``PORT``"
+msgstr "``PORT``"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:159
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:162
 msgid "``8090``"
 msgstr "``8090``"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:90
-msgid "Порт сервиса"
-msgstr "Service port"
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:160
+msgid "Порт Uvicorn внутри контейнера, используется командой запуска Dockerfile"
+msgstr "Uvicorn port inside the container, used by the Dockerfile startup command"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:94
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:161
+msgid "``STT_PORT``"
+msgstr "``STT_PORT``"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:163
+msgid ""
+"Порт хоста в Docker Compose; это же значение передаётся контейнеру как "
+"``PORT``"
+msgstr "Host port in Docker Compose; the same value is passed to the container as ``PORT``"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:165
+msgid ""
+"Поставляемый ``docker-compose.yml`` явно передаёт контейнеру только "
+"``PORT`` и ``HF_TOKEN``. Чтобы изменить ``STT_MAX_CONCURRENCY``, добавьте"
+" его в ``environment`` сервиса или передайте через ``docker run -e``; "
+"одной переменной в окружении хоста для этого недостаточно."
+msgstr "The shipped ``docker-compose.yml`` explicitly passes only ``PORT`` and ``HF_TOKEN`` to the container. To change ``STT_MAX_CONCURRENCY``, add it to the service's ``environment`` or pass it using ``docker run -e``; setting a host environment variable alone is insufficient."
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:168
+msgid "Развёртывание"
+msgstr "Deployment"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:170
+msgid "Для запуска из исходников:"
+msgstr "To run from source:"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:176
+msgid ""
+"Docker Compose задаёт лимит памяти **2 ГБ**. Это ограничение конфигурации"
+" запуска, а не гарантия достаточности памяти для любой записи. Dockerfile"
+" по умолчанию устанавливает PyTorch для CPU; сборка с CUDA выбирается "
+"аргументом ``--build-arg TORCH_CPU_ONLY=false``. Доступ к GPU "
+"настраивается отдельно при запуске контейнера."
+msgstr "Docker Compose sets a **2 GB** memory limit. This is a startup configuration limit, rather than a guarantee of sufficient memory for every recording. The Dockerfile installs CPU PyTorch by default; select a CUDA build with ``--build-arg TORCH_CPU_ONLY=false``. GPU access is configured separately when starting the container."
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:178
+msgid ""
+"При старте загружается GigaAM и выполняется попытка загрузки pyannote, "
+"поэтому первому запуску требуется время на скачивание моделей. После "
+"завершения старта проверьте ``GET /health`` и отдельно поле "
+"``diarization_available``, если нужно разделение говорящих. Образ "
+"публикуется в ``harbor.citeck.ru/community/stt-sidecar`` для "
+"``linux/amd64`` и ``linux/arm64``."
+msgstr "At startup, GigaAM is loaded and pyannote loading is attempted, so the first run needs time to download models. After startup, check ``GET /health`` and separately ``diarization_available`` if speaker separation is required. The image is published at ``harbor.citeck.ru/community/stt-sidecar`` for ``linux/amd64`` and ``linux/arm64``."
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:182
 msgid "Технологический стек"
 msgstr "Technology Stack"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:96
-msgid "**FastAPI + Uvicorn** — асинхронный REST API (порт 8090)"
-msgstr "**FastAPI + Uvicorn** — asynchronous REST API (port 8090)"
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:184
+msgid ""
+"**FastAPI 0.115.0 + Uvicorn 0.32.0** — REST API (порт 8090), блокирующая "
+"обработка вынесена в пул потоков"
+msgstr "**FastAPI 0.115.0 + Uvicorn 0.32.0**: REST API (port 8090), with blocking processing moved to a thread pool"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:97
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:185
 msgid "**GigaAM v4 (Сбер)** — распознавание русской и английской речи"
 msgstr "**GigaAM v4 (Sber)** — Russian and English speech recognition"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:98
-msgid "**pyannote.audio** — диаризация"
-msgstr "**pyannote.audio** — diarization"
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:186
+msgid "**pyannote.audio 3.3.2** — диаризация"
+msgstr "**pyannote.audio 3.3.2**: diarization"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:99
-msgid "**pydub + ffmpeg** — конвертация аудио (WebM/Opus → WAV)"
-msgstr "**pydub + ffmpeg** — audio conversion (WebM/Opus → WAV)"
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:187
+msgid "**PyTorch и TorchAudio 2.8.0** — выполнение моделей"
+msgstr "**PyTorch and TorchAudio 2.8.0**: model execution"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:100
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:188
+msgid ""
+"**ffmpeg** — конвертация аудио; **soundfile** — чтение WAV и запись "
+"чанков. pydub остаётся зависимостью, но в обработке не используется"
+msgstr "**ffmpeg**: audio conversion; **soundfile**: WAV reading and chunk writing. pydub remains a dependency but is not used in processing"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:189
 msgid "**Python 3.11**, развёртывание в Docker"
 msgstr "**Python 3.11**, deployed in Docker"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:104
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:193
 msgid "Ключевые файлы"
 msgstr "Key Files"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:110
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:200
 msgid "Файл"
 msgstr "File"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:112
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:202
 msgid "``app/main.py``"
 msgstr "``app/main.py``"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:113
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:203
 msgid ""
-"Точка входа FastAPI, управление жизненным циклом моделей, слияние "
-"результатов транскрипции и диаризации"
-msgstr ""
-"FastAPI entry point, model lifecycle management, merging transcription "
-"and diarization results"
+"FastAPI, загрузка моделей при старте, форматы запросов, пул потоков, "
+"обработка ошибок и слияние результатов"
+msgstr "FastAPI, model loading at startup, request formats, thread pool, error handling, and result merging"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:114
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:204
 msgid "``app/transcriber.py``"
 msgstr "``app/transcriber.py``"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:115
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:205
 msgid ""
 "``GigaAmTranscriber``: чанковая обработка аудио (25с с перекрытием 1с), "
 "возвращает сегменты с временными метками"
@@ -278,41 +521,155 @@ msgstr ""
 "``GigaAmTranscriber``: chunked audio processing (25s with 1s overlap), "
 "returns segments with timestamps"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:116
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:206
 msgid "``app/diarizer.py``"
 msgstr "``app/diarizer.py``"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:117
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:207
 msgid ""
-"``SpeakerDiarizer``: ленивая загрузка pyannote-пайплайна при первом "
-"запросе (требует ``HF_TOKEN``)"
-msgstr ""
-"``SpeakerDiarizer``: lazy loading of the pyannote pipeline on first "
-"request (requires ``HF_TOKEN``)"
+"``SpeakerDiarizer``: загрузка pyannote при старте и повтор при запросе, "
+"резервный режим с одним говорящим"
+msgstr "``SpeakerDiarizer``: loading pyannote at startup and retrying on request, single-speaker fallback"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:118
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:208
 msgid "``app/audio_utils.py``"
 msgstr "``app/audio_utils.py``"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:119
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:209
 msgid ""
-"Конвертация любого формата в WAV 16 кГц/mono через ffmpeg, очистка "
-"временных файлов"
-msgstr ""
-"Converts any format to WAV 16 kHz/mono via ffmpeg, cleans up temporary "
-"files"
+"Конвертация поддерживаемого аудио в WAV 16 кГц/mono через ffmpeg, "
+"классификация ошибок и очистка временных файлов"
+msgstr "Converting supported audio to 16 kHz/mono WAV using ffmpeg, error classification, and temporary file cleanup"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:120
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:210
 msgid "``Dockerfile`` / ``docker-compose.yml``"
 msgstr "``Dockerfile`` / ``docker-compose.yml``"
 
-#: ../../general/AI_instruments/citeck-stt-sidecar.rst:121
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:211
 msgid ""
-"Python 3.11-slim, PyTorch для CPU (сборка с CUDA — ``--build-arg "
-"TORCH_CPU_ONLY=false``), лимит памяти 2 ГБ, модели монтируются как volume "
-"из citeck-ai"
-msgstr ""
-"Python 3.11-slim, CPU build of PyTorch (CUDA build — ``--build-arg "
-"TORCH_CPU_ONLY=false``), 2 GB memory limit, models are mounted as a volume "
-"from citeck-ai"
+"Python 3.11-slim, CPU-сборка PyTorch, Docker-этапы runtime/test/release; "
+"Compose задаёт порты, кэш GigaAM и лимит памяти 2 ГБ"
+msgstr "Python 3.11-slim, CPU PyTorch build, Docker runtime/test/release stages; Compose configures ports, the GigaAM cache, and a 2 GB memory limit"
 
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:212
+msgid "``requirements.txt`` / ``requirements-torch.txt``"
+msgstr "``requirements.txt`` / ``requirements-torch.txt``"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:213
+msgid ""
+"Зафиксированные зависимости API и моделей; GigaAM привязан к коммиту "
+"исходного репозитория"
+msgstr "Pinned API and model dependencies; GigaAM is pinned to a source repository commit"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:216
+msgid "Проверки в репозитории"
+msgstr "Repository checks"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:218
+msgid ""
+"В ``tests/test_api.py`` проверяются multipart и сырые запросы, коды "
+"ошибок и ответы API; в ``tests/test_responsiveness.py`` — доступность "
+"health во время распознавания и ожидание запросов при занятом пуле. "
+"``tests/test_audio_utils.py``, ``tests/test_transcriber.py`` и "
+"``tests/test_diarizer.py`` проверяют конвертацию, очистку временных "
+"файлов, нормализованный текст GigaAM и загрузку pyannote."
+msgstr "``tests/test_api.py`` checks multipart and raw requests, error codes, and API responses; ``tests/test_responsiveness.py`` checks health availability during recognition and request queuing when the pool is busy. ``tests/test_audio_utils.py``, ``tests/test_transcriber.py``, and ``tests/test_diarizer.py`` check conversion, temporary file cleanup, normalized GigaAM text, and pyannote loading."
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:220
+msgid "Проверка Docker-образа с реальными ML-зависимостями выполняется командой:"
+msgstr "To check the Docker image with actual ML dependencies, run:"
+
+#: ../../general/AI_instruments/citeck-stt-sidecar.rst:226
+msgid ""
+"Этот этап проверяет зависимости, импорт библиотек и запускает pytest без "
+"скачивания весов моделей. В CI полная проверка выполняется для обеих "
+"архитектур перед публикацией образа."
+msgstr "This stage checks dependencies and library imports and runs pytest without downloading model weights. CI performs full checks for both architectures before publishing the image."
+
+#~ msgid ""
+#~ "Любой входящий формат (WebM, Opus и "
+#~ "др.) преобразуется в WAV 16 кГц /"
+#~ " mono / PCM16 через ``ffmpeg``. "
+#~ "Временные файлы, созданные в процессе "
+#~ "конвертации, гарантированно удаляются в "
+#~ "``finally``-блоках."
+#~ msgstr ""
+#~ "Any input format (WebM, Opus, etc.) "
+#~ "is converted to WAV 16 kHz / "
+#~ "mono / PCM16 via ``ffmpeg``. Temporary"
+#~ " files created during conversion are "
+#~ "guaranteed to be deleted in ``finally``"
+#~ " blocks."
+
+#~ msgid ""
+#~ "Диаризация выполняется библиотекой "
+#~ "**pyannote.audio** и загружается лениво — "
+#~ "только при первом запросе к "
+#~ "``/transcribe-diarize``. Если переменная "
+#~ "``HF_TOKEN`` не задана, диаризация отключается"
+#~ " без ошибки, сервис продолжает работу "
+#~ "в режиме только транскрипции."
+#~ msgstr ""
+#~ "Diarization is performed by the "
+#~ "**pyannote.audio** library and is loaded "
+#~ "lazily — only on the first request"
+#~ " to ``/transcribe-diarize``. If the "
+#~ "``HF_TOKEN`` variable is not set, "
+#~ "diarization is disabled gracefully, and "
+#~ "the service continues running in "
+#~ "transcription-only mode."
+
+#~ msgid "Состояние сервиса и доступность моделей"
+#~ msgstr "Service status and model availability"
+
+#~ msgid "Транскрипция аудиофайла (только текст, без диаризации)"
+#~ msgstr "Audio file transcription (text only, without diarization)"
+
+#~ msgid "Транскрипция + определение говорящих"
+#~ msgstr "Transcription + speaker identification"
+
+#~ msgid "Путь к кэшу модели GigaAM (монтируется как volume из citeck-ai)"
+#~ msgstr "Path to the GigaAM model cache (mounted as a volume from citeck-ai)"
+
+#~ msgid "``PORT`` / ``STT_PORT``"
+#~ msgstr "``PORT`` / ``STT_PORT``"
+
+#~ msgid "Порт сервиса"
+#~ msgstr "Service port"
+
+#~ msgid "**FastAPI + Uvicorn** — асинхронный REST API (порт 8090)"
+#~ msgstr "**FastAPI + Uvicorn** — asynchronous REST API (port 8090)"
+
+#~ msgid "**pydub + ffmpeg** — конвертация аудио (WebM/Opus → WAV)"
+#~ msgstr "**pydub + ffmpeg** — audio conversion (WebM/Opus → WAV)"
+
+#~ msgid ""
+#~ "Точка входа FastAPI, управление жизненным "
+#~ "циклом моделей, слияние результатов "
+#~ "транскрипции и диаризации"
+#~ msgstr ""
+#~ "FastAPI entry point, model lifecycle "
+#~ "management, merging transcription and "
+#~ "diarization results"
+
+#~ msgid ""
+#~ "``SpeakerDiarizer``: ленивая загрузка "
+#~ "pyannote-пайплайна при первом запросе (требует"
+#~ " ``HF_TOKEN``)"
+#~ msgstr ""
+#~ "``SpeakerDiarizer``: lazy loading of the "
+#~ "pyannote pipeline on first request "
+#~ "(requires ``HF_TOKEN``)"
+
+#~ msgid ""
+#~ "Python 3.11-slim, PyTorch для CPU "
+#~ "(сборка с CUDA — ``--build-arg "
+#~ "TORCH_CPU_ONLY=false``), лимит памяти 2 ГБ,"
+#~ " модели монтируются как volume из "
+#~ "citeck-ai"
+#~ msgstr ""
+#~ "Python 3.11-slim, CPU build of PyTorch"
+#~ " (CUDA build — ``--build-arg "
+#~ "TORCH_CPU_ONLY=false``), 2 GB memory limit,"
+#~ " models are mounted as a volume "
+#~ "from citeck-ai"

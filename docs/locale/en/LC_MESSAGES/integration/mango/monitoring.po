@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Citeck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 19:08+0300\n"
+"POT-Creation-Date: 2026-12-30 00:31+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -203,6 +203,7 @@ msgid "Уровень"
 msgstr "Level"
 
 #: ../../integration/mango/monitoring.rst:59
+#: ../../integration/mango/monitoring.rst:250
 msgid "Значение"
 msgstr "Meaning"
 
@@ -353,7 +354,9 @@ msgstr "A delayed retry of recording processing has been scheduled"
 msgid ""
 "``not available at Mango yet (HTTP 404), the download is given back to "
 "the caller to be retried``"
-msgstr "``not available at Mango yet (HTTP 404), the download is given back to the caller to be retried``"
+msgstr ""
+"``not available at Mango yet (HTTP 404), the download is given back to "
+"the caller to be retried``"
 
 #: ../../integration/mango/monitoring.rst:103
 #: ../../integration/mango/monitoring.rst:106
@@ -378,7 +381,9 @@ msgstr "WARN"
 msgid ""
 "Файл ещё недоступен через API Mango. Скачивание будет повторено по "
 "расписанию; это не немедленный окончательный отказ"
-msgstr "The file is not yet available through the Mango API. The download will be retried on schedule; this is not an immediate final failure"
+msgstr ""
+"The file is not yet available through the Mango API. The download will be"
+" retried on schedule; this is not an immediate final failure"
 
 #: ../../integration/mango/monitoring.rst:105
 msgid "``matched several records``"
@@ -572,7 +577,12 @@ msgid ""
 "назначен. Проверяйте специальное предупреждение о 404, ``scheduled for "
 "retry`` и очереди ``mango-recordings-retry-*``. HTTP 404 от STT этим "
 "правилом не охватывается."
-msgstr "A separate branch handles Mango download HTTP 404: the usual ``the failure of call … is temporary`` line may be absent even though a retry is scheduled. Check the special 404 warning, ``scheduled for retry``, and ``mango-recordings-retry-*`` queues. An HTTP 404 from STT is not covered by this rule."
+msgstr ""
+"A separate branch handles Mango download HTTP 404: the usual ``the "
+"failure of call … is temporary`` line may be absent even though a retry "
+"is scheduled. Check the special 404 warning, ``scheduled for retry``, and"
+" ``mango-recordings-retry-*`` queues. An HTTP 404 from STT is not covered"
+" by this rule."
 
 #: ../../integration/mango/monitoring.rst:166
 msgid "Очереди недоставленных сообщений"
@@ -759,7 +769,13 @@ msgid ""
 "целиком, без префикса строки лога, и опубликуйте в exchange ``mango-call-"
 "recordings`` с routing key ``mango-events``. Не вкладывайте всю оболочку "
 "повторно в поле ``body``. Формат объекта:"
-msgstr "If a notification was lost during initial publication (the ``is LOST`` error), the next log message contains a ready-to-use JSON object for the queue with ``webhookId`` and ``body`` fields. Copy the entire object without the log line prefix and publish it to the ``mango-call-recordings`` exchange with the ``mango-events`` routing key. Do not nest the entire envelope inside ``body`` again. Object format:"
+msgstr ""
+"If a notification was lost during initial publication (the ``is LOST`` "
+"error), the next log message contains a ready-to-use JSON object for the "
+"queue with ``webhookId`` and ``body`` fields. Copy the entire object "
+"without the log line prefix and publish it to the ``mango-call-"
+"recordings`` exchange with the ``mango-events`` routing key. Do not nest "
+"the entire envelope inside ``body`` again. Object format:"
 
 #: ../../integration/mango/monitoring.rst:220
 msgid ""
@@ -772,10 +788,145 @@ msgstr ""
 "original call data."
 
 #: ../../integration/mango/monitoring.rst:225
+msgid "Повторная расшифровка сохранённой аудиозаписи"
+msgstr "Retrying transcription of saved audio"
+
+#: ../../integration/mango/monitoring.rst:227
+msgid ""
+"В ``citeck-ai 2.3.0`` предусмотрено действие **«Повторить расшифровку»** "
+"для карточек звонков. Оно использует файл из атрибута ``recording-"
+"aspect:recording``, поэтому доступ к копии записи в облаке MANGO OFFICE "
+"не требуется."
+msgstr "``citeck-ai 2.3.0`` provides the **Retry transcription** action for call cards. It uses the file in ``recording-aspect:recording``, so access to the recording copy in the MANGO OFFICE cloud is unnecessary."
+
+#: ../../integration/mango/monitoring.rst:229
+msgid "Условия:"
+msgstr "Requirements:"
+
+#: ../../integration/mango/monitoring.rst:231
+msgid ""
+"включён ``citeck.ai.call-recording.enabled=true`` и пользователю доступны"
+" функции AI;"
+msgstr "``citeck.ai.call-recording.enabled=true`` is enabled and AI features are available to the user;"
+
+#: ../../integration/mango/monitoring.rst:232
+msgid "тип звонка содержит действие ``call-recording-retry`` из поставки AI;"
+msgstr "the call type includes the ``call-recording-retry`` action supplied by AI;"
+
+#: ../../integration/mango/monitoring.rst:233
+msgid ""
+"статус обработки — ``transcription-failed`` либо статус пуст и в карточке"
+" уже есть аудиозапись;"
+msgstr "the processing status is ``transcription-failed``, or the status is empty and the card already contains audio;"
+
+#: ../../integration/mango/monitoring.rst:234
+msgid ""
+"у пользователя есть право чтения карточки; для замены уже непустой "
+"расшифровки требуется также право изменения."
+msgstr "the user has read access to the card; replacing an existing nonempty transcript also requires write access."
+
+#: ../../integration/mango/monitoring.rst:236
+msgid "Устраните причину сбоя и убедитесь, что аудиозапись в карточке доступна."
+msgstr "Resolve the failure and make sure the audio in the card is accessible."
+
+#: ../../integration/mango/monitoring.rst:237
+msgid "Выберите **«Повторить расшифровку»** и подтвердите запуск."
+msgstr "Select **Retry transcription** and confirm."
+
+#: ../../integration/mango/monitoring.rst:238
+msgid ""
+"Дождитесь смены статуса ``processing`` на ``completed`` или "
+"``transcription-failed``. Результат записывается в ту же карточку; ошибка"
+" резюме не мешает сохранить полученную расшифровку."
+msgstr "Wait for ``processing`` to change to ``completed`` or ``transcription-failed``. The result is written to the same card; a summary error does not prevent saving the transcript."
+
+#: ../../integration/mango/monitoring.rst:240
+msgid ""
+"При ``downloading`` запрос отклоняется: дождитесь окончания загрузки. "
+"Если файла в карточке нет, сначала восстановите загрузку из MANGO OFFICE."
+" Для ``completed`` это действие в стандартной конфигурации не "
+"показывается. Одновременный запуск восстановления через AI и повторной "
+"подачи сообщения Mango для одного звонка может привести к конкурирующим "
+"записям результата."
+msgstr "Requests are rejected during ``downloading``: wait for the download to finish. If no file exists in the card, first restore downloading from MANGO OFFICE. This action is hidden for ``completed`` in the standard configuration. Running AI recovery and resubmitting a Mango message for the same call simultaneously may cause competing result writes."
+
+#: ../../integration/mango/monitoring.rst:242
+msgid ""
+"Это отдельный путь обработки через ``ai/call-recording-processing``. Для "
+"него действуют свойства ``citeck.ai.call-recording.stt`` и ``citeck.ai"
+".call-recording.processing``, а не 30-минутный тайм-аут и retry-очереди "
+"Mango. В проверенном ``application.yml`` AI:"
+msgstr "This is a separate processing path through ``ai/call-recording-processing``. It uses ``citeck.ai.call-recording.stt`` and ``citeck.ai.call-recording.processing``, rather than the Mango 30-minute timeout and retry queues. In the reviewed AI ``application.yml``:"
+
+#: ../../integration/mango/monitoring.rst:249
+msgid "Параметр"
+msgstr "Parameter"
+
+#: ../../integration/mango/monitoring.rst:251
+msgid "``citeck.ai.call-recording.stt.sidecar-url``"
+msgstr "``citeck.ai.call-recording.stt.sidecar-url``"
+
+#: ../../integration/mango/monitoring.rst:252
+msgid "``http://localhost:8090``; задайте адрес, доступный из AI"
+msgstr "``http://localhost:8090``; specify an address accessible from AI"
+
+#: ../../integration/mango/monitoring.rst:253
+msgid "``citeck.ai.call-recording.stt.response-timeout``"
+msgstr "``citeck.ai.call-recording.stt.response-timeout``"
+
+#: ../../integration/mango/monitoring.rst:254
+msgid "``2h``"
+msgstr "``2h``"
+
+#: ../../integration/mango/monitoring.rst:255
+msgid "``citeck.ai.call-recording.stt.enable-diarization``"
+msgstr "``citeck.ai.call-recording.stt.enable-diarization``"
+
+#: ../../integration/mango/monitoring.rst:256
+msgid ""
+"``false``; для разделения по говорящим включите ``true`` и настройте "
+"pyannote в STT"
+msgstr "``false``; set to ``true`` and configure pyannote in STT for speaker separation"
+
+#: ../../integration/mango/monitoring.rst:257
+msgid "``citeck.ai.call-recording.processing.max-audio-size``"
+msgstr "``citeck.ai.call-recording.processing.max-audio-size``"
+
+#: ../../integration/mango/monitoring.rst:258
+msgid "``200MB``"
+msgstr "``200MB``"
+
+#: ../../integration/mango/monitoring.rst:259
+msgid "``citeck.ai.call-recording.processing.workers``"
+msgstr "``citeck.ai.call-recording.processing.workers``"
+
+#: ../../integration/mango/monitoring.rst:260
+msgid "``2``"
+msgstr "``2``"
+
+#: ../../integration/mango/monitoring.rst:261
+msgid "``citeck.ai.call-recording.processing.retry-delays``"
+msgstr "``citeck.ai.call-recording.processing.retry-delays``"
+
+#: ../../integration/mango/monitoring.rst:262
+msgid "``30s,1m,5m,15m,30m``"
+msgstr "``30s,1m,5m,15m,30m``"
+
+#: ../../integration/mango/monitoring.rst:264
+msgid ""
+"Ожидающие записи определяются по статусу ``processing`` в карточках и "
+"остаются в очереди после перезапуска AI. Счётчики попыток и готовые, но "
+"ещё не сохранённые результаты хранятся в памяти: после перезапуска "
+"обработка начинается заново. Ошибка резюме не отменяет сохранение "
+"расшифровки; неисправленный нечитаемый файл повторная расшифровка не "
+"восстановит."
+msgstr "Pending recordings are identified by ``processing`` status in their cards and remain queued after AI restarts. Attempt counters and completed but unsaved results are held in memory: processing starts over after a restart. Summary errors do not prevent saving transcripts; retrying transcription cannot repair an unreadable file that has not been corrected."
+
+#: ../../integration/mango/monitoring.rst:269
 msgid "Повторная загрузка аудиозаписи отдельного звонка"
 msgstr "Re-downloading the recording of a single call"
 
-#: ../../integration/mango/monitoring.rst:227
+#: ../../integration/mango/monitoring.rst:271
 msgid ""
 "MANGO OFFICE не отправляет уведомления повторно, поэтому уведомление о "
 "записи можно подать вручную. Это нужно в трёх случаях:"
@@ -783,7 +934,7 @@ msgstr ""
 "MANGO OFFICE does not resend notifications, so the recording notification"
 " can be submitted manually. This is needed in three cases:"
 
-#: ../../integration/mango/monitoring.rst:229
+#: ../../integration/mango/monitoring.rst:273
 msgid ""
 "у активности статус ``download-failed`` или ``transcription-failed``, а "
 "сообщения этого звонка в очереди недоставленных нет;"
@@ -791,13 +942,13 @@ msgstr ""
 "the activity has the ``download-failed`` or ``transcription-failed`` "
 "status, and there is no message for this call in the dead-letter queue;"
 
-#: ../../integration/mango/monitoring.rst:230
+#: ../../integration/mango/monitoring.rst:274
 msgid "уведомление о записи пришло раньше итога вызова и было отброшено;"
 msgstr ""
 "the recording notification arrived before the call summary and was "
 "discarded;"
 
-#: ../../integration/mango/monitoring.rst:231
+#: ../../integration/mango/monitoring.rst:275
 msgid ""
 "итог вызова вручную возвращён из ``mango-events-dlq``, а уведомление о "
 "записи к этому времени уже было отброшено."
@@ -809,7 +960,7 @@ msgstr ""
 msgid "Порядок действий"
 msgstr "Procedure"
 
-#: ../../integration/mango/monitoring.rst:236
+#: ../../integration/mango/monitoring.rst:280
 msgid ""
 "Определите идентификатор звонка ``entry_id``: это часть значения поля "
 "«Идентификатор звонка в телефонии» (``recording-aspect:meetingUrl``) "
@@ -819,7 +970,7 @@ msgstr ""
 "identifier in telephony\" field value (``recording-aspect:meetingUrl``) "
 "after ``mango://entry/``."
 
-#: ../../integration/mango/monitoring.rst:237
+#: ../../integration/mango/monitoring.rst:281
 msgid ""
 "Определите идентификатор аудиозаписи ``recording_id``. В карточке звонка "
 "он не хранится. Найдите его в логе по ``entry_id`` в сообщении ``Mango: "
@@ -835,7 +986,7 @@ msgstr ""
 "field). For a notification discarded because of reverse order, "
 "``recording_id`` is not written to the log: get it in MANGO OFFICE."
 
-#: ../../integration/mango/monitoring.rst:238
+#: ../../integration/mango/monitoring.rst:282
 msgid ""
 "В RabbitMQ Management опубликуйте в exchange ``mango-call-recordings`` с "
 "routing key ``mango-events`` сообщение:"
@@ -843,7 +994,7 @@ msgstr ""
 "In RabbitMQ Management, publish the following message to the ``mango-"
 "call-recordings`` exchange with the ``mango-events`` routing key:"
 
-#: ../../integration/mango/monitoring.rst:244
+#: ../../integration/mango/monitoring.rst:288
 msgid ""
 "Убедитесь, что в логе появилось сообщение ``is queued for``, затем "
 "проверьте статус обработки аудиозаписи в карточке звонка."
@@ -851,7 +1002,7 @@ msgstr ""
 "Make sure the ``is queued for`` message appears in the log, then check "
 "the recording processing status in the call card."
 
-#: ../../integration/mango/monitoring.rst:246
+#: ../../integration/mango/monitoring.rst:290
 msgid ""
 "Звонок в статусе ``completed`` повторно не обрабатывается. Повтор "
 "возможен, только пока аудиозапись хранится в облаке MANGO OFFICE (срок "
@@ -859,33 +1010,39 @@ msgid ""
 "выполняются отложенные повторы, и только при исчерпании бюджета "
 "устанавливается ``download-failed``. Перед ручной подачей убедитесь, что "
 "тот же звонок уже не ожидает в retry-очереди."
-msgstr "A call in the ``completed`` status is not processed again. A retry is possible only while the recording is stored in the MANGO OFFICE cloud (the retention period depends on the plan). If downloading returns HTTP 404, delayed retries are performed first, and ``download-failed`` is set only when the budget is exhausted. Before manual resubmission, make sure the same call is not already waiting in a retry queue."
+msgstr ""
+"A call in the ``completed`` status is not processed again. A retry is "
+"possible only while the recording is stored in the MANGO OFFICE cloud "
+"(the retention period depends on the plan). If downloading returns HTTP "
+"404, delayed retries are performed first, and ``download-failed`` is set "
+"only when the budget is exhausted. Before manual resubmission, make sure "
+"the same call is not already waiting in a retry queue."
 
-#: ../../integration/mango/monitoring.rst:249
+#: ../../integration/mango/monitoring.rst:293
 msgid "Типичные проблемы"
 msgstr "Typical problems"
 
-#: ../../integration/mango/monitoring.rst:256
+#: ../../integration/mango/monitoring.rst:300
 msgid "Симптом"
 msgstr "Symptom"
 
-#: ../../integration/mango/monitoring.rst:257
+#: ../../integration/mango/monitoring.rst:301
 msgid "Возможная причина"
 msgstr "Possible cause"
 
-#: ../../integration/mango/monitoring.rst:258
+#: ../../integration/mango/monitoring.rst:302
 msgid "Что сделать"
 msgstr "What to do"
 
-#: ../../integration/mango/monitoring.rst:259
+#: ../../integration/mango/monitoring.rst:303
 msgid "Звонки не появляются в CRM, в логе нет сообщений ``Mango:``"
 msgstr "Calls do not appear in CRM, there are no ``Mango:`` messages in the log"
 
-#: ../../integration/mango/monitoring.rst:260
+#: ../../integration/mango/monitoring.rst:304
 msgid "Маршрут остановлен или уведомления не доходят до Citeck"
 msgstr "The route is stopped or notifications do not reach Citeck"
 
-#: ../../integration/mango/monitoring.rst:261
+#: ../../integration/mango/monitoring.rst:305
 msgid ""
 "Проверить состояние маршрута, адрес в личном кабинете, доступность адреса"
 " с IP-адресов MANGO OFFICE"
@@ -893,15 +1050,15 @@ msgstr ""
 "Check the route state, the address in the account, and the address "
 "availability from MANGO OFFICE IP addresses"
 
-#: ../../integration/mango/monitoring.rst:262
+#: ../../integration/mango/monitoring.rst:306
 msgid "Звонки не появляются, MANGO OFFICE получает ответ 401"
 msgstr "Calls do not appear, MANGO OFFICE receives a 401 response"
 
-#: ../../integration/mango/monitoring.rst:263
+#: ../../integration/mango/monitoring.rst:307
 msgid "Неверный код ВАТС или соль в секрете ``mango-api``"
 msgstr "Incorrect VPBX code or salt in the ``mango-api`` secret"
 
-#: ../../integration/mango/monitoring.rst:264
+#: ../../integration/mango/monitoring.rst:308
 msgid ""
 "Сверить секрет с данными API-коннектора; отклонённые запросы в логе "
 "Citeck не отображаются"
@@ -909,11 +1066,11 @@ msgstr ""
 "Compare the secret with the API connector data; rejected requests are not"
 " shown in the Citeck log"
 
-#: ../../integration/mango/monitoring.rst:265
+#: ../../integration/mango/monitoring.rst:309
 msgid "На каждый звонок создаётся новый лид"
 msgstr "A new lead is created for every call"
 
-#: ../../integration/mango/monitoring.rst:266
+#: ../../integration/mango/monitoring.rst:310
 msgid ""
 "Поле ``phoneDigits`` отсутствует или не вычислено у существующих записей,"
 " либо статусы исключения не соответствуют модели CRM"
@@ -921,35 +1078,35 @@ msgstr ""
 "The ``phoneDigits`` field is missing or not calculated for existing "
 "records, or the exclusion statuses do not match the CRM model"
 
-#: ../../integration/mango/monitoring.rst:267
+#: ../../integration/mango/monitoring.rst:311
 msgid ""
 "Выполнить :ref:`mango_step_crm_check`, проверить "
 ":ref:`mango_resolve_rules`"
 msgstr "Perform :ref:`mango_step_crm_check`, check :ref:`mango_resolve_rules`"
 
-#: ../../integration/mango/monitoring.rst:268
+#: ../../integration/mango/monitoring.rst:312
 msgid "Созданный лид не виден, «Нет доступа»"
 msgstr "The created lead is not visible, \"Access denied\""
 
-#: ../../integration/mango/monitoring.rst:269
+#: ../../integration/mango/monitoring.rst:313
 msgid "Пользователь не входит в группы CRM"
 msgstr "The user is not a member of the CRM groups"
 
-#: ../../integration/mango/monitoring.rst:270
+#: ../../integration/mango/monitoring.rst:314
 msgid "Проверить под пользователем из группы менеджеров или администраторов CRM"
 msgstr "Check as a user from the CRM managers or administrators group"
 
-#: ../../integration/mango/monitoring.rst:271
+#: ../../integration/mango/monitoring.rst:315
 msgid "Активность есть, аудиозаписи нет, статус пуст"
 msgstr "There is an activity but no recording, the status is empty"
 
-#: ../../integration/mango/monitoring.rst:272
+#: ../../integration/mango/monitoring.rst:316
 msgid "Уведомление о записи не пришло или пришло раньше итога вызова"
 msgstr ""
 "The recording notification did not arrive or arrived before the call "
 "summary"
 
-#: ../../integration/mango/monitoring.rst:273
+#: ../../integration/mango/monitoring.rst:317
 msgid ""
 "Проверить сохранение аудиозаписей в облако и отправку уведомлений; подать"
 " уведомление о записи вручную"
@@ -957,46 +1114,50 @@ msgstr ""
 "Check that recordings are saved to the cloud and notifications are sent; "
 "submit the recording notification manually"
 
-#: ../../integration/mango/monitoring.rst:274
+#: ../../integration/mango/monitoring.rst:318
 msgid "Статус долго остаётся ``downloading``"
 msgstr "The status stays ``downloading`` for a long time"
 
-#: ../../integration/mango/monitoring.rst:275
+#: ../../integration/mango/monitoring.rst:319
 msgid "Идут отложенные повторы или сообщение попало в очередь недоставленных"
 msgstr ""
 "Delayed retries are in progress, or the message went to the dead-letter "
 "queue"
 
-#: ../../integration/mango/monitoring.rst:276
+#: ../../integration/mango/monitoring.rst:320
 msgid "Проверить лог и очереди ``mango-recordings-retry-*`` и ``*-dlq``"
 msgstr "Check the log and the ``mango-recordings-retry-*`` and ``*-dlq`` queues"
 
-#: ../../integration/mango/monitoring.rst:277
+#: ../../integration/mango/monitoring.rst:321
 msgid "После ``record/added`` скачивание отвечает HTTP 404"
 msgstr "After ``record/added``, downloading returns HTTP 404"
 
-#: ../../integration/mango/monitoring.rst:278
+#: ../../integration/mango/monitoring.rst:322
 msgid "Файл ещё недоступен по API Mango либо отсутствует/удалён"
 msgstr "The file is not yet available through the Mango API or is missing/deleted"
 
-#: ../../integration/mango/monitoring.rst:279
+#: ../../integration/mango/monitoring.rst:323
 msgid ""
 "Проверить специальное предупреждение и назначенные повторы. Не "
 "дублировать сообщение вручную, пока оно ожидает в retry-очереди; после "
 "исчерпания бюджета проверить наличие записи и ``mango-recordings-dlq``"
-msgstr "Check the special warning and scheduled retries. Do not duplicate the message manually while it is waiting in a retry queue; once the budget is exhausted, check that the recording exists and inspect ``mango-recordings-dlq``"
+msgstr ""
+"Check the special warning and scheduled retries. Do not duplicate the "
+"message manually while it is waiting in a retry queue; once the budget is"
+" exhausted, check that the recording exists and inspect ``mango-"
+"recordings-dlq``"
 
-#: ../../integration/mango/monitoring.rst:280
+#: ../../integration/mango/monitoring.rst:324
 msgid "Статус ``download-failed``"
 msgstr "``download-failed`` status"
 
-#: ../../integration/mango/monitoring.rst:281
+#: ../../integration/mango/monitoring.rst:325
 msgid "MANGO OFFICE не отдал аудиозапись или вернул не аудио"
 msgstr ""
 "MANGO OFFICE did not return the recording or returned something other "
 "than audio"
 
-#: ../../integration/mango/monitoring.rst:282
+#: ../../integration/mango/monitoring.rst:326
 msgid ""
 "Проверить лог, доступность ``app.mango-office.ru``, наличие аудиозаписи в"
 " личном кабинете"
@@ -1004,15 +1165,15 @@ msgstr ""
 "Check the log, the availability of ``app.mango-office.ru``, and whether "
 "the recording exists in the account"
 
-#: ../../integration/mango/monitoring.rst:283
+#: ../../integration/mango/monitoring.rst:327
 msgid "Все загрузки аудиозаписей завершаются ошибкой после смены кода ВАТС"
 msgstr "All recording downloads fail after the VPBX code was changed"
 
-#: ../../integration/mango/monitoring.rst:284
+#: ../../integration/mango/monitoring.rst:328
 msgid "Camel-контекст не пересоздан после изменения секрета"
 msgstr "The Camel context was not recreated after the secret was changed"
 
-#: ../../integration/mango/monitoring.rst:285
+#: ../../integration/mango/monitoring.rst:329
 msgid ""
 "Остановить и запустить маршрут, вернуть сообщения из ``mango-recordings-"
 "dlq``, для остальных звонков со статусом ``download-failed`` подать "
@@ -1023,56 +1184,107 @@ msgstr ""
 " with the ``download-failed`` status (see "
 ":ref:`mango_credentials_change`)"
 
-#: ../../integration/mango/monitoring.rst:286
+#: ../../integration/mango/monitoring.rst:330
 msgid "Статус ``transcription-failed``"
 msgstr "``transcription-failed`` status"
 
-#: ../../integration/mango/monitoring.rst:287
+#: ../../integration/mango/monitoring.rst:331
 msgid "Сервис распознавания недоступен или не смог распознать аудиозапись"
 msgstr ""
 "The recognition service is unavailable or could not recognize the "
 "recording"
 
-#: ../../integration/mango/monitoring.rst:288
+#: ../../integration/mango/monitoring.rst:332
 msgid ""
-"Проверить сервис распознавания и конечную точку ``stt-sidecar`` из среды "
-"``ecos-integrations``. Аудиозапись в карточке доступна; расшифровку можно"
-" получить повторной подачей уведомления о записи"
-msgstr ""
-"Check the recognition service and the ``stt-sidecar`` endpoint from the "
-"``ecos-integrations`` environment. The recording is available in the "
-"card; the transcript can be obtained by resubmitting the recording "
-"notification"
+"Проверить сервис распознавания, HTTP-код ошибки и конечную точку ``stt-"
+"sidecar`` из среды ``ecos-integrations``. При успешном сохранении mp3 "
+"аудиозапись доступна в карточке; после устранения причины расшифровку "
+"можно получить повторной подачей уведомления"
+msgstr "Check the recognition service, HTTP error code, and ``stt-sidecar`` endpoint from the ``ecos-integrations`` environment. If the mp3 was saved successfully, audio is available in the card; after resolving the cause, resubmit the notification to obtain a transcript"
 
-#: ../../integration/mango/monitoring.rst:289
+#: ../../integration/mango/monitoring.rst:333
+msgid "STT отвечает HTTP ``422``"
+msgstr "STT returns HTTP ``422``"
+
+#: ../../integration/mango/monitoring.rst:334
+msgid "Сервис определил нечитаемое или неподдерживаемое аудио"
+msgstr "The service detected unreadable or unsupported audio"
+
+#: ../../integration/mango/monitoring.rst:335
+msgid ""
+"Проверить исходный файл и лог ffmpeg в STT. Повтор той же записи не "
+"назначается; маршрут сохраняет аудио без текста. Такой звонок может "
+"отсутствовать в DLQ"
+msgstr "Check the original file and the STT ffmpeg log. The same recording is not retried; the route saves audio without text. Such a call may not appear in the DLQ"
+
+#: ../../integration/mango/monitoring.rst:336
+msgid "STT отвечает HTTP ``500``"
+msgstr "STT returns HTTP ``500``"
+
+#: ../../integration/mango/monitoring.rst:337
+msgid "Ошибка окружения, конвертации или распознавания"
+msgstr "Environment, conversion, or recognition error"
+
+#: ../../integration/mango/monitoring.rst:338
+msgid ""
+"Проверить память, место на диске, доступ к моделям и лог STT. Маршрут "
+"выполняет отложенные повторы"
+msgstr "Check memory, disk space, model access, and the STT log. The route performs delayed retries"
+
+#: ../../integration/mango/monitoring.rst:339
+msgid "Распознавание завершается тайм-аутом, хотя ``/health`` отвечает"
+msgstr "Recognition times out although ``/health`` responds"
+
+#: ../../integration/mango/monitoring.rst:340
+msgid "Запрос ждёт в очереди STT либо обработка превышает 30 минут"
+msgstr "The request is waiting in the STT queue or processing exceeds 30 minutes"
+
+#: ../../integration/mango/monitoring.rst:341
+msgid ""
+"Проверить нагрузку, ``STT_MAX_CONCURRENCY`` и тайм-аут в YAML Mango. "
+"Настройка ``citeck.ai.call-recording.stt.response-timeout`` этот вызов не"
+" меняет"
+msgstr "Check load, ``STT_MAX_CONCURRENCY``, and the timeout in the Mango YAML. ``citeck.ai.call-recording.stt.response-timeout`` does not affect this call"
+
+#: ../../integration/mango/monitoring.rst:342
 msgid "Текст не разделён по говорящим"
 msgstr "The text is not split by speaker"
 
-#: ../../integration/mango/monitoring.rst:290
-msgid "У сервиса распознавания не задан ``HF_TOKEN``"
-msgstr "``HF_TOKEN`` is not set for the recognition service"
+#: ../../integration/mango/monitoring.rst:343
+msgid ""
+"Не задан ``HF_TOKEN``, нет доступа к модели pyannote или она не "
+"загрузилась; для короткой записи также мог быть определён один говорящий"
+msgstr "``HF_TOKEN`` is missing, access to the pyannote model is unavailable, or loading failed; a short recording may also genuinely contain only one detected speaker"
 
-#: ../../integration/mango/monitoring.rst:291
-msgid "Проверить значение ``diarization_available`` в ответе ``/health``"
-msgstr "Check the ``diarization_available`` value in the ``/health`` response"
+#: ../../integration/mango/monitoring.rst:344
+msgid ""
+"Проверить ``diarization_available`` в ``/health`` и лог загрузки "
+"pyannote. После исправления доступа загрузка повторяется при следующем "
+"запросе диаризации"
+msgstr "Check ``diarization_available`` in ``/health`` and the pyannote loading log. After access is restored, loading is retried on the next diarization request"
 
-#: ../../integration/mango/monitoring.rst:292
+#: ../../integration/mango/monitoring.rst:345
 msgid "Нет резюме"
 msgstr "No summary"
 
-#: ../../integration/mango/monitoring.rst:293
-msgid "Модуль Citeck AI не установлен или выключен"
-msgstr "The Citeck AI module is not installed or is disabled"
+#: ../../integration/mango/monitoring.rst:346
+msgid ""
+"Модуль Citeck AI не установлен или выключен, ответ LLM пустой, модель "
+"недоступна либо расшифровка пуста"
+msgstr "Citeck AI is not installed or is disabled, the LLM response is empty, the model is unavailable, or the transcript is empty"
 
-#: ../../integration/mango/monitoring.rst:294
-msgid "Проверить модуль Citeck AI; звонок при этом сохранён"
-msgstr "Check the Citeck AI module; the call is saved anyway"
+#: ../../integration/mango/monitoring.rst:347
+msgid ""
+"Проверить ``citeck.ai.call-recording.enabled``, настройки ``summary``, "
+"наличие текста и сообщение ``saved without a summary``. Ошибка резюме не "
+"отменяет сохранение аудио и расшифровки"
+msgstr "Check ``citeck.ai.call-recording.enabled``, ``summary`` settings, transcript availability, and the ``saved without a summary`` message. A summary error does not undo saving audio and transcription"
 
-#: ../../integration/mango/monitoring.rst:295
+#: ../../integration/mango/monitoring.rst:348
 msgid "Маршрут не запускается"
 msgstr "The route does not start"
 
-#: ../../integration/mango/monitoring.rst:296
+#: ../../integration/mango/monitoring.rst:349
 msgid ""
 "Не заполнен секрет, нет конечной точки, не задан брокер или включён TLS к"
 " брокеру"
@@ -1080,7 +1292,7 @@ msgstr ""
 "The secret is not filled in, there is no endpoint, the broker is not set,"
 " or TLS to the broker is enabled"
 
-#: ../../integration/mango/monitoring.rst:297
+#: ../../integration/mango/monitoring.rst:350
 msgid ""
 "Проверить лог при запуске, секрет, конечные точки и источник данных "
 "RabbitMQ"
@@ -1088,3 +1300,14 @@ msgstr ""
 "Check the startup log, the secret, the endpoints, and the RabbitMQ data "
 "source"
 
+#~ msgid "У сервиса распознавания не задан ``HF_TOKEN``"
+#~ msgstr "``HF_TOKEN`` is not set for the recognition service"
+
+#~ msgid "Проверить значение ``diarization_available`` в ответе ``/health``"
+#~ msgstr "Check the ``diarization_available`` value in the ``/health`` response"
+
+#~ msgid "Модуль Citeck AI не установлен или выключен"
+#~ msgstr "The Citeck AI module is not installed or is disabled"
+
+#~ msgid "Проверить модуль Citeck AI; звонок при этом сохранён"
+#~ msgstr "Check the Citeck AI module; the call is saved anyway"

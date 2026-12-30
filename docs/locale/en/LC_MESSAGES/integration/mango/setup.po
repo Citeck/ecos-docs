@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Citeck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 19:08+0300\n"
+"POT-Creation-Date: 2026-12-30 00:31+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -288,12 +288,14 @@ msgstr "Version compatibility"
 
 #: ../../integration/mango/setup.rst:85
 msgid ""
-"Описание сверено с ``ecos-integrations 2.40.0-SNAPSHOT`` и свойством "
-"зависимости ``ecos.camel.version=1.18.0-SNAPSHOT``. Это проверенная "
-"поставка, а не минимальная версия всех компонентов. Для более ранней "
-"версии отдельно проверьте наличие отложенных повторов, сохранения аудио "
-"при сбое распознавания и временной обработки HTTP 404 скачивания Mango."
-msgstr "This description was checked against ``ecos-integrations 2.40.0-SNAPSHOT`` and the ``ecos.camel.version=1.18.0-SNAPSHOT`` dependency property. This is a verified distribution, not a minimum version for all components. For an earlier version, separately check for delayed retries, audio preservation on recognition failure, and temporary handling of Mango download HTTP 404."
+"Описание сверено с ``ecos-integrations 2.41.0-SNAPSHOT`` и свойством "
+"зависимости ``ecos.camel.version=1.20.0-SNAPSHOT``, а также с ``citeck-"
+"stt-sidecar 1.3.0`` и ``citeck-ai 2.3.0``. Это версии проверенных "
+"исходников, а не минимальные версии всех компонентов. Для более ранних "
+"версий отдельно проверьте наличие отложенных повторов, сохранения аудио "
+"при сбое распознавания, временной обработки HTTP 404 скачивания Mango и "
+"ответа STT HTTP 422 для нечитаемого аудио."
+msgstr "The description was checked against ``ecos-integrations 2.41.0-SNAPSHOT`` with dependency property ``ecos.camel.version=1.20.0-SNAPSHOT``, ``citeck-stt-sidecar 1.3.0``, and ``citeck-ai 2.3.0``. These are reviewed source versions, rather than minimum versions for all components. For earlier versions, separately verify delayed retries, saving audio when recognition fails, treating Mango download HTTP 404 as temporary, and STT HTTP 422 responses for unreadable audio."
 
 #: ../../integration/mango/setup.rst:87
 msgid ""
@@ -316,14 +318,16 @@ msgid "``ecos-integrations``"
 msgstr "``ecos-integrations``"
 
 #: ../../integration/mango/setup.rst:98
-msgid "Проверено: 2.40.0-SNAPSHOT"
-msgstr "Verified: 2.40.0-SNAPSHOT"
+msgid "Проверено: 2.41.0-SNAPSHOT"
+msgstr "Reviewed: 2.41.0-SNAPSHOT"
 
 #: ../../integration/mango/setup.rst:99
 msgid ""
 "Артефакты MANGO OFFICE, подпись и вложенные пути вебхука, отложенные "
 "повторы, обработка Mango 404"
-msgstr "MANGO OFFICE artifacts, webhook signature and nested paths, delayed retries, Mango 404 handling"
+msgstr ""
+"MANGO OFFICE artifacts, webhook signature and nested paths, delayed "
+"retries, Mango 404 handling"
 
 #: ../../integration/mango/setup.rst:100
 msgid "``ecos-camel-core`` (библиотека в составе ``ecos-integrations``)"
@@ -332,8 +336,8 @@ msgstr "``ecos-camel-core`` (a library included in ``ecos-integrations``)"
 #: ../../integration/mango/setup.rst:101
 msgid ""
 "Согласованная с integrations поставка; проверено свойство "
-"``ecos.camel.version=1.18.0-SNAPSHOT``"
-msgstr "A distribution aligned with integrations; the ``ecos.camel.version=1.18.0-SNAPSHOT`` property was verified"
+"``ecos.camel.version=1.20.0-SNAPSHOT``"
+msgstr "A distribution compatible with integrations; reviewed property ``ecos.camel.version=1.20.0-SNAPSHOT``"
 
 #: ../../integration/mango/setup.rst:102
 msgid ""
@@ -407,21 +411,18 @@ msgstr "Speech recognition service"
 
 #: ../../integration/mango/setup.rst:123
 msgid ""
-"Сервис ``citeck-stt-sidecar`` распознаёт речь локальной моделью GigaAM и "
-"разделяет текст по говорящим (диаризация). Подробнее о сервисе — в статье"
-" «Микросервис для транскрипции аудио и диаризации». Требования к "
-"развёртыванию:"
-msgstr ""
-"The ``citeck-stt-sidecar`` service recognizes speech with the local "
-"GigaAM model and splits the text by speaker (diarization). For more about"
-" the service, see the \"Microservice for audio transcription and "
-"diarization\" article. Deployment requirements:"
+"Сервис ``citeck-stt-sidecar`` распознаёт речь локальной моделью GigaAM v4"
+" (``v4_ctc``) с пунктуацией и нормализацией текста и при доступной модели"
+" pyannote разделяет текст по говорящим (диаризация). Подробнее — "
+":ref:`Микросервис транскрипции и диаризации <citeck-stt-sidecar>`. "
+"Требования к развёртыванию:"
+msgstr "``citeck-stt-sidecar`` recognizes speech using the local GigaAM v4 model (``v4_ctc``) with punctuation and text normalization, and separates text by speaker (diarization) when pyannote is available. See :ref:`Transcription and diarization microservice <citeck-stt-sidecar>`. Deployment requirements:"
 
 #: ../../integration/mango/setup.rst:130
 msgid "Параметр"
 msgstr "Parameter"
 
-#: ../../integration/mango/setup.rst:131 ../../integration/mango/setup.rst:166
+#: ../../integration/mango/setup.rst:131 ../../integration/mango/setup.rst:170
 msgid "Требование"
 msgstr "Requirement"
 
@@ -430,8 +431,11 @@ msgid "Образ"
 msgstr "Image"
 
 #: ../../integration/mango/setup.rst:133
-msgid "``harbor.citeck.ru/enterprise/citeck-stt-sidecar``"
-msgstr "``harbor.citeck.ru/enterprise/citeck-stt-sidecar``"
+msgid ""
+"В проверенных исходниках CI публикует ``harbor.citeck.ru/community/stt-"
+"sidecar`` для ``linux/amd64`` и ``linux/arm64``. Тег выбирайте по версии "
+"вашей поставки."
+msgstr "In the reviewed sources, CI publishes ``harbor.citeck.ru/community/stt-sidecar`` for ``linux/amd64`` and ``linux/arm64``. Choose a tag matching your distribution version."
 
 #: ../../integration/mango/setup.rst:134
 msgid "Память"
@@ -439,11 +443,10 @@ msgstr "Memory"
 
 #: ../../integration/mango/setup.rst:135
 msgid ""
-"Около 1,5 ГБ после загрузки модели. Лимит памяти контейнера задавайте с "
-"запасом: при лимите 2 ГБ сервис может аварийно завершаться (код 137)."
-msgstr ""
-"About 1.5 GB after the model is loaded. Set the container memory limit "
-"with headroom: with a 2 GB limit, the service may crash (code 137)."
+"Потребление зависит от длины записей, диаризации и числа одновременных "
+"распознаваний. Подбирайте лимит по нагрузочной проверке; размер файла "
+"весов не равен потреблению памяти процесса."
+msgstr "Consumption depends on recording length, diarization, and concurrent recognition count. Choose the limit through load testing; model weight file size is not equal to process memory usage."
 
 #: ../../integration/mango/setup.rst:136
 msgid "Процессор"
@@ -451,11 +454,10 @@ msgstr "CPU"
 
 #: ../../integration/mango/setup.rst:137
 msgid ""
-"1–2 ядра. Распознавание нагружает процессор, и его время растёт с "
-"длительностью разговора."
-msgstr ""
-"1–2 cores. Recognition loads the CPU, and its time grows with the "
-"conversation duration."
+"Сборка по умолчанию использует PyTorch для CPU. Распознавание и "
+"диаризация нагружают процессор; для сборки с CUDA предусмотрен аргумент "
+"Docker ``TORCH_CPU_ONLY=false``."
+msgstr "The default build uses CPU PyTorch. Recognition and diarization are CPU-intensive; the Docker argument ``TORCH_CPU_ONLY=false`` selects a CUDA build."
 
 #: ../../integration/mango/setup.rst:138
 msgid "Первый запуск"
@@ -463,12 +465,12 @@ msgstr "First start"
 
 #: ../../integration/mango/setup.rst:139
 msgid ""
-"Сервис скачивает модель (около 1,5 ГБ, 3–5 минут). Чтобы не скачивать её "
-"после каждого перезапуска, подключите постоянный том для кеша моделей."
-msgstr ""
-"The service downloads the model (about 1.5 GB, 3–5 minutes). To avoid "
-"downloading it after every restart, mount a persistent volume for the "
-"model cache."
+"GigaAM скачивает ``v4_ctc.ckpt`` (около 470 МБ) в "
+"``/root/.cache/gigaam``; нужен доступ к "
+"``cdn.chatwm.opensmodel.sberdevices.ru``. Подключите постоянный том для "
+"кэша. Время загрузки зависит от сети; для pyannote также нужны доступ к "
+"моделям и их кэш."
+msgstr "GigaAM downloads ``v4_ctc.ckpt`` (approximately 470 MB) to ``/root/.cache/gigaam``; access to ``cdn.chatwm.opensmodel.sberdevices.ru`` is required. Mount a persistent cache volume. Download time depends on the network; pyannote also requires model access and caching."
 
 #: ../../integration/mango/setup.rst:140
 msgid "Диаризация"
@@ -476,13 +478,11 @@ msgstr "Diarization"
 
 #: ../../integration/mango/setup.rst:141
 msgid ""
-"Для разделения текста по говорящим задайте токен HuggingFace в переменной"
-" окружения ``HF_TOKEN``. Без него текст распознаётся, но реплики не "
-"разделяются по говорящим."
-msgstr ""
-"To split the text by speaker, set a HuggingFace token in the ``HF_TOKEN``"
-" environment variable. Without it, the text is recognized, but the turns "
-"are not split by speaker."
+"Задайте ``HF_TOKEN`` с доступом к ``pyannote/speaker-diarization-3.1`` и "
+"связанным моделям. При отсутствии токена или ошибке загрузки используется"
+" один условный говорящий ``SPEAKER_00``. После исправления доступа "
+"загрузка повторяется при следующем запросе диаризации."
+msgstr "Set ``HF_TOKEN`` with access to ``pyannote/speaker-diarization-3.1`` and related models. If the token is missing or loading fails, a single provisional speaker, ``SPEAKER_00``, is used. After access is restored, loading is retried on the next diarization request."
 
 #: ../../integration/mango/setup.rst:142
 msgid "Проверка"
@@ -490,19 +490,29 @@ msgstr "Check"
 
 #: ../../integration/mango/setup.rst:143
 msgid ""
-"Запрос ``GET <адрес сервиса>/health`` возвращает ``status: ok``; значение"
-" ``diarization_available: true`` подтверждает, что разделение по "
-"говорящим работает."
-msgstr ""
-"The ``GET <service address>/health`` request returns ``status: ok``; the "
-"value ``diarization_available: true`` confirms that speaker splitting "
-"works."
+"``GET <адрес сервиса>/health`` возвращает ``status: ok``, ``model: "
+"gigaam-v4`` и признак ``diarization_available``. Значение ``true`` "
+"означает, что модель диаризации загружена; оно не оценивает качество "
+"разделения конкретного звонка. Проверка отвечает и во время "
+"распознавания."
+msgstr "``GET <адрес сервиса>/health`` returns ``status: ok``, ``model: gigaam-v4``, and ``diarization_available``. ``true`` means the diarization model is loaded; it does not assess speaker separation quality for a specific call. The check responds during recognition as well."
 
 #: ../../integration/mango/setup.rst:144
+msgid "Параллельная обработка"
+msgstr "Concurrent processing"
+
+#: ../../integration/mango/setup.rst:145
+msgid ""
+"``STT_MAX_CONCURRENCY=1`` по умолчанию. Остальные запросы ждут в очереди "
+"пула потоков STT; увеличение числа потребителей Camel само по себе этот "
+"предел не меняет."
+msgstr "``STT_MAX_CONCURRENCY=1`` by default. Other requests wait in the STT thread pool queue; increasing Camel consumers alone does not change this limit."
+
+#: ../../integration/mango/setup.rst:146
 msgid "Вызов из маршрута"
 msgstr "Call from the route"
 
-#: ../../integration/mango/setup.rst:145
+#: ../../integration/mango/setup.rst:147
 msgid ""
 "``POST <адрес сервиса>/transcribe-diarize?language=ru``, mp3-файл "
 "передаётся в теле запроса с типом ``audio/mpeg``."
@@ -510,18 +520,31 @@ msgstr ""
 "``POST <service address>/transcribe-diarize?language=ru``, the mp3 file "
 "is passed in the request body with the ``audio/mpeg`` type."
 
-#: ../../integration/mango/setup.rst:148
+#: ../../integration/mango/setup.rst:149
+msgid ""
+"Mango использует адрес из endpoint ``stt-sidecar`` и тайм-аут 30 минут в "
+"YAML маршрута. Свойства ``citeck.ai.call-recording.stt.*`` и ``citeck.ai"
+".call-recording.processing.*`` относятся к собственной обработке записей "
+"в AI и не меняют этот вызов. Для резюме используются ``citeck.ai.call-"
+"recording.enabled`` и блок ``citeck.ai.call-recording.summary``."
+msgstr "Mango uses the address from the ``stt-sidecar`` endpoint and a 30-minute timeout in the route YAML. ``citeck.ai.call-recording.stt.*`` and ``citeck.ai.call-recording.processing.*`` apply to AI's own recording processing and do not affect this call. Summaries use ``citeck.ai.call-recording.enabled`` and ``citeck.ai.call-recording.summary``."
+
+#: ../../integration/mango/setup.rst:152
 msgid "Сетевые требования"
 msgstr "Network requirements"
 
-#: ../../integration/mango/setup.rst:150
+#: ../../integration/mango/setup.rst:154
 msgid ""
 "Входящий публичный HTTPS-адрес Citeck доступен из интернета с IP-адресов "
 "MANGO OFFICE и поддерживает TLS 1.2 согласно требованиям API MANGO "
 "OFFICE. Путь вебхука доступен без авторизации пользователя."
-msgstr "Citeck's incoming public HTTPS address is accessible from the internet from MANGO OFFICE IP addresses and supports TLS 1.2 as required by the MANGO OFFICE API. The webhook path is accessible without user authentication."
+msgstr ""
+"Citeck's incoming public HTTPS address is accessible from the internet "
+"from MANGO OFFICE IP addresses and supports TLS 1.2 as required by the "
+"MANGO OFFICE API. The webhook path is accessible without user "
+"authentication."
 
-#: ../../integration/mango/setup.rst:151
+#: ../../integration/mango/setup.rst:155
 msgid ""
 "У микросервиса ``ecos-integrations`` есть исходящий HTTPS-доступ к ``app"
 ".mango-office.ru`` и к ссылкам на файлы аудиозаписей, которые выдаёт "
@@ -531,7 +554,7 @@ msgstr ""
 ".mango-office.ru`` and to the recording file links issued by MANGO "
 "OFFICE."
 
-#: ../../integration/mango/setup.rst:152
+#: ../../integration/mango/setup.rst:156
 msgid ""
 "Микросервис ``ecos-integrations`` имеет сетевой доступ к сервису "
 "распознавания речи."
@@ -539,7 +562,7 @@ msgstr ""
 "The ``ecos-integrations`` microservice has network access to the speech "
 "recognition service."
 
-#: ../../integration/mango/setup.rst:153
+#: ../../integration/mango/setup.rst:157
 msgid ""
 "Если в личном кабинете MANGO OFFICE включено ограничение IP-адресов для "
 "запросов внешней системы, в список добавлен исходящий IP-адрес Citeck. "
@@ -549,19 +572,19 @@ msgstr ""
 "the MANGO OFFICE account, the outgoing IP address of Citeck is added to "
 "the list. Otherwise, recording download requests will be rejected."
 
-#: ../../integration/mango/setup.rst:158
+#: ../../integration/mango/setup.rst:162
 msgid "Ресурсы и хранилище"
 msgstr "Resources and storage"
 
-#: ../../integration/mango/setup.rst:165
+#: ../../integration/mango/setup.rst:169
 msgid "Ресурс"
 msgstr "Resource"
 
-#: ../../integration/mango/setup.rst:167
+#: ../../integration/mango/setup.rst:171
 msgid "Объём хранилища"
 msgstr "Storage size"
 
-#: ../../integration/mango/setup.rst:168
+#: ../../integration/mango/setup.rst:172
 msgid ""
 "mp3-файл каждого обработанного звонка хранится в хранилище содержимого "
 "Citeck, поэтому объём растёт пропорционально числу и длительности "
@@ -581,11 +604,11 @@ msgstr ""
 "fails, they remain in the storage (``emodel/temp-file``) until deleted "
 "manually."
 
-#: ../../integration/mango/setup.rst:169
+#: ../../integration/mango/setup.rst:173
 msgid "Память микросервиса"
 msgstr "Microservice memory"
 
-#: ../../integration/mango/setup.rst:170
+#: ../../integration/mango/setup.rst:174
 msgid ""
 "При обработке аудиозапись целиком находится в памяти ``ecos-"
 "integrations``; в хранилище она передаётся потоком как временный файл, "
@@ -599,11 +622,11 @@ msgstr ""
 "time. Take this into account when allocating memory if recordings are "
 "close to the 50 MB limit."
 
-#: ../../integration/mango/setup.rst:173 ../../integration/mango/setup.rst:213
+#: ../../integration/mango/setup.rst:177 ../../integration/mango/setup.rst:217
 msgid "Настройка"
 msgstr "Setup"
 
-#: ../../integration/mango/setup.rst:175
+#: ../../integration/mango/setup.rst:179
 msgid ""
 "Интеграция поставляется набором готовых артефактов. Перед запуском нужно "
 "заполнить секрет (код ВАТС и соль) и указать адрес сервиса распознавания "
@@ -613,7 +636,7 @@ msgstr ""
 "starting, fill in the secret (VPBX code and salt) and specify the speech "
 "recognition service address for your installation."
 
-#: ../../integration/mango/setup.rst:179
+#: ../../integration/mango/setup.rst:183
 msgid ""
 "Маршрут поставляется остановленным (``STOPPED``). Сначала настройте "
 "доступы и адреса, затем запускайте маршрут, и только после этого "
@@ -625,11 +648,11 @@ msgstr ""
 "notification address in MANGO OFFICE. Notifications that arrive while the"
 " route is stopped are lost."
 
-#: ../../integration/mango/setup.rst:184
+#: ../../integration/mango/setup.rst:188
 msgid "Шаг 1. Проверка данных CRM"
 msgstr "Step 1. Checking CRM data"
 
-#: ../../integration/mango/setup.rst:186
+#: ../../integration/mango/setup.rst:190
 msgid ""
 "Сделку или лид интеграция ищет только по заполненному вычисляемому полю "
 "``phoneDigits``. После установки или обновления CRM это поле вычисляется "
@@ -642,7 +665,7 @@ msgstr ""
 "recalculation. The recalculation runs asynchronously and takes noticeable"
 " time on large databases."
 
-#: ../../integration/mango/setup.rst:188
+#: ../../integration/mango/setup.rst:192
 msgid ""
 "Выберите несколько сделок, лидов и контрагентов с заполненным телефоном и"
 " убедитесь, что у них заполнено поле ``phoneDigits`` (например, запросом "
@@ -654,7 +677,7 @@ msgstr ""
 "with a Records API query for this attribute). For the number ``+7 (900) "
 "000-00-00``, the value is ``79000000000``."
 
-#: ../../integration/mango/setup.rst:189
+#: ../../integration/mango/setup.rst:193
 msgid ""
 "Если у сделок, лидов или контрагентов с телефоном поле пусто, дождитесь "
 "окончания пересчёта. Если поле так и не заполнилось, администратор "
@@ -667,7 +690,7 @@ msgstr ""
 " attributes (the ``update-calculated-atts`` group action) for deals, "
 "leads, and counterparties."
 
-#: ../../integration/mango/setup.rst:191
+#: ../../integration/mango/setup.rst:195
 msgid ""
 "Пока поле не заполнено, интеграция не находит существующие сделки и лиды "
 "и на каждый звонок создаёт новый лид."
@@ -675,11 +698,11 @@ msgstr ""
 "Until the field is filled, the integration does not find existing deals "
 "and leads and creates a new lead for every call."
 
-#: ../../integration/mango/setup.rst:194
+#: ../../integration/mango/setup.rst:198
 msgid "Шаг 2. Подключение API-коннектора в личном кабинете MANGO OFFICE"
 msgstr "Step 2. Connecting the API connector in the MANGO OFFICE account"
 
-#: ../../integration/mango/setup.rst:196
+#: ../../integration/mango/setup.rst:200
 msgid ""
 "В личном кабинете MANGO OFFICE откройте настройки API-коннектора (в "
 "зависимости от версии кабинета — «Интеграции» → «API коннектор» или "
@@ -690,7 +713,7 @@ msgstr ""
 " → \"API connector\") or «Настройки» → «API» (\"Settings\" → \"API\")) "
 "and connect it."
 
-#: ../../integration/mango/setup.rst:197
+#: ../../integration/mango/setup.rst:201
 msgid ""
 "На странице API-коннектора скопируйте **уникальный код ВАТС** "
 "(``vpbx_api_key``) и **ключ для создания подписи** (``vpbx_api_salt``)."
@@ -698,7 +721,7 @@ msgstr ""
 "On the API connector page, copy the **unique VPBX code** "
 "(``vpbx_api_key``) and the **signing key** (``vpbx_api_salt``)."
 
-#: ../../integration/mango/setup.rst:198
+#: ../../integration/mango/setup.rst:202
 msgid ""
 "Убедитесь, что запись разговоров включена и аудиозаписи сохраняются в "
 "облачное хранилище."
@@ -706,7 +729,7 @@ msgstr ""
 "Make sure call recording is enabled and recordings are saved to cloud "
 "storage."
 
-#: ../../integration/mango/setup.rst:200
+#: ../../integration/mango/setup.rst:204
 msgid ""
 "Названия разделов личного кабинета приведены по документации `MANGO "
 "OFFICE VPBX API версии 1.9 <https://www.mango-"
@@ -718,11 +741,11 @@ msgstr ""
 "office.ru/upload/api/MangoOffice_VPBX_API_v1.9.pdf>`_ documentation and "
 "may differ in the current version of the account."
 
-#: ../../integration/mango/setup.rst:203
+#: ../../integration/mango/setup.rst:207
 msgid "Шаг 3. Заполнение секрета и конечных точек"
 msgstr "Step 3. Filling in the secret and endpoints"
 
-#: ../../integration/mango/setup.rst:205
+#: ../../integration/mango/setup.rst:209
 msgid ""
 "В административном разделе заполните существующие артефакты (журналы "
 "**«Секреты»** и **«Конечные точки»**, Рабочее пространство «Раздел "
@@ -732,15 +755,15 @@ msgstr ""
 "**\"Secrets\"** and **\"Endpoints\"** journals, \"Admin section\" "
 "workspace — Model):"
 
-#: ../../integration/mango/setup.rst:212
+#: ../../integration/mango/setup.rst:216
 msgid "Артефакт"
 msgstr "Artifact"
 
-#: ../../integration/mango/setup.rst:214
+#: ../../integration/mango/setup.rst:218
 msgid "``emodel/secret@mango-api``"
 msgstr "``emodel/secret@mango-api``"
 
-#: ../../integration/mango/setup.rst:215
+#: ../../integration/mango/setup.rst:219
 msgid ""
 "Тип ``BASIC``. В «Имя пользователя» (``username``) укажите код ВАТС "
 "``vpbx_api_key``, в «Пароль» (``password``) — соль ``vpbx_api_salt`` из "
@@ -750,11 +773,11 @@ msgstr ""
 "``vpbx_api_key``; in \"Password\" (``password``), specify the salt "
 "``vpbx_api_salt`` from your VPBX API settings."
 
-#: ../../integration/mango/setup.rst:216
+#: ../../integration/mango/setup.rst:220
 msgid "``emodel/endpoint@mango-office``"
 msgstr "``emodel/endpoint@mango-office``"
 
-#: ../../integration/mango/setup.rst:217
+#: ../../integration/mango/setup.rst:221
 msgid ""
 "URL ``https://app.mango-office.ru``, учётные данные — ``emodel/secret"
 "@mango-api``."
@@ -762,11 +785,11 @@ msgstr ""
 "URL ``https://app.mango-office.ru``, credentials — ``emodel/secret@mango-"
 "api``."
 
-#: ../../integration/mango/setup.rst:218
+#: ../../integration/mango/setup.rst:222
 msgid "``emodel/endpoint@stt-sidecar``"
 msgstr "``emodel/endpoint@stt-sidecar``"
 
-#: ../../integration/mango/setup.rst:219
+#: ../../integration/mango/setup.rst:223
 msgid ""
 "Базовый URL сервиса распознавания, доступный из процесса интеграции. В "
 "проверенной поставке для Kubernetes задан ``http://stt-sidecar-app-"
@@ -774,13 +797,19 @@ msgid ""
 "например ``http://citeck-stt-sidecar:8090``, если он так назван. "
 "``http://localhost:8090`` подходит, только если сервис доступен в той же "
 "сетевой среде."
-msgstr "Base URL of the recognition service, accessible from the integration process. The verified Kubernetes distribution uses ``http://stt-sidecar-app-service:8090``. In a Docker network, specify the actual service/container name, for example ``http://citeck-stt-sidecar:8090`` if that is its name. ``http://localhost:8090`` is suitable only if the service is accessible in the same network environment."
+msgstr ""
+"Base URL of the recognition service, accessible from the integration "
+"process. The verified Kubernetes distribution uses ``http://stt-sidecar-"
+"app-service:8090``. In a Docker network, specify the actual "
+"service/container name, for example ``http://citeck-stt-sidecar:8090`` if"
+" that is its name. ``http://localhost:8090`` is suitable only if the "
+"service is accessible in the same network environment."
 
-#: ../../integration/mango/setup.rst:221
+#: ../../integration/mango/setup.rst:225
 msgid "Адреса журналов:"
 msgstr "Journal addresses:"
 
-#: ../../integration/mango/setup.rst:223
+#: ../../integration/mango/setup.rst:227
 msgid ""
 "«Секреты» — ``v2/journals?journalId=ecos-"
 "secrets&viewMode=table&ws=admin$workspace``;"
@@ -788,7 +817,7 @@ msgstr ""
 "\"Secrets\" — ``v2/journals?journalId=ecos-"
 "secrets&viewMode=table&ws=admin$workspace``;"
 
-#: ../../integration/mango/setup.rst:224
+#: ../../integration/mango/setup.rst:228
 msgid ""
 "«Конечные точки» — "
 "``v2/journals?journalId=endpoints&viewMode=table&ws=admin$workspace``."
@@ -796,7 +825,7 @@ msgstr ""
 "\"Endpoints\" — "
 "``v2/journals?journalId=endpoints&viewMode=table&ws=admin$workspace``."
 
-#: ../../integration/mango/setup.rst:226
+#: ../../integration/mango/setup.rst:230
 msgid ""
 "Пока секрет не заполнен, вебхук отвечает MANGO OFFICE ошибкой, а маршрут "
 "не запускается."
@@ -804,7 +833,7 @@ msgstr ""
 "Until the secret is filled in, the webhook responds to MANGO OFFICE with "
 "an error, and the route does not start."
 
-#: ../../integration/mango/setup.rst:230
+#: ../../integration/mango/setup.rst:234
 msgid ""
 "``localhost`` внутри контейнера не означает другой контейнер или хост. "
 "Проверяйте доступность конечной точки из той же среды, где работает "
@@ -814,7 +843,7 @@ msgstr ""
 " Check the availability of the endpoint from the same environment where "
 "``ecos-integrations`` runs."
 
-#: ../../integration/mango/setup.rst:232
+#: ../../integration/mango/setup.rst:236
 msgid ""
 "После любого изменения секрета или конечной точки перезапустите маршрут "
 "(см. :ref:`mango_credentials_change`)."
@@ -822,11 +851,11 @@ msgstr ""
 "After any change to the secret or an endpoint, restart the route (see "
 ":ref:`mango_credentials_change`)."
 
-#: ../../integration/mango/setup.rst:235
+#: ../../integration/mango/setup.rst:239
 msgid "Шаг 4. Проверка входящего вебхука"
 msgstr "Step 4. Checking the incoming webhook"
 
-#: ../../integration/mango/setup.rst:237
+#: ../../integration/mango/setup.rst:241
 msgid ""
 "Поставляемый ``integrations/in-webhook@mango-webhook`` уже настроен на "
 "проверку подписи MANGO OFFICE. Переводить его на token-аутентификацию или"
@@ -840,7 +869,7 @@ msgstr ""
 "address. Open the **\"Incoming webhooks\"** journal (\"Admin section\" "
 "workspace — Integration) and check the configuration."
 
-#: ../../integration/mango/setup.rst:239
+#: ../../integration/mango/setup.rst:243
 msgid ""
 "Журнал доступен по адресу: ``v2/journals?journalId=in-webhook-"
 "journal&viewMode=table&ws=admin$workspace``"
@@ -848,12 +877,14 @@ msgstr ""
 "The journal is available at: ``v2/journals?journalId=in-webhook-"
 "journal&viewMode=table&ws=admin$workspace``"
 
-#: ../../integration/mango/setup.rst:245
+#: ../../integration/mango/setup.rst:249
 msgid ""
 "При заполнении JSON ориентируйтесь на объект из текстового примера ниже; "
 "отображение экранированной строки в редакторе на скриншоте не является "
 "образцом для копирования."
-msgstr "When entering JSON, use the object in the text example below; the escaped string displayed in the editor screenshot is not a template to copy."
+msgstr ""
+"When entering JSON, use the object in the text example below; the escaped"
+" string displayed in the editor screenshot is not a template to copy."
 
 #: ../../integration/mango/setup.rst
 msgid "В YAML артефакта"
@@ -863,23 +894,23 @@ msgstr "In the artifact YAML"
 msgid "В интерфейсе"
 msgstr "In the interface"
 
-#: ../../integration/mango/setup.rst:268
+#: ../../integration/mango/setup.rst:272
 msgid "«Тип аутентификации» — «Подпись»;"
 msgstr "\"Authentication type\" — \"Signature\";"
 
-#: ../../integration/mango/setup.rst:269
+#: ../../integration/mango/setup.rst:273
 msgid "в поле «Токен» выбран секрет ``mango-api``;"
 msgstr "the ``mango-api`` secret is selected in the \"Token\" field;"
 
-#: ../../integration/mango/setup.rst:270
+#: ../../integration/mango/setup.rst:274
 msgid "«Действие» — «Трансформация в Events»;"
 msgstr "\"Action\" — \"Transformation to Events\";"
 
-#: ../../integration/mango/setup.rst:271
+#: ../../integration/mango/setup.rst:275
 msgid "«Конфигурация подписи (JSON)» — схема MANGO OFFICE:"
 msgstr "\"Signature configuration (JSON)\" — the MANGO OFFICE scheme:"
 
-#: ../../integration/mango/setup.rst:282
+#: ../../integration/mango/setup.rst:286
 msgid ""
 "В конфигурации ``components`` задаёт, из чего и в каком порядке "
 "собирается подпись, ``signatureParam`` — поле запроса с подписью, "
@@ -893,7 +924,7 @@ msgstr ""
 " becomes the Citeck event body. How the signature is verified is "
 "described in the :ref:`mango_receive` section."
 
-#: ../../integration/mango/setup.rst:284
+#: ../../integration/mango/setup.rst:288
 msgid ""
 "Идентификатор ``mango-webhook`` изменять нельзя: на него ссылается "
 "маршрут обработки."
@@ -901,11 +932,11 @@ msgstr ""
 "The ``mango-webhook`` identifier must not be changed: the processing "
 "route refers to it."
 
-#: ../../integration/mango/setup.rst:287
+#: ../../integration/mango/setup.rst:291
 msgid "Шаг 5. Запуск маршрута"
 msgstr "Step 5. Starting the route"
 
-#: ../../integration/mango/setup.rst:289
+#: ../../integration/mango/setup.rst:293
 msgid ""
 "Откройте журнал **«Camel DSL»** (Рабочее пространство «Раздел "
 "администратора» — Интеграция). Журнал доступен по адресу: "
@@ -916,7 +947,7 @@ msgstr ""
 "Integration). The journal is available at: ``v2/journals?journalId=ecos-"
 "camel-dsl&viewMode=table&ws=admin$workspace``."
 
-#: ../../integration/mango/setup.rst:290
+#: ../../integration/mango/setup.rst:294
 msgid ""
 "Найдите маршрут ``mango-call-recordings-sync`` и выполните действие "
 "**«Запустить»**. Действие доступно администратору."
@@ -924,7 +955,7 @@ msgstr ""
 "Find the ``mango-call-recordings-sync`` route and run the **\"Start\"** "
 "action. The action is available to the administrator."
 
-#: ../../integration/mango/setup.rst:291
+#: ../../integration/mango/setup.rst:295
 msgid ""
 "Проверьте состояние ``STARTED`` и наличие потребителей у очередей "
 "``mango-events`` и ``mango-recordings``."
@@ -932,7 +963,7 @@ msgstr ""
 "Check the ``STARTED`` state and that the ``mango-events`` and ``mango-"
 "recordings`` queues have consumers."
 
-#: ../../integration/mango/setup.rst:293
+#: ../../integration/mango/setup.rst:297
 msgid ""
 "При запуске маршрут сам объявляет обменник и очереди RabbitMQ. Схему "
 "маршрута можно посмотреть действием «Открыть в редакторе» в журнале Camel"
@@ -942,7 +973,7 @@ msgstr ""
 " route diagram can be viewed with the \"Open in editor\" action in the "
 "Camel DSL journal."
 
-#: ../../integration/mango/setup.rst:297
+#: ../../integration/mango/setup.rst:301
 msgid ""
 "После обновления микросервиса ``ecos-integrations`` проверьте состояние "
 "маршрута (см. :ref:`mango_after_update`)."
@@ -950,11 +981,11 @@ msgstr ""
 "After updating the ``ecos-integrations`` microservice, check the route "
 "state (see :ref:`mango_after_update`)."
 
-#: ../../integration/mango/setup.rst:300
+#: ../../integration/mango/setup.rst:304
 msgid "Шаг 6. Адрес и уведомления в MANGO OFFICE"
 msgstr "Step 6. Address and notifications in MANGO OFFICE"
 
-#: ../../integration/mango/setup.rst:302
+#: ../../integration/mango/setup.rst:306
 msgid ""
 "В настройках API ВАТС укажите **базовый адрес вебхука**, включая путь до "
 "``mango-webhook``. Маршрутизация обратного прокси стенда должна "
@@ -972,15 +1003,15 @@ msgstr "Via gateway"
 msgid "Прямое проксирование на HTTP-порт ecos-integrations"
 msgstr "Direct proxying to the ecos-integrations HTTP port"
 
-#: ../../integration/mango/setup.rst:318
+#: ../../integration/mango/setup.rst:322
 msgid "При указании адреса:"
 msgstr "When specifying the address:"
 
-#: ../../integration/mango/setup.rst:320
+#: ../../integration/mango/setup.rst:324
 msgid "не указывайте только домен;"
 msgstr "do not specify just the domain;"
 
-#: ../../integration/mango/setup.rst:321
+#: ../../integration/mango/setup.rst:325
 msgid ""
 "к базовому адресу MANGO OFFICE добавляет путь с типом уведомления, "
 "например ``/events/summary`` или ``/events/record/added``; эти суффиксы в"
@@ -990,7 +1021,7 @@ msgstr ""
 "address, for example ``/events/summary`` or ``/events/record/added``; "
 "these suffixes are not added to the base field;"
 
-#: ../../integration/mango/setup.rst:322
+#: ../../integration/mango/setup.rst:326
 msgid ""
 "для сертификата публичного центра сертификации используйте проверку "
 "доверенного сертификата;"
@@ -998,7 +1029,7 @@ msgstr ""
 "for a certificate from a public certificate authority, use trusted "
 "certificate verification;"
 
-#: ../../integration/mango/setup.rst:323
+#: ../../integration/mango/setup.rst:327
 msgid ""
 "если существующая внешняя система используется другой интеграцией, "
 "настройте отдельную запись внешней системы для Citeck, чтобы не прервать "
@@ -1008,7 +1039,7 @@ msgstr ""
 "separate external system record for Citeck so as not to interrupt its "
 "work."
 
-#: ../../integration/mango/setup.rst:325
+#: ../../integration/mango/setup.rst:329
 msgid ""
 "Перед указанием адреса проверьте его доступность из внешней сети (пример "
 "для варианта через gateway):"
@@ -1016,7 +1047,7 @@ msgstr ""
 "Before specifying the address, check that it is accessible from the "
 "external network (example for the gateway option):"
 
-#: ../../integration/mango/setup.rst:331
+#: ../../integration/mango/setup.rst:335
 msgid ""
 "Ожидаемый ответ — HTTP 401 ``Webhook signature is not valid``: запрос "
 "дошёл до Citeck и был отклонён проверкой подписи, потому что подписи в "
@@ -1028,7 +1059,7 @@ msgstr ""
 "it has no signature. Responses 404, 403, 502, or a redirect to the login "
 "page mean that the path is blocked by the gateway or proxy."
 
-#: ../../integration/mango/setup.rst:333
+#: ../../integration/mango/setup.rst:337
 msgid ""
 "Разрешите отправку уведомлений об итоге вызова ``events/summary`` и о "
 "готовности файла аудиозаписи ``events/record/added``. В интерфейсе с "
@@ -1050,7 +1081,7 @@ msgstr ""
 "``events/record/tagged``, see :ref:`mango_delivery_limits`). Check that "
 "the test numbers are not excluded by the notification sending filter."
 
-#: ../../integration/mango/setup.rst:335
+#: ../../integration/mango/setup.rst:339
 msgid ""
 "Если перед Citeck стоит обратный прокси или межсетевой экран, путь "
 "вебхука и все пути под ним должны быть доступны без авторизации "
@@ -1066,7 +1097,7 @@ msgstr ""
 msgid "Локальный стенд через HTTPS-туннель"
 msgstr "Local installation via an HTTPS tunnel"
 
-#: ../../integration/mango/setup.rst:340
+#: ../../integration/mango/setup.rst:344
 msgid ""
 "Если ``ecos-integrations`` запущен на хосте на порту ``8082``, для "
 "временной проверки можно проксировать его через установленный "
@@ -1075,7 +1106,7 @@ msgstr ""
 "If ``ecos-integrations`` runs on the host on port ``8082``, for temporary"
 " testing it can be proxied through an installed ``cloudflared``:"
 
-#: ../../integration/mango/setup.rst:346
+#: ../../integration/mango/setup.rst:350
 msgid ""
 "Полученный публичный домен используйте с путём ``/pub/webhook/mango-"
 "webhook``. При смене домена обновите адрес внешней системы в MANGO "
@@ -1086,7 +1117,7 @@ msgstr ""
 "MANGO OFFICE. The tunnel process must keep running during the entire "
 "test."
 
-#: ../../integration/mango/setup.rst:348
+#: ../../integration/mango/setup.rst:352
 msgid ""
 "Для постоянной эксплуатации нужен стабильный HTTPS-адрес; временный "
 "туннель не гарантирует непрерывную доставку."
@@ -1094,11 +1125,11 @@ msgstr ""
 "Permanent operation requires a stable HTTPS address; a temporary tunnel "
 "does not guarantee continuous delivery."
 
-#: ../../integration/mango/setup.rst:353
+#: ../../integration/mango/setup.rst:357
 msgid "Шаг 7. Проверочный звонок"
 msgstr "Step 7. Test call"
 
-#: ../../integration/mango/setup.rst:355
+#: ../../integration/mango/setup.rst:359
 msgid ""
 "Проверяйте под пользователем из группы менеджеров или администраторов CRM"
 " (см. :ref:`mango_user_rights`)."
@@ -1106,7 +1137,7 @@ msgstr ""
 "Test as a user from the CRM managers or administrators group (see "
 ":ref:`mango_user_rights`)."
 
-#: ../../integration/mango/setup.rst:357
+#: ../../integration/mango/setup.rst:361
 msgid ""
 "Выполните входящий звонок на номер ВАТС, ответьте, произнесите тестовую "
 "фразу и завершите разговор. Текущий сценарий обрабатывает **входящие "
@@ -1118,7 +1149,7 @@ msgstr ""
 "answered** calls: ``call_direction=1``, ``entry_result=1``. The activity "
 "is not expected immediately when the number is dialed."
 
-#: ../../integration/mango/setup.rst:358
+#: ../../integration/mango/setup.rst:362
 msgid ""
 "Проверьте получение ``summary`` и создание активности «Входящий звонок "
 "``<номер>``» в карточке сделки или лида. Если номер не найден среди "
@@ -1135,7 +1166,7 @@ msgstr ""
 "modified matching document is chosen, and the ``[mango:ambiguous]`` mark "
 "is added."
 
-#: ../../integration/mango/setup.rst:359
+#: ../../integration/mango/setup.rst:363
 msgid ""
 "После готовности аудиозаписи проверьте ``record/added`` того же "
 "``entry_id``, скачивание, расшифровку, аудиофайл и длительность в "
@@ -1146,7 +1177,7 @@ msgstr ""
 "duration in the card. The file may become available later than the end of"
 " the call."
 
-#: ../../integration/mango/setup.rst:360
+#: ../../integration/mango/setup.rst:364
 msgid ""
 "Убедитесь, что пользователь CRM имеет доступ к рабочему пространству и "
 "документу через предусмотренные роли."
@@ -1154,7 +1185,7 @@ msgstr ""
 "Make sure the CRM user has access to the workspace and the document "
 "through the provided roles."
 
-#: ../../integration/mango/setup.rst:361
+#: ../../integration/mango/setup.rst:365
 msgid ""
 "Сверьте время звонка в карточке со временем в личном кабинете MANGO "
 "OFFICE (см. :ref:`mango_call_time`). Если время отличается ровно на 3 "
@@ -1166,7 +1197,7 @@ msgstr ""
 "hours, report it to Citeck support before commissioning: fixing it "
 "requires an enhancement to the integration."
 
-#: ../../integration/mango/setup.rst:362
+#: ../../integration/mango/setup.rst:366
 msgid ""
 "Проверьте отсутствие новых сообщений в ``mango-events-dlq`` и ``mango-"
 "recordings-dlq``. Зафиксируйте ``entry_id`` и ссылки на лид или сделку и "
@@ -1176,84 +1207,75 @@ msgstr ""
 "recordings-dlq``. Record the ``entry_id`` and the links to the lead or "
 "deal and the activity for later diagnostics."
 
-#: ../../integration/mango/setup.rst:364
+#: ../../integration/mango/setup.rst:368
 msgid "Ориентиры по времени:"
 msgstr "Timing guidelines:"
 
-#: ../../integration/mango/setup.rst:371
+#: ../../integration/mango/setup.rst:375
 msgid "Этап"
 msgstr "Stage"
 
-#: ../../integration/mango/setup.rst:372
+#: ../../integration/mango/setup.rst:376
 msgid "Когда ожидать"
 msgstr "When to expect"
 
-#: ../../integration/mango/setup.rst:373
+#: ../../integration/mango/setup.rst:377
 msgid "Активность в карточке сделки или лида"
 msgstr "Activity in the deal or lead card"
 
-#: ../../integration/mango/setup.rst:374
-msgid "Через несколько секунд после окончания звонка"
-msgstr "A few seconds after the call ends"
+#: ../../integration/mango/setup.rst:378
+msgid ""
+"После получения и обработки ``summary``; задержка зависит от доставки и "
+"очереди уведомлений"
+msgstr "After ``summary`` is received and processed; the delay depends on notification delivery and queuing"
 
-#: ../../integration/mango/setup.rst:375
+#: ../../integration/mango/setup.rst:379
 msgid "Аудиозапись и расшифровка"
 msgstr "Recording and transcript"
 
-#: ../../integration/mango/setup.rst:376
+#: ../../integration/mango/setup.rst:380
 msgid ""
-"После того как MANGO OFFICE поместит аудиозапись в облако и сервис "
-"распознавания её обработает. В зависимости от процессора распознавание "
-"занимает от нескольких секунд на минуту разговора до времени, сравнимого "
-"с длительностью разговора."
-msgstr ""
-"After MANGO OFFICE places the recording in the cloud and the recognition "
-"service processes it. Depending on the CPU, recognition takes from a few "
-"seconds per minute of conversation to a time comparable to the "
-"conversation duration."
+"После доступности файла в MANGO OFFICE, его скачивания и обработки в STT."
+" Время зависит от длины записи, диаризации, процессора и очереди STT."
+msgstr "After the file becomes available in MANGO OFFICE, is downloaded, and processed in STT. Timing depends on recording length, diarization, CPU, and the STT queue."
 
-#: ../../integration/mango/setup.rst:377
+#: ../../integration/mango/setup.rst:381
 msgid "Очередь в часы пик"
 msgstr "Queue at peak hours"
 
-#: ../../integration/mango/setup.rst:378
+#: ../../integration/mango/setup.rst:382
 msgid ""
-"Одновременно обрабатываются две аудиозаписи, остальные ждут в очереди "
-"``mango-recordings``, поэтому статус ``downloading`` держится дольше"
-msgstr ""
-"Two recordings are processed at the same time, the others wait in the "
-"``mango-recordings`` queue, so the ``downloading`` status lasts longer"
+"В Camel два потребителя аудиозаписей, но STT по умолчанию распознаёт одну"
+" запись одновременно. Ожидание возможно и в ``mango-recordings``, и в "
+"пуле STT."
+msgstr "Camel has two audio consumers, but STT recognizes one recording at a time by default. Waiting may occur in both ``mango-recordings`` and the STT pool."
 
-#: ../../integration/mango/setup.rst:379
+#: ../../integration/mango/setup.rst:383
 msgid "Когда проверять"
 msgstr "When to check"
 
-#: ../../integration/mango/setup.rst:380
+#: ../../integration/mango/setup.rst:384
 msgid ""
-"С учётом отложенных повторов (48 минут ожидания) статус ``downloading``, "
-"который не меняется больше полутора часов, требует проверки лога и "
-"очередей ``mango-recordings-retry-*`` и ``mango-recordings-dlq``"
-msgstr ""
-"Taking delayed retries into account (48 minutes of waiting), a "
-"``downloading`` status that does not change for more than an hour and a "
-"half requires checking the log and the ``mango-recordings-retry-*`` and "
-"``mango-recordings-dlq`` queues"
+"При длительном ``downloading`` проверяйте логи и очереди. 48 минут — "
+"сумма пауз между повторами, к ней добавляется время каждой попытки; это "
+"не общий предел обработки."
+msgstr "For a prolonged ``downloading`` status, check logs and queues. The 48 minutes is the sum of retry delays, plus the time for each attempt; it is not an overall processing limit."
 
-#: ../../integration/mango/setup.rst:382
+#: ../../integration/mango/setup.rst:386
 msgid ""
 "Если активность не появилась, воспользуйтесь разделом "
 ":ref:`mango_monitoring`."
 msgstr "If the activity did not appear, use the :ref:`mango_monitoring` section."
 
-#: ../../integration/mango/setup.rst:385
+#: ../../integration/mango/setup.rst:389
 msgid "Дополнительная настройка"
 msgstr "Additional setup"
 
-#: ../../integration/mango/setup.rst:390
+#: ../../integration/mango/setup.rst:394
 msgid "Настройка интервалов повторов"
 msgstr "Configuring retry intervals"
 
-#: ../../integration/mango/setup.rst:392
+#: ../../integration/mango/setup.rst:396
 msgid ""
 "Параметры разрешает Camel через JVM system properties или переменные "
 "окружения, а не через ``application.yml`` Spring. Перечень параметров и "
@@ -1272,7 +1294,7 @@ msgstr "JVM property"
 msgid "Переменная окружения"
 msgstr "Environment variable"
 
-#: ../../integration/mango/setup.rst:408
+#: ../../integration/mango/setup.rst:412
 msgid ""
 "После изменения параметров обеспечьте пересоздание Camel-контекста; при "
 "изменении параметров запуска JVM перезапустите приложение."
@@ -1280,7 +1302,7 @@ msgstr ""
 "After changing the parameters, make sure the Camel context is recreated; "
 "when changing JVM startup parameters, restart the application."
 
-#: ../../integration/mango/setup.rst:410
+#: ../../integration/mango/setup.rst:414
 msgid ""
 "Значения ``mango.recording.retryDelaysMillis`` должны быть положительными"
 " числами. Ошибка в этом параметре нарушает обработку сбоев аудиозаписей."
@@ -1289,7 +1311,7 @@ msgstr ""
 "numbers. An error in this parameter breaks the handling of recording "
 "failures."
 
-#: ../../integration/mango/setup.rst:414
+#: ../../integration/mango/setup.rst:418
 msgid ""
 "Уже опубликованные сообщения остаются в очередях с прежним TTL: изменение"
 " настройки не переносит их в новые очереди. Прежние очереди ``mango-"
@@ -1301,11 +1323,11 @@ msgstr ""
 "``mango-recordings-retry-*`` queues are not deleted automatically — once "
 "they are empty, delete them manually."
 
-#: ../../integration/mango/setup.rst:419
+#: ../../integration/mango/setup.rst:423
 msgid "Правила выбора сделки или лида"
 msgstr "Deal or lead selection rules"
 
-#: ../../integration/mango/setup.rst:421
+#: ../../integration/mango/setup.rst:425
 msgid ""
 "Правила выбора хранятся в YAML маршрута ``mango-call-recordings-sync``, в"
 " объекте ``mangoResolvePolicy``. Их можно изменить под модель CRM вашей "
@@ -1322,46 +1344,46 @@ msgstr ""
 "purpose and default values are given in the :ref:`mango_route_params` "
 "section."
 
-#: ../../integration/mango/setup.rst:423
+#: ../../integration/mango/setup.rst:427
 msgid "В шаблонах пометок доступны подстановки:"
 msgstr "The following placeholders are available in note templates:"
 
-#: ../../integration/mango/setup.rst:430
+#: ../../integration/mango/setup.rst:434
 msgid "Подстановка"
 msgstr "Placeholder"
 
-#: ../../integration/mango/setup.rst:431
+#: ../../integration/mango/setup.rst:435
 msgid "Значение"
 msgstr "Value"
 
-#: ../../integration/mango/setup.rst:432
+#: ../../integration/mango/setup.rst:436
 #, python-brace-format
 msgid "``{number}``"
 msgstr "``{number}``"
 
-#: ../../integration/mango/setup.rst:433
+#: ../../integration/mango/setup.rst:437
 msgid "Номер звонящего"
 msgstr "Caller's number"
 
-#: ../../integration/mango/setup.rst:434
+#: ../../integration/mango/setup.rst:438
 #, python-brace-format
 msgid "``{names}``"
 msgstr "``{names}``"
 
-#: ../../integration/mango/setup.rst:435
+#: ../../integration/mango/setup.rst:439
 msgid "Названия найденных сделок, лидов или контрагентов"
 msgstr "Names of the deals, leads, or counterparties found"
 
-#: ../../integration/mango/setup.rst:436
+#: ../../integration/mango/setup.rst:440
 #, python-brace-format
 msgid "``{chosen}``"
 msgstr "``{chosen}``"
 
-#: ../../integration/mango/setup.rst:437
+#: ../../integration/mango/setup.rst:441
 msgid "Выбранная сделка, лид или контрагент"
 msgstr "The selected deal, lead, or counterparty"
 
-#: ../../integration/mango/setup.rst:439
+#: ../../integration/mango/setup.rst:443
 msgid ""
 "Значения ``inactiveStatuses`` и ``sourceNoteTemplates`` — JSON-словари, "
 "записанные строкой в одинарных кавычках. Ключ — идентификатор источника "
@@ -1379,15 +1401,15 @@ msgstr ""
 "``inactiveStatuses`` value, which lists the statuses from the "
 ":ref:`mango_search_order` section:"
 
-#: ../../integration/mango/setup.rst:445
+#: ../../integration/mango/setup.rst:449
 msgid "Вне ``mangoResolvePolicy`` в YAML маршрута задаются:"
 msgstr "The following are set in the route YAML outside ``mangoResolvePolicy``:"
 
-#: ../../integration/mango/setup.rst:447
+#: ../../integration/mango/setup.rst:451
 msgid "порядок источников поиска;"
 msgstr "the order of search sources;"
 
-#: ../../integration/mango/setup.rst:448
+#: ../../integration/mango/setup.rst:452
 msgid ""
 "рабочее пространство создаваемого лида (константа ``LEAD_WORKSPACE`` в "
 "шаге ``mango-create-lead-for-call``);"
@@ -1395,14 +1417,18 @@ msgstr ""
 "the workspace of the created lead (the ``LEAD_WORKSPACE`` constant in the"
 " ``mango-create-lead-for-call`` step);"
 
-#: ../../integration/mango/setup.rst:449
+#: ../../integration/mango/setup.rst:453
 msgid ""
 "общие коды HTTP-ответов, при которых загрузка и распознавание аудиозаписи"
 " повторяются (``recordingFailurePolicy.retryHttpStatuses``); HTTP 404 "
 "скачивания Mango дополнительно обрабатывается отдельной веткой маршрута;"
-msgstr "common HTTP response codes for which recording downloading and recognition are retried (``recordingFailurePolicy.retryHttpStatuses``); Mango download HTTP 404 is additionally handled by a separate route branch;"
+msgstr ""
+"common HTTP response codes for which recording downloading and "
+"recognition are retried (``recordingFailurePolicy.retryHttpStatuses``); "
+"Mango download HTTP 404 is additionally handled by a separate route "
+"branch;"
 
-#: ../../integration/mango/setup.rst:450
+#: ../../integration/mango/setup.rst:454
 msgid "наибольший размер аудиозаписи (``mangoRecordingGuard.maxSize``)."
 msgstr "the maximum recording size (``mangoRecordingGuard.maxSize``)."
 
@@ -1410,23 +1436,23 @@ msgstr "the maximum recording size (``mangoRecordingGuard.maxSize``)."
 msgid "Порядок изменения"
 msgstr "How to make changes"
 
-#: ../../integration/mango/setup.rst:455
+#: ../../integration/mango/setup.rst:459
 msgid "Остановите маршрут действием «Остановить» в журнале Camel DSL."
 msgstr "Stop the route with the \"Stop\" action in the Camel DSL journal."
 
-#: ../../integration/mango/setup.rst:456
+#: ../../integration/mango/setup.rst:460
 msgid "Измените YAML маршрута и сохраните его."
 msgstr "Change the route YAML and save it."
 
-#: ../../integration/mango/setup.rst:457
+#: ../../integration/mango/setup.rst:461
 msgid "Запустите маршрут действием «Запустить»."
 msgstr "Start the route with the \"Start\" action."
 
-#: ../../integration/mango/setup.rst:458 ../../integration/mango/setup.rst:495
+#: ../../integration/mango/setup.rst:462 ../../integration/mango/setup.rst:499
 msgid "Сделайте контрольный звонок."
 msgstr "Make a test call."
 
-#: ../../integration/mango/setup.rst:462
+#: ../../integration/mango/setup.rst:466
 msgid ""
 "Ошибка в правилах не мешает маршруту запуститься, но ломает обработку "
 "звонков. К таким ошибкам относятся неверный JSON, нечисловое или "
@@ -1446,7 +1472,7 @@ msgstr ""
 "events-dlq``. After fixing the error, return such notifications from the "
 "dead-letter queue."
 
-#: ../../integration/mango/setup.rst:466
+#: ../../integration/mango/setup.rst:470
 msgid ""
 "Правила хранятся в содержимом поставляемого маршрута. Если при обновлении"
 " ``ecos-integrations`` изменился поставляемый маршрут, ваши правки YAML "
@@ -1458,11 +1484,11 @@ msgstr ""
 " changes are overwritten (see :ref:`mango_after_update`). Keep a copy of "
 "the modified YAML outside Citeck."
 
-#: ../../integration/mango/setup.rst:471
+#: ../../integration/mango/setup.rst:475
 msgid "Смена учётных данных API-коннектора"
 msgstr "Changing API connector credentials"
 
-#: ../../integration/mango/setup.rst:473
+#: ../../integration/mango/setup.rst:477
 msgid ""
 "После любого изменения секрета ``mango-api`` или адреса конечной точки "
 "остановите и заново запустите маршрут ``mango-call-recordings-sync`` "
@@ -1470,9 +1496,15 @@ msgid ""
 " привязывается при создании Camel-контекста, поэтому до перезапуска могут"
 " использоваться прежние адреса или учётные данные. Проверка входящих "
 "уведомлений читает секрет при каждом запросе."
-msgstr "After any change to the ``mango-api`` secret or endpoint address, stop and restart the ``mango-call-recordings-sync`` route (the Stop and Start actions in the Camel DSL journal). Some values are bound when the Camel context is created, so old addresses or credentials may be used until it is restarted. Incoming notification verification reads the secret on every request."
+msgstr ""
+"After any change to the ``mango-api`` secret or endpoint address, stop "
+"and restart the ``mango-call-recordings-sync`` route (the Stop and Start "
+"actions in the Camel DSL journal). Some values are bound when the Camel "
+"context is created, so old addresses or credentials may be used until it "
+"is restarted. Incoming notification verification reads the secret on "
+"every request."
 
-#: ../../integration/mango/setup.rst:475
+#: ../../integration/mango/setup.rst:479
 msgid ""
 "Что станет со звонком, аудиозапись которого не удалось загрузить из-за "
 "такого отказа, зависит от ответа MANGO OFFICE:"
@@ -1480,38 +1512,54 @@ msgstr ""
 "What happens to a call whose recording could not be downloaded because of"
 " such a rejection depends on the MANGO OFFICE response:"
 
-#: ../../integration/mango/setup.rst:477
+#: ../../integration/mango/setup.rst:481
 msgid ""
 "ответы 401, 403, 408, 425, 429 и 5xx считаются временными: назначаются "
 "отложенные повторы. Если скачивание не удалось за весь бюджет попыток, "
 "звонок получает статус ``download-failed``, а сообщение попадает в "
 "``mango-recordings-dlq``;"
-msgstr "401, 403, 408, 425, 429, and 5xx responses are treated as temporary: delayed retries are scheduled. If downloading fails throughout the retry budget, the call receives the ``download-failed`` status and the message goes to ``mango-recordings-dlq``;"
+msgstr ""
+"401, 403, 408, 425, 429, and 5xx responses are treated as temporary: "
+"delayed retries are scheduled. If downloading fails throughout the retry "
+"budget, the call receives the ``download-failed`` status and the message "
+"goes to ``mango-recordings-dlq``;"
 
-#: ../../integration/mango/setup.rst:478
+#: ../../integration/mango/setup.rst:482
 msgid ""
 "HTTP 404 скачивания Mango также повторяется: файл может ещё не быть "
 "доступен по API. Даже если запись действительно отсутствует или уже "
 "удалена, сначала расходуется бюджет повторов;"
-msgstr "Mango download HTTP 404 is also retried: the file may not yet be available through the API. Even if the recording is genuinely missing or already deleted, the retry budget is used first;"
+msgstr ""
+"Mango download HTTP 404 is also retried: the file may not yet be "
+"available through the API. Even if the recording is genuinely missing or "
+"already deleted, the retry budget is used first;"
 
-#: ../../integration/mango/setup.rst:479
+#: ../../integration/mango/setup.rst:483
 msgid ""
 "ответ с кодом ошибки MANGO OFFICE в JSON и HTTP-кодом 2xx, а также "
 "остальные ответы 4xx считаются окончательными: звонок сразу получает "
 "статус ``download-failed``, а сообщение в очередь недоставленных не "
 "попадает."
-msgstr "a response with a MANGO OFFICE error code in JSON and an HTTP 2xx code, as well as a response with any other 4xx code, is considered final: the call immediately gets the ``download-failed`` status, and the message does not go to the dead-letter queue."
+msgstr ""
+"a response with a MANGO OFFICE error code in JSON and an HTTP 2xx code, "
+"as well as a response with any other 4xx code, is considered final: the "
+"call immediately gets the ``download-failed`` status, and the message "
+"does not go to the dead-letter queue."
 
-#: ../../integration/mango/setup.rst:481
+#: ../../integration/mango/setup.rst:485
 msgid ""
 "Исключение для 404 относится только к загрузке из MANGO OFFICE. HTTP 404 "
 "конечной точки STT считается постоянной ошибкой: проверьте URL сервиса "
 "распознавания. Пока сообщение уже ожидает в ``mango-recordings-retry-*``,"
 " повторно подавать уведомление вручную не требуется."
-msgstr "The 404 exception applies only to downloads from MANGO OFFICE. An HTTP 404 from the STT endpoint is treated as a permanent error: check the recognition service URL. While a message is already waiting in ``mango-recordings-retry-*``, there is no need to resubmit the notification manually."
+msgstr ""
+"The 404 exception applies only to downloads from MANGO OFFICE. An HTTP "
+"404 from the STT endpoint is treated as a permanent error: check the "
+"recognition service URL. While a message is already waiting in ``mango-"
+"recordings-retry-*``, there is no need to resubmit the notification "
+"manually."
 
-#: ../../integration/mango/setup.rst:483
+#: ../../integration/mango/setup.rst:487
 msgid ""
 "По документации MANGO OFFICE ошибка в запросе возвращается кодом 3xxx в "
 "JSON, а ответ 401 приходит только после превышения квоты неверных "
@@ -1533,11 +1581,11 @@ msgstr ""
 "messages are not in the dead-letter queue, and submit the recording "
 "notification for them manually (see :ref:`mango_record_reupload`)."
 
-#: ../../integration/mango/setup.rst:488
+#: ../../integration/mango/setup.rst:492
 msgid "Действия после обновления ecos-integrations"
 msgstr "Actions after updating ecos-integrations"
 
-#: ../../integration/mango/setup.rst:490
+#: ../../integration/mango/setup.rst:494
 msgid ""
 "При обновлении микросервиса поставляемые артефакты интеграции "
 "разворачиваются заново, если в новой версии они изменились. Изменённый "
@@ -1552,7 +1600,7 @@ msgstr ""
 " so your YAML changes (selection rules, ``retryHttpStatuses``, "
 "``maxSize``, lead workspace) are overwritten. After each update:"
 
-#: ../../integration/mango/setup.rst:492
+#: ../../integration/mango/setup.rst:496
 msgid ""
 "Проверьте, что маршрут ``mango-call-recordings-sync`` запущен "
 "(``STARTED``)."
@@ -1560,7 +1608,7 @@ msgstr ""
 "Check that the ``mango-call-recordings-sync`` route is running "
 "(``STARTED``)."
 
-#: ../../integration/mango/setup.rst:493
+#: ../../integration/mango/setup.rst:497
 msgid ""
 "Сверьте YAML маршрута с сохранённой копией своих изменений и при "
 "необходимости повторите их."
@@ -1568,7 +1616,7 @@ msgstr ""
 "Compare the route YAML with the saved copy of your changes and reapply "
 "them if necessary."
 
-#: ../../integration/mango/setup.rst:494
+#: ../../integration/mango/setup.rst:498
 msgid ""
 "Проверьте адреса конечных точек ``mango-office`` и ``stt-sidecar`` и "
 "заполненность секрета ``mango-api``."
@@ -1576,11 +1624,11 @@ msgstr ""
 "Check the addresses of the ``mango-office`` and ``stt-sidecar`` endpoints"
 " and that the ``mango-api`` secret is filled in."
 
-#: ../../integration/mango/setup.rst:498
+#: ../../integration/mango/setup.rst:502
 msgid "Отключение интеграции"
 msgstr "Disabling the integration"
 
-#: ../../integration/mango/setup.rst:500
+#: ../../integration/mango/setup.rst:504
 msgid ""
 "Удалите адрес внешней системы в настройках API-коннектора в личном "
 "кабинете MANGO OFFICE."
@@ -1588,7 +1636,7 @@ msgstr ""
 "Remove the external system address in the API connector settings in the "
 "MANGO OFFICE account."
 
-#: ../../integration/mango/setup.rst:501
+#: ../../integration/mango/setup.rst:505
 msgid ""
 "Дождитесь, пока опустеют очереди ``mango-events``, ``mango-recordings`` и"
 " ``mango-recordings-retry-*``."
@@ -1596,7 +1644,7 @@ msgstr ""
 "Wait until the ``mango-events``, ``mango-recordings``, and ``mango-"
 "recordings-retry-*`` queues are empty."
 
-#: ../../integration/mango/setup.rst:502
+#: ../../integration/mango/setup.rst:506
 msgid ""
 "Остановите маршрут ``mango-call-recordings-sync`` действием «Остановить» "
 "в журнале Camel DSL."
@@ -1604,7 +1652,7 @@ msgstr ""
 "Stop the ``mango-call-recordings-sync`` route with the \"Stop\" action in"
 " the Camel DSL journal."
 
-#: ../../integration/mango/setup.rst:506
+#: ../../integration/mango/setup.rst:510
 msgid ""
 "Если остановить маршрут, не убрав адрес в MANGO OFFICE, вебхук продолжит "
 "отвечать кодом 200, но уведомления никто не обработает. Они теряются без "
@@ -1668,3 +1716,109 @@ msgstr ""
 #~ "network or ``http://localhost:8090`` if both"
 #~ " services run on the host."
 
+#~ msgid "``harbor.citeck.ru/enterprise/citeck-stt-sidecar``"
+#~ msgstr "``harbor.citeck.ru/enterprise/citeck-stt-sidecar``"
+
+#~ msgid ""
+#~ "Около 1,5 ГБ после загрузки модели. "
+#~ "Лимит памяти контейнера задавайте с "
+#~ "запасом: при лимите 2 ГБ сервис "
+#~ "может аварийно завершаться (код 137)."
+#~ msgstr ""
+#~ "About 1.5 GB after the model is"
+#~ " loaded. Set the container memory "
+#~ "limit with headroom: with a 2 GB"
+#~ " limit, the service may crash (code"
+#~ " 137)."
+
+#~ msgid ""
+#~ "1–2 ядра. Распознавание нагружает процессор,"
+#~ " и его время растёт с длительностью"
+#~ " разговора."
+#~ msgstr ""
+#~ "1–2 cores. Recognition loads the CPU,"
+#~ " and its time grows with the "
+#~ "conversation duration."
+
+#~ msgid ""
+#~ "Сервис скачивает модель (около 1,5 ГБ,"
+#~ " 3–5 минут). Чтобы не скачивать её"
+#~ " после каждого перезапуска, подключите "
+#~ "постоянный том для кеша моделей."
+#~ msgstr ""
+#~ "The service downloads the model (about"
+#~ " 1.5 GB, 3–5 minutes). To avoid "
+#~ "downloading it after every restart, "
+#~ "mount a persistent volume for the "
+#~ "model cache."
+
+#~ msgid ""
+#~ "Для разделения текста по говорящим "
+#~ "задайте токен HuggingFace в переменной "
+#~ "окружения ``HF_TOKEN``. Без него текст "
+#~ "распознаётся, но реплики не разделяются "
+#~ "по говорящим."
+#~ msgstr ""
+#~ "To split the text by speaker, set"
+#~ " a HuggingFace token in the "
+#~ "``HF_TOKEN`` environment variable. Without it,"
+#~ " the text is recognized, but the "
+#~ "turns are not split by speaker."
+
+#~ msgid ""
+#~ "Запрос ``GET <адрес сервиса>/health`` "
+#~ "возвращает ``status: ok``; значение "
+#~ "``diarization_available: true`` подтверждает, что"
+#~ " разделение по говорящим работает."
+#~ msgstr ""
+#~ "The ``GET <service address>/health`` request"
+#~ " returns ``status: ok``; the value "
+#~ "``diarization_available: true`` confirms that "
+#~ "speaker splitting works."
+
+#~ msgid "Через несколько секунд после окончания звонка"
+#~ msgstr "A few seconds after the call ends"
+
+#~ msgid ""
+#~ "После того как MANGO OFFICE поместит "
+#~ "аудиозапись в облако и сервис "
+#~ "распознавания её обработает. В зависимости "
+#~ "от процессора распознавание занимает от "
+#~ "нескольких секунд на минуту разговора до"
+#~ " времени, сравнимого с длительностью "
+#~ "разговора."
+#~ msgstr ""
+#~ "After MANGO OFFICE places the recording"
+#~ " in the cloud and the recognition "
+#~ "service processes it. Depending on the"
+#~ " CPU, recognition takes from a few"
+#~ " seconds per minute of conversation "
+#~ "to a time comparable to the "
+#~ "conversation duration."
+
+#~ msgid ""
+#~ "Одновременно обрабатываются две аудиозаписи, "
+#~ "остальные ждут в очереди ``mango-"
+#~ "recordings``, поэтому статус ``downloading`` "
+#~ "держится дольше"
+#~ msgstr ""
+#~ "Two recordings are processed at the "
+#~ "same time, the others wait in the"
+#~ " ``mango-recordings`` queue, so the "
+#~ "``downloading`` status lasts longer"
+
+#~ msgid ""
+#~ "С учётом отложенных повторов (48 минут"
+#~ " ожидания) статус ``downloading``, который "
+#~ "не меняется больше полутора часов, "
+#~ "требует проверки лога и очередей "
+#~ "``mango-recordings-retry-*`` и ``mango-"
+#~ "recordings-dlq``"
+#~ msgstr ""
+#~ "Taking delayed retries into account (48"
+#~ " minutes of waiting), a ``downloading`` "
+#~ "status that does not change for "
+#~ "more than an hour and a half "
+#~ "requires checking the log and the "
+#~ "``mango-recordings-retry-*`` and ``mango-"
+#~ "recordings-dlq`` queues"

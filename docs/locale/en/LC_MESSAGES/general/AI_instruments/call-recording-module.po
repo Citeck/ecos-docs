@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-06 00:43+0300\n"
+"POT-Creation-Date: 2026-12-30 00:31+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -28,17 +28,14 @@ msgstr "Contents"
 
 #: ../../general/AI_instruments/call-recording-module.rst:9
 msgid ""
-"**Модуль callrecording** захватывает аудио из браузерной вкладки и "
-"микрофона через Chrome-расширение, передаёт его фрагментами через REST "
-"API, транскрибирует через GigaAM и генерирует резюме через LLM. Результат"
-" сохраняется как Citeck-активность типа ``meeting-activity`` или ``call-"
-"activity``."
-msgstr ""
-"The **callrecording module** captures audio from a browser tab and "
-"microphone via a Chrome extension, sends it in chunks via REST API, "
-"transcribes it using GigaAM, and generates a summary via LLM. The result "
-"is saved as a Citeck activity of type ``meeting-activity`` or ``call-"
-"activity``."
+"**Модуль callrecording** принимает аудио из Chrome-расширения фрагментами"
+" через REST API, после завершения записи транскрибирует его через GigaAM "
+"и генерирует резюме через LLM. Результат сохраняется в существующую "
+"Citeck-активность типа ``meeting-activity`` или ``call-activity``; если "
+"подходящей активности нет, создаётся ``meeting-activity``. Для внешних "
+"интеграций доступна отдельная генерация резюме по готовой транскрипции "
+"через Records API."
+msgstr "The **callrecording module** receives audio chunks from the Chrome extension through the REST API, transcribes the completed recording using GigaAM, and generates a summary using an LLM. The result is saved to an existing Citeck activity of type ``meeting-activity`` or ``call-activity``; if no suitable activity exists, a ``meeting-activity`` is created. External integrations can generate a summary from an existing transcript separately through the Records API."
 
 #: ../../general/AI_instruments/call-recording-module.rst:11
 msgid ""
@@ -170,21 +167,18 @@ msgstr "Transcription and Summary Generation"
 #: ../../general/AI_instruments/call-recording-module.rst:39
 msgid ""
 "Фрагменты аудио поступают в бэкенд ``citeck-ai`` по REST через "
-"стандартный gateway (пути вида ``/gateway/ai/api/call-recording/…``) — "
-"отдельный WebSocket-прокси не требуется. Бэкенд запускает pipeline:"
-msgstr ""
-"Audio chunks are delivered to the ``citeck-ai`` backend over REST through"
-" the standard gateway (paths like ``/gateway/ai/api/call-recording/…``) —"
-" a separate WebSocket proxy is not required. The backend runs the "
-"following pipeline:"
+"стандартный gateway (пути вида ``/gateway/ai/api/call-recording/…``) и "
+"накапливаются в памяти. После завершения сессии бэкенд сортирует их по "
+"``X-Chunk-Sequence``, объединяет байты в одну запись и запускает "
+"pipeline:"
+msgstr "Audio chunks reach the ``citeck-ai`` backend through REST via the standard gateway (paths such as ``/gateway/ai/api/call-recording/…``) and accumulate in memory. When the session ends, the backend sorts them by ``X-Chunk-Sequence``, combines their bytes into a single recording, and starts the pipeline:"
 
 #: ../../general/AI_instruments/call-recording-module.rst:41
 msgid ""
 "**STT** — :ref:`citeck-stt-sidecar` транскрибирует аудио с помощью GigaAM"
-" (распознавание речи на русском языке)."
-msgstr ""
-"**STT** — :ref:`citeck-stt-sidecar` transcribes audio using GigaAM "
-"(Russian speech recognition)."
+" v4 (``v4_ctc``, русская и английская речь); при включённой диаризации "
+"сопоставляет текст с говорящими через pyannote."
+msgstr "**STT**: :ref:`citeck-stt-sidecar` transcribes audio using GigaAM v4 (``v4_ctc``, Russian and English speech); with diarization enabled, it associates text with speakers using pyannote."
 
 #: ../../general/AI_instruments/call-recording-module.rst:42
 msgid ""
@@ -200,98 +194,205 @@ msgid ""
 "После выгрузки последнего фрагмента расширение завершает сессию запросом "
 "``POST /session/{id}/end``, что запускает пост-обработку. Если расширение"
 " не смогло завершить сессию явно (окно рекордера закрыто, сбой браузера),"
-" бэкенд автоматически завершает сессию, не получавшую фрагментов дольше 5"
-" минут. Пока идёт обработка, Service Worker каждые 3 секунды опрашивает "
-"``/session/{id}/status`` (до 15 минут) и записывает результат в "
-"``chrome.storage.local``."
-msgstr ""
-"After uploading the last chunk, the extension ends the session with a "
-"``POST /session/{id}/end`` request, which triggers post-processing. If "
-"the extension fails to end the session explicitly (the recorder window is"
-" closed, a browser crash), the backend automatically ends any session "
-"that has not received chunks for more than 5 minutes. While processing is"
-" underway, the Service Worker polls ``/session/{id}/status`` every 3 "
-"seconds (for up to 15 minutes) and stores the result in "
-"``chrome.storage.local``."
+" бэкенд автоматически завершает сессию после отсутствия фрагментов в "
+"течение ``chunk-size-seconds × stale-session-chunk-multiplier`` (по "
+"умолчанию — 5 минут). Проверка выполняется каждые 30 секунд. Повторный "
+"приём уже сохранённого фрагмента также обновляет время последней "
+"активности."
+msgstr "After uploading the last chunk, the extension ends the session with ``POST /session/{id}/end``, starting post-processing. If the extension cannot end the session explicitly (the recorder window closes or the browser crashes), the backend automatically ends it after no chunks arrive for ``chunk-size-seconds × stale-session-chunk-multiplier`` (5 minutes by default). This is checked every 30 seconds. Receiving an already saved chunk again also updates the last activity time."
 
-#: ../../general/AI_instruments/call-recording-module.rst:47
+#: ../../general/AI_instruments/call-recording-module.rst:46
+msgid ""
+"Пост-обработка выполняется в пуле из четырёх потоков ``citeck-ai``. STT "
+"получает целую объединённую запись одним multipart-запросом; потоковая "
+"транскрипция отдельных загружаемых фрагментов не выполняется. При "
+"выключенной диаризации сохраняется обычный текст, а сегменты говорящих не"
+" передаются в резюме. Если аудиофрагментов нет, сессия завершается с "
+"``FAILED``. Если распознанный текст пуст, LLM не вызывается, а активность"
+" сохраняется с сообщением «Транскрипция пуста — саммари не "
+"сгенерировано.»."
+msgstr "Post-processing runs in a four-thread pool in ``citeck-ai``. STT receives the entire combined recording in a single multipart request; individual uploaded chunks are not transcribed as a stream. With diarization disabled, plain text is saved and speaker segments are not included in the summary request. If no audio chunks exist, the session ends with ``FAILED``. If the recognized text is empty, the LLM is not called and the activity is saved with the message 'The transcript is empty — no summary was generated.'"
+
+#: ../../general/AI_instruments/call-recording-module.rst:48
+#, python-brace-format
+msgid ""
+"Пока идёт обработка, клиент отслеживает результат через "
+"``/session/{id}/status``. Статусы сессии: ``RECORDING``, ``PROCESSING``, "
+"``COMPLETED`` и ``FAILED``."
+msgstr "While processing is in progress, the client tracks the result through ``/session/{id}/status``. Session states are ``RECORDING``, ``PROCESSING``, ``COMPLETED``, and ``FAILED``."
+
+#: ../../general/AI_instruments/call-recording-module.rst:51
 msgid "Сохранение в Citeck"
 msgstr "Saving to Citeck"
 
-#: ../../general/AI_instruments/call-recording-module.rst:49
+#: ../../general/AI_instruments/call-recording-module.rst:53
 msgid ""
-"Результат — транскрипт и резюме — сохраняется как объект ``meeting-"
-"activity`` в платформе Citeck и автоматически привязывается к нужной "
-"сущности (сделке или проекту). Пользователь выбирает сущность в "
-"popup-интерфейсе расширения через combobox с поиском ещё до начала "
-"записи."
-msgstr ""
-"The result — transcript and summary — is saved as a ``meeting-activity`` "
-"object in the Citeck platform and automatically linked to the relevant "
-"entity (deal or project). The user selects the entity in the extension "
-"popup via a searchable combobox before recording starts."
+"Результат включает исходную объединённую аудиозапись WebM, транскрипт, "
+"текст с говорящими, резюме и длительность. При наличии "
+"``targetRecordRef`` активность привязывается к этой записи через "
+"``_parent`` и ``_parentAtt=has-ecos-activities:ecosActivities``. Привязка"
+" при старте необязательна: её можно выполнить позже действием **Привязать"
+" запись** в карточке встречи."
+msgstr "The result includes the original combined WebM audio, transcript, speaker-labeled text, summary, and duration. If ``targetRecordRef`` is present, the activity is linked to that record through ``_parent`` and ``_parentAtt=has-ecos-activities:ecosActivities``. Linking at startup is optional: it can be done later using **Link record** in the meeting card."
 
-#: ../../general/AI_instruments/call-recording-module.rst:52
+#: ../../general/AI_instruments/call-recording-module.rst:55
+msgid ""
+"Сначала сервис ищет активность ``meeting-activity`` или ``call-activity``"
+" по URL встречи и, если задана целевая запись, по этой записи. Если "
+"совпадения нет, проверяет до пяти активностей целевой записи в интервале "
+"±30 минут от начала сессии. Подходит активность с пустым URL или тем же "
+"URL встречи; активность другой встречи не перезаписывается. Без целевой "
+"записи при поиске по URL дополнительно проверяется право чтения найденных"
+" кандидатов."
+msgstr "The service first searches for a ``meeting-activity`` or ``call-activity`` by meeting URL and, if a target record is specified, by that record. If no match exists, it checks up to five target record activities within ±30 minutes of the session start. An activity with an empty URL or the same meeting URL is suitable; an activity for another meeting is not overwritten. Without a target record, URL searches also check read access to candidate activities."
+
+#: ../../general/AI_instruments/call-recording-module.rst:57
+msgid ""
+"Если подходящая активность найдена, её данные записи обновляются. При "
+"отсутствии совпадения или ошибке обновления создаётся новая ``meeting-"
+"activity`` от имени инициатора. Ошибка добавления ссылки на собственную "
+"карточку после создания активности не отменяет сохранение записи. Резюме "
+"также отображается в HTML-поле ``text`` активности."
+msgstr "If a suitable activity is found, its recording data is updated. If no match exists or updating fails, a new ``meeting-activity`` is created on behalf of the initiator. Failure to add a link to the activity's own card after creation does not undo saving the recording. The summary also appears in the activity's HTML ``text`` field."
+
+#: ../../general/AI_instruments/call-recording-module.rst:60
 msgid "Уведомление пользователя"
 msgstr "User Notification"
 
-#: ../../general/AI_instruments/call-recording-module.rst:54
+#: ../../general/AI_instruments/call-recording-module.rst:62
 msgid ""
 "Когда обработка завершена, Service Worker отправляет Chrome Notification."
-" Popup расширения может быть закрыт к этому моменту — уведомление "
-"гарантирует, что пользователь узнает о готовности результата вне "
-"зависимости от состояния UI."
-msgstr ""
-"When processing is complete, the Service Worker sends a Chrome "
-"Notification. The extension popup may be closed at that point — the "
-"notification ensures the user is informed that the result is ready "
-"regardless of the UI state."
+" Popup расширения может быть закрыт к этому моменту; ссылка на "
+"сохранённую активность доступна в поле ``savedActivityRef`` ответа "
+"статуса."
+msgstr "When processing finishes, the Service Worker sends a Chrome Notification. The extension popup may already be closed; the saved activity link is available in ``savedActivityRef`` in the status response."
 
-#: ../../general/AI_instruments/call-recording-module.rst:58
+#: ../../general/AI_instruments/call-recording-module.rst:66
 msgid "Архитектура"
 msgstr "Architecture"
 
-#: ../../general/AI_instruments/call-recording-module.rst:74
+#: ../../general/AI_instruments/call-recording-module.rst:82
 msgid "Зависимости (внешние сервисы)"
 msgstr "Dependencies (External Services)"
 
-#: ../../general/AI_instruments/call-recording-module.rst:76
+#: ../../general/AI_instruments/call-recording-module.rst:84
 msgid ""
 "**citeck-ai** — REST API + pipeline: STT → LLM summary → сохранение "
 "активности"
 msgstr "**citeck-ai** — REST API + pipeline: STT → LLM summary → activity save"
 
-#: ../../general/AI_instruments/call-recording-module.rst:77
-msgid "**citeck-stt-sidecar** — сервис транскрипции на базе GigaAM"
-msgstr "**citeck-stt-sidecar** — GigaAM-based transcription service"
+#: ../../general/AI_instruments/call-recording-module.rst:85
+msgid ""
+"**citeck-stt-sidecar** — сервис транскрипции на базе GigaAM v4 и "
+"диаризации через pyannote. Его HTTP API, параметры запуска и требования к"
+" моделям описаны в :ref:`отдельной статье <citeck-stt-sidecar>`."
+msgstr "**citeck-stt-sidecar** provides GigaAM v4 transcription and pyannote diarization. Its HTTP API, startup parameters, and model requirements are described in a :ref:`separate article <citeck-stt-sidecar>`."
 
-#: ../../general/AI_instruments/call-recording-module.rst:81
+#: ../../general/AI_instruments/call-recording-module.rst:89
+msgid "Интеграция с STT-сервисом"
+msgstr "STT service integration"
+
+#: ../../general/AI_instruments/call-recording-module.rst:91
+msgid ""
+"``GigaAmSttProvider`` передаёт объединённое аудио в multipart-поле "
+"``file`` с именем ``audio.webm``. При ``citeck.ai.call-recording.stt"
+".enable-diarization=false`` вызывается ``POST /transcribe``, при ``true``"
+" — ``POST /transcribe-diarize``. В query-параметре ``language`` "
+"передаётся значение серверной настройки (по умолчанию ``ru``). В текущем "
+"sidecar оно возвращается в ответе, но не передаётся GigaAM и не "
+"переключает модель распознавания."
+msgstr "``GigaAmSttProvider`` sends combined audio in the multipart field ``file`` named ``audio.webm``. When ``citeck.ai.call-recording.stt.enable-diarization=false``, it calls ``POST /transcribe``; when ``true``, ``POST /transcribe-diarize``. The ``language`` query parameter contains the server setting (``ru`` by default). The current sidecar returns it in the response but does not pass it to GigaAM or switch the recognition model."
+
+#: ../../general/AI_instruments/call-recording-module.rst:93
+msgid ""
+"Перед выбором провайдера проверяется его доступность. Для GigaAM эта "
+"проверка означает успешный ``GET /health`` с непустым ответом; поле "
+"``diarization_available`` клиентом не анализируется. Если настроенный "
+"провайдер недоступен, реестр выбирает другой доступный; если доступных "
+"нет, обработка завершается ошибкой. Повтор STT-запроса при ошибке в "
+"``GigaAmSttProvider`` не предусмотрен."
+msgstr "Provider availability is checked before selection. For GigaAM, this means a successful ``GET /health`` with a nonempty response; the client does not inspect ``diarization_available``. If the configured provider is unavailable, the registry selects another available provider; if none are available, processing fails. ``GigaAmSttProvider`` does not retry failed STT requests."
+
+#: ../../general/AI_instruments/call-recording-module.rst:95
+#, python-brace-format
+msgid ""
+"``/transcribe-diarize`` также поддерживает сырое тело ``audio/*`` или "
+"``application/octet-stream`` — например, для Camel-маршрутов. Это формат "
+"запроса непосредственно к STT-сервису. Загрузка 30-секундных фрагментов "
+"расширением через ``/api/call-recording/session/{id}/chunks`` использует "
+"отдельный API бэкенда ``citeck-ai``."
+msgstr "``/transcribe-diarize`` also supports a raw ``audio/*`` or ``application/octet-stream`` body, for example for Camel routes. This is a request format for the STT service itself. The extension uploads 30-second chunks through ``/api/call-recording/session/{id}/chunks``, a separate ``citeck-ai`` backend API."
+
+#: ../../general/AI_instruments/call-recording-module.rst:97
+msgid ""
+"Sidecar преобразует аудио через ``ffmpeg`` в WAV 16 кГц / mono / PCM16, а"
+" затем распознаёт его чанками по 25 секунд с перекрытием 1 секунду. Эти "
+"чанки создаются внутри STT-сервиса и отличаются от фрагментов передачи "
+"аудио расширением. Временные метки результата соответствуют границам "
+"чанков, а поле ``confidence`` сейчас равно ``0.0``; оно не является "
+"оценкой уверенности модели."
+msgstr "The sidecar converts audio using ``ffmpeg`` to 16 kHz / mono / PCM16 WAV, then recognizes it in 25-second chunks with a 1-second overlap. These chunks are created within the STT service and differ from the extension's audio upload chunks. Result timestamps correspond to chunk boundaries, and ``confidence`` is currently ``0.0``; it is not a model confidence estimate."
+
+#: ../../general/AI_instruments/call-recording-module.rst:99
+msgid ""
+"Для диаризации нужен ``HF_TOKEN`` в окружении sidecar и доступ к модели "
+"``pyannote/speaker-diarization-3.1``. Попытка загрузки выполняется при "
+"старте и повторяется при запросе, если загрузка не удалась. При "
+"недоступной модели ``/transcribe-diarize`` возвращает одного говорящего "
+"``SPEAKER_00`` с ``speakerCount=1``. Проверяйте ``diarization_available``"
+" в ``GET /health``: успешный ответ транскрипции сам по себе не "
+"подтверждает разделение участников. Каждый текстовый чанк получает одного"
+" говорящего по максимальному перекрытию, даже если внутри него говорили "
+"несколько человек."
+msgstr "Diarization requires ``HF_TOKEN`` in the sidecar environment and access to ``pyannote/speaker-diarization-3.1``. Loading is attempted at startup and retried on request if it fails. If the model is unavailable, ``/transcribe-diarize`` returns one speaker, ``SPEAKER_00``, with ``speakerCount=1``. Check ``diarization_available`` in ``GET /health``: a successful transcription response alone does not confirm speaker separation. Each text chunk is assigned one speaker by maximum overlap, even if several people spoke within it."
+
+#: ../../general/AI_instruments/call-recording-module.rst:101
+msgid ""
+"Распознавание выполняется в пуле потоков sidecar: по умолчанию "
+"обрабатывается одна запись, остальные запросы ждут в очереди до "
+"освобождения потока. Параллелизм задаёт переменная окружения sidecar "
+"``STT_MAX_CONCURRENCY``. Ответ HTTP возвращается по завершении обработки;"
+" тайм-ауты клиента и прокси должны учитывать распознавание длинной записи"
+" и ожидание в очереди. ``/health`` остаётся доступным во время "
+"распознавания."
+msgstr "Recognition runs in the sidecar's thread pool: by default, one recording is processed and other requests wait until the thread is free. The sidecar environment variable ``STT_MAX_CONCURRENCY`` controls concurrency. The HTTP response is returned after processing; client and proxy timeouts must allow for recognizing a long recording and waiting in the queue. ``/health`` remains available during recognition."
+
+#: ../../general/AI_instruments/call-recording-module.rst:103
+msgid ""
+"Если ``ffmpeg`` определяет входные данные как нечитаемое аудио, sidecar "
+"возвращает ``422`` с полем ``error``; повтор тех же данных не исправит "
+"причину. Внутренние ошибки конвертации и распознавания возвращаются как "
+"``500``. Это коды STT API; коды загрузки аудиофрагментов в сессию "
+"``citeck-ai`` приведены ниже."
+msgstr "If ``ffmpeg`` identifies the input as unreadable audio, the sidecar returns ``422`` with an ``error`` field; retrying the same data will not resolve the cause. Internal conversion and recognition errors return ``500``. These are STT API codes; response codes for uploading audio chunks to a ``citeck-ai`` session are listed below."
+
+#: ../../general/AI_instruments/call-recording-module.rst:107
 msgid "REST API"
 msgstr "REST API"
 
-#: ../../general/AI_instruments/call-recording-module.rst:88
+#: ../../general/AI_instruments/call-recording-module.rst:114
 msgid "Метод"
 msgstr "Method"
 
-#: ../../general/AI_instruments/call-recording-module.rst:89
+#: ../../general/AI_instruments/call-recording-module.rst:115
 msgid "URL"
 msgstr "URL"
 
-#: ../../general/AI_instruments/call-recording-module.rst:90
+#: ../../general/AI_instruments/call-recording-module.rst:116
 msgid "Описание"
 msgstr "Description"
 
-#: ../../general/AI_instruments/call-recording-module.rst:91
-#: ../../general/AI_instruments/call-recording-module.rst:94
-#: ../../general/AI_instruments/call-recording-module.rst:106
+#: ../../general/AI_instruments/call-recording-module.rst:117
+#: ../../general/AI_instruments/call-recording-module.rst:120
+#: ../../general/AI_instruments/call-recording-module.rst:132
 msgid "``GET``"
 msgstr "``GET``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:92
+#: ../../general/AI_instruments/call-recording-module.rst:118
 msgid "``/api/call-recording/config``"
 msgstr "``/api/call-recording/config``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:93
+#: ../../general/AI_instruments/call-recording-module.rst:119
 msgid ""
 "Платформы, типы записей, STT-провайдер (Speech-to-Text — сервис "
 "распознавания речи, преобразующий аудио в текст)"
@@ -299,34 +400,34 @@ msgstr ""
 "Platforms, recording types, STT provider (Speech-to-Text — a speech "
 "recognition service that converts audio to text)"
 
-#: ../../general/AI_instruments/call-recording-module.rst:95
+#: ../../general/AI_instruments/call-recording-module.rst:121
 msgid "``/api/call-recording/records``"
 msgstr "``/api/call-recording/records``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:96
+#: ../../general/AI_instruments/call-recording-module.rst:122
 msgid "Поиск записей по типу"
 msgstr "Search records by type"
 
-#: ../../general/AI_instruments/call-recording-module.rst:97
-#: ../../general/AI_instruments/call-recording-module.rst:100
-#: ../../general/AI_instruments/call-recording-module.rst:103
+#: ../../general/AI_instruments/call-recording-module.rst:123
+#: ../../general/AI_instruments/call-recording-module.rst:126
+#: ../../general/AI_instruments/call-recording-module.rst:129
 msgid "``POST``"
 msgstr "``POST``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:98
+#: ../../general/AI_instruments/call-recording-module.rst:124
 msgid "``/api/call-recording/session/start``"
 msgstr "``/api/call-recording/session/start``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:99
+#: ../../general/AI_instruments/call-recording-module.rst:125
 msgid "Старт сессии — возвращает ``sessionId`` и ``uploadToken``"
 msgstr "Start session — returns ``sessionId`` and ``uploadToken``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:101
+#: ../../general/AI_instruments/call-recording-module.rst:127
 #, python-brace-format
 msgid "``/api/call-recording/session/{id}/chunks``"
 msgstr "``/api/call-recording/session/{id}/chunks``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:102
+#: ../../general/AI_instruments/call-recording-module.rst:128
 msgid ""
 "Загрузка фрагмента аудио (тело ``application/octet-stream``, заголовки "
 "``X-Upload-Token`` и ``X-Chunk-Sequence``)"
@@ -334,33 +435,67 @@ msgstr ""
 "Upload an audio chunk (``application/octet-stream`` body, ``X-Upload-"
 "Token`` and ``X-Chunk-Sequence`` headers)"
 
-#: ../../general/AI_instruments/call-recording-module.rst:104
+#: ../../general/AI_instruments/call-recording-module.rst:130
 #, python-brace-format
 msgid "``/api/call-recording/session/{id}/end``"
 msgstr "``/api/call-recording/session/{id}/end``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:105
+#: ../../general/AI_instruments/call-recording-module.rst:131
 msgid "Завершение сессии и пост-обработка"
 msgstr "End session and post-processing"
 
-#: ../../general/AI_instruments/call-recording-module.rst:107
+#: ../../general/AI_instruments/call-recording-module.rst:133
 #, python-brace-format
 msgid "``/api/call-recording/session/{id}/status``"
 msgstr "``/api/call-recording/session/{id}/status``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:108
+#: ../../general/AI_instruments/call-recording-module.rst:134
 msgid "Статус сессии"
 msgstr "Session status"
 
-#: ../../general/AI_instruments/call-recording-module.rst:111
+#: ../../general/AI_instruments/call-recording-module.rst:137
+msgid "Создание и состояние сессии"
+msgstr "Session creation and status"
+
+#: ../../general/AI_instruments/call-recording-module.rst:139
+msgid ""
+"``POST /session/start`` принимает JSON: ``userId`` (необязательно), "
+"``targetRecordRef`` (необязательно), ``callPlatform`` (по умолчанию "
+"``telemost``), ``meetingUrl`` (необязательно). Пользователь определяется "
+"по контексту авторизации; переданный непустой ``userId`` должен совпадать"
+" с ним. Если задана целевая запись, проверяется её доступность. Ответ "
+"содержит ``sessionId`` и ``uploadToken``."
+msgstr "``POST /session/start`` accepts JSON: ``userId`` (optional), ``targetRecordRef`` (optional), ``callPlatform`` (``telemost`` by default), and ``meetingUrl`` (optional). The user is determined from the authentication context; any nonempty supplied ``userId`` must match it. If a target record is specified, its accessibility is checked. The response contains ``sessionId`` and ``uploadToken``."
+
+#: ../../general/AI_instruments/call-recording-module.rst:141
+#, python-brace-format
+msgid ""
+"``GET /session/{id}/status`` возвращает ``sessionId``, ``status``, "
+"``savedActivityRef``, ``errorMessage`` и ``chunksReceived``. Поля ссылки "
+"и ошибки могут быть пустыми. ``POST /session/{id}/end`` возвращает "
+"``{\"status\": \"processing\"}``, но это подтверждение запроса, а не "
+"окончания обработки. Повторный вызов не запускает обработку заново; "
+"фактическое состояние проверяйте через ``/status``."
+msgstr "``GET /session/{id}/status`` returns ``sessionId``, ``status``, ``savedActivityRef``, ``errorMessage``, and ``chunksReceived``. The reference and error fields may be empty. ``POST /session/{id}/end`` returns ``{\"status\": \"processing\"}``, acknowledging the request rather than processing completion. Repeated calls do not restart processing; check the actual state through ``/status``."
+
+#: ../../general/AI_instruments/call-recording-module.rst:143
+msgid ""
+"``GET /records`` требует ``typeId``; ``query`` по умолчанию пуст, "
+"``maxItems`` — ``20``. Поиск выполняется по отображаемому имени, "
+"результат содержит ``recordRef`` и ``displayName``. ``GET /config`` "
+"возвращает ``supportedPlatforms``, ``availableTypes`` и "
+"``defaultSttProvider``."
+msgstr "``GET /records`` requires ``typeId``; ``query`` defaults to empty and ``maxItems`` to ``20``. Search uses the display name and returns ``recordRef`` and ``displayName``. ``GET /config`` returns ``supportedPlatforms``, ``availableTypes``, and ``defaultSttProvider``."
+
+#: ../../general/AI_instruments/call-recording-module.rst:146
 msgid "Загрузка фрагментов аудио"
 msgstr "Audio Chunk Upload"
 
-#: ../../general/AI_instruments/call-recording-module.rst:113
+#: ../../general/AI_instruments/call-recording-module.rst:148
 msgid "Жизненный цикл сессии записи:"
 msgstr "Recording session lifecycle:"
 
-#: ../../general/AI_instruments/call-recording-module.rst:115
+#: ../../general/AI_instruments/call-recording-module.rst:150
 msgid ""
 "``POST /session/start`` создаёт сессию и возвращает ``sessionId`` и "
 "``uploadToken`` — токен, который выдаётся на одну сессию записи и "
@@ -370,7 +505,7 @@ msgstr ""
 "``uploadToken`` — a token issued for a single recording session that "
 "authorizes audio uploads to that specific session."
 
-#: ../../general/AI_instruments/call-recording-module.rst:116
+#: ../../general/AI_instruments/call-recording-module.rst:151
 #, python-brace-format
 msgid ""
 "Каждый фрагмент аудио отправляется отдельным запросом ``POST "
@@ -389,7 +524,7 @@ msgstr ""
 "duplicate is acknowledged with a 200 response but is not stored a second "
 "time, so the client can safely retry the request after a lost response."
 
-#: ../../general/AI_instruments/call-recording-module.rst:117
+#: ../../general/AI_instruments/call-recording-module.rst:152
 #, python-brace-format
 msgid ""
 "``POST /session/{id}/end`` завершает сессию и запускает пост-обработку "
@@ -400,36 +535,201 @@ msgstr ""
 "(transcription, summary, activity save), whose progress is tracked via "
 "``GET /session/{id}/status``."
 
-#: ../../general/AI_instruments/call-recording-module.rst:119
+#: ../../general/AI_instruments/call-recording-module.rst:154
 #, python-brace-format
 msgid ""
 "Коды ответов ``/session/{id}/chunks``: ``400`` — некорректный заголовок "
 "``X-Chunk-Sequence``; ``403`` — неверный ``X-Upload-Token``; ``404`` — "
-"сессия не существует или принадлежит другому пользователю; ``409`` — "
-"сессия уже не находится в состоянии записи; ``413`` — фрагмент превышает "
-"лимит размера (свойство ``citeck.ai.call-recording.session.max-chunk-"
-"size-bytes``, по умолчанию 5 МБ)."
-msgstr ""
-"Response codes for ``/session/{id}/chunks``: ``400`` — invalid ``X-Chunk-"
-"Sequence`` header; ``403`` — invalid ``X-Upload-Token``; ``404`` — the "
-"session does not exist or belongs to another user; ``409`` — the session "
-"is no longer in the recording state; ``413`` — the chunk exceeds the size"
-" limit (property ``citeck.ai.call-recording.session.max-chunk-size-"
-"bytes``, 5 MB by default)."
+"сессия не существует или принадлежит другому пользователю; ``408`` — "
+"превышена допустимая длительность сессии, запись завершена сервером; "
+"``409`` — сессия уже не находится в состоянии записи; ``413`` — фрагмент "
+"превышает лимит размера (свойство ``citeck.ai.call-recording.session.max-"
+"chunk-size-bytes``, по умолчанию 5 МБ)."
+msgstr "Response codes for ``/session/{id}/chunks``: ``400`` means an invalid ``X-Chunk-Sequence`` header; ``403`` an invalid ``X-Upload-Token``; ``404`` the session does not exist or belongs to another user; ``408`` the maximum session duration was exceeded and the server ended recording; ``409`` the session is no longer recording; ``413`` the chunk exceeds the size limit (``citeck.ai.call-recording.session.max-chunk-size-bytes``, 5 MB by default)."
 
-#: ../../general/AI_instruments/call-recording-module.rst:123
+#: ../../general/AI_instruments/call-recording-module.rst:156
+msgid ""
+"Ограничение длительности проверяется при приёме нового фрагмента по "
+"времени от начала сессии. При превышении уже полученное аудио передаётся "
+"на пост-обработку, а опоздавший фрагмент отклоняется. Номера фрагментов "
+"используются для сортировки и исключения дублей; проверка непрерывности "
+"последовательности не выполняется."
+msgstr "The duration limit is checked when a new chunk arrives, based on time since session start. If exceeded, already received audio is sent for post-processing and the late chunk is rejected. Chunk numbers are used for sorting and deduplication; sequence continuity is not checked."
+
+#: ../../general/AI_instruments/call-recording-module.rst:160
+msgid "Records API: резюме готовой транскрипции"
+msgstr "Records API: summarizing an existing transcript"
+
+#: ../../general/AI_instruments/call-recording-module.rst:162
+msgid ""
+"Источник ``ai/call-summary`` позволяет внешней интеграции получить резюме"
+" без создания сессии записи. Доступен при ``citeck.ai.call-"
+"recording.enabled=true`` только администратору и системному пользователю."
+" Язык запроса Records Query должен быть ``call-summary``."
+msgstr "The ``ai/call-summary`` source lets an external integration obtain a summary without creating a recording session. It is available when ``citeck.ai.call-recording.enabled=true`` only to administrators and the system user. The Records Query language must be ``call-summary``."
+
+#: ../../general/AI_instruments/call-recording-module.rst:164
+msgid "Пример запроса:"
+msgstr "Request example:"
+
+#: ../../general/AI_instruments/call-recording-module.rst:180
+msgid ""
+"Поля ``query`` соответствуют ответу STT: ``text``, ``segments``, "
+"``speakerCount``, ``duration``, ``language``. Сегменты содержат "
+"``start``, ``end``, ``text``, ``speakerId`` и ``confidence``. "
+"Возвращается одна запись с атрибутом ``summary``. Пустая транскрипция, "
+"неподходящий язык Records Query или пустое резюме дают пустой список. DAO"
+" не сохраняет активность и аудио; вызывающая интеграция сохраняет "
+"результат самостоятельно."
+msgstr "The ``query`` fields correspond to the STT response: ``text``, ``segments``, ``speakerCount``, ``duration``, and ``language``. Segments contain ``start``, ``end``, ``text``, ``speakerId``, and ``confidence``. One record with a ``summary`` attribute is returned. An empty transcript, an unsuitable Records Query language, or an empty summary produces an empty list. The DAO does not save an activity or audio; the calling integration saves the result itself."
+
+#: ../../general/AI_instruments/call-recording-module.rst:184
 msgid "Конфигурация"
 msgstr "Configuration"
 
-#: ../../general/AI_instruments/call-recording-module.rst:125
+#: ../../general/AI_instruments/call-recording-module.rst:186
 msgid "Настройки задаются в ``application.yml``:"
 msgstr "Settings are defined in ``application.yml``:"
 
-#: ../../general/AI_instruments/call-recording-module.rst:147
+#: ../../general/AI_instruments/call-recording-module.rst:206
+msgid ""
+"``stt.sidecar-url`` должен быть доступен из процесса ``citeck-ai``. При "
+"запуске сервисов в разных контейнерах укажите сетевое имя или адрес "
+"sidecar: ``localhost`` внутри контейнера указывает на сам контейнер. "
+"Параметры ``HF_TOKEN``, кэша моделей и ``STT_MAX_CONCURRENCY`` задаются "
+"отдельно в окружении STT-сервиса: см. :ref:`citeck-stt-sidecar`."
+msgstr "``stt.sidecar-url`` must be accessible from the ``citeck-ai`` process. When services run in separate containers, specify the sidecar's network name or address: ``localhost`` inside a container refers to that container itself. ``HF_TOKEN``, model cache settings, and ``STT_MAX_CONCURRENCY`` are configured separately in the STT service environment: see :ref:`citeck-stt-sidecar`."
+
+#: ../../general/AI_instruments/call-recording-module.rst:208
+msgid ""
+"Значения примера соответствуют поставляемому ``application.yml``. В "
+"Kotlin-классе резервное значение ``enabled`` — ``false``, а "
+"``stt.enableDiarization`` — ``true``; YAML переопределяет их на ``true`` "
+"и ``false`` соответственно."
+msgstr "The example values match the shipped ``application.yml``. The Kotlin class fallback for ``enabled`` is ``false`` and for ``stt.enableDiarization`` is ``true``; YAML overrides them to ``true`` and ``false``, respectively."
+
+#: ../../general/AI_instruments/call-recording-module.rst:210
+msgid ""
+"Дополнительные параметры относительно префикса ``citeck.ai.call-"
+"recording.``:"
+msgstr "Additional parameters relative to the ``citeck.ai.call-recording.`` prefix:"
+
+#: ../../general/AI_instruments/call-recording-module.rst:217
+msgid "Параметр"
+msgstr "Parameter"
+
+#: ../../general/AI_instruments/call-recording-module.rst:218
+msgid "По умолчанию"
+msgstr "Default"
+
+#: ../../general/AI_instruments/call-recording-module.rst:219
+#: ../../general/AI_instruments/call-recording-module.rst:285
+msgid "Назначение"
+msgstr "Purpose"
+
+#: ../../general/AI_instruments/call-recording-module.rst:220
+msgid "``session.max-chunk-size-bytes``"
+msgstr "``session.max-chunk-size-bytes``"
+
+#: ../../general/AI_instruments/call-recording-module.rst:221
+msgid "``5242880``"
+msgstr "``5242880``"
+
+#: ../../general/AI_instruments/call-recording-module.rst:222
+msgid "Максимальный размер одного загружаемого фрагмента — 5 МиБ"
+msgstr "Maximum size of a single uploaded chunk: 5 MiB"
+
+#: ../../general/AI_instruments/call-recording-module.rst:223
+msgid "``session.cleanup-interval-ms``"
+msgstr "``session.cleanup-interval-ms``"
+
+#: ../../general/AI_instruments/call-recording-module.rst:224
+msgid "``30000``"
+msgstr "``30000``"
+
+#: ../../general/AI_instruments/call-recording-module.rst:225
+msgid "Интервал проверки зависших и завершённых сессий, мс"
+msgstr "Interval for checking stale and completed sessions, ms"
+
+#: ../../general/AI_instruments/call-recording-module.rst:226
+msgid "``session.stale-session-chunk-multiplier``"
+msgstr "``session.stale-session-chunk-multiplier``"
+
+#: ../../general/AI_instruments/call-recording-module.rst:227
+msgid "``10``"
+msgstr "``10``"
+
+#: ../../general/AI_instruments/call-recording-module.rst:228
+msgid "Множитель ``chunk-size-seconds`` для порога отсутствия фрагментов"
+msgstr "Multiplier of ``chunk-size-seconds`` for the missing-chunk threshold"
+
+#: ../../general/AI_instruments/call-recording-module.rst:229
+msgid "``session.terminal-session-retention-minutes``"
+msgstr "``session.terminal-session-retention-minutes``"
+
+#: ../../general/AI_instruments/call-recording-module.rst:230
+msgid "``60``"
+msgstr "``60``"
+
+#: ../../general/AI_instruments/call-recording-module.rst:231
+msgid ""
+"Срок хранения завершённых сессий; ``0`` и отрицательные значения "
+"отключают удаление"
+msgstr "Retention period for completed sessions; ``0`` and negative values disable deletion"
+
+#: ../../general/AI_instruments/call-recording-module.rst:232
+msgid "``summary.provider``"
+msgstr "``summary.provider``"
+
+#: ../../general/AI_instruments/call-recording-module.rst:233
+msgid "Пусто"
+msgstr "Empty"
+
+#: ../../general/AI_instruments/call-recording-module.rst:234
+msgid ""
+"Явный LLM-провайдер; если пусто, выбор выполняет общая фабрика по модели "
+"и базовой конфигурации"
+msgstr "Explicit LLM provider; if empty, the shared factory selects it using the model and base configuration"
+
+#: ../../general/AI_instruments/call-recording-module.rst:235
+msgid "``summary.model``"
+msgstr "``summary.model``"
+
+#: ../../general/AI_instruments/call-recording-module.rst:236
+#, python-brace-format
+msgid "``${citeck.ai.base.model}``"
+msgstr "``${citeck.ai.base.model}``"
+
+#: ../../general/AI_instruments/call-recording-module.rst:237
+msgid "Модель для резюме в поставляемом YAML"
+msgstr "Summary model in the shipped YAML"
+
+#: ../../general/AI_instruments/call-recording-module.rst:238
+msgid "``summary.temperature``"
+msgstr "``summary.temperature``"
+
+#: ../../general/AI_instruments/call-recording-module.rst:239
+msgid "``0.3``"
+msgstr "``0.3``"
+
+#: ../../general/AI_instruments/call-recording-module.rst:240
+msgid "Температура генерации резюме"
+msgstr "Summary generation temperature"
+
+#: ../../general/AI_instruments/call-recording-module.rst:242
+msgid ""
+"``session.chunk-size-seconds`` используется бэкендом для расчёта порога "
+"зависшей сессии; он не нарезает поступившие данные. Свойства ``session"
+".temp-storage-path`` и ``session.allowed-origins`` объявлены в классе "
+"конфигурации, но в текущем модуле не применяются: аудиофрагменты хранятся"
+" в памяти, а эти параметры не задают дисковое хранилище или правила CORS."
+msgstr "The backend uses ``session.chunk-size-seconds`` to calculate the stale-session threshold; it does not split incoming data. ``session.temp-storage-path`` and ``session.allowed-origins`` are declared in the configuration class but are not used in the current module: audio chunks are stored in memory, and these parameters do not configure disk storage or CORS rules."
+
+#: ../../general/AI_instruments/call-recording-module.rst:246
 msgid "Через интерфейс"
 msgstr "Via the interface"
 
-#: ../../general/AI_instruments/call-recording-module.rst:149
+#: ../../general/AI_instruments/call-recording-module.rst:248
 msgid ""
 "В рабочем пространстве администратора в разделе **AI** перейдите в журнал"
 " **Запись звонков**."
@@ -437,39 +737,45 @@ msgstr ""
 "In the administrator workspace, go to the **AI** section and open the "
 "**Call Recording** journal."
 
-#: ../../general/AI_instruments/call-recording-module.rst:151
+#: ../../general/AI_instruments/call-recording-module.rst:250
 msgid ""
 "Журнал доступен по адресу: ``v2/journals?journalId=call-recording-config-"
 "journal&viewMode=table&ws=admin$workspace``"
 msgstr ""
-"The journal is available at: ``v2/journals?journalId=call-recording-config-"
-"journal&viewMode=table&ws=admin$workspace``"
+"The journal is available at: ``v2/journals?journalId=call-recording-"
+"config-journal&viewMode=table&ws=admin$workspace``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:157
+#: ../../general/AI_instruments/call-recording-module.rst:256
 msgid "Заполните **Название**."
 msgstr "Fill in the **Name**."
 
-#: ../../general/AI_instruments/call-recording-module.rst:158
+#: ../../general/AI_instruments/call-recording-module.rst:257
 msgid "Выберите **Типы данных для привязки**."
 msgstr "Select **Data types for binding**."
 
-#: ../../general/AI_instruments/call-recording-module.rst:159
-msgid ""
-"Укажите **STT-провайдер по умолчанию** для платформы (например, GigaAM "
-"для Telemost)."
-msgstr ""
-"Specify the **Default STT provider** for the platform (e.g., GigaAM for "
-"Telemost)."
+#: ../../general/AI_instruments/call-recording-module.rst:258
+msgid "Укажите **STT-провайдер по умолчанию** (в форме доступен GigaAM)."
+msgstr "Specify the **Default STT provider** (GigaAM is available in the form)."
 
-#: ../../general/AI_instruments/call-recording-module.rst:160
+#: ../../general/AI_instruments/call-recording-module.rst:259
 msgid "Сохраните."
 msgstr "Save."
 
-#: ../../general/AI_instruments/call-recording-module.rst:168
+#: ../../general/AI_instruments/call-recording-module.rst:261
+msgid ""
+"``GET /config`` читает первую найденную запись ``call-recording-config``:"
+" её типы используются для списка привязки, а ``defaultSttProvider`` "
+"возвращается клиенту. Фактический провайдер пост-обработки выбирается по "
+"серверному ``citeck.ai.call-recording.stt.provider``. Поддерживаемые "
+"платформы берутся из зарегистрированных коннекторов (в текущем модуле — "
+"``telemost``), а не из атрибута ``supportedPlatforms`` записи настройки."
+msgstr "``GET /config`` reads the first ``call-recording-config`` record found: its types populate the linking list, and ``defaultSttProvider`` is returned to the client. The actual post-processing provider is selected using the server-side ``citeck.ai.call-recording.stt.provider``. Supported platforms come from registered connectors (``telemost`` in the current module), rather than the configuration record's ``supportedPlatforms`` attribute."
+
+#: ../../general/AI_instruments/call-recording-module.rst:269
 msgid "Citeck-артефакты"
 msgstr "Citeck Artifacts"
 
-#: ../../general/AI_instruments/call-recording-module.rst:170
+#: ../../general/AI_instruments/call-recording-module.rst:271
 msgid ""
 "Модуль работает с аспектом ``recording-aspect`` (атрибуты ``recording`` —"
 " аудиофайл, ``transcription``, ``transcriptionDiarized``, ``summary``, "
@@ -483,7 +789,7 @@ msgstr ""
 "``callPlatform``, ``meetingUrl``), attached to the ``meeting-activity`` "
 "and ``call-activity`` types."
 
-#: ../../general/AI_instruments/call-recording-module.rst:174
+#: ../../general/AI_instruments/call-recording-module.rst:275
 msgid ""
 "Сам аспект и его подключение к типам активностей поставляются **сервисом "
 "``ecos-model``**, а не ``citeck-ai``. Раньше аспект и два патча "
@@ -497,259 +803,288 @@ msgstr ""
 " upgrade, the previously shipped patch records are disabled once and "
 "automatically, with no administrator action required."
 
-#: ../../general/AI_instruments/call-recording-module.rst:181
+#: ../../general/AI_instruments/call-recording-module.rst:277
+msgid ""
+"Следующие артефакты поставляются модулем ``citeck-ai``. Пути указаны "
+"относительно ``src/main/resources/``:"
+msgstr "The following artifacts are supplied by ``citeck-ai``. Paths are relative to ``src/main/resources/``:"
+
+#: ../../general/AI_instruments/call-recording-module.rst:284
 msgid "Путь"
 msgstr "Path"
 
-#: ../../general/AI_instruments/call-recording-module.rst:182
-msgid "Назначение"
-msgstr "Purpose"
-
-#: ../../general/AI_instruments/call-recording-module.rst:183
-msgid "``eapps/artifacts/model/aspect/recording-aspect.yml``"
-msgstr "``eapps/artifacts/model/aspect/recording-aspect.yml``"
-
-#: ../../general/AI_instruments/call-recording-module.rst:184
-msgid "Аспект с атрибутами записи"
-msgstr "Aspect with recording attributes"
-
-#: ../../general/AI_instruments/call-recording-module.rst:185
-msgid ""
-"``eapps/artifacts/app/artifact-patch/meeting-activity-recording-"
-"aspect.yml``"
-msgstr ""
-"``eapps/artifacts/app/artifact-patch/meeting-activity-recording-"
-"aspect.yml``"
-
-#: ../../general/AI_instruments/call-recording-module.rst:186
-msgid "Подключение аспекта к ``meeting-activity``"
-msgstr "Attaches the aspect to ``meeting-activity``"
-
-#: ../../general/AI_instruments/call-recording-module.rst:187
-msgid "``eapps/artifacts/app/artifact-patch/call-activity-recording-aspect.yml``"
-msgstr "``eapps/artifacts/app/artifact-patch/call-activity-recording-aspect.yml``"
-
-#: ../../general/AI_instruments/call-recording-module.rst:188
-msgid "Подключение аспекта к ``call-activity``"
-msgstr "Attaches the aspect to ``call-activity``"
-
-#: ../../general/AI_instruments/call-recording-module.rst:189
+#: ../../general/AI_instruments/call-recording-module.rst:286
 msgid "``eapps/artifacts/ui/form/meeting-activity-form.json``"
 msgstr "``eapps/artifacts/ui/form/meeting-activity-form.json``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:190
+#: ../../general/AI_instruments/call-recording-module.rst:287
 msgid "Форма с полями аудио, резюме, расшифровки"
 msgstr "Form with audio, summary, and transcript fields"
 
-#: ../../general/AI_instruments/call-recording-module.rst:191
+#: ../../general/AI_instruments/call-recording-module.rst:288
 msgid "``eapps/artifacts/ui/action/meeting-activity-bind-record.yml``"
 msgstr "``eapps/artifacts/ui/action/meeting-activity-bind-record.yml``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:192
+#: ../../general/AI_instruments/call-recording-module.rst:289
 msgid "Действие привязки встречи к сделке или проекту"
 msgstr "Action for binding a meeting to a deal or project"
 
-#: ../../general/AI_instruments/call-recording-module.rst:193
+#: ../../general/AI_instruments/call-recording-module.rst:290
+msgid "``eapps/artifacts/ui/form/meeting-activity-bind-form.json``"
+msgstr "``eapps/artifacts/ui/form/meeting-activity-bind-form.json``"
+
+#: ../../general/AI_instruments/call-recording-module.rst:291
+msgid "Форма выбора типа и записи для привязки готовой встречи"
+msgstr "Form for selecting a type and record to link to a completed meeting"
+
+#: ../../general/AI_instruments/call-recording-module.rst:292
 msgid "``eapps/artifacts/model/type/call-recording-config.yml``"
 msgstr "``eapps/artifacts/model/type/call-recording-config.yml``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:194
+#: ../../general/AI_instruments/call-recording-module.rst:293
 msgid "Тип конфигурации записи (типы, платформы, STT-провайдер)"
 msgstr "Recording configuration type (types, platforms, STT provider)"
 
-#: ../../general/AI_instruments/call-recording-module.rst:195
+#: ../../general/AI_instruments/call-recording-module.rst:294
 msgid "``eapps/artifacts/ui/form/call-recording-config-form.json``"
 msgstr "``eapps/artifacts/ui/form/call-recording-config-form.json``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:196
+#: ../../general/AI_instruments/call-recording-module.rst:295
 msgid "Форма администрирования конфигурации"
 msgstr "Configuration administration form"
 
-#: ../../general/AI_instruments/call-recording-module.rst:197
+#: ../../general/AI_instruments/call-recording-module.rst:296
 msgid "``eapps/artifacts/ui/journal/call-recording-config-journal.yml``"
 msgstr "``eapps/artifacts/ui/journal/call-recording-config-journal.yml``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:198
+#: ../../general/AI_instruments/call-recording-module.rst:297
 msgid "Журнал конфигураций"
 msgstr "Configuration journal"
 
-#: ../../general/AI_instruments/call-recording-module.rst:199
+#: ../../general/AI_instruments/call-recording-module.rst:298
 msgid "``eapps/artifacts/ui/dashboard/meeting-activity-dashboard.json``"
 msgstr "``eapps/artifacts/ui/dashboard/meeting-activity-dashboard.json``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:200
+#: ../../general/AI_instruments/call-recording-module.rst:299
 msgid "Дашборд встречи"
 msgstr "Meeting dashboard"
 
-#: ../../general/AI_instruments/call-recording-module.rst:204
+#: ../../general/AI_instruments/call-recording-module.rst:303
 msgid "LLM-промпт"
 msgstr "LLM Prompt"
 
-#: ../../general/AI_instruments/call-recording-module.rst:206
+#: ../../general/AI_instruments/call-recording-module.rst:305
 msgid ""
 "``src/main/resources/prompts/call_summary_prompt.xml`` — инструкция для "
-"генерации резюме на русском языке. Промпт формирует адаптивный по длине "
-"текст с разделами: ключевые темы, решения, задачи, открытые вопросы, "
-"участники."
-msgstr ""
-"``src/main/resources/prompts/call_summary_prompt.xml`` — instruction for "
-"generating a summary in Russian. The prompt produces an adaptively sized "
-"text with sections: key topics, decisions, action items, open questions, "
-"participants."
+"генерации резюме на языке транскрипции. Для короткого разговора без "
+"содержательного обсуждения запрашивается абзац из 1–2 предложений. Для "
+"подробной встречи используются разделы с фактическим содержанием: "
+"ключевые темы, решения, задачи, открытые вопросы, участники. Пустые "
+"разделы и вымышленные участники исключаются."
+msgstr "``src/main/resources/prompts/call_summary_prompt.xml`` contains instructions for generating a summary in the transcript's language. For a short conversation without substantive discussion, it requests a paragraph of 1–2 sentences. A detailed meeting uses sections with factual content: key topics, decisions, tasks, open questions, and participants. Empty sections and invented participants are excluded."
 
-#: ../../general/AI_instruments/call-recording-module.rst:210
+#: ../../general/AI_instruments/call-recording-module.rst:307
+msgid ""
+"При наличии диаризованных сегментов LLM получает строки с временем и "
+"``speakerId``; иначе передаётся обычный текст. Клиент LLM создаётся без "
+"истории диалога, вызов учитывается с видом ``call-summary``. Тот же "
+"сервис генерации используется в обработке сессий и Records DAO."
+msgstr "When diarized segments are available, the LLM receives lines with timestamps and ``speakerId``; otherwise it receives plain text. The LLM client is created without conversation history, and the call is tracked as ``call-summary``. The same generation service is used for session processing and the Records DAO."
+
+#: ../../general/AI_instruments/call-recording-module.rst:311
 msgid "Безопасность и хранение сессий"
 msgstr "Security and Session Storage"
 
-#: ../../general/AI_instruments/call-recording-module.rst:212
+#: ../../general/AI_instruments/call-recording-module.rst:313
 msgid ""
-"Все эндпоинты ``/api/call-recording/*`` требуют доступности AI-функций: "
-"лицензия с признаком ``ai`` и членство в группе ``ai-feature-allowed`` "
-"(:ref:`подробнее <ai-security>`)."
-msgstr ""
-"All ``/api/call-recording/*`` endpoints require AI features to be "
-"available: a license with the ``ai`` flag and membership in the ``ai-"
-"feature-allowed`` group (:ref:`more details <ai-security>`)."
+"Все эндпоинты ``/api/call-recording/*`` проверяют доступность AI-функций."
+" Нужна лицензия с признаком ``ai`` или developer-лицензия; дополнительно "
+"требуется членство в группе ``ai-feature-allowed`` либо "
+"системные/административные права. Анонимные и гостевые пользователи не "
+"допускаются (:ref:`подробнее <ai-security>`)."
+msgstr "All ``/api/call-recording/*`` endpoints check AI feature availability. A license with the ``ai`` flag or a developer license is required, together with membership in ``ai-feature-allowed`` or system/administrator permissions. Anonymous and guest users are not allowed (:ref:`details <ai-security>`)."
 
-#: ../../general/AI_instruments/call-recording-module.rst:213
+#: ../../general/AI_instruments/call-recording-module.rst:314
 msgid ""
 "Сессию записи можно запустить только от собственного имени; целевая "
-"запись (``targetRecordRef``) должна быть доступна пользователю на чтение "
-"— иначе запуск отклоняется."
-msgstr ""
-"A recording session can only be started on behalf of the user themselves;"
-" the target record (``targetRecordRef``) must be readable by the user — "
-"otherwise the start request is rejected."
+"запись (``targetRecordRef``), если задана, должна быть доступна "
+"пользователю на чтение — иначе возвращается ``403``."
+msgstr "You can start a recording session only on your own behalf; the target record (``targetRecordRef``), if specified, must be readable by the user, otherwise ``403`` is returned."
 
-#: ../../general/AI_instruments/call-recording-module.rst:214
+#: ../../general/AI_instruments/call-recording-module.rst:315
 msgid ""
-"Завершённые сессии (успешные и ошибочные) хранятся в памяти сервиса 60 "
-"минут и затем удаляются. Срок настраивается свойством ``citeck.ai.call-"
-"recording.session.terminal-session-retention-minutes``."
-msgstr ""
-"Completed sessions (both successful and failed) are kept in the service's"
-" memory for 60 minutes and then removed. The retention period is "
-"configurable via the ``citeck.ai.call-recording.session.terminal-session-"
-"retention-minutes`` property."
+"Загрузка фрагментов, завершение и чтение статуса доступны только "
+"владельцу сессии. Для чужой и отсутствующей сессии возвращается "
+"одинаковый ``404``; одного ``uploadToken`` недостаточно. Для загрузки в "
+"собственную сессию дополнительно проверяется ``X-Upload-Token``."
+msgstr "Uploading chunks, ending the session, and reading status are available only to the session owner. Another user's session and a nonexistent session both return ``404``; ``uploadToken`` alone is insufficient. Uploading to your own session also requires a valid ``X-Upload-Token``."
 
-#: ../../general/AI_instruments/call-recording-module.rst:218
+#: ../../general/AI_instruments/call-recording-module.rst:316
+msgid ""
+"Пост-обработка выполняется с сохранённым контекстом пользователя, "
+"начавшего запись, чтобы созданная активность принадлежала инициатору."
+msgstr "Post-processing uses the saved context of the user who started recording, so the created activity belongs to the initiator."
+
+#: ../../general/AI_instruments/call-recording-module.rst:317
+msgid ""
+"Сессии и все аудиофрагменты хранятся в памяти процесса, при перезапуске "
+"теряются. Лимит размера относится к одному фрагменту; общий объём записи "
+"и объединение фрагментов также требуют памяти. Уже сохранённая активность"
+" находится в Citeck и не зависит от очистки сессии."
+msgstr "Sessions and all audio chunks are stored in process memory and are lost on restart. The size limit applies to a single chunk; the total recording and combining chunks also require memory. A saved activity resides in Citeck and is independent of session cleanup."
+
+#: ../../general/AI_instruments/call-recording-module.rst:318
+msgid ""
+"Сессии ``COMPLETED`` и ``FAILED`` удаляются при очередной проверке, если "
+"с момента ``endedAt`` прошло более ``terminal-session-retention-minutes``"
+" (по умолчанию 60 минут). ``endedAt`` фиксируется при переходе из записи "
+"в пост-обработку, а не при окончании STT/LLM. Вместе с сессией "
+"освобождаются её аудиофрагменты; после удаления статус возвращает "
+"``404``."
+msgstr "``COMPLETED`` and ``FAILED`` sessions are deleted during the next check if more than ``terminal-session-retention-minutes`` (60 minutes by default) has elapsed since ``endedAt``. ``endedAt`` is recorded when recording transitions to post-processing, rather than when STT/LLM processing finishes. Deleting the session also releases its audio chunks; subsequent status requests return ``404``."
+
+#: ../../general/AI_instruments/call-recording-module.rst:322
 msgid "Тесты"
 msgstr "Tests"
 
-#: ../../general/AI_instruments/call-recording-module.rst:225
-#: ../../general/AI_instruments/call-recording-module.rst:244
+#: ../../general/AI_instruments/call-recording-module.rst:329
+#: ../../general/AI_instruments/call-recording-module.rst:350
 msgid "Файл"
 msgstr "File"
 
-#: ../../general/AI_instruments/call-recording-module.rst:226
+#: ../../general/AI_instruments/call-recording-module.rst:330
 msgid "``src/test/java/ru/citeck/ecos/ai/domain/callrecording/CallRecordingServiceTest.kt``"
 msgstr "``src/test/java/ru/citeck/ecos/ai/domain/callrecording/CallRecordingServiceTest.kt``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:227
+#: ../../general/AI_instruments/call-recording-module.rst:331
 msgid "``src/test/java/ru/citeck/ecos/ai/domain/callrecording/CallRecordingSessionStoreTest.kt``"
 msgstr "``src/test/java/ru/citeck/ecos/ai/domain/callrecording/CallRecordingSessionStoreTest.kt``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:228
+#: ../../general/AI_instruments/call-recording-module.rst:332
 msgid "``src/test/java/ru/citeck/ecos/ai/domain/callrecording/CallSummaryServiceTest.kt``"
 msgstr "``src/test/java/ru/citeck/ecos/ai/domain/callrecording/CallSummaryServiceTest.kt``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:229
+#: ../../general/AI_instruments/call-recording-module.rst:333
+msgid "``src/test/java/ru/citeck/ecos/ai/domain/callrecording/CallSummaryRecordsDaoTest.kt``"
+msgstr "``src/test/java/ru/citeck/ecos/ai/domain/callrecording/CallSummaryRecordsDaoTest.kt``"
+
+#: ../../general/AI_instruments/call-recording-module.rst:334
+msgid "``src/test/java/ru/citeck/ecos/ai/domain/callrecording/ecos/CallActivityServiceTest.kt``"
+msgstr "``src/test/java/ru/citeck/ecos/ai/domain/callrecording/ecos/CallActivityServiceTest.kt``"
+
+#: ../../general/AI_instruments/call-recording-module.rst:335
 msgid "``src/test/java/ru/citeck/ecos/ai/domain/callrecording/api/CallRecordingControllerTest.kt``"
 msgstr "``src/test/java/ru/citeck/ecos/ai/domain/callrecording/api/CallRecordingControllerTest.kt``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:230
+#: ../../general/AI_instruments/call-recording-module.rst:336
 msgid "``src/test/java/ru/citeck/ecos/ai/domain/callrecording/platform/CallPlatformRegistryTest.kt``"
 msgstr "``src/test/java/ru/citeck/ecos/ai/domain/callrecording/platform/CallPlatformRegistryTest.kt``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:231
+#: ../../general/AI_instruments/call-recording-module.rst:337
 msgid "``src/test/java/ru/citeck/ecos/ai/domain/callrecording/platform/TelemostConnectorTest.kt``"
 msgstr "``src/test/java/ru/citeck/ecos/ai/domain/callrecording/platform/TelemostConnectorTest.kt``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:232
+#: ../../general/AI_instruments/call-recording-module.rst:338
 msgid "``src/test/java/ru/citeck/ecos/ai/domain/callrecording/stt/SttProviderRegistryTest.kt``"
 msgstr "``src/test/java/ru/citeck/ecos/ai/domain/callrecording/stt/SttProviderRegistryTest.kt``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:236
+#: ../../general/AI_instruments/call-recording-module.rst:342
 msgid "Ключевые файлы"
 msgstr "Key Files"
 
-#: ../../general/AI_instruments/call-recording-module.rst:243
+#: ../../general/AI_instruments/call-recording-module.rst:349
 msgid "Компонент"
 msgstr "Component"
 
-#: ../../general/AI_instruments/call-recording-module.rst:245
+#: ../../general/AI_instruments/call-recording-module.rst:351
 msgid "Оркестрация сессий"
 msgstr "Session orchestration"
 
-#: ../../general/AI_instruments/call-recording-module.rst:246
+#: ../../general/AI_instruments/call-recording-module.rst:352
 msgid "``domain/callrecording/CallRecordingService.kt``"
 msgstr "``domain/callrecording/CallRecordingService.kt``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:247
+#: ../../general/AI_instruments/call-recording-module.rst:353
 msgid "Хранилище сессий"
 msgstr "Session storage"
 
-#: ../../general/AI_instruments/call-recording-module.rst:248
+#: ../../general/AI_instruments/call-recording-module.rst:354
 msgid "``domain/callrecording/CallRecordingSessionStore.kt``"
 msgstr "``domain/callrecording/CallRecordingSessionStore.kt``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:249
+#: ../../general/AI_instruments/call-recording-module.rst:355
 msgid "REST-контроллер"
 msgstr "REST controller"
 
-#: ../../general/AI_instruments/call-recording-module.rst:250
+#: ../../general/AI_instruments/call-recording-module.rst:356
 msgid "``domain/callrecording/api/CallRecordingController.kt``"
 msgstr "``domain/callrecording/api/CallRecordingController.kt``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:251
+#: ../../general/AI_instruments/call-recording-module.rst:357
 msgid "STT через GigaAM"
 msgstr "STT via GigaAM"
 
-#: ../../general/AI_instruments/call-recording-module.rst:252
+#: ../../general/AI_instruments/call-recording-module.rst:358
 msgid "``domain/callrecording/stt/GigaAmSttProvider.kt``"
 msgstr "``domain/callrecording/stt/GigaAmSttProvider.kt``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:253
+#: ../../general/AI_instruments/call-recording-module.rst:359
 msgid "LLM-резюме"
 msgstr "LLM summary"
 
-#: ../../general/AI_instruments/call-recording-module.rst:254
+#: ../../general/AI_instruments/call-recording-module.rst:360
 msgid "``domain/callrecording/summary/CallSummaryService.kt``"
 msgstr "``domain/callrecording/summary/CallSummaryService.kt``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:255
+#: ../../general/AI_instruments/call-recording-module.rst:361
+msgid "Резюме через Records API"
+msgstr "Summary through the Records API"
+
+#: ../../general/AI_instruments/call-recording-module.rst:362
+msgid "``domain/callrecording/summary/CallSummaryRecordsDao.kt``"
+msgstr "``domain/callrecording/summary/CallSummaryRecordsDao.kt``"
+
+#: ../../general/AI_instruments/call-recording-module.rst:363
 msgid "Загрузка в Citeck"
 msgstr "Upload to Citeck"
 
-#: ../../general/AI_instruments/call-recording-module.rst:256
+#: ../../general/AI_instruments/call-recording-module.rst:364
 msgid "``domain/callrecording/ecos/CallActivityService.kt``"
 msgstr "``domain/callrecording/ecos/CallActivityService.kt``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:257
-msgid "Перехват Telemost-URL"
-msgstr "Telemost URL interception"
+#: ../../general/AI_instruments/call-recording-module.rst:365
+msgid "Распознавание Telemost-URL"
+msgstr "Telemost URL recognition"
 
-#: ../../general/AI_instruments/call-recording-module.rst:258
+#: ../../general/AI_instruments/call-recording-module.rst:366
 msgid "``domain/callrecording/platform/TelemostConnector.kt``"
 msgstr "``domain/callrecording/platform/TelemostConnector.kt``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:259
+#: ../../general/AI_instruments/call-recording-module.rst:367
 msgid "Конфигурационные свойства"
 msgstr "Configuration properties"
 
-#: ../../general/AI_instruments/call-recording-module.rst:260
+#: ../../general/AI_instruments/call-recording-module.rst:368
 msgid "``config/CallRecordingProperties.kt``"
 msgstr "``config/CallRecordingProperties.kt``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:261
+#: ../../general/AI_instruments/call-recording-module.rst:369
+msgid "Пул пост-обработки"
+msgstr "Post-processing pool"
+
+#: ../../general/AI_instruments/call-recording-module.rst:370
+msgid "``domain/callrecording/CallRecordingConfig.kt``"
+msgstr "``domain/callrecording/CallRecordingConfig.kt``"
+
+#: ../../general/AI_instruments/call-recording-module.rst:371
 msgid "DTO и статусы"
 msgstr "DTOs and statuses"
 
-#: ../../general/AI_instruments/call-recording-module.rst:262
+#: ../../general/AI_instruments/call-recording-module.rst:372
 msgid "``domain/callrecording/CallRecordingModels.kt``"
 msgstr "``domain/callrecording/CallRecordingModels.kt``"
 
-#: ../../general/AI_instruments/call-recording-module.rst:264
+#: ../../general/AI_instruments/call-recording-module.rst:374
 msgid "Все пути относительно ``src/main/java/ru/citeck/ecos/ai/``."
 msgstr "All paths are relative to ``src/main/java/ru/citeck/ecos/ai/``."
 
@@ -831,3 +1166,74 @@ msgstr "All paths are relative to ``src/main/java/ru/citeck/ecos/ai/``."
 #~ msgid "Как настроить запись звонков через UI"
 #~ msgstr "How to configure call recording via the UI"
 
+#~ msgid ""
+#~ "**STT** — :ref:`citeck-stt-sidecar` "
+#~ "транскрибирует аудио с помощью GigaAM "
+#~ "(распознавание речи на русском языке)."
+#~ msgstr ""
+#~ "**STT** — :ref:`citeck-stt-sidecar` "
+#~ "transcribes audio using GigaAM (Russian "
+#~ "speech recognition)."
+
+#~ msgid ""
+#~ "Результат — транскрипт и резюме — "
+#~ "сохраняется как объект ``meeting-activity``"
+#~ " в платформе Citeck и автоматически "
+#~ "привязывается к нужной сущности (сделке "
+#~ "или проекту). Пользователь выбирает сущность"
+#~ " в popup-интерфейсе расширения через "
+#~ "combobox с поиском ещё до начала "
+#~ "записи."
+#~ msgstr ""
+#~ "The result — transcript and summary "
+#~ "— is saved as a ``meeting-"
+#~ "activity`` object in the Citeck platform"
+#~ " and automatically linked to the "
+#~ "relevant entity (deal or project). The"
+#~ " user selects the entity in the "
+#~ "extension popup via a searchable "
+#~ "combobox before recording starts."
+
+#~ msgid "**citeck-stt-sidecar** — сервис транскрипции на базе GigaAM"
+#~ msgstr "**citeck-stt-sidecar** — GigaAM-based transcription service"
+
+#~ msgid "``eapps/artifacts/model/aspect/recording-aspect.yml``"
+#~ msgstr "``eapps/artifacts/model/aspect/recording-aspect.yml``"
+
+#~ msgid "Аспект с атрибутами записи"
+#~ msgstr "Aspect with recording attributes"
+
+#~ msgid ""
+#~ "``eapps/artifacts/app/artifact-patch/meeting-activity-"
+#~ "recording-aspect.yml``"
+#~ msgstr ""
+#~ "``eapps/artifacts/app/artifact-patch/meeting-activity-"
+#~ "recording-aspect.yml``"
+
+#~ msgid "Подключение аспекта к ``meeting-activity``"
+#~ msgstr "Attaches the aspect to ``meeting-activity``"
+
+#~ msgid ""
+#~ "``eapps/artifacts/app/artifact-patch/call-activity-"
+#~ "recording-aspect.yml``"
+#~ msgstr ""
+#~ "``eapps/artifacts/app/artifact-patch/call-activity-"
+#~ "recording-aspect.yml``"
+
+#~ msgid "Подключение аспекта к ``call-activity``"
+#~ msgstr "Attaches the aspect to ``call-activity``"
+
+#~ msgid ""
+#~ "Завершённые сессии (успешные и ошибочные) "
+#~ "хранятся в памяти сервиса 60 минут "
+#~ "и затем удаляются. Срок настраивается "
+#~ "свойством ``citeck.ai.call-recording.session.terminal-"
+#~ "session-retention-minutes``."
+#~ msgstr ""
+#~ "Completed sessions (both successful and "
+#~ "failed) are kept in the service's "
+#~ "memory for 60 minutes and then "
+#~ "removed. The retention period is "
+#~ "configurable via the ``citeck.ai.call-"
+#~ "recording.session.terminal-session-retention-"
+#~ "minutes`` property."
