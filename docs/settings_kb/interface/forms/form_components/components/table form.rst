@@ -513,7 +513,9 @@ Table form ожидает, что value в нем будет массивом re
        :width: 500
        :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/table_form/example_02.jpg
        :width: 600

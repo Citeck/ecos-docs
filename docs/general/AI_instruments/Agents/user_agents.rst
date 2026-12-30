@@ -151,7 +151,7 @@ REST API
 Доступные инструменты
 ----------------------
 
-По умолчанию ``isAvailableForStatelessExecution() = true``. Инструменты, переопределяющие метод в ``false`` (изменяющие данные или конфигурацию: ``MutateRecordTool``, ``DeleteRecordsTool``, ``DeployArtifactTool``, а также внутренние служебные — ``SaveFormDraftTool``, ``SaveDataTypeDraftTool``, ``SaveEscalationTool`` и аналогичные), недоступны на stateless-пути: при вызове из BPMN такой инструмент в белом списке агента приводит к явной ошибке, при вызове через ``POST /api/ai-agent/execute`` — исключается из набора с уведомлением в ответе. В интерактивном диалоге эти инструменты работают под правами пользователя с HITL-подтверждениями.
+По умолчанию ``isAvailableForStatelessExecution() = true``. Инструменты, переопределяющие метод в ``false`` (изменяющие данные или конфигурацию: ``MutateRecordTool``, ``DeleteRecordsTool``, ``DeployArtifactTool``, а также внутренние служебные — ``SaveFormDraftTool``, ``SaveDataTypeDraftTool``, ``SaveEscalationTool`` и аналогичные), недоступны на stateless-пути: при вызове из BPMN такой инструмент в белом списке агента приводит к явной ошибке, при вызове через ``POST /api/ai-agent/execute`` — исключается из набора с уведомлением в ответе. В интерактивном диалоге инструменты работают под правами пользователя; подтверждения встроенных изменяющих операций реализованы отдельно (см. :ref:`Человек в контуре <ai-hitl>`).
 
 Инструменты делятся на две области: **операционные** (работа с записями, документами и коммуникациями) и **конфигурационные** (создание и изменение артефактов платформы). Область отображается в редакторе агента как группировка списка инструментов и возвращается эндпоинтом ``/api/ai-agent/available-tools``.
 
@@ -315,6 +315,12 @@ REST API
    * - ``generateAppDocumentation``
      - нет
      - Техническая документация приложения ECOS: Markdown-отчёт с диаграммами по составу артефактов
+   * - ``proposeProject``
+     - нет
+     - Предложение спланировать изменение нескольких связанных артефактов; показывает кнопки «Спланировать здесь» и «Отмена»
+   * - ``addReferenceBookRows``
+     - нет
+     - Добавление строк в существующий справочник после подтверждения пользователем
 
 .. note::
 
@@ -361,7 +367,7 @@ REST API
       Создание и изменение конфигурации: «создай тип данных для учёта командировок», «добавь на форму поле для суммы», «сделай процесс согласования». Публикует артефакты только после подтверждения (``requireDeployConfirmation: true``).
 
       +++
-      ``searchDocumentation``, ``findArtifact``, ``queryRecords``, ``getRecordTypeMetadata``, ``generateDataType``, ``generateForm``, ``generateBpmn``, ``generateJournal``, ``generateNotificationTemplate``, ``generateAction``, ``generateTypePermissions``, ``generatePermissionSettings``, ``generateBoard``, ``generateDashboard``, ``generateJournalSettings``, ``generateArtifactPatch``, ``generateDmn``, ``editScript``, ``validateArtifact``, ``deployArtifact``, ``generateAppDocumentation``
+      ``searchDocumentation``, ``findArtifact``, ``queryRecords``, ``getRecordTypeMetadata``, ``generateDataType``, ``generateForm``, ``generateBpmn``, ``generateJournal``, ``generateNotificationTemplate``, ``generateAction``, ``generateTypePermissions``, ``generatePermissionSettings``, ``generateBoard``, ``generateDashboard``, ``generateJournalSettings``, ``generateArtifactPatch``, ``generateDmn``, ``editScript``, ``validateArtifact``, ``deployArtifact``, ``generateAppDocumentation``, ``proposeProject``, ``addReferenceBookRows``
 
    .. grid-item-card:: Помощник по изображениям
       :class-header: sd-font-weight-bold
@@ -495,7 +501,9 @@ Spring DI автоматически обнаружит инструмент ч�
 
     override fun isAvailableForStatelessExecution(): Boolean = false
 
-В интерактивном диалоге такой инструмент остаётся полностью доступным и выполняется с HITL-подтверждениями. Служебные инструменты (например, ``saveFormDraft``) не показываются в редакторе агента — для этого метод ``isVisibleInAgentEditor()`` возвращает ``false``. Имя такого инструмента, уже записанное в белый список, продолжает работать.
+В интерактивном диалоге такой инструмент остаётся доступным, если включён в белый список агента. Флаг ``isAvailableForStatelessExecution`` сам по себе не добавляет подтверждение человеком. Для собственного изменяющего инструмента нужно отдельно реализовать подготовку ожидающего действия и выполнять запись только после подтверждения. Например, встроенный ``mutateRecord`` сохраняет ``PendingMutation``, а оркестратор вызывает ``performMutation`` после решения пользователя.
+
+Служебные инструменты (например, ``saveFormDraft``) не показываются в редакторе агента — для этого метод ``isVisibleInAgentEditor()`` возвращает ``false``. Имя такого инструмента, уже записанное в белый список, продолжает работать.
 
 
 Маршрутизация в оркестраторе

@@ -45,7 +45,9 @@
       :width: 500
       :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Перейти в журнал и создать элемент журнала:
 
@@ -53,7 +55,9 @@
       :width: 600
       :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Перейти в журнал **«Журналы / Journals»**:
 
@@ -205,7 +209,9 @@
       :width: 700
       :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Автосгенерированную форму нельзя редактировать.
 
@@ -223,7 +229,9 @@
       :width: 700
       :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Действие **Редактировать JSON / Edit JSON** не делает виртуальный артефакт редактируемым: для сохранения собственной конфигурации сначала создайте копию с новым идентификатором.
 

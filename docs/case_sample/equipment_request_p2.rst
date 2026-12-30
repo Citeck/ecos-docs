@@ -75,7 +75,9 @@ DMN обрабатывает входящие данные процесса и �
    :width: 200
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/equipment_request_p2/07.png
    :width: 600

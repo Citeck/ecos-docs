@@ -46,7 +46,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Тип запуска:
 

@@ -132,7 +132,9 @@
      :width: 600
      :align: center 
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. note::
 
@@ -177,7 +179,9 @@ DaData
      :width: 700
      :align: center 
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/client_360/dadata_02.png
      :width: 500
@@ -212,7 +216,9 @@ DaData
      :width: 700
      :align: center 
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/client_360/kontur_focus_token_02.png
      :width: 500

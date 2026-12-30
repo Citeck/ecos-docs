@@ -136,13 +136,17 @@ Sequential и Parallel Multi Instance
    :width: 700
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/multi_instance/user_task_02.png
    :width: 700
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/multi_instance/user_task_03.png
    :width: 600

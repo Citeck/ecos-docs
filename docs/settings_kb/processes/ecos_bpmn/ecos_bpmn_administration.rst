@@ -43,7 +43,9 @@
    :width: 700
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. list-table::
       :widths: 5 10

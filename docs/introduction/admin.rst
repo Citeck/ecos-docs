@@ -14,7 +14,9 @@
        :width: 700
        :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/admin/admin_2.png
        :width: 700

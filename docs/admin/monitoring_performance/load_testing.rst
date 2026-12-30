@@ -219,7 +219,9 @@
          :width: 700
          :align: center
 
-      |
+      .. raw:: html
+
+         <div style="height: 1.5rem;"></div>
 
       .. image:: _static/load_testing/02_1.png
          :width: 700
@@ -257,7 +259,9 @@
          :width: 700
          :align: center
 
-      |
+      .. raw:: html
+
+         <div style="height: 1.5rem;"></div>
 
       .. image:: _static/load_testing/05.png
          :width: 700
@@ -451,7 +455,9 @@
          :width: 700
          :align: center
 
-      |
+      .. raw:: html
+
+         <div style="height: 1.5rem;"></div>
 
       .. image:: _static/load_testing/07_1.png
          :width: 700

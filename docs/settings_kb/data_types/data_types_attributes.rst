@@ -192,7 +192,9 @@ Association
       :width: 600
       :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/count_2.png
       :width: 400
@@ -441,7 +443,9 @@ log
       :width: 600
       :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/matrix_2.png
       :width: 300
@@ -459,7 +463,9 @@ log
       :width: 600
       :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/matrix_4.png
       :width: 300

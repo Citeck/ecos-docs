@@ -27,13 +27,17 @@
    :width: 700
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/equipment_request/type_new_1.png
    :width: 700
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Нажмите **+ — Создать новый тип**:
 
@@ -98,7 +102,9 @@
    :width: 700
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Нажмите **«Сохранить»**.
 
@@ -120,7 +126,9 @@
    :width: 700
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 На вкладке **«Атрибуты»** нажмите **«+ Добавить еще»** и заполните строку следующими данными:
 
@@ -147,7 +155,9 @@
    :width: 500
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Нажмите **«Выбрать»** и из списка типов данных выберите **«Тип оборудования»**:
 
@@ -173,7 +183,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Также добавьте атрибут **«Комментарий согласующего»** — позже он будет добавлен и на форму согласования:
 
@@ -211,7 +223,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 В поле **«Шаблон нумерации»** нажмите **«Выбрать»**, затем **«Создать — Создать новый шаблон»**:
 
@@ -219,7 +233,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Заполните открывшуюся форму:
 
@@ -252,7 +268,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 В поле **«Шаблон отображения имени»** укажите **Заявка_${_docNum}**:
 
@@ -278,7 +296,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Откроется форма с названием по умолчанию:
 
@@ -286,7 +306,9 @@
    :width: 500
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Переименуйте в **equipment-request** и нажмите **«Подтвердить»**:
 
@@ -294,7 +316,9 @@
    :width: 500
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 После сохранения создаётся новый журнал, и автосгенерированный журнал в типе данных заменяется на созданный.
 
@@ -304,7 +328,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Откроется журнал, в который можно внести изменения:
 
@@ -312,7 +338,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Добавьте в журнал следующие системные поля аналогично тому, как добавлялся **«Тип оборудования»**:
 
@@ -326,7 +354,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Нажмите **«Сохранить»**.
 
@@ -350,7 +380,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Откроется форма с названием по умолчанию:
 
@@ -358,7 +390,9 @@
    :width: 500
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Переименуйте в **equipment-request** и нажмите **«Подтвердить»**:
 
@@ -366,7 +400,9 @@
    :width: 500
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 После сохранения создаётся новая форма, и автосгенерированная форма в типе данных заменяется на созданную. Для её редактирования нажмите соответствующую кнопку:
 
@@ -374,7 +410,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Откроется форма, в которую можно внести изменения:
 
@@ -382,7 +420,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Для перехода к редактированию элементов нажмите **«Редактировать форму»**:
 
@@ -390,7 +430,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Внесите следующие изменения:
 
@@ -400,7 +442,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 **2. Обязательное поле.** Сделайте поле **«Название оборудования»** обязательным для заполнения. Перейдите к редактированию элемента:
 
@@ -408,7 +452,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Откроется форма редактирования свойств элемента с предпросмотром в правой части:
 
@@ -416,7 +462,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 На вкладке **«Базовые»** установите чекбокс **«Обязательное» (1)** и сохраните **(2)**.
 
@@ -426,7 +474,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Выберите значение по умолчанию:
 
@@ -434,13 +484,17 @@
    :width: 500
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/equipment_request_complicated/30.png
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Нажмите **«Сохранить»**.
 
@@ -450,7 +504,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 **5. Запрет ввода.** Поле **«Комментарий согласующего»** заполняется при согласовании — при создании заявки запретите ввод данных в него:
 
@@ -458,7 +514,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Нажмите **«Сохранить»**.
 
@@ -468,13 +526,17 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/equipment_request_complicated/33.png
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Нажмите **«Сохранить»**.
 
@@ -577,7 +639,9 @@
    :width: 800
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 Для проверки процесса создайте заявку и отправьте её на согласование — ей будет присвоен номер вида **Заявка_N**.
 
@@ -587,7 +651,9 @@
    :width: 600
    :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 — он сохранится в карточке заявки:
 

@@ -88,15 +88,17 @@
 
 Для режимов **KPI** и **Упрощенный** дополнительных настроек нет:
 
-            .. image:: ../_static/widgets/Process_statistics_04.png
-                 :width: 600
-                 :align: center
+.. image:: ../_static/widgets/Process_statistics_04.png
+      :width: 600
+      :align: center
 
-|
+.. raw:: html
 
-            .. image:: ../_static/widgets/Process_statistics_05.png
-                 :width: 600
-                 :align: center
+   <div style="height: 1.5rem;"></div>
+
+.. image:: ../_static/widgets/Process_statistics_05.png
+      :width: 600
+      :align: center
 
 Для **Расширенного** режима выбираются отображаемые по умолчанию элементы виджета:
 
@@ -108,6 +110,6 @@
 
 Фактическая доступность статистики также зависит от права **«Просмотр отчетности»**. Используется системный журнал элементов процесса; выбор другого журнала в этой форме не предусмотрен.
 
-            .. image:: ../_static/widgets/Process_statistics_06.png
-                 :width: 600
-                 :align: center
+.. image:: ../_static/widgets/Process_statistics_06.png
+      :width: 600
+      :align: center

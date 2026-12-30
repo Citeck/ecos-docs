@@ -190,7 +190,9 @@ Transformations микросервис
       :width: 400
       :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 .. image:: _static/transformation/trans_5.png
       :width: 600
@@ -451,7 +453,9 @@ Transformations микросервис
           :width: 800
           :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
     .. image:: _static/transformation/doc_param_2.png
           :width: 800
@@ -612,7 +616,9 @@ Transformations микросервис
       :width: 500
       :align: center
 
-|
+.. raw:: html
+
+   <div style="height: 1.5rem;"></div>
 
 В строках при заполнении ячеек используем имена переменных из объектов данного списка (также можем использовать и переменные из общей модели; если имена у переменной из объекта и из общей модели совпадут, то возьмется значение из объекта).
 
