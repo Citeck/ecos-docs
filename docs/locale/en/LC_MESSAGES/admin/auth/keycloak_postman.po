@@ -5,23 +5,22 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Citeck\n"
+"Project-Id-Version:  Citeck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-19 01:13+0300\n"
+"POT-Creation-Date: 2026-12-30 00:31+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: en <LL@li.org>\n"
 "Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.17.0\n"
 
 #: ../../admin/auth/keycloak_postman.rst:4
 msgid "Настройки аутентификации для работы с Records API из внешних систем"
-msgstr ""
-"Authentication Settings for Working with Records API from External Systems"
+msgstr "Authentication Settings for Working with Records API from External Systems"
 
 #: ../../admin/auth/keycloak_postman.rst:7
 msgid "Содержание"
@@ -29,246 +28,726 @@ msgstr "Contents"
 
 #: ../../admin/auth/keycloak_postman.rst:9
 msgid ""
-"В статье описана последовательность настроек Citeck для обеспечения "
-"корректной отправки http-запросов Records API. На примере Postman описана "
-"аутентификация в Citeck через OAuth 2.0 и отправка запросов."
-msgstr ""
-"This article describes the sequence of Citeck configurations to ensure "
-"correct sending of Records API HTTP requests. Using Postman as an example, "
-"it explains authentication in Citeck via OAuth 2.0 and sending requests."
+"В статье описана настройка доступа внешней системы к Records API Citeck "
+"через OAuth 2.0 с типом выдачи токена **Client Credentials**. Внешняя "
+"система получает токен доступа в Keycloak по **Client ID** и **Client "
+"Secret**, затем передаёт его в запросах к Citeck."
+msgstr "This article describes how to configure access to the Citeck Records API for an external system using OAuth 2.0 with the **Client Credentials** grant type. The external system obtains an access token from Keycloak using a **Client ID** and **Client Secret**, then includes it in requests to Citeck."
 
 #: ../../admin/auth/keycloak_postman.rst:13
-msgid "Получение и работа с Client ID и Client Secret в Keycloak"
-msgstr "Obtaining and Working with Client ID and Client Secret in Keycloak"
-
-#: ../../admin/auth/keycloak_postman.rst:15
 msgid ""
-"Для получения токена для отправки запросов необходимо выполнить следующую "
-"последовательность действий:"
-msgstr ""
-"To obtain a token for sending requests, the following sequence of actions "
-"must be performed:"
+"Инструкция ориентирована на **Keycloak 26**. Названия элементов "
+"интерфейса Postman могут отличаться в зависимости от версии."
+msgstr "These instructions apply to **Keycloak 26**. Postman interface labels may vary depending on the version."
 
-#: ../../admin/auth/keycloak_postman.rst:17
-msgid ""
-"В **keycloak** создать клиента, из которого будет взят **Client ID** и "
-"**Client Secret**, которые будут использованы для получения bearer-токена."
-msgstr ""
-"In **Keycloak**, create a client from which the **Client ID** and **Client "
-"Secret** will be taken, which will be used to obtain a bearer token."
+#: ../../admin/auth/keycloak_postman.rst:16
+msgid "Подготовка"
+msgstr "Preparation"
 
 #: ../../admin/auth/keycloak_postman.rst:18
+msgid "Для настройки необходимы:"
+msgstr "Configuration requires:"
+
+#: ../../admin/auth/keycloak_postman.rst:20
 msgid ""
-"Cоздать пользователя в Citeck по паттерну ``service-account-%имя созданного "
-"клиента%`` (знак % указывает, что переменная шаблонная. В самом имени "
-"указывать их не нужно)."
-msgstr ""
-"Create a user in Citeck using the pattern ``service-account-%created client "
-"name%`` (the % sign indicates a template variable. Do not include them in "
-"the actual name)."
+"доступ к административной консоли Keycloak и право создавать клиентов в "
+"реалме Citeck;"
+msgstr "access to the Keycloak administration console and permission to create clients in the Citeck realm;"
 
 #: ../../admin/auth/keycloak_postman.rst:21
+msgid ""
+"права администратора Citeck для создания пользователя и назначения ему "
+"разрешений;"
+msgstr "Citeck administrator permissions to create a user and assign permissions;"
+
+#: ../../admin/auth/keycloak_postman.rst:22
+msgid "адрес Citeck, адрес Keycloak и имя реалма, используемого Citeck;"
+msgstr "the Citeck URL, Keycloak URL, and name of the realm used by Citeck;"
+
+#: ../../admin/auth/keycloak_postman.rst:23
+msgid "Postman для получения токена и проверки запросов."
+msgstr "Postman to obtain a token and test requests."
+
+#: ../../admin/auth/keycloak_postman.rst:25
+msgid ""
+"В примере используется Client ID ``records-integration``. Замените его "
+"своим идентификатором и используйте одно значение во всех шагах."
+msgstr "The example uses the Client ID ``records-integration``. Replace it with your own identifier and use the same value throughout all steps."
+
+#: ../../admin/auth/keycloak_postman.rst:28
 msgid "Создание клиента в Keycloak"
 msgstr "Creating a Client in Keycloak"
 
-#: ../../admin/auth/keycloak_postman.rst:23
-msgid "Зайти в админскую консоль keycloak."
-msgstr "Log in to the Keycloak admin console."
-
-#: ../../admin/auth/keycloak_postman.rst:25
-#, python-format
-msgid "URL для доступа: ``%host%/ecos-idp/auth/admin/master/console/``"
-msgstr "Access URL: ``%host%/auth/admin/master/console/``"
-
-#: ../../admin/auth/keycloak_postman.rst:27
-msgid "Выбрать необходимый реалм."
-msgstr "Select the required realm."
-
-#: ../../admin/auth/keycloak_postman.rst:33
+#: ../../admin/auth/keycloak_postman.rst:30
 msgid ""
-"После перехода в реалм выбрать вкладку :guilabel:`clients`. Как видно на "
-"скриншоте, клиент service_qa уже создан. Пример создания будет на пункт "
-"ниже, но само конфигурирование будет показано на уже существующем "
-"service_qa."
-msgstr ""
-"After switching to the realm, select the :guilabel:`clients` tab. As seen in"
-" the screenshot, the service_qa client is already created. A creation "
-"example will be in the item below, but the configuration itself will be "
-"shown on the existing service_qa."
+"Откройте административную консоль Keycloak. Для установки с префиксом "
+"``/ecos-idp/auth`` пример адреса:"
+msgstr "Open the Keycloak administration console. For an installation with the ``/ecos-idp/auth`` prefix, an example URL is:"
 
-#: ../../admin/auth/keycloak_postman.rst:39
-msgid "Нажать кнопку :guilabel:`Create`"
-msgstr "Click the :guilabel:`Create` button"
-
-#: ../../admin/auth/keycloak_postman.rst:45
+#: ../../admin/auth/keycloak_postman.rst:36
 msgid ""
-"На появившемся окне заполнить только **Client ID**, сохранить его куда-"
-"нибудь и нажать :guilabel:`Save`"
-msgstr ""
-"In the appeared window, fill in only the **Client ID**, save it somewhere, "
-"and click :guilabel:`Save`"
+"Фактический адрес зависит от конфигурации установки. Выберите реалм, "
+"который используется Citeck."
+msgstr "The actual URL depends on the installation configuration. Select the realm used by Citeck."
+
+#: ../../admin/auth/keycloak_postman.rst:42
+msgid "Перейдите в :guilabel:`Clients` и нажмите :guilabel:`Create client`."
+msgstr "Go to :guilabel:`Clients` and click :guilabel:`Create client`."
+
+#: ../../admin/auth/keycloak_postman.rst:48
+msgid "На шаге :guilabel:`General settings` укажите:"
+msgstr "In the :guilabel:`General settings` step, specify:"
+
+#: ../../admin/auth/keycloak_postman.rst:50
+msgid "**Client type** — ``OpenID Connect``;"
+msgstr "**Client type** — ``OpenID Connect``;"
 
 #: ../../admin/auth/keycloak_postman.rst:51
-msgid ""
-"Откроется окно редактирования клиента. Для примера был создан клиент с "
-"**Client ID test**"
-msgstr ""
-"The client editing window will open. For example, a client with **Client ID "
-"test** was created"
+msgid "**Client ID** — ``records-integration``."
+msgstr "**Client ID** — ``records-integration``."
 
-#: ../../admin/auth/keycloak_postman.rst:57
-msgid "Заполнить вкладку :guilabel:`Settings` клиента согласно скриншоту ниже"
-msgstr ""
-"Fill in the client's :guilabel:`Settings` tab according to the screenshot "
-"below"
+#: ../../admin/auth/keycloak_postman.rst:53
+msgid "Нажмите :guilabel:`Next`."
+msgstr "Click :guilabel:`Next`."
 
 #: ../../admin/auth/keycloak_postman.rst:59
-msgid "**Access Type**: confidential"
-msgstr "**Access Type**: confidential"
-
-#: ../../admin/auth/keycloak_postman.rst:60
-msgid "**Service Account Enabled**: true"
-msgstr "**Service Account Enabled**: true"
+msgid "На шаге :guilabel:`Capability config` включите:"
+msgstr "In the :guilabel:`Capability config` step, enable:"
 
 #: ../../admin/auth/keycloak_postman.rst:61
+msgid "**Client authentication**;"
+msgstr "**Client authentication**;"
+
+#: ../../admin/auth/keycloak_postman.rst:62
+msgid "**Service accounts roles**."
+msgstr "**Service accounts roles**."
+
+#: ../../admin/auth/keycloak_postman.rst:64
 msgid ""
-"**Valid Redirect URLs**: Указывать URL'ы, которые нужны для использования. "
-"Для тестов можно просто указать * (На продуктивных средах так делать крайне "
-"не рекомендуется!)"
-msgstr ""
-"**Valid Redirect URLs**: Specify the URLs needed for use. For testing, you "
-"can simply specify * (On production environments, this is highly "
-"discouraged!)"
+"Для клиента, предназначенного только для Client Credentials, отключите "
+"**Standard flow**, **Direct access grants**, **Implicit flow** и "
+"остальные ненужные потоки. Завершите создание клиента кнопкой "
+":guilabel:`Save`; если мастер предлагает дополнительные шаги, перейдите к"
+" ним через :guilabel:`Next`."
+msgstr "For a client intended solely for Client Credentials, disable **Standard flow**, **Direct access grants**, **Implicit flow**, and any other unnecessary flows. Complete client creation by clicking :guilabel:`Save`; if the wizard offers additional steps, proceed using :guilabel:`Next`."
 
-#: ../../admin/auth/keycloak_postman.rst:63
-msgid "В самом низу страницы нажать :guilabel:`Save`."
-msgstr "At the very bottom of the page, click :guilabel:`Save`."
-
-#: ../../admin/auth/keycloak_postman.rst:69
+#: ../../admin/auth/keycloak_postman.rst:66
 msgid ""
-"8.      Открыть вкладку :guilabel:`Credentials`, найти поле **Secret**. Это "
-"и есть **Client Secret**. Сохранить его себе туда же, где был сохранен "
-"Client ID в п.5. В случае компроментирования, или любой другой "
-"необходимости, его можно перегенерировать, используя кнопку "
-":guilabel:`Regenerate Secret`."
-msgstr ""
-"Open the :guilabel:`Credentials` tab, find the **Secret** field. This is the"
-" **Client Secret**. Save it in the same place where the Client ID was saved "
-"in step 5. In case of compromise or any other need, it can be regenerated "
-"using the :guilabel:`Regenerate Secret` button."
+"Для Client Credentials браузерное перенаправление не используется, "
+"поэтому заполнять **Valid redirect URIs** и **Web origins** для этого "
+"сценария не требуется."
+msgstr "Client Credentials does not use browser redirection, so **Valid redirect URIs** and **Web origins** do not need to be configured for this scenario."
 
-#: ../../admin/auth/keycloak_postman.rst:77
-msgid "Cоздание пользователя в Citeck"
-msgstr "Creating a User in Citeck"
-
-#: ../../admin/auth/keycloak_postman.rst:79
+#: ../../admin/auth/keycloak_postman.rst:80
 msgid ""
-"Перейти в соответствующий реалм Citeck. В рабочем пространстве **«Раздел "
-"администратора»** открыть пункт меню **Пользователи**, для добавления нового"
-" пользователя нажать кнопку :guilabel:`+`:"
-msgstr ""
-"Go to the corresponding Citeck realm. In the **Administrator Section** "
-"workspace, open the **Users** menu item, to add a new user, click the "
-":guilabel:`+` button:"
+"Откройте вкладку :guilabel:`Credentials` созданного клиента. Убедитесь, "
+"что выбран способ аутентификации **Client Id and Secret**, и скопируйте "
+"**Client secret** для настройки Postman."
+msgstr "Open the created client's :guilabel:`Credentials` tab. Make sure **Client Id and Secret** is selected as the authentication method, and copy the **Client secret** to configure Postman."
 
-#: ../../admin/auth/keycloak_postman.rst:85
-msgid "Заполнить форму."
-msgstr "Fill out the form."
-
-#: ../../admin/auth/keycloak_postman.rst:87
+#: ../../admin/auth/keycloak_postman.rst:82
 msgid ""
-"Заполнить поле **Системное Имя** по паттерну ``service-account-%имя "
-"созданного клиента%``. Остальные поля можно не заполнять, так как "
-"пользователь сервисный и заходить под ним никто не будет."
-msgstr ""
-"Fill in the **System Name** field using the pattern ``service-"
-"account-%created client name%``. Other fields can be left blank, as the user"
-" is a service account and no one will log in under it."
+"Храните секрет в защищённом месте. При замене секрета обновите его во "
+"всех внешних системах, которые используют этого клиента."
+msgstr "Store the secret securely. If you replace it, update it in all external systems that use this client."
+
+#: ../../admin/auth/keycloak_postman.rst:90
+msgid ""
+"В старой консоли Keycloak настройке **Client authentication** "
+"соответствует **Access Type: confidential**, а настройке **Service "
+"accounts roles** — **Service Accounts Enabled**."
+msgstr "In the legacy Keycloak console, **Client authentication** corresponds to **Access Type: confidential**, and **Service accounts roles** corresponds to **Service Accounts Enabled**."
 
 #: ../../admin/auth/keycloak_postman.rst:93
-msgid "Теперь можно совершать запросы к системе через gateway."
-msgstr "Now you can make requests to the system through the gateway."
+msgid "Создание сервисного пользователя в Citeck"
+msgstr "Creating a service user in Citeck"
+
+#: ../../admin/auth/keycloak_postman.rst:95
+msgid ""
+"Keycloak создаёт для клиента сервисный аккаунт. Для настройки доступа к "
+"данным в Citeck создайте соответствующего пользователя."
+msgstr "Keycloak creates a service account for the client. To configure data access in Citeck, create the corresponding user."
 
 #: ../../admin/auth/keycloak_postman.rst:97
-msgid "Отправка запросов в Citeck"
-msgstr "Sending Requests to Citeck"
-
-#: ../../admin/auth/keycloak_postman.rst:99
-msgid "При работе с системой Citeck используется авторизация OAuth 2.0."
-msgstr "When working with the Citeck system, OAuth 2.0 authorization is used."
-
-#: ../../admin/auth/keycloak_postman.rst:101
 msgid ""
-"Для отправки запросов ее также нужно настроить в Postman, SoapUI или другом "
-"инструменте тестирования, который вы используете."
-msgstr ""
-"To send requests, it also needs to be configured in Postman, SoapUI, or "
-"another testing tool you use."
+"Откройте Citeck, подключённый к выбранному реалму Keycloak. В рабочем "
+"пространстве **«Раздел администратора»** перейдите в **«Пользователи»** и"
+" откройте форму создания пользователя."
+msgstr "Open the Citeck instance connected to the selected Keycloak realm. In the **Administration section** workspace, go to **Users** and open the user creation form."
 
 #: ../../admin/auth/keycloak_postman.rst:103
-msgid "Рассмотрим настройку на примере Postman."
-msgstr "Let's consider the configuration using Postman as an example."
+msgid "В поле **«Системное имя»** укажите:"
+msgstr "In the **System name** field, enter:"
 
-#: ../../admin/auth/keycloak_postman.rst:105
-msgid "Перейти на вкладку авторизации и выбрать тип **OAuth 2.0**."
-msgstr "Go to the authorization tab and select the **OAuth 2.0** type."
-
-#: ../../admin/auth/keycloak_postman.rst:111
-msgid "В разделе :guilabel:`Current Token` указать префикс **Bearer**."
-msgstr ""
-"In the :guilabel:`Current Token` section, specify the **Bearer** prefix."
-
-#: ../../admin/auth/keycloak_postman.rst:117
+#: ../../admin/auth/keycloak_postman.rst:109
 msgid ""
-"Далее в разделе :guilabel:`Configure New Token` указать тип выдачи прав "
-"**Client Credentials**. В поле **Access Token URL** указать **URL**, откуда "
-"запрашивать токен авторизации, вида **https://<URL сервера>/ecos-"
-"idp/auth/...**"
-msgstr ""
-"Next, in the :guilabel:`Configure New Token` section, specify the grant type"
-" **Client Credentials**. In the **Access Token URL** field, specify the "
-"**URL** from where to request the authorization token, of the form "
-"**https://<server URL>/ecos-idp/auth/...**"
+"Имя формируется по шаблону ``service-account-<client-id>``. Используйте "
+"именно **Client ID**, а не отображаемое имя клиента в Keycloak. Заполните"
+" остальные обязательные поля формы и сохраните пользователя."
+msgstr "The name follows the pattern ``service-account-<client-id>``. Use the **Client ID**, rather than the client's display name in Keycloak. Fill in the remaining required fields and save the user."
 
-#: ../../admin/auth/keycloak_postman.rst:123
+#: ../../admin/auth/keycloak_postman.rst:115
 msgid ""
-"Указать **Client ID** и **Client Secret**. Задать имя токена, имя может быть"
-" любым."
-msgstr ""
-"Specify the **Client ID** and **Client Secret**. Set a token name; the name "
-"can be anything."
+"Назначьте пользователю группы и разрешения, необходимые для чтения или "
+"изменения нужных записей через Records API. Набор разрешений зависит от "
+"выполняемых операций и настроек доступа к данным."
+msgstr "Assign the user the groups and permissions required to read or modify the relevant records through the Records API. The required permissions depend on the operations and data access settings."
 
-#: ../../admin/auth/keycloak_postman.rst:129
+#: ../../admin/auth/keycloak_postman.rst:119
 msgid ""
-"5.      В настройке **Client Authentication** установить значение **Send as "
-"Basic Auth header** для отправки токена в заголовке. Попробовать получить "
-"токен и указать и использовать его в запросе, в результате значение токена "
-"подставится в раздел :guilabel:`Current Token`."
-msgstr ""
-"In the **Client Authentication** setting, set the value to **Send as Basic "
-"Auth header** to send the token in the header. Try to get the token and "
-"specify and use it in the request; as a result, the token value will be "
-"inserted into the :guilabel:`Current Token` section."
+"Если включена :ref:`синхронизация пользователей Citeck с Keycloak "
+"<keycloak_ecos_integration>`, сохранение пользователя может вызвать "
+"обновление соответствующего аккаунта в Keycloak. После настройки "
+"проверьте получение токена и выполнение запроса с правами сервисного "
+"пользователя."
+msgstr "If :ref:`Citeck user synchronization with Keycloak <keycloak_ecos_integration>` is enabled, saving the user may update the corresponding Keycloak account. After configuration, verify that a token can be obtained and a request can be executed with the service user's permissions."
 
-#: ../../admin/auth/keycloak_postman.rst:144
-msgid ""
-"Если тело запроса заполнено, то можно выполнять основной запрос на стенд. "
-"Срок действия токена можно посмотреть при его получении."
-msgstr ""
-"If the request body is filled, you can execute the main request to the "
-"stand. The token expiration time can be viewed when it is obtained."
+#: ../../admin/auth/keycloak_postman.rst:122
+msgid "Получение адреса выдачи токена"
+msgstr "Obtaining the token endpoint URL"
 
-#: ../../admin/auth/keycloak_postman.rst:150
+#: ../../admin/auth/keycloak_postman.rst:124
 msgid ""
-"В дальнейшей работе по истечении срока действия токена его нужно обновить, "
-"повторно нажав **Get New Access Token → Use Token**."
-msgstr ""
-"In further work, after the token expires, it needs to be updated by clicking"
-" **Get New Access Token → Use Token** again."
+"Адрес выдачи токена зависит от внешнего адреса Keycloak и имени реалма. "
+"Чтобы определить его, откройте discovery-документ нужного реалма. Для "
+"установки с префиксом ``/ecos-idp/auth``:"
+msgstr "The token endpoint URL depends on the external Keycloak URL and realm name. To find it, open the discovery document for the required realm. For an installation with the ``/ecos-idp/auth`` prefix:"
+
+#: ../../admin/auth/keycloak_postman.rst:130
+msgid ""
+"Замените ``<host>`` адресом сервера, а ``<realm>`` — именем реалма "
+"Citeck. Из JSON-ответа скопируйте значение ``token_endpoint``. Для "
+"указанного примера оно имеет вид:"
+msgstr "Replace ``<host>`` with the server address and ``<realm>`` with the Citeck realm name. Copy the ``token_endpoint`` value from the JSON response. For this example, it looks as follows:"
+
+#: ../../admin/auth/keycloak_postman.rst:136
+msgid ""
+"Используйте фактическое значение из discovery-документа. Если Keycloak "
+"доступен по другому адресу или префиксу, путь будет отличаться."
+msgstr "Use the actual value from the discovery document. If Keycloak uses a different address or prefix, the path will differ."
+
+#: ../../admin/auth/keycloak_postman.rst:139
+msgid "Настройка Postman"
+msgstr "Configuring Postman"
+
+#: ../../admin/auth/keycloak_postman.rst:141
+msgid ""
+"Создайте запрос в Postman. На вкладке :guilabel:`Authorization` выберите "
+"тип **OAuth 2.0**."
+msgstr "Create a request in Postman. On the :guilabel:`Authorization` tab, select **OAuth 2.0**."
+
+#: ../../admin/auth/keycloak_postman.rst:143
+msgid ""
+"Выберите добавление токена в заголовки запроса (**Request Headers**) и "
+"укажите **Header Prefix** — ``Bearer``."
+msgstr "Choose to add the token to **Request Headers** and set **Header Prefix** to ``Bearer``."
+
+#: ../../admin/auth/keycloak_postman.rst:145
+msgid "В разделе :guilabel:`Configure New Token` заполните настройки:"
+msgstr "In :guilabel:`Configure New Token`, fill in the settings:"
+
+#: ../../admin/auth/keycloak_postman.rst:152
+msgid "Поле"
+msgstr "Field"
 
 #: ../../admin/auth/keycloak_postman.rst:153
+msgid "Значение"
+msgstr "Value"
+
+#: ../../admin/auth/keycloak_postman.rst:154
+msgid "**Token Name**"
+msgstr "**Token Name**"
+
+#: ../../admin/auth/keycloak_postman.rst:155
+msgid "Произвольное имя, например ``Citeck Records API``."
+msgstr "Any name, such as ``Citeck Records API``."
+
+#: ../../admin/auth/keycloak_postman.rst:156
+msgid "**Grant Type**"
+msgstr "**Grant Type**"
+
+#: ../../admin/auth/keycloak_postman.rst:157
+msgid "``Client Credentials``."
+msgstr "``Client Credentials``."
+
+#: ../../admin/auth/keycloak_postman.rst:158
+msgid "**Access Token URL**"
+msgstr "**Access Token URL**"
+
+#: ../../admin/auth/keycloak_postman.rst:159
+msgid "Значение ``token_endpoint`` из discovery-документа."
+msgstr "The ``token_endpoint`` value from the discovery document."
+
+#: ../../admin/auth/keycloak_postman.rst:160
+msgid "**Client ID**"
+msgstr "**Client ID**"
+
+#: ../../admin/auth/keycloak_postman.rst:161
+msgid "``records-integration``."
+msgstr "``records-integration``."
+
+#: ../../admin/auth/keycloak_postman.rst:162
+msgid "**Client Secret**"
+msgstr "**Client Secret**"
+
+#: ../../admin/auth/keycloak_postman.rst:163
+msgid "Секрет со вкладки **Credentials** клиента Keycloak."
+msgstr "The secret from the Keycloak client's **Credentials** tab."
+
+#: ../../admin/auth/keycloak_postman.rst:164
+msgid "**Client Authentication**"
+msgstr "**Client Authentication**"
+
+#: ../../admin/auth/keycloak_postman.rst:165
+msgid "``Send as Basic Auth header``."
+msgstr "``Send as Basic Auth header``."
+
+#: ../../admin/auth/keycloak_postman.rst:171
 msgid ""
-"См. :ref:`Примеры использования Records API для внешних "
-"систем<API_examples>`"
-msgstr ""
-"See :ref:`Examples of Using Records API for External Systems<API_examples>`"
+"При выборе **Send as Basic Auth header** Postman передаёт Client ID и "
+"Client Secret в заголовке Basic Auth при обращении к Keycloak за токеном."
+" Полученный токен доступа используется отдельно — в запросах к Records "
+"API с префиксом ``Bearer``."
+msgstr "When **Send as Basic Auth header** is selected, Postman sends the Client ID and Client Secret in the Basic Auth header when requesting a token from Keycloak. The resulting access token is used separately in Records API requests with the ``Bearer`` prefix."
+
+#: ../../admin/auth/keycloak_postman.rst:173
+msgid ""
+"Нажмите :guilabel:`Get New Access Token`. После успешного получения "
+"токена нажмите :guilabel:`Use Token`."
+msgstr "Click :guilabel:`Get New Access Token`. Once the token has been obtained, click :guilabel:`Use Token`."
+
+#: ../../admin/auth/keycloak_postman.rst:188
+msgid "Отправка запроса к Records API"
+msgstr "Sending a request to the Records API"
+
+#: ../../admin/auth/keycloak_postman.rst:190
+msgid ""
+"Укажите метод **POST** и адрес нужной операции. Например, для поиска или "
+"чтения атрибутов записей:"
+msgstr "Select the **POST** method and the URL of the required operation. For example, to search for records or read their attributes:"
+
+#: ../../admin/auth/keycloak_postman.rst:196
+msgid ""
+"На вкладке :guilabel:`Body` выберите **raw** и формат **JSON**. Заполните"
+" тело по подходящему :ref:`примеру использования Records API "
+"<API_examples>`."
+msgstr "On the :guilabel:`Body` tab, select **raw** and **JSON**. Fill in the body using a suitable :ref:`Records API example <API_examples>`."
+
+#: ../../admin/auth/keycloak_postman.rst:198
+msgid ""
+"Убедитесь, что в настройках авторизации выбран полученный токен. Postman "
+"должен передать следующие заголовки:"
+msgstr "Make sure the obtained token is selected in the authorization settings. Postman should send the following headers:"
+
+#: ../../admin/auth/keycloak_postman.rst:205
+msgid ""
+"Нажмите :guilabel:`Send` и проверьте ответ. Убедитесь, что сервисному "
+"пользователю доступны ожидаемые данные и операции."
+msgstr "Click :guilabel:`Send` and check the response. Verify that the service user can access the expected data and operations."
+
+#: ../../admin/auth/keycloak_postman.rst:212
+msgid "Получение нового токена"
+msgstr "Obtaining a new token"
+
+#: ../../admin/auth/keycloak_postman.rst:214
+msgid ""
+"Токен доступа имеет ограниченный срок действия. После его истечения "
+"повторно нажмите **Get New Access Token → Use Token**."
+msgstr "Access tokens have a limited lifetime. Once the token expires, click **Get New Access Token → Use Token** again."
+
+#: ../../admin/auth/keycloak_postman.rst:216
+msgid ""
+"Для Client Credentials Keycloak по умолчанию не возвращает refresh token."
+" Внешняя система получает новый access token повторным запросом с Client "
+"ID и Client Secret."
+msgstr "For Client Credentials, Keycloak does not return a refresh token by default. The external system obtains a new access token by repeating the request with its Client ID and Client Secret."
+
+#: ../../admin/auth/keycloak_postman.rst:219
+msgid "Дополнительная информация"
+msgstr "Additional information"
+
+#: ../../admin/auth/keycloak_postman.rst:221
+msgid ""
+":ref:`Примеры использования Records API для внешних систем "
+"<API_examples>`."
+msgstr ":ref:`Records API examples for external systems <API_examples>`."
+
+#: ../../admin/auth/keycloak_postman.rst:222
+msgid ":ref:`Аутентификация в Citeck <authentication>`."
+msgstr ":ref:`Authentication in Citeck <authentication>`."
+
+#: ../../admin/auth/keycloak_postman.rst:223
+msgid ""
+"`Сервисные аккаунты Keycloak "
+"<https://www.keycloak.org/docs/latest/server_admin/index.html#_service_accounts>`_."
+msgstr "`Keycloak service accounts <https://www.keycloak.org/docs/latest/server_admin/index.html#_service_accounts>`_."
+
+#: ../../admin/auth/keycloak_postman.rst:224
+msgid ""
+"`Настройка OAuth 2.0 в Postman "
+"<https://learning.postman.com/latest-v-12/docs/use/send-"
+"requests/authorization/oauth-20>`_."
+msgstr "`Configuring OAuth 2.0 in Postman <https://learning.postman.com/latest-v-12/docs/use/send-requests/authorization/oauth-20>`_."
+
+#: ../../admin/auth/keycloak_postman.rst:227
+msgid "Пример проверочного запроса"
+msgstr "Example verification request"
+
+#: ../../admin/auth/keycloak_postman.rst:229
+msgid ""
+"После получения токена можно проверить чтение сервисного пользователя, "
+"созданного в Citeck. Пользователь должен существовать, а сервисному "
+"аккаунту должны быть доступны его данные."
+msgstr "After obtaining a token, you can test reading the service user created in Citeck. The user must exist, and the service account must have access to its data."
+
+#: ../../admin/auth/keycloak_postman.rst:231
+msgid "В Postman укажите метод **POST** и адрес Citeck:"
+msgstr "In Postman, select the **POST** method and the Citeck URL:"
+
+#: ../../admin/auth/keycloak_postman.rst:237
+msgid ""
+"Для локальной установки, доступной по ``http://localhost``, адрес запроса"
+" будет ``http://localhost/gateway/api/records/query``."
+msgstr "For a local installation available at ``http://localhost``, the request URL is ``http://localhost/gateway/api/records/query``."
+
+#: ../../admin/auth/keycloak_postman.rst:239
+msgid ""
+"На вкладке :guilabel:`Authorization` выберите полученный токен. На "
+"вкладке :guilabel:`Body` выберите **raw → JSON** и вставьте:"
+msgstr "On the :guilabel:`Authorization` tab, select the obtained token. On the :guilabel:`Body` tab, select **raw → JSON** and paste:"
+
+#: ../../admin/auth/keycloak_postman.rst:252
+msgid ""
+"Если используется другой Client ID, замените ``service-account-records-"
+"integration`` системным именем соответствующего пользователя Citeck."
+msgstr "If you use a different Client ID, replace ``service-account-records-integration`` with the corresponding Citeck user's system name."
+
+#: ../../admin/auth/keycloak_postman.rst:254
+msgid ""
+"Нажмите :guilabel:`Send`. При успешном чтении ответ содержит запись с "
+"указанным ``id`` и атрибут ``name`` с её отображаемым именем. Проверьте "
+"статус **200 OK**, возвращённые данные и отсутствие сообщений об ошибках."
+" Одного статуса **200 OK** недостаточно для проверки результата операции."
+msgstr "Click :guilabel:`Send`. If the read succeeds, the response contains a record with the specified ``id`` and a ``name`` attribute with its display name. Check the **200 OK** status, returned data, and absence of error messages. The **200 OK** status alone is insufficient to verify the operation's result."
+
+#: ../../admin/auth/keycloak_postman.rst:257
+msgid "Ошибка получения административного токена Keycloak"
+msgstr "Error obtaining a Keycloak administrative token"
+
+#: ../../admin/auth/keycloak_postman.rst:259
+msgid ""
+"При создании пользователя в Citeck с включённой синхронизацией с Keycloak"
+" может появиться ошибка:"
+msgstr "When creating a user in Citeck with Keycloak synchronization enabled, the following error may appear:"
+
+#: ../../admin/auth/keycloak_postman.rst:265
+msgid ""
+"Она означает, что Citeck не удалось аутентифицироваться для получения "
+"административного токена Keycloak. Проверьте настройки :ref:`интеграции с"
+" Keycloak <keycloak_ecos_integration>` в микросервисе **ecos-model**. В "
+"конфигурации запуска они могут задаваться переменными окружения:"
+msgstr "This means Citeck could not authenticate to obtain a Keycloak administrative token. Check the :ref:`Keycloak integration <keycloak_ecos_integration>` settings in the **ecos-model** microservice. In the startup configuration, these can be set using environment variables:"
+
+#: ../../admin/auth/keycloak_postman.rst:274
+msgid ""
+"Значения приведены как шаблон. Адрес должен быть доступен из **ecos-"
+"model** и соответствовать внутреннему адресу и префиксу Keycloak в вашей "
+"установке."
+msgstr "The values are placeholders. The URL must be accessible from **ecos-model** and match the internal Keycloak address and prefix in your installation."
+
+#: ../../admin/auth/keycloak_postman.rst:276
+msgid "Для устранения ошибки:"
+msgstr "To resolve the error:"
+
+#: ../../admin/auth/keycloak_postman.rst:278
+msgid ""
+"Проверьте вход в Keycloak с логином и паролем, указанными в настройках "
+"интеграции, в реалме, используемом для административной аутентификации. "
+"Открытая ранее сессия браузера не подтверждает актуальность пароля в "
+"конфигурации."
+msgstr "Check that you can log in to Keycloak using the username and password from the integration settings in the realm used for administrative authentication. An existing browser session does not confirm that the password in the configuration is current."
+
+#: ../../admin/auth/keycloak_postman.rst:279
+msgid ""
+"Проверьте фактические настройки запущенного **ecos-model**: значения "
+"могут переопределяться переменными окружения и дополнительными файлами "
+"конфигурации."
+msgstr "Check the effective settings of the running **ecos-model** instance: environment variables and additional configuration files may override values."
+
+#: ../../admin/auth/keycloak_postman.rst:280
+msgid ""
+"Проверьте адрес Keycloak. Если он работает с префиксом ``/ecos-"
+"idp/auth``, этот префикс должен присутствовать во внутреннем URL "
+"интеграции. Если префикс добавляет только внешний прокси, внутренний "
+"адрес может отличаться. В контейнере ``localhost`` указывает на сам "
+"контейнер."
+msgstr "Check the Keycloak URL. If it uses the ``/ecos-idp/auth`` prefix, this prefix must be included in the internal integration URL. If only the external proxy adds the prefix, the internal URL may differ. Inside a container, ``localhost`` refers to that container itself."
+
+#: ../../admin/auth/keycloak_postman.rst:281
+msgid ""
+"Исправьте учётные данные или адрес и примените конфигурацию. При "
+"изменении переменных окружения контейнера пересоздайте контейнер **ecos-"
+"model**, затем повторите создание пользователя."
+msgstr "Correct the credentials or URL and apply the configuration. If you change container environment variables, recreate the **ecos-model** container, then try creating the user again."
+
+#: ../../admin/auth/keycloak_postman.rst:283
+msgid ""
+"Административные учётные данные этой интеграции используются для "
+"синхронизации пользователей. Настройки **Client ID** и **Client Secret** "
+"клиента ``records-integration`` используются отдельно — для получения "
+"токена внешней системой в Postman."
+msgstr "The administrative credentials of this integration are used to synchronize users. The **Client ID** and **Client Secret** of the ``records-integration`` client are used separately to obtain a token for the external system in Postman."
+
+#~ msgid ""
+#~ "В статье описана последовательность настроек"
+#~ " Citeck для обеспечения корректной отправки"
+#~ " http-запросов Records API. На примере "
+#~ "Postman описана аутентификация в Citeck "
+#~ "через OAuth 2.0 и отправка запросов."
+#~ msgstr ""
+#~ "This article describes the sequence of"
+#~ " Citeck configurations to ensure correct"
+#~ " sending of Records API HTTP "
+#~ "requests. Using Postman as an example,"
+#~ " it explains authentication in Citeck "
+#~ "via OAuth 2.0 and sending requests."
+
+#~ msgid "Получение и работа с Client ID и Client Secret в Keycloak"
+#~ msgstr "Obtaining and Working with Client ID and Client Secret in Keycloak"
+
+#~ msgid ""
+#~ "Для получения токена для отправки "
+#~ "запросов необходимо выполнить следующую "
+#~ "последовательность действий:"
+#~ msgstr ""
+#~ "To obtain a token for sending "
+#~ "requests, the following sequence of "
+#~ "actions must be performed:"
+
+#~ msgid ""
+#~ "В **keycloak** создать клиента, из "
+#~ "которого будет взят **Client ID** и "
+#~ "**Client Secret**, которые будут использованы"
+#~ " для получения bearer-токена."
+#~ msgstr ""
+#~ "In **Keycloak**, create a client from"
+#~ " which the **Client ID** and **Client"
+#~ " Secret** will be taken, which will"
+#~ " be used to obtain a bearer "
+#~ "token."
+
+#~ msgid ""
+#~ "Cоздать пользователя в Citeck по "
+#~ "паттерну ``service-account-%имя созданного "
+#~ "клиента%`` (знак % указывает, что "
+#~ "переменная шаблонная. В самом имени "
+#~ "указывать их не нужно)."
+#~ msgstr ""
+#~ "Create a user in Citeck using the"
+#~ " pattern ``service-account-%created client "
+#~ "name%`` (the % sign indicates a "
+#~ "template variable. Do not include them"
+#~ " in the actual name)."
+
+#~ msgid "Зайти в админскую консоль keycloak."
+#~ msgstr "Log in to the Keycloak admin console."
+
+#~ msgid "URL для доступа: ``%host%/ecos-idp/auth/admin/master/console/``"
+#~ msgstr "Access URL: ``%host%/auth/admin/master/console/``"
+
+#~ msgid "Выбрать необходимый реалм."
+#~ msgstr "Select the required realm."
+
+#~ msgid ""
+#~ "После перехода в реалм выбрать вкладку"
+#~ " :guilabel:`clients`. Как видно на "
+#~ "скриншоте, клиент service_qa уже создан. "
+#~ "Пример создания будет на пункт ниже, "
+#~ "но само конфигурирование будет показано "
+#~ "на уже существующем service_qa."
+#~ msgstr ""
+#~ "After switching to the realm, select "
+#~ "the :guilabel:`clients` tab. As seen in"
+#~ " the screenshot, the service_qa client "
+#~ "is already created. A creation example"
+#~ " will be in the item below, but"
+#~ " the configuration itself will be "
+#~ "shown on the existing service_qa."
+
+#~ msgid ""
+#~ "На появившемся окне заполнить только "
+#~ "**Client ID**, сохранить его куда-нибудь "
+#~ "и нажать :guilabel:`Save`"
+#~ msgstr ""
+#~ "In the appeared window, fill in "
+#~ "only the **Client ID**, save it "
+#~ "somewhere, and click :guilabel:`Save`"
+
+#~ msgid ""
+#~ "Откроется окно редактирования клиента. Для "
+#~ "примера был создан клиент с **Client "
+#~ "ID test**"
+#~ msgstr ""
+#~ "The client editing window will open. "
+#~ "For example, a client with **Client "
+#~ "ID test** was created"
+
+#~ msgid "Заполнить вкладку :guilabel:`Settings` клиента согласно скриншоту ниже"
+#~ msgstr ""
+#~ "Fill in the client's :guilabel:`Settings` "
+#~ "tab according to the screenshot below"
+
+#~ msgid "**Access Type**: confidential"
+#~ msgstr "**Access Type**: confidential"
+
+#~ msgid ""
+#~ "**Valid Redirect URLs**: Указывать URL'ы, "
+#~ "которые нужны для использования. Для "
+#~ "тестов можно просто указать * (На "
+#~ "продуктивных средах так делать крайне не"
+#~ " рекомендуется!)"
+#~ msgstr ""
+#~ "**Valid Redirect URLs**: Specify the "
+#~ "URLs needed for use. For testing, "
+#~ "you can simply specify * (On "
+#~ "production environments, this is highly "
+#~ "discouraged!)"
+
+#~ msgid "В самом низу страницы нажать :guilabel:`Save`."
+#~ msgstr "At the very bottom of the page, click :guilabel:`Save`."
+
+#~ msgid ""
+#~ "8.      Открыть вкладку :guilabel:`Credentials`, "
+#~ "найти поле **Secret**. Это и есть "
+#~ "**Client Secret**. Сохранить его себе "
+#~ "туда же, где был сохранен Client "
+#~ "ID в п.5. В случае компроментирования,"
+#~ " или любой другой необходимости, его "
+#~ "можно перегенерировать, используя кнопку "
+#~ ":guilabel:`Regenerate Secret`."
+#~ msgstr ""
+#~ "Open the :guilabel:`Credentials` tab, find "
+#~ "the **Secret** field. This is the "
+#~ "**Client Secret**. Save it in the "
+#~ "same place where the Client ID was"
+#~ " saved in step 5. In case of"
+#~ " compromise or any other need, it "
+#~ "can be regenerated using the "
+#~ ":guilabel:`Regenerate Secret` button."
+
+#~ msgid ""
+#~ "Перейти в соответствующий реалм Citeck. "
+#~ "В рабочем пространстве **«Раздел "
+#~ "администратора»** открыть пункт меню "
+#~ "**Пользователи**, для добавления нового "
+#~ "пользователя нажать кнопку :guilabel:`+`:"
+#~ msgstr ""
+#~ "Go to the corresponding Citeck realm."
+#~ " In the **Administrator Section** "
+#~ "workspace, open the **Users** menu item,"
+#~ " to add a new user, click the"
+#~ " :guilabel:`+` button:"
+
+#~ msgid "Заполнить форму."
+#~ msgstr "Fill out the form."
+
+#~ msgid ""
+#~ "Заполнить поле **Системное Имя** по "
+#~ "паттерну ``service-account-%имя созданного "
+#~ "клиента%``. Остальные поля можно не "
+#~ "заполнять, так как пользователь сервисный "
+#~ "и заходить под ним никто не будет."
+#~ msgstr ""
+#~ "Fill in the **System Name** field "
+#~ "using the pattern ``service-account-%created"
+#~ " client name%``. Other fields can be"
+#~ " left blank, as the user is a"
+#~ " service account and no one will "
+#~ "log in under it."
+
+#~ msgid "Теперь можно совершать запросы к системе через gateway."
+#~ msgstr "Now you can make requests to the system through the gateway."
+
+#~ msgid "При работе с системой Citeck используется авторизация OAuth 2.0."
+#~ msgstr "When working with the Citeck system, OAuth 2.0 authorization is used."
+
+#~ msgid ""
+#~ "Для отправки запросов ее также нужно "
+#~ "настроить в Postman, SoapUI или другом"
+#~ " инструменте тестирования, который вы "
+#~ "используете."
+#~ msgstr ""
+#~ "To send requests, it also needs to"
+#~ " be configured in Postman, SoapUI, or"
+#~ " another testing tool you use."
+
+#~ msgid "Рассмотрим настройку на примере Postman."
+#~ msgstr "Let's consider the configuration using Postman as an example."
+
+#~ msgid "Перейти на вкладку авторизации и выбрать тип **OAuth 2.0**."
+#~ msgstr "Go to the authorization tab and select the **OAuth 2.0** type."
+
+#~ msgid ""
+#~ "Далее в разделе :guilabel:`Configure New "
+#~ "Token` указать тип выдачи прав **Client"
+#~ " Credentials**. В поле **Access Token "
+#~ "URL** указать **URL**, откуда запрашивать "
+#~ "токен авторизации, вида **https://<URL сервера"
+#~ ">/ecos-idp/auth/...**"
+#~ msgstr ""
+#~ "Next, in the :guilabel:`Configure New "
+#~ "Token` section, specify the grant type"
+#~ " **Client Credentials**. In the **Access"
+#~ " Token URL** field, specify the "
+#~ "**URL** from where to request the "
+#~ "authorization token, of the form "
+#~ "**https://<server URL>/ecos-idp/auth/...**"
+
+#~ msgid ""
+#~ "Указать **Client ID** и **Client "
+#~ "Secret**. Задать имя токена, имя может"
+#~ " быть любым."
+#~ msgstr ""
+#~ "Specify the **Client ID** and **Client"
+#~ " Secret**. Set a token name; the "
+#~ "name can be anything."
+
+#~ msgid ""
+#~ "5.      В настройке **Client Authentication**"
+#~ " установить значение **Send as Basic "
+#~ "Auth header** для отправки токена в "
+#~ "заголовке. Попробовать получить токен и "
+#~ "указать и использовать его в запросе,"
+#~ " в результате значение токена подставится"
+#~ " в раздел :guilabel:`Current Token`."
+#~ msgstr ""
+#~ "In the **Client Authentication** setting, "
+#~ "set the value to **Send as Basic"
+#~ " Auth header** to send the token "
+#~ "in the header. Try to get the "
+#~ "token and specify and use it in"
+#~ " the request; as a result, the "
+#~ "token value will be inserted into "
+#~ "the :guilabel:`Current Token` section."
+
+#~ msgid ""
+#~ "Если тело запроса заполнено, то можно"
+#~ " выполнять основной запрос на стенд. "
+#~ "Срок действия токена можно посмотреть "
+#~ "при его получении."
+#~ msgstr ""
+#~ "If the request body is filled, you"
+#~ " can execute the main request to "
+#~ "the stand. The token expiration time "
+#~ "can be viewed when it is obtained."
+
+#~ msgid ""
+#~ "В дальнейшей работе по истечении срока"
+#~ " действия токена его нужно обновить, "
+#~ "повторно нажав **Get New Access Token"
+#~ " → Use Token**."
+#~ msgstr ""
+#~ "In further work, after the token "
+#~ "expires, it needs to be updated by"
+#~ " clicking **Get New Access Token →"
+#~ " Use Token** again."

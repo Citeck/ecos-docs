@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-19 01:13+0300\n"
+"POT-Creation-Date: 2026-12-30 00:31+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -24,63 +24,270 @@ msgstr "Generating a PDF file with a barcode"
 
 #: ../../introduction/functions/barcode.rst:6
 msgid ""
-"Citeck позволяет автоматически формировать PDF-документ со встроенным "
-"штрихкодом — это упрощает идентификацию и отслеживание документов в "
-"рамках бизнес-процессов. Функционал реализован с использованием "
-"микросервиса :ref:`ecos-transformations <transformation>` и инструмента "
-"PDFStamp."
-msgstr ""
-"Citeck allows automatically generating a PDF document with an embedded "
-"barcode — this simplifies the identification and tracking of documents "
-"within business processes. The functionality is implemented using the "
-":ref:`ecos-transformations <transformation>` microservice and the PDFStamp"
-" tool."
+"Citeck позволяет формировать PDF-документ со встроенным штрихкодом для "
+"идентификации и отслеживания документов. Обработку выполняет микросервис "
+":ref:`ecos-transformations <transformation>`: компонент ``barcode`` "
+"генерирует изображение и размещает его в PDF с помощью сервиса штампов "
+"``StampService`` на базе iText."
+msgstr "Citeck can generate a PDF document with an embedded barcode for document identification and tracking. Processing is handled by the :ref:`ecos-transformations <transformation>` microservice: the ``barcode`` component generates an image and places it in the PDF using the iText-based ``StampService``."
 
-#: ../../introduction/functions/barcode.rst:8
-msgid "Citeck формирует PDF-файл со штрихкодом:"
-msgstr "Citeck generates a PDF file with a barcode:"
-
-#: ../../introduction/functions/barcode.rst:10
-msgid ""
-"Конвертация в PDF происходит из **doc** и **docx** файлов в контенте "
-"карточки."
-msgstr ""
-"Conversion to PDF occurs from **doc** and **docx** files in the card's "
-"content."
+#: ../../introduction/functions/barcode.rst:9
+msgid "Порядок обработки"
+msgstr "Processing sequence"
 
 #: ../../introduction/functions/barcode.rst:11
 msgid ""
-"Контент заполняется либо путем вложения пользователем документа, либо "
-"генерируется из хранимого в системе :ref:`шаблона "
-"(FreeMarkerTemplate)<doc_template>`."
-msgstr ""
-"Content is filled either by the user attaching a document or is generated"
-" from a :ref:`template (FreeMarkerTemplate)<doc_template>` stored in the "
-"system."
+"Источником служит содержимое документа или результат заполнения "
+":ref:`шаблона <doc_template>` данными записи."
+msgstr "The source is document content or the result of filling a :ref:`template <doc_template>` with record data."
 
 #: ../../introduction/functions/barcode.rst:12
 msgid ""
-"После генерации pdf-файл прикрепляется в виджет документов карточки, либо"
-" в контент дочерней сущности."
-msgstr ""
-"After generation, the PDF file is attached to the card's documents widget"
-" or to the content of a child entity."
+"Если исходный файл имеет другой формат, шаг ``convert`` преобразует его в"
+" PDF. Поддерживаемые форматы зависят от настроенных конвертеров; для "
+"офисных документов используется интеграция с OnlyOffice. Обработка не "
+"ограничена DOC и DOCX. Если источник уже PDF, шаг ``convert`` передаёт "
+"его дальше без конвертации."
+msgstr "If the source file has another format, ``convert`` converts it to PDF. Supported formats depend on configured converters; office documents use OnlyOffice integration. Processing is not limited to DOC and DOCX. If the source is already PDF, ``convert`` passes it through without conversion."
 
 #: ../../introduction/functions/barcode.rst:13
-msgid "Штрихкод размещается внизу документа:"
-msgstr "The barcode is placed at the bottom of the document:"
-
-#: ../../introduction/functions/barcode.rst:19
-msgid "Конфигурация действия:"
-msgstr "Action configuration:"
-
-#: ../../introduction/functions/barcode.rst:53
 msgid ""
-"Для скачивания документа с размещенным штрихкодом используйте в карточке "
-"документа действие **Скачать PDF (со штрихкодом)**:"
-msgstr ""
-"To download a document with a placed barcode, use the **Download PDF "
-"(with barcode)** action in the document card:"
+"Шаг ``barcode`` получает значение из атрибутов записи, создаёт штрихкод и"
+" добавляет его на выбранные страницы. Этот шаг принимает только PDF и "
+"требует ссылку на запись: из своей настройки ``entityRef`` или из "
+"входного источника."
+msgstr "The ``barcode`` step reads a value from record attributes, creates a barcode, and adds it to selected pages. This step accepts only PDF and requires a record reference from its ``entityRef`` setting or the input source."
+
+#: ../../introduction/functions/barcode.rst:14
+msgid ""
+"Результат скачивается либо сохраняется в запись в зависимости от "
+"конфигурации действия."
+msgstr "The result is downloaded or saved to a record depending on the action configuration."
+
+#: ../../introduction/functions/barcode.rst:16
+msgid "По умолчанию штрихкод размещается **внизу по центру каждой страницы**:"
+msgstr "By default, the barcode is placed **at the bottom center of every page**:"
+
+#: ../../introduction/functions/barcode.rst:23
+msgid "Значение и формат штрихкода"
+msgstr "Barcode value and format"
+
+#: ../../introduction/functions/barcode.rst:25
+msgid ""
+"По умолчанию кодируется значение атрибута ``_docNum`` в формате "
+"``CODE_128``. Источник значения, атрибут подписи и формат задаются в "
+":ref:`аспекте «Имеет штрих-код» <barcode_aspect>` типа данных. "
+"Подробности и пример конфигурации приведены в :ref:`описании виджета "
+"<widget_barcode>`."
+msgstr "By default, the ``_docNum`` attribute value is encoded as ``CODE_128``. The value source, caption attribute, and format are configured in the data type's :ref:`Has barcode aspect <barcode_aspect>`. Details and a configuration example are provided in the :ref:`widget description <widget_barcode>`."
+
+#: ../../introduction/functions/barcode.rst:27
+msgid ""
+"Параметр ``barcodeAttribute`` шага ``barcode`` позволяет переопределить "
+"атрибут с кодируемым значением для конкретного действия. Формат берётся "
+"из аспекта типа данных. При включённой подписи используется "
+"``textAttribute`` аспекта, а если он пуст — атрибут с кодируемым "
+"значением. Генерация изображения не присваивает документу новый номер."
+msgstr "The ``barcode`` step's ``barcodeAttribute`` parameter overrides the encoded value attribute for a specific action. The format comes from the data type aspect. When captions are enabled, the aspect's ``textAttribute`` is used; if empty, the encoded value attribute is used. Image generation does not assign a new document number."
+
+#: ../../introduction/functions/barcode.rst:30
+msgid "Действие скачивания"
+msgstr "Download action"
+
+#: ../../introduction/functions/barcode.rst:32
+msgid "Пример действия **Скачать PDF (со штрихкодом)** для карточки документа:"
+msgstr "Example **Download PDF (with barcode)** action for a document card:"
+
+#: ../../introduction/functions/barcode.rst:52
+msgid ""
+"В действии без ``input`` интерфейс использует содержимое текущей записи "
+"(источник ``entity-content``). Без ``output`` результат помещается во "
+"временный файл и скачивается. Чтобы действие появилось в карточке, "
+"добавьте его в список действий типа данных."
+msgstr "For an action without ``input``, the interface uses the current record's content (the ``entity-content`` source). Without ``output``, the result is placed in a temporary file and downloaded. To display the action in the card, add it to the data type's action list."
+
+#: ../../introduction/functions/barcode.rst:59
+msgid "Параметры размещения"
+msgstr "Placement parameters"
+
+#: ../../introduction/functions/barcode.rst:61
+msgid "Настройки задаются в ``config`` шага ``barcode``:"
+msgstr "Settings are specified in the ``barcode`` step's ``config``:"
+
+#: ../../introduction/functions/barcode.rst:68
+msgid "Параметр"
+msgstr "Parameter"
+
+#: ../../introduction/functions/barcode.rst:69
+msgid "По умолчанию"
+msgstr "Default"
+
+#: ../../introduction/functions/barcode.rst:70
+msgid "Назначение"
+msgstr "Purpose"
+
+#: ../../introduction/functions/barcode.rst:71
+msgid "``entityRef``"
+msgstr "``entityRef``"
+
+#: ../../introduction/functions/barcode.rst:72
+msgid "Запись входного источника"
+msgstr "Input source record"
+
+#: ../../introduction/functions/barcode.rst:73
+msgid "Запись, из которой читаются значение штрихкода и настройки аспекта."
+msgstr "The record from which the barcode value and aspect settings are read."
+
+#: ../../introduction/functions/barcode.rst:74
+msgid "``barcodeAttribute``"
+msgstr "``barcodeAttribute``"
+
+#: ../../introduction/functions/barcode.rst:75
+msgid "Настройка аспекта или ``_docNum``"
+msgstr "Aspect setting or ``_docNum``"
+
+#: ../../introduction/functions/barcode.rst:76
+msgid "Атрибут с кодируемым значением."
+msgstr "The attribute containing the value to encode."
+
+#: ../../introduction/functions/barcode.rst:77
+msgid "``layout``"
+msgstr "``layout``"
+
+#: ../../introduction/functions/barcode.rst:78
+msgid "``BOTTOM_CENTER``"
+msgstr "``BOTTOM_CENTER``"
+
+#: ../../introduction/functions/barcode.rst:79
+msgid ""
+"Положение: ``TOP_LEFT``, ``TOP_CENTER``, ``TOP_RIGHT``, ``BOTTOM_LEFT``, "
+"``BOTTOM_CENTER`` или ``BOTTOM_RIGHT``."
+msgstr "Position: ``TOP_LEFT``, ``TOP_CENTER``, ``TOP_RIGHT``, ``BOTTOM_LEFT``, ``BOTTOM_CENTER``, or ``BOTTOM_RIGHT``."
+
+#: ../../introduction/functions/barcode.rst:80
+msgid "``pages``"
+msgstr "``pages``"
+
+#: ../../introduction/functions/barcode.rst:81
+msgid "``ALL``"
+msgstr "``ALL``"
+
+#: ../../introduction/functions/barcode.rst:82
+msgid "Страницы: все (``ALL``), первая (``FIRST``) или последняя (``LAST``)."
+msgstr "Pages: all (``ALL``), first (``FIRST``), or last (``LAST``)."
+
+#: ../../introduction/functions/barcode.rst:83
+msgid "``width``, ``height``"
+msgstr "``width``, ``height``"
+
+#: ../../introduction/functions/barcode.rst:84
+msgid "``0``, ``0``"
+msgstr "``0``, ``0``"
+
+#: ../../introduction/functions/barcode.rst:85
+msgid ""
+"Ширина и высота изображения как доли ширины и высоты страницы. При "
+"нулевой ширине используется 20% меньшей стороны страницы; при нулевой "
+"высоте сохраняются пропорции изображения."
+msgstr "Image width and height as fractions of page width and height. Zero width uses 20% of the shorter page dimension; zero height preserves the image aspect ratio."
+
+#: ../../introduction/functions/barcode.rst:86
+msgid "``marginX``, ``marginY``"
+msgstr "``marginX``, ``marginY``"
+
+#: ../../introduction/functions/barcode.rst:87
+msgid "Не заданы"
+msgstr "Not set"
+
+#: ../../introduction/functions/barcode.rst:88
+msgid ""
+"Отступы как доли ширины и высоты страницы. Без ``marginX`` горизонтальный"
+" отступ равен 15 пунктам PDF. Без ``marginY`` вертикальный отступ равен "
+"рассчитанному горизонтальному. Для центрального положения горизонтальный "
+"отступ не влияет на выравнивание."
+msgstr "Margins as fractions of page width and height. Without ``marginX``, the horizontal margin is 15 PDF points. Without ``marginY``, the vertical margin equals the calculated horizontal margin. For centered positions, the horizontal margin does not affect alignment."
+
+#: ../../introduction/functions/barcode.rst:89
+msgid "``altText``"
+msgstr "``altText``"
+
+#: ../../introduction/functions/barcode.rst:90
+msgid "``true``"
+msgstr "``true``"
+
+#: ../../introduction/functions/barcode.rst:91
+msgid "Показывать текстовую подпись под кодом."
+msgstr "Show a text caption below the barcode."
+
+#: ../../introduction/functions/barcode.rst:92
+msgid "``backgroundColor``, ``textColor``"
+msgstr "``backgroundColor``, ``textColor``"
+
+#: ../../introduction/functions/barcode.rst:93
+msgid "``#FFFFFF``, ``#000000``"
+msgstr "``#FFFFFF``, ``#000000``"
+
+#: ../../introduction/functions/barcode.rst:94
+msgid ""
+"Цвет фона и цвет кода с подписью. Поддерживаются записи ``#RRGGBB`` и "
+"``#AARRGGBB``."
+msgstr "Background color and barcode/caption color. ``#RRGGBB`` and ``#AARRGGBB`` notation is supported."
+
+#: ../../introduction/functions/barcode.rst:95
+msgid "``scale``"
+msgstr "``scale``"
+
+#: ../../introduction/functions/barcode.rst:96
+msgid "``1``"
+msgstr "``1``"
+
+#: ../../introduction/functions/barcode.rst:97
+msgid ""
+"Масштаб генерации растрового изображения. Размер размещения на странице "
+"задаётся через ``width`` и ``height``."
+msgstr "Raster image generation scale. Page placement size is controlled by ``width`` and ``height``."
+
+#: ../../introduction/functions/barcode.rst:99
+msgid ""
+"Например, для размещения штрихкода вверху справа только на первой "
+"странице:"
+msgstr "For example, to place a barcode at the top right of the first page only:"
+
+#: ../../introduction/functions/barcode.rst:113
+msgid ""
+"Штрихкод накладывается на существующую страницу. Выберите положение и "
+"отступы так, чтобы он не перекрывал содержимое документа."
+msgstr "The barcode overlays the existing page. Choose its position and margins so that it does not cover document content."
+
+#: ../../introduction/functions/barcode.rst:116
+msgid "Другие источники и сохранение результата"
+msgstr "Other sources and saving the result"
+
+#: ../../introduction/functions/barcode.rst:118
+msgid ""
+"Чтобы сформировать исходный документ из шаблона, добавьте в ``config`` "
+"действия блок ``input`` (замените ссылку на свой шаблон):"
+msgstr "To generate the source document from a template, add an ``input`` block to the action's ``config`` (replace the template reference with your own):"
+
+#: ../../introduction/functions/barcode.rst:128
+msgid ""
+"Чтобы сохранить PDF в новую дочернюю запись вместо скачивания, добавьте в"
+" ``config`` действия блок ``output``. Пример использует тип ``document`` "
+"и атрибут связи ``docs:documents``; замените их согласно модели данных:"
+msgstr "To save the PDF in a new child record instead of downloading it, add an ``output`` block to the action's ``config``. The example uses the ``document`` type and ``docs:documents`` association attribute; replace them to match your data model:"
+
+#: ../../introduction/functions/barcode.rst:141
+msgid ""
+"Выход ``mutate`` сохраняет результат в атрибут ``_content``. Для другого "
+"атрибута укажите его имя в ``output.config.attribute``. Сам шаг "
+"``barcode`` не прикрепляет файл к карточке автоматически."
+msgstr "The ``mutate`` output saves the result in ``_content``. For another attribute, specify its name in ``output.config.attribute``. The ``barcode`` step itself does not automatically attach the file to the card."
+
+#: ../../introduction/functions/barcode.rst:143
+msgid ""
+"Для печати отдельного изображения штрихкода без содержимого документа "
+"используйте :ref:`виджет «Штрих-код» <widget_barcode>`."
+msgstr "To print a separate barcode image without document content, use the :ref:`Barcode widget <widget_barcode>`."
 
 #~ msgid ""
 #~ "Функционал реализован с использованием "
@@ -91,3 +298,49 @@ msgstr ""
 #~ "the microservice :ref:`ecos-"
 #~ "transformations<transformation>` and PDFStamp."
 
+#~ msgid "Citeck формирует PDF-файл со штрихкодом:"
+#~ msgstr "Citeck generates a PDF file with a barcode:"
+
+#~ msgid ""
+#~ "Конвертация в PDF происходит из **doc**"
+#~ " и **docx** файлов в контенте "
+#~ "карточки."
+#~ msgstr ""
+#~ "Conversion to PDF occurs from **doc**"
+#~ " and **docx** files in the card's "
+#~ "content."
+
+#~ msgid ""
+#~ "Контент заполняется либо путем вложения "
+#~ "пользователем документа, либо генерируется из"
+#~ " хранимого в системе :ref:`шаблона "
+#~ "(FreeMarkerTemplate)<doc_template>`."
+#~ msgstr ""
+#~ "Content is filled either by the "
+#~ "user attaching a document or is "
+#~ "generated from a :ref:`template "
+#~ "(FreeMarkerTemplate)<doc_template>` stored in the"
+#~ " system."
+
+#~ msgid ""
+#~ "После генерации pdf-файл прикрепляется в "
+#~ "виджет документов карточки, либо в "
+#~ "контент дочерней сущности."
+#~ msgstr ""
+#~ "After generation, the PDF file is "
+#~ "attached to the card's documents widget"
+#~ " or to the content of a child"
+#~ " entity."
+
+#~ msgid "Конфигурация действия:"
+#~ msgstr "Action configuration:"
+
+#~ msgid ""
+#~ "Для скачивания документа с размещенным "
+#~ "штрихкодом используйте в карточке документа"
+#~ " действие **Скачать PDF (со штрихкодом)**:"
+#~ msgstr ""
+#~ "To download a document with a "
+#~ "placed barcode, use the **Download PDF"
+#~ " (with barcode)** action in the "
+#~ "document card:"

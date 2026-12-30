@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Citeck \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-04 21:02+0300\n"
+"POT-Creation-Date: 2026-12-30 00:31+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -24,13 +24,9 @@ msgstr "LLM Calls"
 
 #: ../../general/AI_instruments/llm_log.rst:6
 msgid ""
-"Журнал **«Вызовы LLM»** хранит историю обращений платформы к языковым "
-"моделям. Каждый раз, когда агент Citeck отправляет запрос в LLM, в журнал"
-" добавляется запись с параметрами этого вызова."
-msgstr ""
-"The **LLM Calls** journal stores the history of the platform's requests "
-"to language models. Each time a Citeck agent sends a request to an LLM, a "
-"record with the parameters of that call is added to the journal."
+"Журнал **«Вызовы LLM»** хранит параметры обращений платформы к языковым "
+"моделям: агент, модель, расход токенов, время и результат вызова."
+msgstr "The **LLM calls** journal stores details of platform requests to language models: agent, model, token usage, time, and call result."
 
 #: ../../general/AI_instruments/llm_log.rst:8
 msgid ""
@@ -50,59 +46,75 @@ msgstr ""
 
 #: ../../general/AI_instruments/llm_log.rst:16
 msgid ""
-"Данные журнала агрегируются и выводятся на дашборде :ref:`Расход токенов "
-"ИИ <token-consumption>`."
-msgstr ""
-"The journal data is aggregated and displayed on the :ref:`AI Token Usage "
-"<token-consumption>` dashboard."
+"Успешные вызовы сохраняются, если провайдер вернул сведения о расходе "
+"токенов. Ошибочные вызовы записываются и без этих сведений, с причиной "
+"завершения вида ``error:<Exception>``. Расширенные метрики, например "
+"токены рассуждений и кэша, доступны только при их наличии в ответе "
+"провайдера. У вызовов фоновых служб или AI-задач без агента поле агента "
+"остаётся пустым."
+msgstr "Successful calls are saved if the provider returns token usage information. Failed calls are recorded even without this information, with a finish reason such as ``error:<Exception>``. Extended metrics, such as reasoning and cache tokens, are available only when included in the provider response. For background services or AI tasks without an agent, the agent field remains empty."
 
-#: ../../general/AI_instruments/llm_log.rst:19
-msgid "Поля журнала"
-msgstr "Journal fields"
+#: ../../general/AI_instruments/llm_log.rst:18
+msgid ""
+"Сохранение телеметрии выполняется асинхронно: ошибка записи фиксируется в"
+" журнале приложения и не прерывает ответ ассистента. Данные журнала "
+"агрегируются и выводятся на дашборде :ref:`Расход токенов ИИ <token-"
+"consumption>`."
+msgstr "Telemetry is saved asynchronously: write failures are logged in the application log and do not interrupt the assistant's response. Journal data is aggregated and displayed on the :ref:`AI token usage <token-consumption>` dashboard."
 
-#: ../../general/AI_instruments/llm_log.rst:22
+#: ../../general/AI_instruments/llm_log.rst:21
+msgid "Поля записи"
+msgstr "Record fields"
+
+#: ../../general/AI_instruments/llm_log.rst:23
+msgid ""
+"Ниже приведены поля типа «Вызов LLM». Отображаемые столбцы зависят от "
+"выбранных настроек журнала."
+msgstr "The fields of the LLM call type are listed below. Displayed columns depend on the selected journal settings."
+
+#: ../../general/AI_instruments/llm_log.rst:26
 msgid "Время вызова"
 msgstr "Call time"
 
-#: ../../general/AI_instruments/llm_log.rst:29
-#: ../../general/AI_instruments/llm_log.rst:46
-#: ../../general/AI_instruments/llm_log.rst:63
-#: ../../general/AI_instruments/llm_log.rst:94
-#: ../../general/AI_instruments/llm_log.rst:117
+#: ../../general/AI_instruments/llm_log.rst:33
+#: ../../general/AI_instruments/llm_log.rst:50
+#: ../../general/AI_instruments/llm_log.rst:73
+#: ../../general/AI_instruments/llm_log.rst:106
+#: ../../general/AI_instruments/llm_log.rst:127
 msgid "Поле"
 msgstr "Field"
 
-#: ../../general/AI_instruments/llm_log.rst:30
-#: ../../general/AI_instruments/llm_log.rst:47
-#: ../../general/AI_instruments/llm_log.rst:64
-#: ../../general/AI_instruments/llm_log.rst:95
-#: ../../general/AI_instruments/llm_log.rst:118
+#: ../../general/AI_instruments/llm_log.rst:34
+#: ../../general/AI_instruments/llm_log.rst:51
+#: ../../general/AI_instruments/llm_log.rst:74
+#: ../../general/AI_instruments/llm_log.rst:107
+#: ../../general/AI_instruments/llm_log.rst:128
 msgid "Описание"
 msgstr "Description"
 
-#: ../../general/AI_instruments/llm_log.rst:31
+#: ../../general/AI_instruments/llm_log.rst:35
 msgid "Дата и время"
 msgstr "Date and time"
 
-#: ../../general/AI_instruments/llm_log.rst:32
+#: ../../general/AI_instruments/llm_log.rst:36
 msgid "Дата и время обращения к LLM."
 msgstr "Date and time of the LLM request."
 
-#: ../../general/AI_instruments/llm_log.rst:33
+#: ../../general/AI_instruments/llm_log.rst:37
 msgid "День"
 msgstr "Day"
 
-#: ../../general/AI_instruments/llm_log.rst:34
+#: ../../general/AI_instruments/llm_log.rst:38
 msgid ""
 "День, в который выполнен вызов. Используется для группировки и фильтрации"
 " по суткам."
 msgstr "Day on which the call was made. Used for grouping and filtering by day."
 
-#: ../../general/AI_instruments/llm_log.rst:35
+#: ../../general/AI_instruments/llm_log.rst:39
 msgid "Месяц"
 msgstr "Month"
 
-#: ../../general/AI_instruments/llm_log.rst:36
+#: ../../general/AI_instruments/llm_log.rst:40
 msgid ""
 "Месяц, в который выполнен вызов. Используется для группировки и "
 "фильтрации по месяцам."
@@ -110,67 +122,95 @@ msgstr ""
 "Month in which the call was made. Used for grouping and filtering by "
 "month."
 
-#: ../../general/AI_instruments/llm_log.rst:39
+#: ../../general/AI_instruments/llm_log.rst:43
 msgid "Агент и модель"
 msgstr "Agent and model"
 
-#: ../../general/AI_instruments/llm_log.rst:48
+#: ../../general/AI_instruments/llm_log.rst:52
 msgid "Агент"
 msgstr "Agent"
 
-#: ../../general/AI_instruments/llm_log.rst:49
+#: ../../general/AI_instruments/llm_log.rst:53
 msgid "Агент Citeck, который отправил запрос в LLM."
 msgstr "Citeck agent that sent the request to the LLM."
 
-#: ../../general/AI_instruments/llm_log.rst:50
+#: ../../general/AI_instruments/llm_log.rst:54
 msgid "Модель"
 msgstr "Model"
 
-#: ../../general/AI_instruments/llm_log.rst:51
+#: ../../general/AI_instruments/llm_log.rst:55
 msgid "Языковая модель, к которой выполнено обращение."
 msgstr "Language model that was called."
 
-#: ../../general/AI_instruments/llm_log.rst:52
+#: ../../general/AI_instruments/llm_log.rst:56
 msgid "Провайдер"
 msgstr "Provider"
 
-#: ../../general/AI_instruments/llm_log.rst:53
+#: ../../general/AI_instruments/llm_log.rst:57
 msgid "Поставщик модели."
 msgstr "Model provider."
 
-#: ../../general/AI_instruments/llm_log.rst:56
+#: ../../general/AI_instruments/llm_log.rst:58
+msgid "Вид вызова"
+msgstr "Call type"
+
+#: ../../general/AI_instruments/llm_log.rst:59
+msgid ""
+"Категория обращения к модели, например цикл агента или генерация "
+"артефакта."
+msgstr "Model request category, such as an agent loop or artifact generation."
+
+#: ../../general/AI_instruments/llm_log.rst:60
+msgid "Потоковый режим"
+msgstr "Streaming mode"
+
+#: ../../general/AI_instruments/llm_log.rst:61
+msgid "Признак потокового вызова модели."
+msgstr "Indicates a streaming model call."
+
+#: ../../general/AI_instruments/llm_log.rst:62
+msgid "Причина завершения"
+msgstr "Finish reason"
+
+#: ../../general/AI_instruments/llm_log.rst:63
+msgid ""
+"Причина завершения вызова LLM; при ошибке — значение вида "
+"``error:<Exception>``."
+msgstr "LLM call finish reason; on error, a value such as ``error:<Exception>``."
+
+#: ../../general/AI_instruments/llm_log.rst:66
 msgid "Токены"
 msgstr "Tokens"
 
-#: ../../general/AI_instruments/llm_log.rst:65
+#: ../../general/AI_instruments/llm_log.rst:75
 msgid "Токенов всего"
 msgstr "Total tokens"
 
-#: ../../general/AI_instruments/llm_log.rst:66
+#: ../../general/AI_instruments/llm_log.rst:76
 msgid "Общее количество токенов, израсходованных на вызов."
 msgstr "Total number of tokens consumed by the call."
 
-#: ../../general/AI_instruments/llm_log.rst:67
+#: ../../general/AI_instruments/llm_log.rst:77
 msgid "Токены запроса"
 msgstr "Prompt tokens"
 
-#: ../../general/AI_instruments/llm_log.rst:68
+#: ../../general/AI_instruments/llm_log.rst:78
 msgid "Количество токенов во входных данных, отправленных в модель."
 msgstr "Number of tokens in the input sent to the model."
 
-#: ../../general/AI_instruments/llm_log.rst:69
+#: ../../general/AI_instruments/llm_log.rst:79
 msgid "Токены ответа"
 msgstr "Completion tokens"
 
-#: ../../general/AI_instruments/llm_log.rst:70
+#: ../../general/AI_instruments/llm_log.rst:80
 msgid "Количество токенов в ответе модели."
 msgstr "Number of tokens in the model's response."
 
-#: ../../general/AI_instruments/llm_log.rst:71
+#: ../../general/AI_instruments/llm_log.rst:81
 msgid "Токены рассуждений"
 msgstr "Reasoning tokens"
 
-#: ../../general/AI_instruments/llm_log.rst:72
+#: ../../general/AI_instruments/llm_log.rst:82
 msgid ""
 "Количество токенов, которые модель потратила на рассуждения (для моделей "
 "с режимом рассуждений)."
@@ -178,51 +218,59 @@ msgstr ""
 "Number of tokens the model spent on reasoning (for models with a "
 "reasoning mode)."
 
-#: ../../general/AI_instruments/llm_log.rst:73
+#: ../../general/AI_instruments/llm_log.rst:83
 msgid "Кэшированные"
 msgstr "Cached"
 
-#: ../../general/AI_instruments/llm_log.rst:74
+#: ../../general/AI_instruments/llm_log.rst:84
 msgid "Количество токенов запроса, взятых из кэша провайдера."
 msgstr "Number of prompt tokens read from the provider's cache."
 
-#: ../../general/AI_instruments/llm_log.rst:75
+#: ../../general/AI_instruments/llm_log.rst:85
 msgid "Запись кэша"
 msgstr "Cache write"
 
-#: ../../general/AI_instruments/llm_log.rst:76
+#: ../../general/AI_instruments/llm_log.rst:86
 msgid "Количество токенов, записанных в кэш провайдера."
 msgstr "Number of tokens written to the provider's cache."
 
-#: ../../general/AI_instruments/llm_log.rst:77
+#: ../../general/AI_instruments/llm_log.rst:87
 msgid "Обращений"
 msgstr "Requests"
 
-#: ../../general/AI_instruments/llm_log.rst:78
+#: ../../general/AI_instruments/llm_log.rst:88
 msgid "Количество обращений к модели, учтённых в записи."
 msgstr "Number of model requests counted in the record."
 
-#: ../../general/AI_instruments/llm_log.rst:79
+#: ../../general/AI_instruments/llm_log.rst:89
 msgid "Наибольший промпт"
 msgstr "Largest prompt"
 
-#: ../../general/AI_instruments/llm_log.rst:80
+#: ../../general/AI_instruments/llm_log.rst:90
 msgid "Размер самого большого промпта среди обращений, в токенах."
 msgstr "Size of the largest prompt among the requests, in tokens."
 
-#: ../../general/AI_instruments/llm_log.rst:81
+#: ../../general/AI_instruments/llm_log.rst:91
 msgid "Длительность, с"
 msgstr "Duration, s"
 
-#: ../../general/AI_instruments/llm_log.rst:82
+#: ../../general/AI_instruments/llm_log.rst:92
 msgid "Время выполнения вызова в секундах."
 msgstr "Call execution time in seconds."
 
-#: ../../general/AI_instruments/llm_log.rst:85
+#: ../../general/AI_instruments/llm_log.rst:93
+msgid "Время до первого токена, мс"
+msgstr "Time to first token, ms"
+
+#: ../../general/AI_instruments/llm_log.rst:94
+msgid "Время ожидания первого токена при потоковом вызове."
+msgstr "Time spent waiting for the first token in a streaming call."
+
+#: ../../general/AI_instruments/llm_log.rst:97
 msgid "Прогон агента"
 msgstr "Agent run"
 
-#: ../../general/AI_instruments/llm_log.rst:87
+#: ../../general/AI_instruments/llm_log.rst:99
 msgid ""
 "Прогон — это один запуск агента. В рамках прогона агент может несколько "
 "раз обратиться к LLM."
@@ -230,87 +278,84 @@ msgstr ""
 "A run is a single execution of an agent. Within one run, the agent may "
 "call the LLM several times."
 
-#: ../../general/AI_instruments/llm_log.rst:96
+#: ../../general/AI_instruments/llm_log.rst:108
 msgid "Прогон"
 msgstr "Run"
 
-#: ../../general/AI_instruments/llm_log.rst:97
+#: ../../general/AI_instruments/llm_log.rst:109
 msgid "Идентификатор прогона, в рамках которого выполнен вызов."
 msgstr "ID of the run within which the call was made."
 
-#: ../../general/AI_instruments/llm_log.rst:98
+#: ../../general/AI_instruments/llm_log.rst:110
 msgid "Исход прогона"
 msgstr "Run outcome"
 
-#: ../../general/AI_instruments/llm_log.rst:99
+#: ../../general/AI_instruments/llm_log.rst:111
 msgid "Результат прогона: ``SUCCESS``, ``CANCELLED`` или ``FAILED``."
 msgstr "Result of the run: ``SUCCESS``, ``CANCELLED`` or ``FAILED``."
 
-#: ../../general/AI_instruments/llm_log.rst:100
+#: ../../general/AI_instruments/llm_log.rst:112
 msgid "Чистое время прогона"
 msgstr "Net run time"
 
-#: ../../general/AI_instruments/llm_log.rst:101
+#: ../../general/AI_instruments/llm_log.rst:113
 msgid "Время работы агента без учёта ожидания."
 msgstr "Agent working time, excluding waiting time."
 
-#: ../../general/AI_instruments/llm_log.rst:102
+#: ../../general/AI_instruments/llm_log.rst:114
 msgid "Время прогона с ожиданием"
 msgstr "Run time with waiting"
 
-#: ../../general/AI_instruments/llm_log.rst:103
+#: ../../general/AI_instruments/llm_log.rst:115
 msgid "Полное время прогона, включая время ожидания."
 msgstr "Total run time, including waiting time."
 
-#: ../../general/AI_instruments/llm_log.rst:104
+#: ../../general/AI_instruments/llm_log.rst:116
 msgid "Завершивший запрос"
 msgstr "Final request"
 
-#: ../../general/AI_instruments/llm_log.rst:105
+#: ../../general/AI_instruments/llm_log.rst:117
 msgid "Запрос, на котором завершился прогон."
 msgstr "Request on which the run ended."
 
-#: ../../general/AI_instruments/llm_log.rst:106
-msgid "Причина завершения"
-msgstr "Finish reason"
-
-#: ../../general/AI_instruments/llm_log.rst:107
-msgid "Причина, по которой завершился прогон."
-msgstr "Reason why the run ended."
-
-#: ../../general/AI_instruments/llm_log.rst:110
+#: ../../general/AI_instruments/llm_log.rst:120
 msgid "Контекст вызова"
 msgstr "Call context"
 
-#: ../../general/AI_instruments/llm_log.rst:119
+#: ../../general/AI_instruments/llm_log.rst:129
 msgid "Пользователь"
 msgstr "User"
 
-#: ../../general/AI_instruments/llm_log.rst:120
+#: ../../general/AI_instruments/llm_log.rst:130
 msgid "Пользователь, от имени которого выполнен вызов."
 msgstr "User on whose behalf the call was made."
 
-#: ../../general/AI_instruments/llm_log.rst:121
+#: ../../general/AI_instruments/llm_log.rst:131
 msgid "Рабочее пространство"
 msgstr "Workspace"
 
-#: ../../general/AI_instruments/llm_log.rst:122
+#: ../../general/AI_instruments/llm_log.rst:132
 msgid "Рабочее пространство, в котором выполнен вызов."
 msgstr "Workspace in which the call was made."
 
-#: ../../general/AI_instruments/llm_log.rst:123
+#: ../../general/AI_instruments/llm_log.rst:133
 msgid "Диалог"
 msgstr "Conversation"
 
-#: ../../general/AI_instruments/llm_log.rst:124
+#: ../../general/AI_instruments/llm_log.rst:134
 msgid "Диалог с агентом, в рамках которого выполнен вызов."
 msgstr "Conversation with the agent within which the call was made."
 
-#: ../../general/AI_instruments/llm_log.rst:125
+#: ../../general/AI_instruments/llm_log.rst:135
 msgid "Диалог (внутренний)"
 msgstr "Conversation (internal)"
 
-#: ../../general/AI_instruments/llm_log.rst:126
+#: ../../general/AI_instruments/llm_log.rst:136
 msgid "Внутренний служебный диалог, в рамках которого выполнен вызов."
 msgstr "Internal service conversation within which the call was made."
 
+#~ msgid "Поля журнала"
+#~ msgstr "Journal fields"
+
+#~ msgid "Причина, по которой завершился прогон."
+#~ msgstr "Reason why the run ended."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Citeck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 16:05+0300\n"
+"POT-Creation-Date: 2026-12-30 00:31+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -94,11 +94,10 @@ msgstr "**AUTHORITY_GROUPS_MANAGERS**"
 
 #: ../../admin/authorities/groups.rst:30
 msgid ""
-"Участники группы могут управлять содержимым групп, которые указаны в "
-"группе MANAGED_AUTHORITY_GROUPS."
-msgstr ""
-"Group members can manage the contents of the groups specified in the "
-"MANAGED_AUTHORITY_GROUPS group."
+"Участники группы могут редактировать атрибуты и состав управляемых групп,"
+" входящих прямо или через вложенность в **MANAGED_AUTHORITY_GROUPS**, с "
+"учётом ограничений, описанных ниже."
+msgstr "Group members can edit the attributes and membership of managed groups included directly or through nesting in **MANAGED_AUTHORITY_GROUPS**, subject to the restrictions below."
 
 #: ../../admin/authorities/groups.rst:31
 msgid "**MANAGED_AUTHORITY_GROUPS**"
@@ -106,11 +105,10 @@ msgstr "**MANAGED_AUTHORITY_GROUPS**"
 
 #: ../../admin/authorities/groups.rst:32
 msgid ""
-"Группы, которые будут доступны для редактирования пользователям группы "
-"AUTHORITY_GROUPS_MANAGERS."
-msgstr ""
-"Groups that will be available for editing by users of the "
-"AUTHORITY_GROUPS_MANAGERS group."
+"Содержит группы, доступные для редактирования участникам "
+"**AUTHORITY_GROUPS_MANAGERS**. Вложенные группы также считаются "
+"управляемыми, кроме защищённых групп и связанных с ними ветвей."
+msgstr "Contains groups that members of **AUTHORITY_GROUPS_MANAGERS** can edit. Nested groups are also considered managed, except for protected groups and their associated branches."
 
 #: ../../admin/authorities/groups.rst:35
 msgid "**bp-administrator**"
@@ -154,27 +152,32 @@ msgstr ":ref:`Unified Private Group<UNIFIED_PRIVATE_GROUP>`"
 
 #: ../../admin/authorities/groups.rst:47
 msgid ""
-"В :ref:`модулях Citeck<ecos_modules>` так же преднастроены группы. "
-"Информация о группах представлена в описании каждого модуля."
-msgstr ""
-":ref:`Citeck modules<ecos_modules>` also have preconfigured groups. Group"
-" information is provided in the description of each module."
+"Участники **AUTHORITY_GROUPS_MANAGERS** не могут редактировать саму "
+"группу **MANAGED_AUTHORITY_GROUPS**, административные группы и группу "
+"**AUTHORITY_GROUPS_MANAGERS**, а также их родительские и вложенные "
+"группы. Менеджер не может изменять собственное членство в группах. Эта "
+"роль не предоставляет права на создание пользователей и удаление "
+"пользователей или групп."
+msgstr "Members of **AUTHORITY_GROUPS_MANAGERS** cannot edit **MANAGED_AUTHORITY_GROUPS** itself, administrative groups, or **AUTHORITY_GROUPS_MANAGERS**, or their parent and nested groups. A manager cannot change their own group membership. This role does not grant permission to create users or delete users or groups."
 
-#: ../../admin/authorities/groups.rst:50
+#: ../../admin/authorities/groups.rst:49
+msgid ""
+"В :ref:`модулях Citeck<ecos_modules>` также преднастроены группы. "
+"Информация о группах представлена в описании каждого модуля."
+msgstr "The :ref:`Citeck modules <ecos_modules>` also include preconfigured groups. Information about these groups is provided in each module's description."
+
+#: ../../admin/authorities/groups.rst:52
 msgid "Внешние пользователи"
 msgstr "External Users"
 
-#: ../../admin/authorities/groups.rst:54
-msgid ""
-"**Внешние пользователи** - пользователи, которые добавлены в систему для "
-"корректной работы системных функций (уведомления, отображение авторства),"
-" но при этом не могут войти в систему."
-msgstr ""
-"**External users** - users who are added to the system for proper "
-"functioning of system features (notifications, authorship display), but "
-"cannot log into the system."
-
 #: ../../admin/authorities/groups.rst:56
+msgid ""
+"**Внешние пользователи** — пользователи, которые добавлены в систему для "
+"работы с внешними участниками, в том числе для отправки уведомлений и "
+"отображения авторства."
+msgstr "**External users** are users added to the system to work with external participants, including sending notifications and displaying authorship."
+
+#: ../../admin/authorities/groups.rst:58
 msgid ""
 "Такие пользователи могут взаимодействовать с системой посредством email "
 "переписки или через внешний портал."
@@ -182,21 +185,21 @@ msgstr ""
 "Such users can interact with the system through email correspondence or "
 "via an external portal."
 
-#: ../../admin/authorities/groups.rst:58
+#: ../../admin/authorities/groups.rst:60
 msgid ""
 "Для внешних пользователей создана специальная системная группа "
-"**EXTERNAL_USERS**. Все, кто туда попадает, прямо или косвенно считаются "
-"внешними пользователями."
-msgstr ""
-"A special system group **EXTERNAL_USERS** has been created for external "
-"users. Anyone who is directly or indirectly included in this group is "
-"considered an external user."
-
-#: ../../admin/authorities/groups.rst:60
-msgid "Логика связанная с внешними пользователями:"
-msgstr "Logic related to external users:"
+"**EXTERNAL_USERS**. Все, кто входит в неё прямо или через вложенные "
+"группы, считаются внешними пользователями. Возможность входа определяется"
+" настройками аутентификации конкретной поставки; членство в "
+"**EXTERNAL_USERS** само по себе не следует использовать как средство "
+"блокировки входа."
+msgstr "A dedicated system group, **EXTERNAL_USERS**, is provided for external users. Anyone belonging to it directly or through nested groups is considered an external user. Login availability depends on the authentication settings of the specific deployment; membership in **EXTERNAL_USERS** alone should not be used to block login."
 
 #: ../../admin/authorities/groups.rst:62
+msgid "Логика, связанная с внешними пользователями:"
+msgstr "Behavior related to external users:"
+
+#: ../../admin/authorities/groups.rst:64
 msgid ""
 "При упоминании пользователя в комментарии уведомление об этом на email "
 "приходит только внутренним пользователям (не внешним)."
@@ -204,69 +207,74 @@ msgstr ""
 "When a user is mentioned in a comment, email notifications are sent only "
 "to internal users (not external ones)."
 
-#: ../../admin/authorities/groups.rst:63
+#: ../../admin/authorities/groups.rst:65
 msgid ""
-"При отправке email'а с ссылкой на документ можно настроить хост внешнего "
-"портала, на который внешний пользователь уже имеет право зайти."
-msgstr ""
-"When sending an email with a document link, the external portal host can "
-"be configured, which external users already have permission to access."
+"При отправке электронного письма со ссылкой на документ можно "
+"использовать URL внешнего портала, к которому у внешнего пользователя уже"
+" есть доступ."
+msgstr "When sending an email with a document link, you can use the URL of an external portal that the external user already has access to."
 
-#: ../../admin/authorities/groups.rst:66
+#: ../../admin/authorities/groups.rst:68
 msgid "URL внешнего портала"
 msgstr "External Portal URL"
 
-#: ../../admin/authorities/groups.rst:68
-msgid ""
-"Для настройки URL внешнего портала для внешних пользователей необходимо "
-"зайти в журнал **\"Группы\" (Рабочее пространство \"Раздел "
-"администратора\" - Модель)** и найти группу **EXTERNAL_USERS** или "
-"группу, которая туда входит."
-msgstr ""
-"To configure the external portal URL for external users, go to the "
-"**\"Groups\" journal (Administrator Section workspace - Model)** and find"
-" the **EXTERNAL_USERS** group or a group that is included in it."
-
 #: ../../admin/authorities/groups.rst:70
+msgid ""
+"Для настройки URL внешнего портала откройте журнал **«Группы»** в разделе"
+" администратора и найдите группу **EXTERNAL_USERS** или вложенную в неё "
+"группу."
+msgstr "To configure the external portal URL, open the **Groups** journal in the administration section and find **EXTERNAL_USERS** or one of its nested groups."
+
+#: ../../admin/authorities/groups.rst:72
 msgid "Напротив группы нажать действие с шестеренкой:"
 msgstr "Click the gear icon action next to the group:"
 
-#: ../../admin/authorities/groups.rst:76
+#: ../../admin/authorities/groups.rst:78
 msgid "Во всплывающем окне настроить URL внешнего портала:"
 msgstr "In the pop-up window, configure the external portal URL:"
 
-#: ../../admin/authorities/groups.rst:82
-msgid "После этого письма внешним пользователям, в шаблонах которых используется:"
-msgstr "After this, emails to external users, in templates that use:"
+#: ../../admin/authorities/groups.rst:84
+msgid "В шаблонах писем для формирования ссылок используются методы:"
+msgstr "Email templates use the following methods to generate links:"
 
-#: ../../admin/authorities/groups.rst:88
-msgid "будут возвращать URL, который настроен для группы внешних пользователей."
-msgstr "will return the URL configured for the external users group."
-
-#: ../../admin/authorities/groups.rst:90
+#: ../../admin/authorities/groups.rst:91
 msgid ""
-"При этом если письмо отправляется на несколько получателей, часть из "
-"которых являются внешними пользователями, а часть нет, то уведомление "
-"внутри ECOS разделяется на несколько реальных уведомлений по количеству "
-"уникальных URL'лов."
-msgstr ""
-"If an email is sent to multiple recipients, some of whom are external "
-"users and some are not, the notification within ECOS is split into "
-"several actual notifications based on the number of unique URLs."
+"``meta.getWebUrl()`` возвращает выбранный базовый URL с завершающим "
+"``/``, а ``link.getRecordLink(docRef)`` формирует ссылку на документ с "
+"этим базовым URL. Для внешнего пользователя базовый URL выбирается из "
+"настроек его групп по правилам, описанным ниже."
+msgstr "``meta.getWebUrl()`` returns the selected base URL with a trailing ``/``, and ``link.getRecordLink(docRef)`` generates a document link using that base URL. For an external user, the base URL is selected from their group settings according to the rules below."
 
-#: ../../admin/authorities/groups.rst:92
+#: ../../admin/authorities/groups.rst:93
 msgid ""
-"При этом если в уведомлении заполнены поля cc или bcc, то разделения не "
-"происходит и логика с URL внешнего портала не работает."
-msgstr ""
-"If the cc or bcc fields are filled in the notification, no splitting "
-"occurs and the external portal URL logic does not work."
+"Если в уведомлении явно не задан ``webUrl`` и поля ``cc`` и ``bcc`` "
+"пусты, система определяет URL внешнего портала по email каждого основного"
+" получателя. Для адресов, которым не соответствует пользователь с "
+"настроенным URL внешнего портала, используется обычный URL системы."
+msgstr "If ``webUrl`` is not explicitly set in the notification and ``cc`` and ``bcc`` are empty, the system determines the external portal URL using each primary recipient's email address. Addresses that do not match a user with a configured external portal URL use the standard system URL."
 
 #: ../../admin/authorities/groups.rst:95
+msgid ""
+"При стратегии ``COMBINED`` получатели группируются по выбранному URL: для"
+" каждого уникального URL создаётся отдельное уведомление. Получатели "
+"могут быть как внутренними, так и внешними пользователями. При стратегии "
+"``PER_RECIPIENT`` отдельное уведомление создаётся для каждого получателя,"
+" даже если URL совпадают."
+msgstr "With the ``COMBINED`` strategy, recipients are grouped by the selected URL: a separate notification is created for each unique URL. Recipients can be internal or external users. With ``PER_RECIPIENT``, a separate notification is created for each recipient, even if their URLs match."
+
+#: ../../admin/authorities/groups.rst:97
+msgid ""
+"Если ``webUrl`` явно задан или заполнено хотя бы одно из полей ``cc`` и "
+"``bcc``, уведомление не разделяется, а URL по группам получателей не "
+"подбирается. При наличии ``cc`` или ``bcc`` стратегия ``PER_RECIPIENT`` "
+"также не применяется."
+msgstr "If ``webUrl`` is explicitly set or either ``cc`` or ``bcc`` is populated, the notification is not split and the URL is not selected from recipient groups. The ``PER_RECIPIENT`` strategy also does not apply when ``cc`` or ``bcc`` is present."
+
+#: ../../admin/authorities/groups.rst:100
 msgid "Иерархия настройки URL внешнего портала"
 msgstr "External Portal URL Configuration Hierarchy"
 
-#: ../../admin/authorities/groups.rst:96
+#: ../../admin/authorities/groups.rst:101
 msgid ""
 "При вычислении URL внешнего портала используется следующая логика - URL "
 "может быть настроен для любой группы внутри **EXTERNAL_USERS** с любым "
@@ -278,7 +286,7 @@ msgstr ""
 "nesting level, and the configuration that is deeper in the hierarchy "
 "takes priority."
 
-#: ../../admin/authorities/groups.rst:98
+#: ../../admin/authorities/groups.rst:103
 msgid ""
 "Т.е. если пользователь входит в группы **EXTERNAL_USERS -> GROUP_0** и "
 "**EXTERNAL_USERS -> GROUP_1 -> GROUP_2**, и у каждой из групп есть "
@@ -288,25 +296,23 @@ msgstr ""
 "and **EXTERNAL_USERS -> GROUP_1 -> GROUP_2**, and each group has an "
 "*extPortalUrl* setting, the setting for **GROUP_2** will take priority."
 
-#: ../../admin/authorities/groups.rst:101
+#: ../../admin/authorities/groups.rst:106
 msgid "Разграничение пользователей различных заказчиков"
 msgstr "Segregation of Users from Different Customers"
 
-#: ../../admin/authorities/groups.rst:105
+#: ../../admin/authorities/groups.rst:110
 msgid ""
-"Функционал разграничения реализован через новый флаг у групп - "
-"**Приватная группа (privateGroup)** и новую группу "
-"**UNIFIED_PRIVATE_GROUP** (Единая приватная группа)."
-msgstr ""
-"The segregation functionality is implemented through a new group flag - "
-"**Private Group (privateGroup)** and a new group "
-"**UNIFIED_PRIVATE_GROUP** (Unified Private Group)."
+"Видимость пользователей и групп в списках и поиске настраивается с "
+"помощью флага **Приватная группа (privateGroup)** и группы "
+"**UNIFIED_PRIVATE_GROUP** (Единая приватная группа). Эти настройки не "
+"определяют права доступа к документам."
+msgstr "User and group visibility in lists and searches is configured using the **Private group (privateGroup)** flag and the **UNIFIED_PRIVATE_GROUP** group. These settings do not determine document access permissions."
 
-#: ../../admin/authorities/groups.rst:111
+#: ../../admin/authorities/groups.rst:116
 msgid "Если этот флаг выставлен, то:"
 msgstr "If this flag is set, then:"
 
-#: ../../admin/authorities/groups.rst:113
+#: ../../admin/authorities/groups.rst:118
 msgid ""
 "Администратор и система видят всех пользователей и все группы вне "
 "зависимости от флага."
@@ -314,41 +320,33 @@ msgstr ""
 "The administrator and the system see all users and all groups regardless "
 "of the flag."
 
-#: ../../admin/authorities/groups.rst:115
+#: ../../admin/authorities/groups.rst:120
 msgid ""
 "Пользователи из группы **UNIFIED_PRIVATE_GROUP** видят всех пользователей"
-" в системе, и все пользователи из приватных групп видят тех, кто добавлен"
-" в **UNIFIED_PRIVATE_GROUP**."
-msgstr ""
-"Users from the **UNIFIED_PRIVATE_GROUP** see all users in the system, and"
-" all users from private groups see those who are added to "
-"**UNIFIED_PRIVATE_GROUP**."
+" и все группы в системе. Участники **UNIFIED_PRIVATE_GROUP** видны "
+"остальным пользователям независимо от членства в приватных группах."
+msgstr "Users in **UNIFIED_PRIVATE_GROUP** can see all users and groups in the system. Members of **UNIFIED_PRIVATE_GROUP** are visible to other users regardless of private group membership."
 
-#: ../../admin/authorities/groups.rst:117
+#: ../../admin/authorities/groups.rst:122
 msgid ""
-"Пользователи не состоящие ни в одной приватной группе видят неприватные "
-"группы и пользователей, которые не входят ни в одну приватную группу."
-msgstr ""
-"Users who are not members of any private group see non-private groups and"
-" users who do not belong to any private group."
+"Пользователи, не состоящие ни в одной приватной группе, видят группы вне "
+"приватных ветвей и пользователей, которые не входят ни в одну приватную "
+"группу, а также участников **UNIFIED_PRIVATE_GROUP**."
+msgstr "Users who do not belong to any private group can see groups outside private branches, users who do not belong to any private group, and members of **UNIFIED_PRIVATE_GROUP**."
 
-#: ../../admin/authorities/groups.rst:119
+#: ../../admin/authorities/groups.rst:124
 msgid ""
-"Пользователи, которые входят в приватные группы видят только "
-"пользователей из этих же групп и пользователей из группы "
-"**UNIFIED_PRIVATE_GROUP**."
-msgstr ""
-"Users who belong to private groups only see users from those same groups "
-"and users from the **UNIFIED_PRIVATE_GROUP**."
+"Пользователи, которые входят в приватные группы, видят пользователей из "
+"этих же групп и участников **UNIFIED_PRIVATE_GROUP**. В списках групп "
+"скрываются чужие приватные группы и вложенные в них группы."
+msgstr "Users belonging to private groups can see users from the same groups and members of **UNIFIED_PRIVATE_GROUP**. Other private groups and their nested groups are hidden in group lists."
 
-#: ../../admin/authorities/groups.rst:121
+#: ../../admin/authorities/groups.rst:126
 msgid ""
 "Для модуля «Service Desk» можно создавать по **приватной группе** для "
-"каждого заказчика, а специалистов тех поддержки добавить в "
+"каждого заказчика, а специалистов технической поддержки добавить в "
 "**UNIFIED_PRIVATE_GROUP**."
-msgstr ""
-"For the «Service Desk» module, you can create a **private group** for "
-"each customer, and add support specialists to **UNIFIED_PRIVATE_GROUP**."
+msgstr "For the Service Desk module, you can create a **private group** for each customer and add technical support specialists to **UNIFIED_PRIVATE_GROUP**."
 
 #~ msgid "Пользователи, включенные в группу, являются администраторами системы."
 #~ msgstr "Users included in this group are system administrators."
@@ -374,3 +372,80 @@ msgstr ""
 #~ "edit profiles of other users except "
 #~ "for system administrators' profiles."
 
+#~ msgid ""
+#~ "Участники группы могут управлять содержимым"
+#~ " групп, которые указаны в группе "
+#~ "MANAGED_AUTHORITY_GROUPS."
+#~ msgstr ""
+#~ "Group members can manage the contents"
+#~ " of the groups specified in the "
+#~ "MANAGED_AUTHORITY_GROUPS group."
+
+#~ msgid ""
+#~ "Группы, которые будут доступны для "
+#~ "редактирования пользователям группы "
+#~ "AUTHORITY_GROUPS_MANAGERS."
+#~ msgstr ""
+#~ "Groups that will be available for "
+#~ "editing by users of the "
+#~ "AUTHORITY_GROUPS_MANAGERS group."
+
+#~ msgid ""
+#~ "Для внешних пользователей создана специальная"
+#~ " системная группа **EXTERNAL_USERS**. Все, "
+#~ "кто туда попадает, прямо или косвенно"
+#~ " считаются внешними пользователями."
+#~ msgstr ""
+#~ "A special system group **EXTERNAL_USERS** "
+#~ "has been created for external users. "
+#~ "Anyone who is directly or indirectly "
+#~ "included in this group is considered "
+#~ "an external user."
+
+#~ msgid ""
+#~ "После этого письма внешним пользователям, "
+#~ "в шаблонах которых используется:"
+#~ msgstr "After this, emails to external users, in templates that use:"
+
+#~ msgid ""
+#~ "будут возвращать URL, который настроен "
+#~ "для группы внешних пользователей."
+#~ msgstr "will return the URL configured for the external users group."
+
+#~ msgid ""
+#~ "При этом если письмо отправляется на "
+#~ "несколько получателей, часть из которых "
+#~ "являются внешними пользователями, а часть "
+#~ "нет, то уведомление внутри ECOS "
+#~ "разделяется на несколько реальных уведомлений"
+#~ " по количеству уникальных URL'лов."
+#~ msgstr ""
+#~ "If an email is sent to multiple"
+#~ " recipients, some of whom are "
+#~ "external users and some are not, "
+#~ "the notification within ECOS is split"
+#~ " into several actual notifications based"
+#~ " on the number of unique URLs."
+
+#~ msgid ""
+#~ "При этом если в уведомлении заполнены"
+#~ " поля cc или bcc, то разделения "
+#~ "не происходит и логика с URL "
+#~ "внешнего портала не работает."
+#~ msgstr ""
+#~ "If the cc or bcc fields are "
+#~ "filled in the notification, no splitting"
+#~ " occurs and the external portal URL"
+#~ " logic does not work."
+
+#~ msgid ""
+#~ "Функционал разграничения реализован через "
+#~ "новый флаг у групп - **Приватная "
+#~ "группа (privateGroup)** и новую группу "
+#~ "**UNIFIED_PRIVATE_GROUP** (Единая приватная группа)."
+#~ msgstr ""
+#~ "The segregation functionality is implemented"
+#~ " through a new group flag - "
+#~ "**Private Group (privateGroup)** and a "
+#~ "new group **UNIFIED_PRIVATE_GROUP** (Unified "
+#~ "Private Group)."

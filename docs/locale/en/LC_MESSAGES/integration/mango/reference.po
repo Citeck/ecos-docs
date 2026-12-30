@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  Citeck\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 19:08+0300\n"
+"POT-Creation-Date: 2026-12-30 00:31+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -37,7 +37,7 @@ msgstr "Location"
 #: ../../integration/mango/reference.rst:20
 #: ../../integration/mango/reference.rst:103
 #: ../../integration/mango/reference.rst:143
-#: ../../integration/mango/reference.rst:303
+#: ../../integration/mango/reference.rst:350
 msgid "Назначение"
 msgstr "Purpose"
 
@@ -79,7 +79,10 @@ msgid ""
 "Сервис распознавания речи; в проверенной поставке для Kubernetes — ``http"
 "://stt-sidecar-app-service:8090``. Для другого окружения задайте "
 "доступный из integrations адрес."
-msgstr "Speech recognition service; in the verified Kubernetes distribution, ``http://stt-sidecar-app-service:8090``. For another environment, specify an address accessible from integrations."
+msgstr ""
+"Speech recognition service; in the verified Kubernetes distribution, "
+"``http://stt-sidecar-app-service:8090``. For another environment, specify"
+" an address accessible from integrations."
 
 #: ../../integration/mango/reference.rst:30
 msgid "``mango-webhook``"
@@ -378,6 +381,7 @@ msgid "Параметры маршрута"
 msgstr "Route parameters"
 
 #: ../../integration/mango/reference.rst:141
+#: ../../integration/mango/reference.rst:240
 msgid "Параметр"
 msgstr "Parameter"
 
@@ -481,6 +485,7 @@ msgid "``mango.queue.entryRedeliveryDelay``"
 msgstr "``mango.queue.entryRedeliveryDelay``"
 
 #: ../../integration/mango/reference.rst:170
+#: ../../integration/mango/reference.rst:273
 msgid "``500``"
 msgstr "``500``"
 
@@ -513,7 +518,10 @@ msgid ""
 "Общие повторяемые коды для загрузки и распознавания. HTTP 404 скачивания "
 "Mango повторяется отдельной веткой маршрута, а HTTP 404 STT остаётся "
 "постоянной ошибкой."
-msgstr "Common retryable codes for downloading and recognition. Mango download HTTP 404 is retried by a separate route branch, while STT HTTP 404 remains a permanent error."
+msgstr ""
+"Common retryable codes for downloading and recognition. Mango download "
+"HTTP 404 is retried by a separate route branch, while STT HTTP 404 "
+"remains a permanent error."
 
 #: ../../integration/mango/reference.rst:180
 #: ../../integration/mango/reference.rst:184
@@ -615,7 +623,7 @@ msgid "Рабочее пространство создаваемого лида
 msgstr "Workspace of the created lead"
 
 #: ../../integration/mango/reference.rst:206
-#: ../../integration/mango/reference.rst:284
+#: ../../integration/mango/reference.rst:331
 msgid "``emodel/workspace@crm-workspace``"
 msgstr "``emodel/workspace@crm-workspace``"
 
@@ -703,141 +711,258 @@ msgstr "Language model for summaries"
 msgid "Свойства Citeck AI"
 msgstr "Citeck AI properties"
 
-#: ../../integration/mango/reference.rst:231
-msgid "Атрибуты активности «Звонок»"
-msgstr "\"Call\" activity attributes"
+#: ../../integration/mango/reference.rst:230
+msgid ""
+"Тайм-аут 30 минут и предел 50 МБ относятся к штатному маршруту Mango. "
+"Параметры собственной обработки записей Citeck AI не меняют этот маршрут;"
+" они используются при :ref:`повторной расшифровке сохранённой записи "
+"<mango_retry_transcription>`."
+msgstr "The 30-minute timeout and 50 MB limit apply to the standard Mango route. Citeck AI's own recording processing parameters do not affect this route; they are used when :ref:`retrying transcription of a saved recording <mango_retry_transcription>`."
 
-#: ../../integration/mango/reference.rst:238
-#: ../../integration/mango/reference.rst:281
-msgid "Атрибут"
-msgstr "Attribute"
+#: ../../integration/mango/reference.rst:233
+msgid "Параметры и ответы STT"
+msgstr "STT parameters and responses"
 
-#: ../../integration/mango/reference.rst:239
-#: ../../integration/mango/reference.rst:282
+#: ../../integration/mango/reference.rst:241
+msgid "Значение в ``citeck-stt-sidecar 1.3.0``"
+msgstr "Value in ``citeck-stt-sidecar 1.3.0``"
+
+#: ../../integration/mango/reference.rst:242
+msgid "Модель"
+msgstr "Model"
+
+#: ../../integration/mango/reference.rst:243
+msgid "GigaAM v4, ``v4_ctc``"
+msgstr "GigaAM v4, ``v4_ctc``"
+
+#: ../../integration/mango/reference.rst:244
+msgid "Параллельное распознавание"
+msgstr "Concurrent recognition"
+
+#: ../../integration/mango/reference.rst:245
+msgid "``STT_MAX_CONCURRENCY=1``; остальные запросы ждут в пуле потоков"
+msgstr "``STT_MAX_CONCURRENCY=1``; other requests wait in the thread pool"
+
+#: ../../integration/mango/reference.rst:246
+msgid "Диаризация"
+msgstr "Diarization"
+
+#: ../../integration/mango/reference.rst:247
+msgid ""
+"``HF_TOKEN`` для загрузки ``pyannote/speaker-diarization-3.1``; при "
+"недоступной модели используется ``SPEAKER_00``"
+msgstr "``HF_TOKEN`` for loading ``pyannote/speaker-diarization-3.1``; if the model is unavailable, ``SPEAKER_00`` is used"
+
+#: ../../integration/mango/reference.rst:248
+msgid "Проверка состояния"
+msgstr "Health check"
+
+#: ../../integration/mango/reference.rst:249
+msgid ""
+"``GET /health``: ``status``, ``model``, ``diarization_available``; не "
+"запускает распознавание и не показывает длину очереди"
+msgstr "``GET /health``: ``status``, ``model``, ``diarization_available``; does not start recognition or report queue length"
+
+#: ../../integration/mango/reference.rst:251
+msgid "Для ``POST /transcribe-diarize``:"
+msgstr "For ``POST /transcribe-diarize``:"
+
+#: ../../integration/mango/reference.rst:258
+msgid "HTTP-код"
+msgstr "HTTP code"
+
+#: ../../integration/mango/reference.rst:259
+#: ../../integration/mango/reference.rst:286
+#: ../../integration/mango/reference.rst:329
 msgid "Значение"
 msgstr "Value"
 
-#: ../../integration/mango/reference.rst:240
+#: ../../integration/mango/reference.rst:260
+msgid "Поведение штатного маршрута Mango"
+msgstr "Standard Mango route behavior"
+
+#: ../../integration/mango/reference.rst:261
+msgid "``200``"
+msgstr "``200``"
+
+#: ../../integration/mango/reference.rst:262
+msgid ""
+"JSON с ``text``, ``segments``, ``speakerCount``, ``language``, "
+"``duration``"
+msgstr "JSON with ``text``, ``segments``, ``speakerCount``, ``language``, and ``duration``"
+
+#: ../../integration/mango/reference.rst:263
+msgid "Сохранение результата; пустой ``text`` для записи без речи допустим"
+msgstr "Saves the result; an empty ``text`` is valid for a recording without speech"
+
+#: ../../integration/mango/reference.rst:264
+msgid "``400``"
+msgstr "``400``"
+
+#: ../../integration/mango/reference.rst:265
+msgid "Пустое тело либо отсутствует файл ``file`` в multipart"
+msgstr "Empty body or missing multipart ``file``"
+
+#: ../../integration/mango/reference.rst:266
+#: ../../integration/mango/reference.rst:269
+#: ../../integration/mango/reference.rst:272
+msgid "Сохранение аудио без расшифровки, без автоматического повтора STT"
+msgstr "Saves audio without a transcript and without automatic STT retries"
+
+#: ../../integration/mango/reference.rst:267
+msgid "``415``"
+msgstr "``415``"
+
+#: ../../integration/mango/reference.rst:268
+msgid "Неподдерживаемый ``Content-Type`` запроса"
+msgstr "Unsupported request ``Content-Type``"
+
+#: ../../integration/mango/reference.rst:270
+msgid "``422``"
+msgstr "``422``"
+
+#: ../../integration/mango/reference.rst:271
+msgid "STT определил нечитаемое или неподдерживаемое аудио"
+msgstr "STT detected unreadable or unsupported audio"
+
+#: ../../integration/mango/reference.rst:274
+msgid "Ошибка окружения или другая внутренняя ошибка"
+msgstr "Environment or other internal error"
+
+#: ../../integration/mango/reference.rst:275
+msgid "Отложенные повторы по расписанию Mango"
+msgstr "Delayed retries on the Mango schedule"
+
+#: ../../integration/mango/reference.rst:278
+msgid "Атрибуты активности «Звонок»"
+msgstr "\"Call\" activity attributes"
+
+#: ../../integration/mango/reference.rst:285
+#: ../../integration/mango/reference.rst:328
+msgid "Атрибут"
+msgstr "Attribute"
+
+#: ../../integration/mango/reference.rst:287
 msgid "``_type``"
 msgstr "``_type``"
 
-#: ../../integration/mango/reference.rst:241
+#: ../../integration/mango/reference.rst:288
 msgid "``emodel/type@call-activity``"
 msgstr "``emodel/type@call-activity``"
 
-#: ../../integration/mango/reference.rst:242
+#: ../../integration/mango/reference.rst:289
 msgid "``_parent``"
 msgstr "``_parent``"
 
-#: ../../integration/mango/reference.rst:243
+#: ../../integration/mango/reference.rst:290
 msgid "Сделка или лид"
 msgstr "Deal or lead"
 
-#: ../../integration/mango/reference.rst:244
+#: ../../integration/mango/reference.rst:291
 msgid "``_parentAtt``"
 msgstr "``_parentAtt``"
 
-#: ../../integration/mango/reference.rst:245
+#: ../../integration/mango/reference.rst:292
 msgid "``has-ecos-activities:ecosActivities``"
 msgstr "``has-ecos-activities:ecosActivities``"
 
-#: ../../integration/mango/reference.rst:246
+#: ../../integration/mango/reference.rst:293
 msgid "``_status``"
 msgstr "``_status``"
 
-#: ../../integration/mango/reference.rst:247
+#: ../../integration/mango/reference.rst:294
 msgid "``completed``"
 msgstr "``completed``"
 
-#: ../../integration/mango/reference.rst:248
+#: ../../integration/mango/reference.rst:295
 msgid "``topic``"
 msgstr "``topic``"
 
-#: ../../integration/mango/reference.rst:249
+#: ../../integration/mango/reference.rst:296
 msgid "«Входящий звонок ``<номер>``»"
 msgstr "\"Входящий звонок ``<номер>``\" (\"Incoming call ``<number>``\")"
 
-#: ../../integration/mango/reference.rst:250
+#: ../../integration/mango/reference.rst:297
 msgid "``activityDate``"
 msgstr "``activityDate``"
 
-#: ../../integration/mango/reference.rst:251
+#: ../../integration/mango/reference.rst:298
 msgid "Время звонка (ISO 8601, UTC; см. :ref:`mango_call_time`)"
 msgstr "Call time (ISO 8601, UTC; see :ref:`mango_call_time`)"
 
-#: ../../integration/mango/reference.rst:252
+#: ../../integration/mango/reference.rst:299
 msgid "``text``"
 msgstr "``text``"
 
-#: ../../integration/mango/reference.rst:253
+#: ../../integration/mango/reference.rst:300
 msgid "Пометка о неоднозначности и ссылка на карточку звонка (HTML)"
 msgstr "Ambiguity note and link to the call card (HTML)"
 
-#: ../../integration/mango/reference.rst:254
+#: ../../integration/mango/reference.rst:301
 msgid "``recording-aspect:meetingUrl``"
 msgstr "``recording-aspect:meetingUrl``"
 
-#: ../../integration/mango/reference.rst:255
+#: ../../integration/mango/reference.rst:302
 msgid "``mango://entry/<entry_id>`` — идентификатор звонка"
 msgstr "``mango://entry/<entry_id>`` — call identifier"
 
-#: ../../integration/mango/reference.rst:256
+#: ../../integration/mango/reference.rst:303
 msgid "``recording-aspect:callPlatform``"
 msgstr "``recording-aspect:callPlatform``"
 
-#: ../../integration/mango/reference.rst:257
+#: ../../integration/mango/reference.rst:304
 msgid "``mango``"
 msgstr "``mango``"
 
-#: ../../integration/mango/reference.rst:258
+#: ../../integration/mango/reference.rst:305
 msgid "``recording-aspect:recordingStatus``"
 msgstr "``recording-aspect:recordingStatus``"
 
-#: ../../integration/mango/reference.rst:259
+#: ../../integration/mango/reference.rst:306
 msgid "Статус обработки аудиозаписи"
 msgstr "Recording processing status"
 
-#: ../../integration/mango/reference.rst:260
+#: ../../integration/mango/reference.rst:307
 msgid "``recording-aspect:recording``"
 msgstr "``recording-aspect:recording``"
 
-#: ../../integration/mango/reference.rst:261
+#: ../../integration/mango/reference.rst:308
 msgid "mp3-файл ``mango-call-<entry_id>.mp3``"
 msgstr "mp3 file ``mango-call-<entry_id>.mp3``"
 
-#: ../../integration/mango/reference.rst:262
+#: ../../integration/mango/reference.rst:309
 msgid "``recording-aspect:recordingDuration``"
 msgstr "``recording-aspect:recordingDuration``"
 
-#: ../../integration/mango/reference.rst:263
+#: ../../integration/mango/reference.rst:310
 msgid "Длительность, с"
 msgstr "Duration, s"
 
-#: ../../integration/mango/reference.rst:264
+#: ../../integration/mango/reference.rst:311
 msgid "``recording-aspect:transcription``"
 msgstr "``recording-aspect:transcription``"
 
-#: ../../integration/mango/reference.rst:265
+#: ../../integration/mango/reference.rst:312
 msgid "Полный текст"
 msgstr "Full text"
 
-#: ../../integration/mango/reference.rst:266
+#: ../../integration/mango/reference.rst:313
 msgid "``recording-aspect:transcriptionDiarized``"
 msgstr "``recording-aspect:transcriptionDiarized``"
 
-#: ../../integration/mango/reference.rst:267
+#: ../../integration/mango/reference.rst:314
 msgid "Текст по репликам"
 msgstr "Text by speaker turns"
 
-#: ../../integration/mango/reference.rst:268
+#: ../../integration/mango/reference.rst:315
 msgid "``recording-aspect:summary``"
 msgstr "``recording-aspect:summary``"
 
-#: ../../integration/mango/reference.rst:269
+#: ../../integration/mango/reference.rst:316
 msgid "Резюме"
 msgstr "Summary"
 
-#: ../../integration/mango/reference.rst:271
+#: ../../integration/mango/reference.rst:318
 msgid ""
 "В имени файла аудиозаписи все символы, кроме латиницы, цифр, «.», «_» и "
 "«-», заменяются на «_», а идентификатор звонка обрезается до 80 символов."
@@ -850,29 +975,29 @@ msgstr ""
 " ``entry_id``: for example, the \"=\" and \"+\" characters, common in "
 "``entry_id``, are replaced."
 
-#: ../../integration/mango/reference.rst:274
+#: ../../integration/mango/reference.rst:321
 msgid "Атрибуты создаваемого лида"
 msgstr "Attributes of the created lead"
 
-#: ../../integration/mango/reference.rst:283
+#: ../../integration/mango/reference.rst:330
 msgid "``_workspace``"
 msgstr "``_workspace``"
 
-#: ../../integration/mango/reference.rst:285
+#: ../../integration/mango/reference.rst:332
 msgid "``name``"
 msgstr "``name``"
 
-#: ../../integration/mango/reference.rst:286
+#: ../../integration/mango/reference.rst:333
 msgid "Название найденного контрагента или «Входящий звонок ``<номер>``»"
 msgstr ""
 "Name of the counterparty found, or \"Входящий звонок ``<номер>``\" "
 "(\"Incoming call ``<number>``\")"
 
-#: ../../integration/mango/reference.rst:287
+#: ../../integration/mango/reference.rst:334
 msgid "``contacts``"
 msgstr "``contacts``"
 
-#: ../../integration/mango/reference.rst:288
+#: ../../integration/mango/reference.rst:335
 msgid ""
 "Номер звонящего как основной контакт (``contactPhone``, ``contactMain = "
 "true``)"
@@ -880,63 +1005,63 @@ msgstr ""
 "Caller's number as the primary contact (``contactPhone``, ``contactMain ="
 " true``)"
 
-#: ../../integration/mango/reference.rst:289
+#: ../../integration/mango/reference.rst:336
 msgid "``counterparty``"
 msgstr "``counterparty``"
 
-#: ../../integration/mango/reference.rst:290
+#: ../../integration/mango/reference.rst:337
 msgid "Найденный контрагент, если есть"
 msgstr "The counterparty found, if any"
 
-#: ../../integration/mango/reference.rst:293
+#: ../../integration/mango/reference.rst:340
 msgid "Компоненты маршрута"
 msgstr "Route components"
 
-#: ../../integration/mango/reference.rst:295
+#: ../../integration/mango/reference.rst:342
 msgid "Сведения для администратора, который читает YAML маршрута или лог."
 msgstr "Information for an administrator reading the route YAML or the log."
 
-#: ../../integration/mango/reference.rst:302
+#: ../../integration/mango/reference.rst:349
 msgid "Компонент (бин) маршрута"
 msgstr "Route component (bean)"
 
-#: ../../integration/mango/reference.rst:304
+#: ../../integration/mango/reference.rst:351
 msgid "``mangoEventParser``"
 msgstr "``mangoEventParser``"
 
-#: ../../integration/mango/reference.rst:305
+#: ../../integration/mango/reference.rst:352
 msgid "Разбор уведомления MANGO OFFICE и определение его типа"
 msgstr "Parsing the MANGO OFFICE notification and determining its type"
 
-#: ../../integration/mango/reference.rst:306
+#: ../../integration/mango/reference.rst:353
 msgid "``phoneKeys``"
 msgstr "``phoneKeys``"
 
-#: ../../integration/mango/reference.rst:307
+#: ../../integration/mango/reference.rst:354
 msgid "Нормализация номера звонящего"
 msgstr "Normalizing the caller's number"
 
-#: ../../integration/mango/reference.rst:308
+#: ../../integration/mango/reference.rst:355
 msgid "``callTargetQuery``, ``callTargetPick``"
 msgstr "``callTargetQuery``, ``callTargetPick``"
 
-#: ../../integration/mango/reference.rst:309
+#: ../../integration/mango/reference.rst:356
 msgid "Запрос кандидатов и выбор сделки или лида"
 msgstr "Querying candidates and selecting a deal or lead"
 
-#: ../../integration/mango/reference.rst:310
+#: ../../integration/mango/reference.rst:357
 msgid "``mangoResolvePolicy``"
 msgstr "``mangoResolvePolicy``"
 
-#: ../../integration/mango/reference.rst:311
+#: ../../integration/mango/reference.rst:358
 msgid "Правила выбора сделки или лида"
 msgstr "Deal or lead selection rules"
 
-#: ../../integration/mango/reference.rst:312
+#: ../../integration/mango/reference.rst:359
 msgid "``callActivityQuery``, ``callActivityDecision``, ``callActivityLink``"
 msgstr "``callActivityQuery``, ``callActivityDecision``, ``callActivityLink``"
 
-#: ../../integration/mango/reference.rst:313
+#: ../../integration/mango/reference.rst:360
 msgid ""
 "Поиск активности, решение о создании или обновлении, ссылка на карточку "
 "звонка"
@@ -944,67 +1069,67 @@ msgstr ""
 "Finding the activity, deciding whether to create or update it, link to "
 "the call card"
 
-#: ../../integration/mango/reference.rst:314
+#: ../../integration/mango/reference.rst:361
 msgid "``mangoRecordingSign``"
 msgstr "``mangoRecordingSign``"
 
-#: ../../integration/mango/reference.rst:315
+#: ../../integration/mango/reference.rst:362
 msgid "Подпись запроса к API MANGO OFFICE (sha256)"
 msgstr "Signing a request to the MANGO OFFICE API (sha256)"
 
-#: ../../integration/mango/reference.rst:316
+#: ../../integration/mango/reference.rst:363
 msgid "``mangoRecordingForm``"
 msgstr "``mangoRecordingForm``"
 
-#: ../../integration/mango/reference.rst:317
+#: ../../integration/mango/reference.rst:364
 msgid "Формирование тела запроса"
 msgstr "Building the request body"
 
-#: ../../integration/mango/reference.rst:318
+#: ../../integration/mango/reference.rst:365
 msgid "``mangoRecordingGuard``"
 msgstr "``mangoRecordingGuard``"
 
-#: ../../integration/mango/reference.rst:319
+#: ../../integration/mango/reference.rst:366
 msgid "Проверка размера и типа загруженного ответа"
 msgstr "Checking the size and type of the downloaded response"
 
-#: ../../integration/mango/reference.rst:320
+#: ../../integration/mango/reference.rst:367
 msgid "``mangoRecordingValidation``"
 msgstr "``mangoRecordingValidation``"
 
-#: ../../integration/mango/reference.rst:321
+#: ../../integration/mango/reference.rst:368
 msgid "Проверка mp3-файла в ответе без указания типа содержимого"
 msgstr "Checking the mp3 file in a response without a content type"
 
-#: ../../integration/mango/reference.rst:322
+#: ../../integration/mango/reference.rst:369
 msgid "``maskedErrorDescriber``"
 msgstr "``maskedErrorDescriber``"
 
-#: ../../integration/mango/reference.rst:323
+#: ../../integration/mango/reference.rst:370
 msgid "Описание ошибок с маскированием учётных данных"
 msgstr "Error descriptions with credential masking"
 
-#: ../../integration/mango/reference.rst:324
+#: ../../integration/mango/reference.rst:371
 msgid "``recordingFailurePolicy``"
 msgstr "``recordingFailurePolicy``"
 
-#: ../../integration/mango/reference.rst:325
+#: ../../integration/mango/reference.rst:372
 msgid "Разделение ошибок на временные и постоянные"
 msgstr "Classifying errors as temporary or permanent"
 
-#: ../../integration/mango/reference.rst:326
+#: ../../integration/mango/reference.rst:373
 msgid "``recordingRetrySnapshot``, ``recordingRetry``"
 msgstr "``recordingRetrySnapshot``, ``recordingRetry``"
 
-#: ../../integration/mango/reference.rst:327
+#: ../../integration/mango/reference.rst:374
 msgid "Отложенные повторы обработки аудиозаписи"
 msgstr "Delayed retries of recording processing"
 
-#: ../../integration/mango/reference.rst:332
+#: ../../integration/mango/reference.rst:379
 msgid "Известные технические особенности"
 msgstr "Known technical specifics"
 
-#: ../../integration/mango/reference.rst:334
+#: ../../integration/mango/reference.rst:381
 msgid ""
 "Уникальность идентификатора звонка на уровне базы данных не "
 "гарантируется. В редких случаях одновременной обработки двух уведомлений "
@@ -1018,7 +1143,7 @@ msgstr ""
 "one is used, and the ``activities with the same key`` warning is written "
 "to the log."
 
-#: ../../integration/mango/reference.rst:335
+#: ../../integration/mango/reference.rst:382
 msgid ""
 "Два сообщения одного звонка могут одновременно обрабатываться двумя "
 "потребителями очереди аудиозаписей. Тогда аудиозапись загружается и "
@@ -1032,7 +1157,7 @@ msgstr ""
 "processing that finished later, including the ``transcription-failed`` "
 "status over ``completed``."
 
-#: ../../integration/mango/reference.rst:336
+#: ../../integration/mango/reference.rst:383
 msgid ""
 "Очередь уведомлений обрабатывается в один поток: сбой одного уведомления "
 "задерживает уведомления других звонков на время повторов, до трёх с "
@@ -1042,7 +1167,7 @@ msgstr ""
 " notification delays notifications of other calls for the duration of the"
 " retries, up to three and a half minutes."
 
-#: ../../integration/mango/reference.rst:337
+#: ../../integration/mango/reference.rst:384
 msgid ""
 "Когда повторы исчерпаны после успешной загрузки, записываются статус "
 "``transcription-failed``, mp3-файл и длительность. Если распознавание "
@@ -1058,15 +1183,19 @@ msgstr ""
 "the call gets the ``completed`` status. If the mp3 file could not be "
 "saved either, only the status remains."
 
-#: ../../integration/mango/reference.rst:338
+#: ../../integration/mango/reference.rst:385
 msgid ""
 "Временный файл, через который передаётся mp3-файл, удаляется после "
 "успешной записи. Временные файлы неудачных записей интеграция оставляет в"
 " хранилище; их дальнейшая очистка зависит от настроек и механизмов "
 "платформы."
-msgstr "The temporary file used to transfer the mp3 file is deleted after a successful write. The integration leaves temporary files from failed writes in storage; subsequent cleanup depends on platform settings and mechanisms."
+msgstr ""
+"The temporary file used to transfer the mp3 file is deleted after a "
+"successful write. The integration leaves temporary files from failed "
+"writes in storage; subsequent cleanup depends on platform settings and "
+"mechanisms."
 
-#: ../../integration/mango/reference.rst:339
+#: ../../integration/mango/reference.rst:386
 msgid ""
 "Если уведомление о записи уже перевело звонок в статус ``downloading``, а"
 " передать звонок в очередь аудиозаписей не удалось, статус остаётся "
@@ -1087,4 +1216,3 @@ msgstr ""
 #~ "HTTP response codes on which downloading"
 #~ " and recognizing the recording are "
 #~ "retried"
-
